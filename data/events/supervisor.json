@@ -1,5 +1,11 @@
 [
  {
+  "t": "2026-11-29T14:30:39+00:00",
+  "agent": "supervisor",
+  "kind": "blocked",
+  "text": "external still failing since 27-Nov 15:41 IST: fred.stlouisfed.org times out from GitHub runners. Needs a FRED_API_KEY repo secret (or PC/browser fallback). REER/USD-INR KPIs last refreshed 25-Nov 23:17 IST; they cross the staleness limit around 2-Dec 11:17 IST."
+ },
+ {
   "t": "2026-11-28T14:31:00+00:00",
   "agent": "supervisor",
   "kind": "check",
