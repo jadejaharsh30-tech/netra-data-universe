@@ -1,5 +1,14 @@
 [
  {
+  "started": "2026-12-01T14:30:07+00:00",
+  "finished": "2026-12-01T14:30:53+00:00",
+  "outcome": "ok",
+  "rows": 0,
+  "message": "2 healthy, 1 blocked (external: FRED needs FRED_API_KEY, day 7), 0 anomalies",
+  "trigger": "local",
+  "url": null
+ },
+ {
   "started": "2026-11-30T14:30:21+00:00",
   "finished": "2026-11-30T14:31:07+00:00",
   "outcome": "ok",
