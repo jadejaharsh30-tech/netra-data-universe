@@ -1,5 +1,17 @@
 [
  {
+  "t": "2026-12-03T14:30:47+00:00",
+  "agent": "supervisor",
+  "kind": "anomaly",
+  "text": "REER (91.28) and USD/INR (95.52) last point Oct-2026, older than external max_age 80h + 3 days, because external is blocked. P/E 20.91, EPS 1228 (0.0% m/m), FPI 12M -$17.2bn all in range."
+ },
+ {
+  "t": "2026-12-03T14:30:47+00:00",
+  "agent": "supervisor",
+  "kind": "blocked",
+  "text": "external: FRED still times out from GitHub runners (day 9, last run 03-Dec 04:56 IST). Code already reads FRED_API_KEY; the repo secret is missing. No code change."
+ },
+ {
   "t": "2026-12-02T14:31:39+00:00",
   "agent": "supervisor",
   "kind": "check",
