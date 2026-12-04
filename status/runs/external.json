@@ -1,5 +1,15 @@
 [
  {
+  "started": "2026-12-04T02:35:12+00:00",
+  "trigger": "schedule",
+  "url": "https://github.com/jadejaharsh30-tech/netra-data-universe/actions/runs/47252692484",
+  "outcome": "failed",
+  "finished": "2026-12-04T02:37:13+00:00",
+  "duration_s": 120.5,
+  "rows": 0,
+  "message": "RuntimeError: FRED not answering from this runner (first 3 series failed). Add a free FRED_API_KEY repo secret to use the official API. DEXINUS: ConnectionError: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Max retries exceeded with url: /graph/fredgraph.csv?id=DEXINU"
+ },
+ {
   "started": "2026-12-02T23:26:19+00:00",
   "trigger": "schedule",
   "url": "https://github.com/jadejaharsh30-tech/netra-data-universe/actions/runs/46994555668",
