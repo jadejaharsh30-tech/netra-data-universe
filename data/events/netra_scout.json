@@ -1,0 +1,14 @@
+[
+ {
+  "t": "2026-12-05T16:59:06+00:00",
+  "agent": "netra_scout",
+  "kind": "blocked",
+  "text": "Could not file or ingest Netra Dec-26: PC folder access to C:\\Users\\harsh\\Downloads is awaiting approval in the Claude desktop app; the workspace shell cannot reach dspim.com. Next run will retry."
+ },
+ {
+  "t": "2026-12-05T16:59:06+00:00",
+  "agent": "netra_scout",
+  "kind": "found",
+  "text": "Netra Dec-26 (Edition 67, released 5-Dec-2026) is on dspim.com; downloaded in Chrome to the PC's Downloads. Gold/silver special: gold fair value ~USD 4,494/oz vs USD 3,522 (25-Nov, ~22% below); silver USD 40.1 (~38% below model); gold-silver ratio ~88; US M2 USD 23.5trn +5.9% YoY."
+ }
+]

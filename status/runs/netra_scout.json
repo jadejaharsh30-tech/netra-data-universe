@@ -1,0 +1,11 @@
+[
+ {
+  "started": "2026-12-05T16:54:54+00:00",
+  "finished": "2026-12-05T16:59:06+00:00",
+  "outcome": "failed",
+  "rows": 0,
+  "message": "Netra Dec-26 found and downloaded, but filing/ingest blocked: Downloads folder access awaiting approval on PC",
+  "trigger": "local",
+  "url": null
+ }
+]

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T14:30:09+00:00",
+ "updated": "2026-12-05T16:59:06+00:00",
  "repo": "jadejaharsh30-tech/netra-data-universe",
  "agents": [
   {
@@ -508,9 +508,27 @@
    "trigger_id": "trig_01Qs3iwKeNCqnk84meAvF1X4",
    "status": {
     "id": "netra_scout",
-    "state": "pending"
+    "state": "failed",
+    "task": "Failed — needs attention",
+    "started": "2026-12-05T16:54:54+00:00",
+    "error": "Netra Dec-26 found and downloaded, but filing/ingest blocked: Downloads folder access awaiting approval on PC",
+    "updated": "2026-12-05T16:59:06+00:00",
+    "finished": "2026-12-05T16:59:06+00:00",
+    "message": "Netra Dec-26 found and downloaded, but filing/ingest blocked: Downloads folder access awaiting approval on PC",
+    "rows_updated": 0,
+    "next_run": "2026-12-06T06:17:00+00:00"
    },
-   "runs": [],
+   "runs": [
+    {
+     "started": "2026-12-05T16:54:54+00:00",
+     "finished": "2026-12-05T16:59:06+00:00",
+     "outcome": "failed",
+     "rows": 0,
+     "message": "Netra Dec-26 found and downloaded, but filing/ingest blocked: Downloads folder access awaiting approval on PC",
+     "trigger": "local",
+     "url": null
+    }
+   ],
    "metrics": {}
   },
   {
@@ -804,6 +822,18 @@
   }
  ],
  "events": [
+  {
+   "t": "2026-12-05T16:59:06+00:00",
+   "agent": "netra_scout",
+   "kind": "blocked",
+   "text": "Could not file or ingest Netra Dec-26: PC folder access to C:\\Users\\harsh\\Downloads is awaiting approval in the Claude desktop app; the workspace shell cannot reach dspim.com. Next run will retry."
+  },
+  {
+   "t": "2026-12-05T16:59:06+00:00",
+   "agent": "netra_scout",
+   "kind": "found",
+   "text": "Netra Dec-26 (Edition 67, released 5-Dec-2026) is on dspim.com; downloaded in Chrome to the PC's Downloads. Gold/silver special: gold fair value ~USD 4,494/oz vs USD 3,522 (25-Nov, ~22% below); silver USD 40.1 (~38% below model); gold-silver ratio ~88; US M2 USD 23.5trn +5.9% YoY."
+  },
   {
    "t": "2026-12-05T14:30:09+00:00",
    "agent": "supervisor",

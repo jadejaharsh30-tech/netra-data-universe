@@ -1,0 +1,12 @@
+{
+ "id": "netra_scout",
+ "state": "failed",
+ "task": "Failed — needs attention",
+ "started": "2026-12-05T16:54:54+00:00",
+ "error": "Netra Dec-26 found and downloaded, but filing/ingest blocked: Downloads folder access awaiting approval on PC",
+ "updated": "2026-12-05T16:59:06+00:00",
+ "finished": "2026-12-05T16:59:06+00:00",
+ "message": "Netra Dec-26 found and downloaded, but filing/ingest blocked: Downloads folder access awaiting approval on PC",
+ "rows_updated": 0,
+ "next_run": "2026-12-06T06:17:00+00:00"
+}
