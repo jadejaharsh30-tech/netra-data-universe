@@ -1,5 +1,14 @@
 [
  {
+  "started": "2026-12-05T14:29:43+00:00",
+  "finished": "2026-12-05T14:30:09+00:00",
+  "outcome": "ok",
+  "rows": 0,
+  "message": "2 healthy, 1 blocked (external: FRED needs FRED_API_KEY, day 11), 1 anomaly (REER/USD-INR stale)",
+  "trigger": "local",
+  "url": null
+ },
+ {
   "started": "2026-12-04T14:29:47+00:00",
   "finished": "2026-12-04T14:30:19+00:00",
   "outcome": "ok",
