@@ -1,5 +1,17 @@
 [
  {
+  "t": "2026-12-06T06:20:32+00:00",
+  "agent": "netra_scout",
+  "kind": "netra",
+  "text": "Netra Dec-26 (Edition 67, 'How To Value Gold'): gold $3,522 at -21.6% to fair $4,494; silver $40.1 at -37.9% to GSR-60 midpoint; GSR 88; gold -39% / silver -69% from Jan-26 highs; CB buying 617t in Q2–Q3-26 (+53% YoY)."
+ },
+ {
+  "t": "2026-12-06T06:20:32+00:00",
+  "agent": "netra_scout",
+  "kind": "crosscheck",
+  "text": "Netra Dec-26 vs our data: gold fair value (US M2 + ½ euro M2) $4,494 vs ours $4,525 (Sep-26, -0.7%); midpoint $3,872 vs $3,872 (0%); above-ground gold 7.24 vs 7.28bn oz (-0.6%). No gap above 3%. India P/E, EPS growth, FPI 12M and REER are not in this gold/silver edition. Our gold series stops at Oct-26 (euro M2 pending), so Netra's Nov reading (gold $3,522, -21.6% vs fair; GSR 88) is newer than ours."
+ },
+ {
   "t": "2026-12-05T16:59:06+00:00",
   "agent": "netra_scout",
   "kind": "blocked",

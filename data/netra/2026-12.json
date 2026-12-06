@@ -1,0 +1,206 @@
+{
+ "edition": "2026-12",
+ "scanned": "2026-12-06T06:18:54+00:00",
+ "pages": 33,
+ "matched": [
+  {
+   "metric": "Nifty P/E percentile & z-score vs own history",
+   "pages": [
+    19
+   ],
+   "where": "chart title"
+  },
+  {
+   "metric": "Forward returns by starting valuation band (India)",
+   "pages": [],
+   "where": "body text"
+  },
+  {
+   "metric": "Silver / gold ETF flows vs price; investor money-weighted return",
+   "pages": [],
+   "where": "body text"
+  },
+  {
+   "metric": "CPI headline (YoY)",
+   "pages": [
+    11
+   ],
+   "where": "chart title"
+  },
+  {
+   "metric": "Real rates: 10Y - CPI; 10Y - core; 3M T-bill - CPI; repo - core",
+   "pages": [
+    15
+   ],
+   "where": "chart title"
+  },
+  {
+   "metric": "Broad money M3 growth",
+   "pages": [
+    5,
+    8
+   ],
+   "where": "chart title"
+  },
+  {
+   "metric": "RBI OMO purchases / VRR auctions",
+   "pages": [],
+   "where": "body text"
+  },
+  {
+   "metric": "USD/INR YoY change & annual volatility vs EM FX",
+   "pages": [
+    27,
+    28,
+    29,
+    30,
+    31
+   ],
+   "where": "chart title"
+  },
+  {
+   "metric": "US dollar: DXY, broad trade-weighted, REER, speculative positioning (CFTC)",
+   "pages": [
+    7,
+    9,
+    10
+   ],
+   "where": "chart title"
+  },
+  {
+   "metric": "US M2 growth",
+   "pages": [
+    5,
+    8,
+    10,
+    11,
+    14
+   ],
+   "where": "chart title"
+  },
+  {
+   "metric": "US economic surprise index; economic regime index",
+   "pages": [
+    11
+   ],
+   "where": "chart title"
+  },
+  {
+   "metric": "AI capex % of US GDP vs past booms (railroads, telecom, oil)",
+   "pages": [],
+   "where": "body text"
+  },
+  {
+   "metric": "Gold fair value — money-supply framework (US M2 + ½ euro M2 per oz of above-ground gold)",
+   "pages": [
+    2,
+    5
+   ],
+   "where": "chart title"
+  },
+  {
+   "metric": "Silver fair value via gold/silver ratio (60:1 band)",
+   "pages": [
+    5,
+    19
+   ],
+   "where": "chart title"
+  },
+  {
+   "metric": "Central bank gold purchases; gold share of global reserves",
+   "pages": [
+    14
+   ],
+   "where": "chart title"
+  },
+  {
+   "metric": "Gold ETF holdings/flows; jewellery demand; bar & coin",
+   "pages": [
+    14
+   ],
+   "where": "chart title"
+  },
+  {
+   "metric": "Gold vs S&P 500 vs UST returns during gold bull markets; drawdowns from ATH",
+   "pages": [
+    25
+   ],
+   "where": "chart title"
+  },
+  {
+   "metric": "Momentum correlation with SMID vs large caps",
+   "pages": [],
+   "where": "body text"
+  }
+ ],
+ "candidates": [
+  {
+   "page": 1,
+   "title": "Edition 67 | Since June 2021 | Early Signals Through Charts | DSP Mutual Fund - SEBI Registration No.: 036/97/7"
+  },
+  {
+   "page": 3,
+   "title": "A Framework To Value Gold | The Assumptions & The Process | Source: DSP. Data as of 30th Nov 2026"
+  },
+  {
+   "page": 4,
+   "title": "The Current Numbers | Source: DSP, WGC, FRED, Data as of 30th Nov 2026"
+  },
+  {
+   "page": 6,
+   "title": "Gold: An Asset That Needs A Different Valuation Lens | Source: DSP. Data as of 30th Nov 2026"
+  },
+  {
+   "page": 12,
+   "title": "A Few Points On The Framework | Gold tomorrow. | Sources: DSP Netra; BIS; ECB; WGC; IMF. Methodological considerations."
+  },
+  {
+   "page": 13,
+   "title": "Historical Range Of Modelled Price of Gold | Gold Price Is Now At A Discount To Modelled Price | Source: FRED, Bloomberg, DSP. Data as of 30th Nov 2026"
+  },
+  {
+   "page": 16,
+   "title": "Silver: Six Years Of Deficit. Investment Flows Change Everything. | Global Silver market balance                                                        The ETP-adjusted balance | Mn oz                    Supply          "
+  },
+  {
+   "page": 17,
+   "title": "Silver: High Prices Bring Old Silver Back Into The Market"
+  },
+  {
+   "page": 18,
+   "title": "Silver: When You See Value, Act. Don’t Try To Predict The Path."
+  },
+  {
+   "page": 20,
+   "title": "The Previous Peak Is Not The Barometer. The Price Path Is Unknowable. | Source: DSP, Bloomberg, TradingView, Data as of 30th Nov 2026"
+  },
+  {
+   "page": 21,
+   "title": "Why Gold & Silver At This Time? | Source: DSP. Data as of 30th Nov 2026"
+  },
+  {
+   "page": 22,
+   "title": "A Way To Execute This | A Rules-Based Strategy for Accumulating Gold and Silver | Source: DSP, Note dated 18th November 2026"
+  },
+  {
+   "page": 23,
+   "title": "History Through A Gold & Silver Tinted Lens"
+  },
+  {
+   "page": 24,
+   "title": "Gold & Silver: 2026 Drawdown Is The Most Brutal Since 1980 | Peak                                                                                                                                       Peak"
+  },
+  {
+   "page": 26,
+   "title": "Four Precious-Metal Cycles Since 1971 | Metal          Cycle               Start (bottom)                 Rally mths                  Peak (high)                                                 Next bottom"
+  },
+  {
+   "page": 32,
+   "title": "Some Stats To Remember | Source: DSP. Data as of 30th Nov 2026"
+  },
+  {
+   "page": 33,
+   "title": "INVEST FOR GOOD"
+  }
+ ]
+}

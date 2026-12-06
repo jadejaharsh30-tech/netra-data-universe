@@ -1,5 +1,14 @@
 [
  {
+  "started": "2026-12-06T06:17:58+00:00",
+  "finished": "2026-12-06T06:20:32+00:00",
+  "outcome": "ok",
+  "rows": 9,
+  "message": "Netra Dec-26 ingested: 19 metrics used, 5 new, 4 readings updated",
+  "trigger": "local",
+  "url": null
+ },
+ {
   "started": "2026-12-05T16:54:54+00:00",
   "finished": "2026-12-05T16:59:06+00:00",
   "outcome": "failed",

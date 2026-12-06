@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T16:59:06+00:00",
+ "updated": "2026-12-06T06:20:32+00:00",
  "repo": "jadejaharsh30-tech/netra-data-universe",
  "agents": [
   {
@@ -508,17 +508,28 @@
    "trigger_id": "trig_01Qs3iwKeNCqnk84meAvF1X4",
    "status": {
     "id": "netra_scout",
-    "state": "failed",
-    "task": "Failed — needs attention",
-    "started": "2026-12-05T16:54:54+00:00",
-    "error": "Netra Dec-26 found and downloaded, but filing/ingest blocked: Downloads folder access awaiting approval on PC",
-    "updated": "2026-12-05T16:59:06+00:00",
-    "finished": "2026-12-05T16:59:06+00:00",
-    "message": "Netra Dec-26 found and downloaded, but filing/ingest blocked: Downloads folder access awaiting approval on PC",
-    "rows_updated": 0,
-    "next_run": "2026-12-06T06:17:00+00:00"
+    "state": "ok",
+    "task": "Idle — waiting for next schedule",
+    "started": "2026-12-06T06:17:58+00:00",
+    "error": null,
+    "updated": "2026-12-06T06:20:32+00:00",
+    "finished": "2026-12-06T06:20:32+00:00",
+    "message": "Netra Dec-26 ingested: 19 metrics used, 5 new, 4 readings updated",
+    "rows_updated": 9,
+    "next_run": "2026-12-07T06:17:00+00:00",
+    "last_success": "2026-12-06T06:20:32+00:00",
+    "data_through": "2026-12"
    },
    "runs": [
+    {
+     "started": "2026-12-06T06:17:58+00:00",
+     "finished": "2026-12-06T06:20:32+00:00",
+     "outcome": "ok",
+     "rows": 9,
+     "message": "Netra Dec-26 ingested: 19 metrics used, 5 new, 4 readings updated",
+     "trigger": "local",
+     "url": null
+    },
     {
      "started": "2026-12-05T16:54:54+00:00",
      "finished": "2026-12-05T16:59:06+00:00",
@@ -758,7 +769,7 @@
    "metrics": {
     "live": 0,
     "snapshot": 12,
-    "recipe": 49
+    "recipe": 51
    }
   },
   {
@@ -785,7 +796,7 @@
    "metrics": {
     "live": 0,
     "snapshot": 5,
-    "recipe": 12
+    "recipe": 15
    }
   },
   {
@@ -822,6 +833,18 @@
   }
  ],
  "events": [
+  {
+   "t": "2026-12-06T06:20:32+00:00",
+   "agent": "netra_scout",
+   "kind": "netra",
+   "text": "Netra Dec-26 (Edition 67, 'How To Value Gold'): gold $3,522 at -21.6% to fair $4,494; silver $40.1 at -37.9% to GSR-60 midpoint; GSR 88; gold -39% / silver -69% from Jan-26 highs; CB buying 617t in Q2–Q3-26 (+53% YoY)."
+  },
+  {
+   "t": "2026-12-06T06:20:32+00:00",
+   "agent": "netra_scout",
+   "kind": "crosscheck",
+   "text": "Netra Dec-26 vs our data: gold fair value (US M2 + ½ euro M2) $4,494 vs ours $4,525 (Sep-26, -0.7%); midpoint $3,872 vs $3,872 (0%); above-ground gold 7.24 vs 7.28bn oz (-0.6%). No gap above 3%. India P/E, EPS growth, FPI 12M and REER are not in this gold/silver edition. Our gold series stops at Oct-26 (euro M2 pending), so Netra's Nov reading (gold $3,522, -21.6% vs fair; GSR 88) is newer than ours."
+  },
   {
    "t": "2026-12-05T16:59:06+00:00",
    "agent": "netra_scout",
@@ -1132,6 +1155,6 @@
  "totals": {
   "live": 17,
   "snapshot": 32,
-  "recipe": 255
+  "recipe": 260
  }
 }
