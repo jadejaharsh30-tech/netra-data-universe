@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T14:10:50+00:00",
+ "updated": "2026-12-07T14:30:29+00:00",
  "repo": "jadejaharsh30-tech/netra-data-universe",
  "agents": [
   {
@@ -584,16 +584,25 @@
     "id": "supervisor",
     "state": "ok",
     "task": "Idle — waiting for next schedule",
-    "started": "2026-12-06T14:29:43+00:00",
+    "started": "2026-12-07T14:29:51+00:00",
     "error": null,
-    "updated": "2026-12-06T14:30:10+00:00",
-    "finished": "2026-12-06T14:30:10+00:00",
-    "message": "2 healthy, 1 blocked (external: FRED needs FRED_API_KEY, day 12), 1 anomaly (REER/USD-INR stale)",
+    "updated": "2026-12-07T14:30:29+00:00",
+    "finished": "2026-12-07T14:30:29+00:00",
+    "message": "2 healthy, 1 weekend-stale (valuation, run pending), 1 blocked (external: FRED needs FRED_API_KEY, day 13), 1 anomaly (REER/USD-INR stale)",
     "rows_updated": 0,
-    "next_run": "2026-12-07T14:29:00+00:00",
-    "last_success": "2026-12-06T14:30:10+00:00"
+    "next_run": "2026-12-08T14:29:00+00:00",
+    "last_success": "2026-12-07T14:30:29+00:00"
    },
    "runs": [
+    {
+     "started": "2026-12-07T14:29:51+00:00",
+     "finished": "2026-12-07T14:30:29+00:00",
+     "outcome": "ok",
+     "rows": 0,
+     "message": "2 healthy, 1 weekend-stale (valuation, run pending), 1 blocked (external: FRED needs FRED_API_KEY, day 13), 1 anomaly (REER/USD-INR stale)",
+     "trigger": "local",
+     "url": null
+    },
     {
      "started": "2026-12-06T14:29:43+00:00",
      "finished": "2026-12-06T14:30:10+00:00",
@@ -862,6 +871,24 @@
   }
  ],
  "events": [
+  {
+   "t": "2026-12-07T14:30:29+00:00",
+   "agent": "supervisor",
+   "kind": "stale",
+   "text": "valuation: last success 05-Dec 16:22 IST (52h > 40h max_age) due to the weekend gap; today's 19:07 IST scheduled run has not started yet (GitHub cron delay). Data through 04-Dec, no action."
+  },
+  {
+   "t": "2026-12-07T14:30:29+00:00",
+   "agent": "supervisor",
+   "kind": "anomaly",
+   "text": "REER (91.28) and USD/INR (95.52) last point Oct-26, refreshed 25-Nov 23:17 IST: older than external max_age 80h + 3 days. Other checks pass: P/E 20.93, EPS 1228 (0.0% m/m), FPI 12M -$17.2bn."
+  },
+  {
+   "t": "2026-12-07T14:30:29+00:00",
+   "agent": "supervisor",
+   "kind": "blocked",
+   "text": "external: FRED (fred.stlouisfed.org) still refuses GitHub runners (run 47801575044, 07-Dec 16:05 IST, ConnectionError on DEXINUS). FRED_API_KEY repo secret still needed. Day 13; data last updated 25-Nov. No code change."
+  },
   {
    "t": "2026-12-07T14:10:50+00:00",
    "agent": "flows",
