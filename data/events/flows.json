@@ -1,5 +1,11 @@
 [
  {
+  "t": "2026-12-09T17:20:13+00:00",
+  "agent": "flows",
+  "kind": "data",
+  "text": "FPI equity 2026-12 so far $+0.47bn; 12M rolling $-17.2bn (pctile 7)"
+ },
+ {
   "t": "2026-12-08T14:53:18+00:00",
   "agent": "flows",
   "kind": "data",
