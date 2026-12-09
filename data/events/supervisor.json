@@ -1,5 +1,17 @@
 [
  {
+  "t": "2026-12-09T14:29:58+00:00",
+  "agent": "supervisor",
+  "kind": "anomaly",
+  "text": "REER (91.28) and USD/INR (95.52) last point Oct-26, refreshed 25-Nov 23:17 IST (333h ago): older than external max_age 80h + 3 days. Other checks pass: P/E 21.13, EPS 1227 (-0.1% m/m, no >8% move in 12M), FPI 12M -$17.2bn (Nov)."
+ },
+ {
+  "t": "2026-12-09T14:29:58+00:00",
+  "agent": "supervisor",
+  "kind": "blocked",
+  "text": "external: FRED (fred.stlouisfed.org) still refuses GitHub runners (09-Dec 19:15 IST run, ConnectionError on DEXINUS, read timeout on RBINBIS). FRED_API_KEY repo secret still not set. Day 15; data last updated 25-Nov. No code change."
+ },
+ {
   "t": "2026-12-08T14:30:18+00:00",
   "agent": "supervisor",
   "kind": "anomaly",
