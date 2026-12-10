@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T04:30:46+00:00",
+ "updated": "2026-12-10T14:30:20+00:00",
  "repo": "jadejaharsh30-tech/netra-data-universe",
  "agents": [
   {
@@ -674,16 +674,25 @@
     "id": "supervisor",
     "state": "ok",
     "task": "Idle — waiting for next schedule",
-    "started": "2026-12-09T14:29:33+00:00",
+    "started": "2026-12-10T14:29:44+00:00",
     "error": null,
-    "updated": "2026-12-09T14:29:58+00:00",
-    "finished": "2026-12-09T14:29:58+00:00",
-    "message": "3 healthy, 1 blocked (external: FRED needs FRED_API_KEY, day 15), 1 anomaly (REER/USD-INR stale)",
+    "updated": "2026-12-10T14:30:20+00:00",
+    "finished": "2026-12-10T14:30:20+00:00",
+    "message": "3 healthy, 1 blocked (external: FRED needs FRED_API_KEY, day 16), 1 anomaly (REER/USD-INR stale)",
     "rows_updated": 0,
-    "next_run": "2026-12-10T14:29:00+00:00",
-    "last_success": "2026-12-09T14:29:58+00:00"
+    "next_run": "2026-12-11T14:29:00+00:00",
+    "last_success": "2026-12-10T14:30:20+00:00"
    },
    "runs": [
+    {
+     "started": "2026-12-10T14:29:44+00:00",
+     "finished": "2026-12-10T14:30:20+00:00",
+     "outcome": "ok",
+     "rows": 0,
+     "message": "3 healthy, 1 blocked (external: FRED needs FRED_API_KEY, day 16), 1 anomaly (REER/USD-INR stale)",
+     "trigger": "local",
+     "url": null
+    },
     {
      "started": "2026-12-09T14:29:33+00:00",
      "finished": "2026-12-09T14:29:58+00:00",
@@ -979,6 +988,18 @@
   }
  ],
  "events": [
+  {
+   "t": "2026-12-10T14:30:20+00:00",
+   "agent": "supervisor",
+   "kind": "anomaly",
+   "text": "REER (91.28) and USD/INR (95.52) last point Oct-26, refreshed 25-Nov 23:17 IST (357h ago): older than external max_age 80h + 3 days. Other checks pass: P/E 21.15, EPS 1228 (+2.8% Nov m/m, no >8% move in 12M), FPI 12M -$17.2bn (Nov)."
+  },
+  {
+   "t": "2026-12-10T14:30:20+00:00",
+   "agent": "supervisor",
+   "kind": "blocked",
+   "text": "external: FRED (fred.stlouisfed.org) still refuses GitHub runners (last run 09-Dec 19:15 IST failed, ConnectionError on DEXINUS, read timeout on RBINBIS; today's 07:23 IST run not yet fired). FRED_API_KEY repo secret still not set. Day 16; data last updated 25-Nov. No code change."
+  },
   {
    "t": "2026-12-09T17:20:13+00:00",
    "agent": "flows",
@@ -1326,18 +1347,6 @@
    "agent": "supervisor",
    "kind": "blocked",
    "text": "external: FRED (fredgraph.csv) still read-times-out on every series from GitHub runners, 3 runs in a row (latest 27-Nov 15:41 IST). No code change. Fix: add free FRED_API_KEY repo secret (worker already uses the official API when set). Last good data 25-Nov; REER/USD-INR through Oct."
-  },
-  {
-   "t": "2026-11-27T13:04:50+00:00",
-   "agent": "flows",
-   "kind": "extreme",
-   "text": "12M FPI equity outflow in bottom 5% of history (2026-10)"
-  },
-  {
-   "t": "2026-11-27T13:04:50+00:00",
-   "agent": "flows",
-   "kind": "data",
-   "text": "FPI equity 2026-11 so far $+16.39bn; 12M rolling $-34.3bn (pctile 1)"
   }
  ],
  "totals": {
