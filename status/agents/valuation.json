@@ -1,16 +1,16 @@
 {
  "id": "valuation",
- "state": "running",
- "task": "Starting (workflow_dispatch: Duty Analyst: scheduled run late, data stale)",
- "started": "2026-12-14T14:30:24+00:00",
+ "state": "ok",
+ "task": "Idle — waiting for next schedule",
+ "started": "2026-12-14T14:30:26+00:00",
  "error": null,
- "updated": "2026-12-14T14:30:24+00:00",
- "finished": "2026-12-12T16:59:38+00:00",
- "last_success": "2026-12-12T16:59:38+00:00",
- "duration_s": 0.7,
- "rows_updated": 0,
- "message": "No new NSE file yet; data through 11-Dec-2026",
- "data_through": "2026-12-11",
+ "updated": "2026-12-14T14:30:27+00:00",
+ "finished": "2026-12-14T14:30:27+00:00",
+ "last_success": "2026-12-14T14:30:27+00:00",
+ "duration_s": 0.8,
+ "rows_updated": 24,
+ "message": "1 new day(s); data through 14-Dec-2026",
+ "data_through": "2026-12-14",
  "warnings": [],
- "next_run": "2026-12-14T13:37:00+00:00"
+ "next_run": "2026-12-15T02:23:00+00:00"
 }

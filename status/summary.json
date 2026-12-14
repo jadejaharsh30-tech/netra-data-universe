@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T14:30:25+00:00",
+ "updated": "2026-12-14T14:30:27+00:00",
  "repo": "jadejaharsh30-tech/netra-data-universe",
  "agents": [
   {
@@ -33,21 +33,31 @@
    "role": "P/E, P/B, dividend yield, EPS, ROE and percentiles for 24 Nifty indices; India Co. EPS by CY/FY with the 2021 consolidation splice.",
    "status": {
     "id": "valuation",
-    "state": "running",
-    "task": "Starting (workflow_dispatch: Duty Analyst: scheduled run late, data stale)",
-    "started": "2026-12-14T14:30:24+00:00",
+    "state": "ok",
+    "task": "Idle — waiting for next schedule",
+    "started": "2026-12-14T14:30:26+00:00",
     "error": null,
-    "updated": "2026-12-14T14:30:24+00:00",
-    "finished": "2026-12-12T16:59:38+00:00",
-    "last_success": "2026-12-12T16:59:38+00:00",
-    "duration_s": 0.7,
-    "rows_updated": 0,
-    "message": "No new NSE file yet; data through 11-Dec-2026",
-    "data_through": "2026-12-11",
+    "updated": "2026-12-14T14:30:27+00:00",
+    "finished": "2026-12-14T14:30:27+00:00",
+    "last_success": "2026-12-14T14:30:27+00:00",
+    "duration_s": 0.8,
+    "rows_updated": 24,
+    "message": "1 new day(s); data through 14-Dec-2026",
+    "data_through": "2026-12-14",
     "warnings": [],
-    "next_run": "2026-12-14T13:37:00+00:00"
+    "next_run": "2026-12-15T02:23:00+00:00"
    },
    "runs": [
+    {
+     "started": "2026-12-14T14:30:26+00:00",
+     "trigger": "manual",
+     "url": "https://github.com/jadejaharsh30-tech/netra-data-universe/actions/runs/49309598975",
+     "outcome": "ok",
+     "finished": "2026-12-14T14:30:27+00:00",
+     "duration_s": 0.8,
+     "rows": 24,
+     "message": "1 new day(s); data through 14-Dec-2026"
+    },
     {
      "started": "2026-12-12T16:59:37+00:00",
      "trigger": "schedule",
@@ -1116,6 +1126,12 @@
  ],
  "events": [
   {
+   "t": "2026-12-14T14:30:27+00:00",
+   "agent": "valuation",
+   "kind": "data",
+   "text": "1 new trading day(s) to 14-Dec. Nifty 50 P/E 21.12x (pctile 53), EPS 1228, ROE 15.1%"
+  },
+  {
    "t": "2026-12-13T14:30:08+00:00",
    "agent": "supervisor",
    "kind": "anomaly",
@@ -1468,12 +1484,6 @@
    "agent": "supervisor",
    "kind": "blocked",
    "text": "external: still blocked. FRED fredgraph.csv read-times-out from GitHub runners (4 failed scheduled runs, latest 30-Nov 16:11 IST; today's 07:23 IST run has not fired yet). No FRED_API_KEY seen. No code change. Last good data 25-Nov 23:17 IST (REER/USD-INR through Oct); stale since 29-Nov. External KPIs pass the age limit (80h + 3d) at ~02-Dec 05:37 IST and will show as anomalies from then. Fix: add free FRED_API_KEY repo secret (workflow and worker already wired)."
-  },
-  {
-   "t": "2026-12-01T04:08:57+00:00",
-   "agent": "valuation",
-   "kind": "data",
-   "text": "1 new trading day(s) to 30-Nov. Nifty 50 P/E 21.30x (pctile 54), EPS 1228, ROE 15.1%"
   }
  ],
  "totals": {
