@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T14:30:27+00:00",
+ "updated": "2026-12-14T14:30:54+00:00",
  "repo": "jadejaharsh30-tech/netra-data-universe",
  "agents": [
   {
@@ -784,16 +784,25 @@
     "id": "supervisor",
     "state": "ok",
     "task": "Idle — waiting for next schedule",
-    "started": "2026-12-13T14:29:36+00:00",
+    "started": "2026-12-14T14:29:33+00:00",
     "error": null,
-    "updated": "2026-12-13T14:30:08+00:00",
-    "finished": "2026-12-13T14:30:08+00:00",
-    "message": "3 healthy, 1 blocked (external: FRED needs FRED_API_KEY, day 19), 1 anomaly (REER/USD-INR stale)",
+    "updated": "2026-12-14T14:30:54+00:00",
+    "finished": "2026-12-14T14:30:54+00:00",
+    "message": "3 healthy (valuation re-run by dispatch), 1 blocked (external: FRED needs FRED_API_KEY, day 20), 1 anomaly (REER/USD-INR stale)",
     "rows_updated": 0,
-    "next_run": "2026-12-14T14:29:00+00:00",
-    "last_success": "2026-12-13T14:30:08+00:00"
+    "next_run": "2026-12-15T14:29:00+00:00",
+    "last_success": "2026-12-14T14:30:54+00:00"
    },
    "runs": [
+    {
+     "started": "2026-12-14T14:29:33+00:00",
+     "finished": "2026-12-14T14:30:54+00:00",
+     "outcome": "ok",
+     "rows": 0,
+     "message": "3 healthy (valuation re-run by dispatch), 1 blocked (external: FRED needs FRED_API_KEY, day 20), 1 anomaly (REER/USD-INR stale)",
+     "trigger": "local",
+     "url": null
+    },
     {
      "started": "2026-12-13T14:29:36+00:00",
      "finished": "2026-12-13T14:30:08+00:00",
@@ -1125,6 +1134,24 @@
   }
  ],
  "events": [
+  {
+   "t": "2026-12-14T14:30:54+00:00",
+   "agent": "supervisor",
+   "kind": "anomaly",
+   "text": "REER (91.28) and USD/INR (95.52) last point Oct-26, refreshed 25-Nov 23:17 IST (~453h ago): older than external max_age 80h + 3 days. Other checks pass: P/E 21.12, EPS 1228 (0.0% m/m, no >8% move in 12M), FPI 12M -$17.2bn (Nov)."
+  },
+  {
+   "t": "2026-12-14T14:30:54+00:00",
+   "agent": "supervisor",
+   "kind": "blocked",
+   "text": "external: FRED (fred.stlouisfed.org) still refuses GitHub runners (last run 11-Dec 22:43 IST failed, ConnectionError on DEXINUS; today's 07:23 IST scheduled run has not fired). Worker already supports the official API; FRED_API_KEY repo secret still not set. Day 20; data last updated 25-Nov. No code change."
+  },
+  {
+   "t": "2026-12-14T14:30:54+00:00",
+   "agent": "supervisor",
+   "kind": "stale",
+   "text": "valuation: last_success 12-Dec 22:29 IST (~45h, over 40h max_age) after the weekend; today's 19:07 IST scheduled run had not fired. Dispatched it manually (run 49309598975): ok, 24 rows, data through 14-Dec, Nifty 50 P/E 21.12x, EPS 1228."
+  },
   {
    "t": "2026-12-14T14:30:27+00:00",
    "agent": "valuation",
@@ -1466,24 +1493,6 @@
    "agent": "valuation",
    "kind": "data",
    "text": "1 new trading day(s) to 01-Dec. Nifty 50 P/E 21.09x (pctile 53), EPS 1228, ROE 15.1%"
-  },
-  {
-   "t": "2026-12-01T18:11:40+00:00",
-   "agent": "external",
-   "kind": "failure",
-   "text": "RuntimeError: FRED not answering from this runner (first 3 series failed). Add a free FRED_API_KEY repo secret to use the official API. DEXINUS: ConnectionError: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Max retries exceeded with url: /graph/fredgraph.csv?id=DEXINU"
-  },
-  {
-   "t": "2026-12-01T14:30:53+00:00",
-   "agent": "supervisor",
-   "kind": "check",
-   "text": "Sanity OK: Nifty 50 / India Co. P/E 21.30 (Nov, 30-Nov close), EPS 1228 (no m/m move >8% in last 12M), FPI 12M $-34.4bn (Oct), REER 91.3 (Oct). Valuation (data through 30-Nov) and flows (run 30-Nov) healthy; all KPIs within age limits."
-  },
-  {
-   "t": "2026-12-01T14:30:53+00:00",
-   "agent": "supervisor",
-   "kind": "blocked",
-   "text": "external: still blocked. FRED fredgraph.csv read-times-out from GitHub runners (4 failed scheduled runs, latest 30-Nov 16:11 IST; today's 07:23 IST run has not fired yet). No FRED_API_KEY seen. No code change. Last good data 25-Nov 23:17 IST (REER/USD-INR through Oct); stale since 29-Nov. External KPIs pass the age limit (80h + 3d) at ~02-Dec 05:37 IST and will show as anomalies from then. Fix: add free FRED_API_KEY repo secret (workflow and worker already wired)."
   }
  ],
  "totals": {
