@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T10:58:18+00:00",
+ "updated": "2026-12-15T14:30:56+00:00",
  "repo": "jadejaharsh30-tech/netra-data-universe",
  "agents": [
   {
@@ -814,16 +814,25 @@
     "id": "supervisor",
     "state": "ok",
     "task": "Idle — waiting for next schedule",
-    "started": "2026-12-14T14:29:33+00:00",
+    "started": "2026-12-15T14:29:32+00:00",
     "error": null,
-    "updated": "2026-12-14T14:30:54+00:00",
-    "finished": "2026-12-14T14:30:54+00:00",
-    "message": "3 healthy (valuation re-run by dispatch), 1 blocked (external: FRED needs FRED_API_KEY, day 20), 1 anomaly (REER/USD-INR stale)",
+    "updated": "2026-12-15T14:30:56+00:00",
+    "finished": "2026-12-15T14:30:56+00:00",
+    "message": "3 healthy, 1 blocked (external: FRED needs FRED_API_KEY, day 21), 1 anomaly (REER/USD-INR stale)",
     "rows_updated": 0,
-    "next_run": "2026-12-15T14:29:00+00:00",
-    "last_success": "2026-12-14T14:30:54+00:00"
+    "next_run": "2026-12-16T14:29:00+00:00",
+    "last_success": "2026-12-15T14:30:56+00:00"
    },
    "runs": [
+    {
+     "started": "2026-12-15T14:29:32+00:00",
+     "finished": "2026-12-15T14:30:56+00:00",
+     "outcome": "ok",
+     "rows": 0,
+     "message": "3 healthy, 1 blocked (external: FRED needs FRED_API_KEY, day 21), 1 anomaly (REER/USD-INR stale)",
+     "trigger": "local",
+     "url": null
+    },
     {
      "started": "2026-12-14T14:29:33+00:00",
      "finished": "2026-12-14T14:30:54+00:00",
@@ -1165,6 +1174,24 @@
  ],
  "events": [
   {
+   "t": "2026-12-15T14:30:56+00:00",
+   "agent": "supervisor",
+   "kind": "check",
+   "text": "Nov-26 FPI equity (+$16.68bn / Rs 1.565 lakh cr, about 2x the previous record month) compared with full-month press headlines: record Rs 1.54 lakh cr. Close enough to treat as real."
+  },
+  {
+   "t": "2026-12-15T14:30:56+00:00",
+   "agent": "supervisor",
+   "kind": "anomaly",
+   "text": "REER (91.28) and USD/INR (95.52) last point Oct-26, refreshed 25-Nov 23:17 IST (~477h ago): older than external max_age 80h + 3 days. FRED daily USD/INR was 92.91 on 23-Nov, so the site's rupee figure is out of date. Other checks pass: P/E 21.12, EPS 1228 (0.0% m/m, no >8% move in 12M), FPI 12M -$17.2bn (Nov)."
+  },
+  {
+   "t": "2026-12-15T14:30:56+00:00",
+   "agent": "supervisor",
+   "kind": "blocked",
+   "text": "external: FRED (fred.stlouisfed.org) still not answering GitHub runners (last run 14-Dec 21:56 IST failed, connection error on DEXINUS; today's 07:23 IST scheduled run has not fired). The same CSV opens through a web fetch (cached copy of 8-Dec, data to 23-Nov), so the URL and layout look unchanged and only the runner route fails. Worker already supports the official API, but its last run had no FRED_API_KEY. Day 21; data last updated 25-Nov. No code change."
+  },
+  {
    "t": "2026-12-14T19:59:16+00:00",
    "agent": "flows",
    "kind": "data",
@@ -1505,24 +1532,6 @@
    "agent": "supervisor",
    "kind": "anomaly",
    "text": "Stale KPIs: Rupee REER and USD/INR last updated 25-Nov 23:17 IST (165h ago; limit 152h = external max_age 80h + 3 days). Points still through Oct-26. Cause: external blocked on FRED."
-  },
-  {
-   "t": "2026-12-02T14:31:39+00:00",
-   "agent": "supervisor",
-   "kind": "blocked",
-   "text": "external: FRED (fredgraph.csv) still times out on every series from GitHub runners; 5 failed runs in a row (latest 01-Dec 23:39 IST). No code change. Fix: add free FRED_API_KEY repo secret (worker already uses the official API when set)."
-  },
-  {
-   "t": "2026-12-02T11:57:59+00:00",
-   "agent": "valuation",
-   "kind": "data",
-   "text": "1 new trading day(s) to 02-Dec. Nifty 50 P/E 20.91x (pctile 50), EPS 1228, ROE 15.1%"
-  },
-  {
-   "t": "2026-12-01T21:56:05+00:00",
-   "agent": "flows",
-   "kind": "data",
-   "text": "FPI equity 2026-12 so far $+1.10bn; 12M rolling $-17.2bn (pctile 7)"
   }
  ],
  "totals": {
