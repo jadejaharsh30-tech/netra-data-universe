@@ -1,5 +1,15 @@
 [
  {
+  "started": "2026-12-15T10:58:17+00:00",
+  "trigger": "schedule",
+  "url": "https://github.com/jadejaharsh30-tech/netra-data-universe/actions/runs/49524161352",
+  "outcome": "ok",
+  "finished": "2026-12-15T10:58:18+00:00",
+  "duration_s": 0.8,
+  "rows": 0,
+  "message": "No new NSE file yet; data through 14-Dec-2026"
+ },
+ {
   "started": "2026-12-14T14:30:26+00:00",
   "trigger": "manual",
   "url": "https://github.com/jadejaharsh30-tech/netra-data-universe/actions/runs/49309598975",
