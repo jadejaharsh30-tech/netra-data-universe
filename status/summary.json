@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T13:33:45+00:00",
+ "updated": "2026-12-16T13:33:48+00:00",
  "repo": "jadejaharsh30-tech/netra-data-universe",
  "agents": [
   {
@@ -33,21 +33,31 @@
    "role": "P/E, P/B, dividend yield, EPS, ROE and percentiles for 24 Nifty indices; India Co. EPS by CY/FY with the 2021 consolidation splice.",
    "status": {
     "id": "valuation",
-    "state": "running",
-    "task": "Starting (schedule: schedule)",
-    "started": "2026-12-16T13:33:45+00:00",
+    "state": "ok",
+    "task": "Idle — waiting for next schedule",
+    "started": "2026-12-16T13:33:47+00:00",
     "error": null,
-    "updated": "2026-12-16T13:33:45+00:00",
-    "finished": "2026-12-16T06:46:29+00:00",
-    "last_success": "2026-12-16T06:46:29+00:00",
+    "updated": "2026-12-16T13:33:48+00:00",
+    "finished": "2026-12-16T13:33:48+00:00",
+    "last_success": "2026-12-16T13:33:48+00:00",
     "duration_s": 0.8,
-    "rows_updated": 0,
-    "message": "No new NSE file yet; data through 15-Dec-2026",
-    "data_through": "2026-12-15",
+    "rows_updated": 24,
+    "message": "1 new day(s); data through 16-Dec-2026",
+    "data_through": "2026-12-16",
     "warnings": [],
     "next_run": "2026-12-16T13:37:00+00:00"
    },
    "runs": [
+    {
+     "started": "2026-12-16T13:33:47+00:00",
+     "trigger": "schedule",
+     "url": "https://github.com/jadejaharsh30-tech/netra-data-universe/actions/runs/49808853172",
+     "outcome": "ok",
+     "finished": "2026-12-16T13:33:48+00:00",
+     "duration_s": 0.8,
+     "rows": 24,
+     "message": "1 new day(s); data through 16-Dec-2026"
+    },
     {
      "started": "2026-12-16T06:46:28+00:00",
      "trigger": "schedule",
@@ -335,16 +345,6 @@
      "outcome": "ok",
      "finished": "2026-11-25T17:57:31+00:00",
      "duration_s": 0.7,
-     "rows": 0,
-     "message": "No new NSE file yet; data through 25-Nov-2026"
-    },
-    {
-     "started": "2026-11-25T17:55:24+00:00",
-     "trigger": "code change",
-     "url": "https://github.com/jadejaharsh30-tech/netra-data-universe/actions/runs/45669675288",
-     "outcome": "ok",
-     "finished": "2026-11-25T17:55:24+00:00",
-     "duration_s": 0.4,
      "rows": 0,
      "message": "No new NSE file yet; data through 25-Nov-2026"
     }
@@ -1224,6 +1224,12 @@
  ],
  "events": [
   {
+   "t": "2026-12-16T13:33:48+00:00",
+   "agent": "valuation",
+   "kind": "data",
+   "text": "1 new trading day(s) to 16-Dec. Nifty 50 P/E 20.91x (pctile 50), EPS 1227, ROE 15.1%"
+  },
+  {
    "t": "2026-12-16T12:57:20+00:00",
    "agent": "external",
    "kind": "failure",
@@ -1576,12 +1582,6 @@
    "agent": "supervisor",
    "kind": "anomaly",
    "text": "REER (91.28) and USD/INR (95.52) last point Oct-2026, older than external max_age 80h + 3 days, because external is blocked. P/E 20.91, EPS 1228 (0.0% m/m), FPI 12M -$17.2bn all in range."
-  },
-  {
-   "t": "2026-12-03T14:30:47+00:00",
-   "agent": "supervisor",
-   "kind": "blocked",
-   "text": "external: FRED still times out from GitHub runners (day 9, last run 03-Dec 04:56 IST). Code already reads FRED_API_KEY; the repo secret is missing. No code change."
   }
  ],
  "totals": {
