@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T10:00:44+00:00",
+ "updated": "2026-12-18T14:30:41+00:00",
  "repo": "jadejaharsh30-tech/netra-data-universe",
  "agents": [
   {
@@ -914,16 +914,25 @@
     "id": "supervisor",
     "state": "ok",
     "task": "Idle — waiting for next schedule",
-    "started": "2026-12-17T14:29:50+00:00",
+    "started": "2026-12-18T14:29:54+00:00",
     "error": null,
-    "updated": "2026-12-17T14:30:41+00:00",
-    "finished": "2026-12-17T14:30:41+00:00",
-    "message": "3 healthy, 1 blocked (external: FRED needs FRED_API_KEY, day 23), 1 anomaly (REER/USD-INR stale)",
+    "updated": "2026-12-18T14:30:41+00:00",
+    "finished": "2026-12-18T14:30:41+00:00",
+    "message": "3 healthy, 1 blocked (external: FRED needs FRED_API_KEY, day 24), 1 anomaly (REER/USD-INR stale)",
     "rows_updated": 0,
-    "next_run": "2026-12-18T14:29:00+00:00",
-    "last_success": "2026-12-17T14:30:41+00:00"
+    "next_run": "2026-12-19T14:29:00+00:00",
+    "last_success": "2026-12-18T14:30:41+00:00"
    },
    "runs": [
+    {
+     "started": "2026-12-18T14:29:54+00:00",
+     "finished": "2026-12-18T14:30:41+00:00",
+     "outcome": "ok",
+     "rows": 0,
+     "message": "3 healthy, 1 blocked (external: FRED needs FRED_API_KEY, day 24), 1 anomaly (REER/USD-INR stale)",
+     "trigger": "local",
+     "url": null
+    },
     {
      "started": "2026-12-17T14:29:50+00:00",
      "finished": "2026-12-17T14:30:41+00:00",
@@ -1292,6 +1301,18 @@
  ],
  "events": [
   {
+   "t": "2026-12-18T14:30:41+00:00",
+   "agent": "supervisor",
+   "kind": "anomaly",
+   "text": "REER (91.28) and USD/INR (95.52) last point Oct-26, refreshed 25-Nov 23:17 IST (~549h ago): older than external max_age 80h + 3 days. Other checks pass: P/E 20.90, EPS 1228 (0.0% m/m), FPI 12M -$17.2bn (Nov)."
+  },
+  {
+   "t": "2026-12-18T14:30:41+00:00",
+   "agent": "supervisor",
+   "kind": "blocked",
+   "text": "external: FRED (fred.stlouisfed.org) still not answering GitHub runners (last run 18-Dec 12:55 IST failed, connection error/read timeout on the first 3 series). Web fetch returns the CSV with the expected header, but only from a cached 8-Dec copy. Worker and external.yml already support the official API; the run still reports no FRED_API_KEY. Day 24; data last updated 25-Nov. No code change."
+  },
+  {
    "t": "2026-12-18T10:00:44+00:00",
    "agent": "flows",
    "kind": "data",
@@ -1638,18 +1659,6 @@
    "agent": "netra_scout",
    "kind": "blocked",
    "text": "Could not file or ingest Netra Dec-26: PC folder access to C:\\Users\\harsh\\Downloads is awaiting approval in the Claude desktop app; the workspace shell cannot reach dspim.com. Next run will retry."
-  },
-  {
-   "t": "2026-12-05T16:59:06+00:00",
-   "agent": "netra_scout",
-   "kind": "found",
-   "text": "Netra Dec-26 (Edition 67, released 5-Dec-2026) is on dspim.com; downloaded in Chrome to the PC's Downloads. Gold/silver special: gold fair value ~USD 4,494/oz vs USD 3,522 (25-Nov, ~22% below); silver USD 40.1 (~38% below model); gold-silver ratio ~88; US M2 USD 23.5trn +5.9% YoY."
-  },
-  {
-   "t": "2026-12-05T14:30:09+00:00",
-   "agent": "supervisor",
-   "kind": "anomaly",
-   "text": "REER (91.28) and USD/INR (95.52) last point Oct-26, refreshed 25-Nov 23:17 IST: older than external max_age 80h + 3 days. Other checks pass: P/E 20.93, EPS 1228 (0.0% m/m), FPI 12M -$17.2bn."
   }
  ],
  "totals": {
