@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T09:31:38+00:00",
+ "updated": "2026-12-19T09:33:58+00:00",
  "repo": "jadejaharsh30-tech/netra-data-universe",
  "agents": [
   {
@@ -929,16 +929,25 @@
     "id": "supervisor",
     "state": "ok",
     "task": "Idle — waiting for next schedule",
-    "started": "2026-12-18T14:29:54+00:00",
+    "started": "2026-12-19T09:33:57+00:00",
     "error": null,
-    "updated": "2026-12-18T14:30:41+00:00",
-    "finished": "2026-12-18T14:30:41+00:00",
-    "message": "3 healthy, 1 blocked (external: FRED needs FRED_API_KEY, day 24), 1 anomaly (REER/USD-INR stale)",
+    "updated": "2026-12-19T09:33:58+00:00",
+    "finished": "2026-12-19T09:33:58+00:00",
+    "message": "4 healthy, 0 blocked (external recovered with FRED_API_KEY), 0 anomalies",
     "rows_updated": 0,
     "next_run": "2026-12-19T14:29:00+00:00",
-    "last_success": "2026-12-18T14:30:41+00:00"
+    "last_success": "2026-12-19T09:33:58+00:00"
    },
    "runs": [
+    {
+     "started": "2026-12-19T09:33:57+00:00",
+     "finished": "2026-12-19T09:33:58+00:00",
+     "outcome": "ok",
+     "rows": 0,
+     "message": "4 healthy, 0 blocked (external recovered with FRED_API_KEY), 0 anomalies",
+     "trigger": "local",
+     "url": null
+    },
     {
      "started": "2026-12-18T14:29:54+00:00",
      "finished": "2026-12-18T14:30:41+00:00",
@@ -1316,6 +1325,12 @@
  ],
  "events": [
   {
+   "t": "2026-12-19T09:33:58+00:00",
+   "agent": "supervisor",
+   "kind": "check",
+   "text": "external recovered: FRED_API_KEY added, 17/17 FRED series pulled, 97 new observations. REER 93.76 (Nov-26), USD/INR 92.33 (11-Dec). Small fix: request errors no longer carry the API URL, and a month with no REER no longer shows a 0 percentile."
+  },
+  {
    "t": "2026-12-19T09:31:38+00:00",
    "agent": "external",
    "kind": "data",
@@ -1668,12 +1683,6 @@
    "agent": "supervisor",
    "kind": "blocked",
    "text": "external: FRED (fred.stlouisfed.org) still times out from GitHub runners; no run since 04-Dec 08:05 IST (weekend), next 07-Dec 07:23 IST. FRED_API_KEY repo secret still needed. Day 12; data last updated 25-Nov. No code change."
-  },
-  {
-   "t": "2026-12-06T06:20:32+00:00",
-   "agent": "netra_scout",
-   "kind": "netra",
-   "text": "Netra Dec-26 (Edition 67, 'How To Value Gold'): gold $3,522 at -21.6% to fair $4,494; silver $40.1 at -37.9% to GSR-60 midpoint; GSR 88; gold -39% / silver -69% from Jan-26 highs; CB buying 617t in Q2–Q3-26 (+53% YoY)."
   }
  ],
  "totals": {

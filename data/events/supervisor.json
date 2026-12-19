@@ -1,5 +1,11 @@
 [
  {
+  "t": "2026-12-19T09:33:58+00:00",
+  "agent": "supervisor",
+  "kind": "check",
+  "text": "external recovered: FRED_API_KEY added, 17/17 FRED series pulled, 97 new observations. REER 93.76 (Nov-26), USD/INR 92.33 (11-Dec). Small fix: request errors no longer carry the API URL, and a month with no REER no longer shows a 0 percentile."
+ },
+ {
   "t": "2026-12-18T14:30:41+00:00",
   "agent": "supervisor",
   "kind": "anomaly",
