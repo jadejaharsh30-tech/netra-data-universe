@@ -1,5 +1,11 @@
 [
  {
+  "t": "2026-12-19T14:30:09+00:00",
+  "agent": "supervisor",
+  "kind": "check",
+  "text": "All checks pass: P/E 20.96, EPS 1228 (0.0% m/m), FPI 12M -$17.2bn (Nov), REER 93.76, gold +6.1% vs fair midpoint (Oct), GSR 80.6, US HY 3.68%, AAA spread 1.10pp. Nov-26 FPI equity inflow of $16.7bn (Rs 1.56 lakh cr) is about 2x the previous record month; press reports of the NSDL data give the same figure."
+ },
+ {
   "t": "2026-12-19T09:33:58+00:00",
   "agent": "supervisor",
   "kind": "check",

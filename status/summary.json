@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T10:12:46+00:00",
+ "updated": "2026-12-19T14:30:09+00:00",
  "repo": "jadejaharsh30-tech/netra-data-universe",
  "agents": [
   {
@@ -970,16 +970,25 @@
     "id": "supervisor",
     "state": "ok",
     "task": "Idle — waiting for next schedule",
-    "started": "2026-12-19T09:33:57+00:00",
+    "started": "2026-12-19T14:29:33+00:00",
     "error": null,
-    "updated": "2026-12-19T09:33:58+00:00",
-    "finished": "2026-12-19T09:33:58+00:00",
-    "message": "4 healthy, 0 blocked (external recovered with FRED_API_KEY), 0 anomalies",
+    "updated": "2026-12-19T14:30:08+00:00",
+    "finished": "2026-12-19T14:30:08+00:00",
+    "message": "6 healthy, 0 fixed, 0 anomalies",
     "rows_updated": 0,
-    "next_run": "2026-12-19T14:29:00+00:00",
-    "last_success": "2026-12-19T09:33:58+00:00"
+    "next_run": "2026-12-20T14:29:00+00:00",
+    "last_success": "2026-12-19T14:30:08+00:00"
    },
    "runs": [
+    {
+     "started": "2026-12-19T14:29:33+00:00",
+     "finished": "2026-12-19T14:30:08+00:00",
+     "outcome": "ok",
+     "rows": 0,
+     "message": "6 healthy, 0 fixed, 0 anomalies",
+     "trigger": "local",
+     "url": null
+    },
     {
      "started": "2026-12-19T09:33:57+00:00",
      "finished": "2026-12-19T09:33:58+00:00",
@@ -1426,6 +1435,12 @@
  ],
  "events": [
   {
+   "t": "2026-12-19T14:30:09+00:00",
+   "agent": "supervisor",
+   "kind": "check",
+   "text": "All checks pass: P/E 20.96, EPS 1228 (0.0% m/m), FPI 12M -$17.2bn (Nov), REER 93.76, gold +6.1% vs fair midpoint (Oct), GSR 80.6, US HY 3.68%, AAA spread 1.10pp. Nov-26 FPI equity inflow of $16.7bn (Rs 1.56 lakh cr) is about 2x the previous record month; press reports of the NSDL data give the same figure."
+  },
+  {
    "t": "2026-12-19T10:03:07+00:00",
    "agent": "valuation",
    "kind": "failure",
@@ -1778,12 +1793,6 @@
    "agent": "supervisor",
    "kind": "blocked",
    "text": "external: FRED (fred.stlouisfed.org) still refuses GitHub runners (run 47801575044, 07-Dec 16:05 IST, ConnectionError on DEXINUS). FRED_API_KEY repo secret still needed. Day 13; data last updated 25-Nov. No code change."
-  },
-  {
-   "t": "2026-12-07T14:10:50+00:00",
-   "agent": "flows",
-   "kind": "data",
-   "text": "FPI equity 2026-12 so far $+1.36bn; 12M rolling $-17.2bn (pctile 7)"
   }
  ],
  "totals": {
