@@ -14,8 +14,11 @@ KEY = os.environ.get("FRED_API_KEY", "").strip()
 
 def pull(s, sid):
     if KEY:  # official API: reliable from cloud runners; free key from fredaccount.stlouisfed.org
-        r = s.get(API.format(sid, KEY), timeout=20)
-        r.raise_for_status()
+        try:
+            r = s.get(API.format(sid, KEY), timeout=20)
+            r.raise_for_status()
+        except Exception as e:  # the URL holds the key, and errors are published to a public repo
+            raise RuntimeError(f"{type(e).__name__}: {e}".replace(KEY, "***")) from None
         df = pd.DataFrame(r.json()["observations"])[["date", "value"]]
         df.columns = ["observation_date", sid]
         old = pd.read_csv(STORE / "fred" / f"{sid}.csv")
@@ -73,7 +76,7 @@ def main():
     fx = fx[fx.index >= pd.Period("1994-01", "M")]
     r = fx["india_reer_bis_broad"]
     fx["reer_vs_avg_since_1994_pct"] = (r / r.expanding().mean() - 1) * 100
-    fx["reer_pctile_since_1994"] = r.expanding(12).apply(lambda x: (x[:-1] < x[-1]).mean() * 100, raw=True)
+    fx["reer_pctile_since_1994"] = r.expanding(12).apply(lambda x: (x[:-1] < x[-1]).mean() * 100, raw=True).where(r.notna())
     fx["reer_2y_change_pct"] = (r / r.shift(24) - 1) * 100
     fx["usdinr_yoy_pct"] = (fx["usdinr_monthly_avg"] / fx["usdinr_monthly_avg"].shift(12) - 1) * 100
     fx["india_us_inflation_diff_pp"] = fx["india_cpi_yoy_pct"] - fx["us_cpi_yoy_pct"]
