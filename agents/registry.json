@@ -121,6 +121,58 @@
    "trigger_id": "trig_01EqajeX8EzoijFyfwaW59BE"
   },
   {
+   "id": "global_us",
+   "name": "Global & US",
+   "runner": "github-actions",
+   "phase": "live",
+   "sections": [
+    "17",
+    "18",
+    "19",
+    "20"
+   ],
+   "schedule": "Tue & Fri 07:37 IST",
+   "datasets": [
+    "us_debt_stack_quarterly",
+    "us_rates_liquidity_monthly"
+   ],
+   "sources": [
+    "FRED API (BIS credit-to-GDP, Treasury, BEA, Fed H.4.1, ICE BofA, Freddie Mac, JOLTS)"
+   ],
+   "role": "US debt stack by sector, federal interest burden, foreign/Fed holdings, corporate profits, AI/computer capex; real yields, HY and AAA spreads, curve, Fed funds, Fed balance sheet, dollar, M2, mortgage rate, job openings.",
+   "workflow": "global_us.yml",
+   "cron": [
+    "7 2 * * 2,5"
+   ],
+   "max_age_hours": 110,
+   "task_default": "Pulling FRED series"
+  },
+  {
+   "id": "commodities",
+   "name": "Commodities",
+   "runner": "github-actions",
+   "phase": "live",
+   "sections": [
+    "21"
+   ],
+   "schedule": "Weekdays 09:23 IST",
+   "datasets": [
+    "gold_silver_fair_value_monthly"
+   ],
+   "sources": [
+    "World Bank Pink Sheet",
+    "ECB data API (euro M2)",
+    "FRED API (US M2, EUR/USD, CPI)"
+   ],
+   "role": "Gold and silver fair value from money supply (US M2 + ½ euro M2 per oz of above-ground gold), gold/silver and gold/copper ratios, Brent, inflation-adjusted and rupee gold.",
+   "workflow": "commodities.yml",
+   "cron": [
+    "53 3 * * 1-5"
+   ],
+   "max_age_hours": 80,
+   "task_default": "Reading World Bank commodity prices"
+  },
+  {
    "id": "ownership",
    "name": "Ownership & Supply",
    "runner": "github-actions",
@@ -163,44 +215,6 @@
     "RBI WSS/DBIE, CCIL, FBIL"
    ],
    "role": "G-sec curve, liquidity, bank credit and deposits, M3, CP/CD rates."
-  },
-  {
-   "id": "global",
-   "name": "Global & US",
-   "runner": "github-actions",
-   "phase": "planned",
-   "sections": [
-    "17",
-    "18",
-    "19",
-    "20"
-   ],
-   "schedule": "Weekly",
-   "datasets": [
-    "us_debt_stack_quarterly",
-    "us_rates_liquidity_monthly"
-   ],
-   "sources": [
-    "FRED, BIS, ECB, MSCI factsheets"
-   ],
-   "role": "US debt stack, yields, credit spreads, dollar, Fed balance sheet, global/EM equities, AI capex."
-  },
-  {
-   "id": "commodities",
-   "name": "Commodities",
-   "runner": "github-actions",
-   "phase": "planned",
-   "sections": [
-    "21"
-   ],
-   "schedule": "Monthly",
-   "datasets": [
-    "gold_silver_fair_value_monthly"
-   ],
-   "sources": [
-    "World Bank Pink Sheet, ECB M2, FRED M2, WGC"
-   ],
-   "role": "Gold and silver fair value (money-supply model), oil, copper, gold/copper ratio."
   },
   {
    "id": "regime",

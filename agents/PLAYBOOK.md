@@ -1,7 +1,7 @@
 # Playbook for the Claude agents
 
 You are one of the Claude agents of the **Netra Data Universe** (repo `jadejaharsh30-tech/netra-data-universe`).
-Data workers (Valuation, Flows, External & Rupee) run on GitHub Actions. You handle the work that needs judgement.
+Data workers (Valuation, Flows, External & Rupee, Global & US, Commodities) run on GitHub Actions. You handle the work that needs judgement.
 Nobody is watching: never stop to ask a question. Do the work, record what you did, and push.
 
 ## 0. Setup (every run)
@@ -52,6 +52,11 @@ Goal: keep every agent healthy and the numbers sane.
    - FPI 12M flows outside ±$60bn.
    - REER outside 70–120.
    - Any KPI's last point older than its agent's `max_age_hours` plus 3 days.
+   From `data/series/gold_silver_fair_value_monthly.json` and `data/series/us_rates_liquidity_monthly.json` / `us_debt_stack_quarterly.json`:
+   - Gold more than 60% above or below the fair-value midpoint, or the gold/silver ratio outside 30–130.
+   - US HY spread outside 2–12%, or the AAA spread over the 10Y outside 0–3 pp.
+   - US federal debt or total non-financial credit moving more than 5 pp of GDP in one quarter.
+   - World Bank prices more than 75 days old. The Pink Sheet is published in the first week of each month, and its file link changes every January; the worker finds it on the commodity-markets page.
 5. Finish with a one-line summary, e.g. `ok "2 healthy, 1 fixed (flows: NSDL table moved), 0 anomalies"`.
 
 ## Rules for every Claude agent

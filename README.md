@@ -10,11 +10,13 @@ A live, public map of the macro, earnings and flow numbers behind DSP's **Netra*
 |---|---|---|---|
 | Valuation | GitHub Actions | Weekdays 19:07, catch-up 07:53 | P/E, P/B, DY, EPS, ROE for 24 Nifty indices; India Co. EPS by year |
 | Flows | GitHub Actions | Mon–Sat 09:11 | FPI monthly flows (NSDL), rolling sums, percentiles |
-| External & Rupee | GitHub Actions | Weekdays 07:23 | USD/INR, BIS REER/NEER, India–US rates, real rates, EM FX |
+| External & Rupee | GitHub Actions | Weekdays 07:23 | USD/INR, BIS REER/NEER, India–US rates, real rates, EM FX (needs the FRED_API_KEY secret) |
+| Global & US | GitHub Actions | Tue & Fri 07:37 | US debt stack, interest burden, Treasury holders, profits, AI capex; real yields, spreads, curve, Fed, dollar, M2, housing, jobs |
+| Commodities | GitHub Actions | Weekdays 09:23 | Gold & silver fair value (money-supply model), gold/silver and gold/copper ratios, Brent, real and rupee gold |
 | Netra Scout | Claude (needs PC + Chrome) | 5th–9th monthly 11:47 | New Netra editions → archive, catalog, cross-checks |
 | Supervisor | Claude | Daily 19:59 + on call | Health checks, failure fixes, anomaly checks |
 
-Planned agents (Ownership & Supply, India Macro, Rates & Credit, Global & US, Commodities, Market Regime) show their starter data as *snapshot* until they go live.
+Planned agents (Ownership & Supply, Market Regime, India Macro, Rates & Credit) show their starter data as *snapshot* until they go live.
 
 **On call**
 - **GitHub agents:** Actions tab → pick the agent → *Run workflow*. Any push that changes `workers/<agent>.py` also re-runs that agent.

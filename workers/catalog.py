@@ -19,6 +19,14 @@ OVERRIDE = {
     "US fiscal deficit (3M avg)": ("fed_bs_12m_change_usd_bn", None), "US high-yield OAS": ("us_hy_oas_pct", None),
     "US M2 growth": ("us_m2_yoy_pct", None), "Gold fair value": ("gold_fair_midpoint", None), "Crude oil price": ("brent_usd_bbl_wb", None),
     "Private banks: loan growth": ("implied_roe_pct", "NIFTY PRIVATE BANK"),
+    # recipe metrics that a live series now covers: (column, index, dataset)
+    "US corporate profit margins": ("corp_profits_pct_gdp", None, "us_debt_stack_quarterly"),
+    "US expansion length vs history": ("nominal_gdp_yoy_minus_fed_funds_pp", None, "us_debt_stack_quarterly"),
+    "US AAA corporate spread": ("us_aaa_spread_over_10y_pp", None, "us_rates_liquidity_monthly"),
+    "US housing:": ("us_30y_mortgage_rate_pct", None, "us_rates_liquidity_monthly"),
+    "US labour:": ("us_job_openings_rate_pct", None, "us_rates_liquidity_monthly"),
+    "Inflation-adjusted gold": ("gold_real_usd_oz_today", None, "gold_silver_fair_value_monthly"),
+    "Rupee add-on to gold": ("rupee_addon_gold_5y_cagr_pp", None, "gold_silver_fair_value_monthly"),
 }
 
 
@@ -132,6 +140,9 @@ def build():
         m = re.search(r"([a-z0-9_]+)\.csv", e.get("built") or "")
         ds = m.group(1) if m else ("india_co_valuations_monthly" if (e.get("built") or "").split(":")[0].strip() in
                                     ("pb", "div_yield_pct", "erp_ey_minus_10y_pct", "beer_10y_over_ey") or (e.get("built") or "").startswith("pe_pctile") else None)
+        ov0 = override(e["metric"])
+        if not ds and ov0 and len(ov0) == 3:
+            ds = ov0[2]
         if ds and ds not in cache:
             cache[ds] = rj(DATA / "series" / f"{ds}.json")
         ser = cache.get(ds) if ds else None
@@ -149,7 +160,7 @@ def build():
             col = pick_column(e, ser["columns"]) if ov is False else ov[0]
             if ov and ov[1]:
                 idx = ov[1]
-            if col:
+            if col and col in ser["columns"]:
                 v, per = latest(ser, col, idx)
                 if v is not None:
                     pre = (idx + " ") if "index" in ser["columns"] and idx != VAL_IDX else ""
