@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T10:03:05+00:00",
+ "updated": "2026-12-19T10:03:07+00:00",
  "repo": "jadejaharsh30-tech/netra-data-universe",
  "agents": [
   {
@@ -33,21 +33,32 @@
    "role": "P/E, P/B, dividend yield, EPS, ROE and percentiles for 24 Nifty indices; India Co. EPS by CY/FY with the 2021 consolidation splice.",
    "status": {
     "id": "valuation",
-    "state": "running",
-    "task": "Starting (push: schedule)",
-    "started": "2026-12-19T10:03:00+00:00",
-    "error": null,
-    "updated": "2026-12-19T10:03:00+00:00",
-    "finished": "2026-12-19T08:03:38+00:00",
+    "state": "failed",
+    "task": "Failed — waiting for Duty Analyst or a manual re-run",
+    "started": "2026-12-19T10:03:06+00:00",
+    "error": "RuntimeError: NSE archive refused the request (HTTP 403) — runner IP likely blocked",
+    "updated": "2026-12-19T10:03:07+00:00",
+    "finished": "2026-12-19T10:03:07+00:00",
     "last_success": "2026-12-19T08:03:38+00:00",
-    "duration_s": 0.6,
+    "duration_s": 0.1,
     "rows_updated": 0,
     "message": "No new NSE file yet; data through 18-Dec-2026",
     "data_through": "2026-12-18",
     "warnings": [],
-    "next_run": "2026-12-21T13:37:00+00:00"
+    "next_run": "2026-12-21T13:37:00+00:00",
+    "trace": "Traceback (most recent call last):\n  File \"/home/runner/work/netra-data-universe/netra-data-universe/workers/common.py\", line 119, in run_agent\n    res = fn() or {}\n          ^^^^\n  File \"/home/runner/work/netra-data-universe/netra-data-universe/workers/valuation.py\", line 112, in main\n    new, got = fetch_new(store)\n               ^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/netra-data-universe/netra-data-universe/workers/valuation.py\", line 46, in fetch_new\n    raise RuntimeError(\"NSE archive refused the request (HTTP 403) — runner IP likely blocked\")\nRuntimeError: NSE archive refused the request (HTTP 403) — runner IP likely blocked\n"
    },
    "runs": [
+    {
+     "started": "2026-12-19T10:03:06+00:00",
+     "trigger": "code change",
+     "url": "https://github.com/jadejaharsh30-tech/netra-data-universe/actions/runs/50473919118",
+     "outcome": "failed",
+     "finished": "2026-12-19T10:03:07+00:00",
+     "duration_s": 0.1,
+     "rows": 0,
+     "message": "RuntimeError: NSE archive refused the request (HTTP 403) — runner IP likely blocked"
+    },
     {
      "started": "2026-12-19T08:03:37+00:00",
      "trigger": "schedule",
@@ -337,16 +348,6 @@
      "duration_s": 1.2,
      "rows": 24,
      "message": "1 new day(s); data through 30-Nov-2026"
-    },
-    {
-     "started": "2026-11-28T10:36:09+00:00",
-     "trigger": "schedule",
-     "url": "https://github.com/jadejaharsh30-tech/netra-data-universe/actions/runs/46135930636",
-     "outcome": "ok",
-     "finished": "2026-11-28T10:36:10+00:00",
-     "duration_s": 0.9,
-     "rows": 0,
-     "message": "No new NSE file yet; data through 27-Nov-2026"
     }
    ],
    "metrics": {
@@ -1386,6 +1387,12 @@
  ],
  "events": [
   {
+   "t": "2026-12-19T10:03:07+00:00",
+   "agent": "valuation",
+   "kind": "failure",
+   "text": "RuntimeError: NSE archive refused the request (HTTP 403) — runner IP likely blocked"
+  },
+  {
    "t": "2026-12-19T10:02:57+00:00",
    "agent": "commodities",
    "kind": "month",
@@ -1738,12 +1745,6 @@
    "agent": "external",
    "kind": "failure",
    "text": "RuntimeError: FRED not answering from this runner (first 3 series failed). Add a free FRED_API_KEY repo secret to use the official API. DEXINUS: ConnectionError: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Max retries exceeded with url: /graph/fredgraph.csv?id=DEXINU"
-  },
-  {
-   "t": "2026-12-06T14:30:10+00:00",
-   "agent": "supervisor",
-   "kind": "anomaly",
-   "text": "REER (91.28) and USD/INR (95.52) last point Oct-26, refreshed 25-Nov 23:17 IST: older than external max_age 80h + 3 days. Other checks pass: P/E 20.93, EPS 1228 (0.0% m/m), FPI 12M -$17.2bn."
   }
  ],
  "totals": {
