@@ -1,6 +1,6 @@
 """Valuation agent: India Co. P/E, P/B, dividend yield, EPS, ROE for 24 Nifty indices.
 Source: NSE daily 'all indices close' file (nsearchives.nseindia.com/content/indices/ind_close_all_DDMMYYYY.csv)."""
-import io, sys
+import io, sys, time
 from datetime import date, datetime, timedelta
 import numpy as np, pandas as pd
 from .common import STORE, IST, run_agent, session, write_series, set_status
@@ -39,12 +39,17 @@ def fetch_new(store):
             elif r.status_code == 403:
                 raise RuntimeError("NSE archive refused the request (HTTP 403) — runner IP likely blocked")
         d += timedelta(days=1)
-    if tried == 0:  # nothing new to fetch: still prove the source answers us
+    probe_warn = None
+    if tried == 0:  # nothing new to fetch: still check the source answers, but one refusal is not a failure
         set_status(AGENT, task="Checking the NSE archive responds")
-        r = s.get(URL.format(d=last.strftime("%d%m%Y")), timeout=30)
+        for attempt in range(2):
+            r = s.get(URL.format(d=last.strftime("%d%m%Y")), timeout=30)
+            if r.status_code != 403:
+                break
+            time.sleep(15)
         if r.status_code == 403:
-            raise RuntimeError("NSE archive refused the request (HTTP 403) — runner IP likely blocked")
-    return pd.DataFrame(rows), got
+            probe_warn = "NSE archive refused the health check twice (HTTP 403); no new data was due, so the run still counts as OK"
+    return pd.DataFrame(rows), got, probe_warn
 
 
 def compute(store, gsec):
@@ -109,8 +114,8 @@ def main():
     p = STORE / "valuation_daily.csv"
     store = pd.read_csv(p)
     prev = pd.to_datetime(store["date"]).max()
-    new, got = fetch_new(store)
-    warnings = []
+    new, got, probe_warn = fetch_new(store)
+    warnings = [probe_warn] if probe_warn else []
     if len(new):
         store = pd.concat([store, new]).drop_duplicates(["date", "index"], keep="last").sort_values(["date", "index"])
         store.to_csv(p, index=False)
