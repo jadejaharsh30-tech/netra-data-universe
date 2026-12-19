@@ -1,0 +1,32 @@
+name: "Probe · source reachability"
+on:
+  push:
+    branches: [main]
+    paths: ["scripts/probe_sources.py", ".github/workflows/probe.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: probe
+  cancel-in-progress: true
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PYTHONUNBUFFERED: "1"
+      FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q requests
+      - run: python scripts/probe_sources.py
+      - name: Commit result
+        run: |
+          git config user.name "ndu-agents[bot]"
+          git config user.email "ndu-agents@users.noreply.github.com"
+          git add status/source_probe.json
+          git commit -q -m "probe: source reachability" || exit 0
+          for i in 1 2 3; do git pull -q --rebase -X theirs origin main && git push -q origin HEAD:main && exit 0; sleep 5; done
