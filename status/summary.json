@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T10:02:51+00:00",
+ "updated": "2026-12-19T10:02:57+00:00",
  "repo": "jadejaharsh30-tech/netra-data-universe",
  "agents": [
   {
@@ -1206,7 +1206,11 @@
    "task_default": "Pulling FRED series",
    "status": {
     "id": "global_us",
-    "state": "pending"
+    "state": "running",
+    "task": "Starting (push: schedule)",
+    "started": "2026-12-19T10:02:51+00:00",
+    "error": null,
+    "updated": "2026-12-19T10:02:51+00:00"
    },
    "runs": [],
    "metrics": {
