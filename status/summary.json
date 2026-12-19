@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T10:03:07+00:00",
+ "updated": "2026-12-19T10:03:10+00:00",
  "repo": "jadejaharsh30-tech/netra-data-universe",
  "agents": [
   {
@@ -1207,17 +1207,36 @@
    "task_default": "Pulling FRED series",
    "status": {
     "id": "global_us",
-    "state": "running",
-    "task": "Starting (push: schedule)",
-    "started": "2026-12-19T10:02:51+00:00",
+    "state": "ok",
+    "task": "Idle — waiting for next schedule",
+    "started": "2026-12-19T10:02:58+00:00",
     "error": null,
-    "updated": "2026-12-19T10:02:51+00:00"
+    "updated": "2026-12-19T10:03:05+00:00",
+    "finished": "2026-12-19T10:03:05+00:00",
+    "last_success": "2026-12-19T10:03:05+00:00",
+    "duration_s": 6.8,
+    "rows_updated": 8520,
+    "message": "26/26 FRED series, 8520 new observations",
+    "data_through": "2026-12-18",
+    "warnings": [],
+    "next_run": "2026-12-22T02:07:00+00:00"
    },
-   "runs": [],
+   "runs": [
+    {
+     "started": "2026-12-19T10:02:58+00:00",
+     "trigger": "code change",
+     "url": "https://github.com/jadejaharsh30-tech/netra-data-universe/actions/runs/50473919179",
+     "outcome": "ok",
+     "finished": "2026-12-19T10:03:05+00:00",
+     "duration_s": 6.8,
+     "rows": 8520,
+     "message": "26/26 FRED series, 8520 new observations"
+    }
+   ],
    "metrics": {
-    "live": 0,
-    "snapshot": 12,
-    "recipe": 51
+    "live": 17,
+    "snapshot": 0,
+    "recipe": 46
    }
   },
   {
@@ -1391,6 +1410,12 @@
    "agent": "valuation",
    "kind": "failure",
    "text": "RuntimeError: NSE archive refused the request (HTTP 403) — runner IP likely blocked"
+  },
+  {
+   "t": "2026-12-19T10:03:05+00:00",
+   "agent": "global_us",
+   "kind": "data",
+   "text": "US federal debt 121.5% of GDP (2026Q3); interest 4.0% of GDP. HY spread 3.68%, real 10Y 2.85% (2026-12)"
   },
   {
    "t": "2026-12-19T10:02:57+00:00",
@@ -1739,17 +1764,11 @@
    "agent": "flows",
    "kind": "data",
    "text": "FPI equity 2026-12 so far $+1.36bn; 12M rolling $-17.2bn (pctile 7)"
-  },
-  {
-   "t": "2026-12-07T10:37:18+00:00",
-   "agent": "external",
-   "kind": "failure",
-   "text": "RuntimeError: FRED not answering from this runner (first 3 series failed). Add a free FRED_API_KEY repo secret to use the official API. DEXINUS: ConnectionError: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Max retries exceeded with url: /graph/fredgraph.csv?id=DEXINU"
   }
  ],
  "totals": {
-  "live": 32,
-  "snapshot": 18,
-  "recipe": 259
+  "live": 49,
+  "snapshot": 6,
+  "recipe": 254
  }
 }
