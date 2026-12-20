@@ -52,17 +52,23 @@ BUDGET_S = 25 * 60
 
 
 def ni(s, endpoint, name, a, b):
-    body = {"cinfo": "{'name':'%s','startDate':'%s','endDate':'%s','indexName':'%s'}" % (name, f"{a:%d-%b-%Y}", f"{b:%d-%b-%Y}", name)}
-    for wait in (0, 5, 15):
-        time.sleep(wait + 0.4)
+    """niftyindices errors when the end date has no data yet (weekend, holiday, before the evening update): step it back."""
+    last = None
+    for back in range(0, 6):
+        e = b - timedelta(days=back)
+        if e < a:
+            return []
+        body = {"cinfo": "{'name':'%s','startDate':'%s','endDate':'%s','indexName':'%s'}" % (name, f"{a:%d-%b-%Y}", f"{e:%d-%b-%Y}", name)}
+        time.sleep(0.4 + back)
         try:
-            r = s.post(NI + endpoint, json=body, headers=NIH, timeout=60)
+            r = s.post(NI + endpoint, json=body, headers=NIH, timeout=90)
+            last = r.status_code
             if r.status_code == 200:
                 j = r.json()
                 return json.loads(j["d"]) if isinstance(j, dict) and "d" in j else j
-        except Exception:
-            pass
-    raise RuntimeError(f"niftyindices {endpoint} did not answer for {name}")
+        except Exception as ex:
+            last = f"{type(ex).__name__}: {str(ex)[:80]}"
+    raise RuntimeError(f"niftyindices {endpoint} did not answer for {name} (last response: {last})")
 
 
 # ---------------- index data ----------------
