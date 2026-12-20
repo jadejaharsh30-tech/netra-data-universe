@@ -315,18 +315,60 @@ def regime_probe2():
     return out
 
 
-def vix_gsec():
+def macro_probe():
     out = []
-    for nm, a_, b_ in [("INDIA VIX", "01-Jan-2009", "31-Dec-2009"), ("INDIA VIX", "01-Jan-2015", "31-Dec-2015"), ("INDIA VIX", "01-Jan-2017", "31-Dec-2017"),
-                       ("INDIA VIX", "01-Jan-2009", "18-Dec-2026"), ("India VIX", "01-Jan-2012", "31-Dec-2012"),
-                       ("NIFTY 10 YR BENCHMARK G-SEC", "01-Dec-2026", "18-Dec-2026"), ("NIFTY 10 YR BENCHMARK G-SEC (CLEAN PRICE)", "01-Dec-2026", "18-Dec-2026"),
-                       ("NIFTY 8-13 YR G-SEC", "01-Dec-2026", "18-Dec-2026"), ("NIFTY 10 YR BENCHMARK G-SEC", "01-Jan-2001", "31-Jan-2001")]:
-        out.append(ni("getHistoricaldatatabletoString", nm, a_, b_))
-    out.append(ni("getTotalReturnIndexString", "NIFTY 8-13 YR G-SEC", "01-Dec-2026", "18-Dec-2026"))
+
+    def rec(name, method, url, **kw):
+        r_ = {"source": name}
+        try:
+            r = s.request(method, url, timeout=40, **kw)
+            ct = r.headers.get("content-type", "")
+            r_.update(status=r.status_code, bytes=len(r.content), ctype=ct[:40])
+            if "json" in ct or r.text[:1] in "[{":
+                r_["head"] = re.sub(r"\s+", " ", r.text[:400])
+            elif "text/event-stream" in ct:
+                r_["head"] = re.sub(r"\s+", " ", r.text[:600])
+            elif "html" in ct:
+                r_["title"] = (re.findall(r"<title>([^<]{0,90})", r.text) or [""])[0]
+                r_["xls_links"] = sorted(set(re.findall(r'href="([^"]+\.(?:xlsx?|csv))"', r.text, re.I)))[:8]
+            else:
+                r_["head"] = r.text[:200] if "text" in ct else ""
+        except Exception as e:
+            r_["error"] = f"{type(e).__name__}: {str(e)[:120]}"
+        out.append(r_)
+        return r_
+
+    # MOSPI official API without a token (expect 10-record sample)
+    rec("MOSPI API CPI (no token)", "POST", "https://api.mospi.gov.in/api/getCPIIndex", params={"Year": "2026", "Format": "JSON"})
+    rec("MOSPI API IIP (no token, guess)", "POST", "https://api.mospi.gov.in/api/getIIPIndex", params={"Year": "2026", "Format": "JSON"})
+    # MOSPI MCP server (JSON-RPC over HTTP)
+    H = {"Content-Type": "application/json", "Accept": "application/json, text/event-stream"}
+    init = rec("MOSPI MCP initialize", "POST", "https://mcp.mospi.gov.in/", headers=H,
+               json={"jsonrpc": "2.0", "id": 1, "method": "initialize",
+                     "params": {"protocolVersion": "2025-03-26", "capabilities": {}, "clientInfo": {"name": "ndu-probe", "version": "0"}}})
+    rec("MOSPI MCP initialize (/mcp)", "POST", "https://mcp.mospi.gov.in/mcp", headers=H,
+        json={"jsonrpc": "2.0", "id": 1, "method": "initialize",
+              "params": {"protocolVersion": "2025-03-26", "capabilities": {}, "clientInfo": {"name": "ndu-probe", "version": "0"}}})
+    for name, url in [
+        ("eSankhyiki portal", "https://esankhyiki.mospi.gov.in/"),
+        ("OEA DPIIT (WPI, core sector)", "https://eaindustry.nic.in/"),
+        ("OEA core sector page", "https://eaindustry.nic.in/home_eight_core.asp"),
+        ("CGA monthly accounts", "https://cga.nic.in/MonthlyReport/Published/12/2025-2026.aspx"),
+        ("CGA home", "https://cga.nic.in/"),
+        ("RBI DBIE", "https://data.rbi.org.in/DBIE/"),
+        ("RBI WSS", "https://www.rbi.org.in/Scripts/BS_ViewWssExtractdetails.aspx"),
+        ("PPAC consumption", "https://ppac.gov.in/consumption/products-wise"),
+        ("Grid-India reports", "https://grid-india.in/en/reports/daily-psp-report"),
+        ("GST statistics", "https://www.gst.gov.in/download/gststatistics"),
+        ("IMF DataMapper GDP per capita", "https://www.imf.org/external/datamapper/api/v1/NGDPDPC/IND/CHN/IDN?periods=2024,2025"),
+        ("World Bank WDI GFCF", "https://api.worldbank.org/v2/country/IND;CHN/indicator/NE.GFI.TOTL.CD?format=json&date=2022:2024"),
+        ("MOSPI press releases", "https://www.mospi.gov.in/press-release"),
+    ]:
+        rec(name, "GET", url)
     return out
 
 
-json.dump({"probed": datetime.now(timezone.utc).replace(microsecond=0).isoformat(), "vix_gsec": vix_gsec()},
+json.dump({"probed": datetime.now(timezone.utc).replace(microsecond=0).isoformat(), "macro": macro_probe()},
           open("status/source_probe_ownership.json", "w"), indent=1)
 raise SystemExit(0)
 
