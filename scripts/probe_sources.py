@@ -56,28 +56,27 @@ def rates_probe():
     res = {}
     base = "https://www.rbi.org.in/Scripts/"
     pl = s.get(base + "BS_PressReleaseDisplay.aspx", timeout=30).text
-    links = re.findall(r"href=(?:'|\")?BS_PressReleaseDisplay\.aspx\?prid=(\d+)(?:'|\")?>([^<]+)</a>", pl)
-    res["n_links"] = len(links)
-    res["form_fields"] = re.findall(r'<(?:input|select)[^>]+name="([^"]+)"', pl)[:30]
-    for key in ("Money Market Operations", "Scheduled Banks", "Money Supply", "Sectoral Deployment", "Reserve Money", "Lending and Deposit Rates", "Weighted Average"):
-        hit = [(pid, t) for pid, t in links if key.lower() in t.lower()]
-        res["titles_" + key] = [t for _, t in hit][:3]
-        if hit:
-            r = s.get(base + "BS_PressReleaseDisplay.aspx?prid=" + hit[0][0], timeout=30)
-            tables = re.findall(r"<table.*?</table>", r.text, re.S | re.I)
-            txt = lambda h: re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " | ", h))
-            big = sorted(tables, key=len, reverse=True)[:2]
-            res["release_" + key] = {"prid": hit[0][0], "n_tables": len(tables), "biggest": [txt(t)[:1800] for t in big],
-                                     "xls": re.findall(r"href=['\"]?([^'\" >]+\.(?:xlsx?|XLSX?))", r.text)[:4]}
-    # archive: year/month form
-    try:
-        hidden = dict(re.findall(r'<input type="hidden" name="([^"]+)" id="[^"]*" value="([^"]*)"', pl))
-        data = {**hidden, "hdnYear": "2019", "hdnMonth": "6", "UsrFontCntr$txtSearch": "", "UsrFontCntr$btn": ""}
-        r = s.post(base + "BS_PressReleaseDisplay.aspx", data=data, timeout=30)
-        t2 = re.findall(r"prid=\d+>([^<]+)</a>", r.text)
-        res["archive_2019_06"] = {"status": r.status_code, "hidden": list(hidden)[:10], "first": t2[:3], "last": t2[-2:], "n": len(t2)}
-    except Exception as e:
-        res["archive_err"] = str(e)[:200]
+    hidden = dict(re.findall(r'<input type="hidden" name="([^"]+)" id="[^"]*" value="([^"]*)"', pl))
+    KEYS = ("money market operations", "statement of position", "money supply", "sectoral deployment", "reserve money", "liquidity adjustment facility")
+    def month(y, m):
+        r = s.post(base + "BS_PressReleaseDisplay.aspx", data={**hidden, "hdnYear": str(y), "hdnMonth": str(m), "UsrFontCntr$txtSearch": "", "UsrFontCntr$btn": ""}, timeout=40)
+        return re.findall(r"prid=(\d+)['\"]?>([^<]+)</a>", r.text)
+    def table_text(pid, n=1400):
+        r = s.get(base + "BS_PressReleaseDisplay.aspx?prid=" + pid, timeout=30)
+        tables = sorted(re.findall(r"<table.*?</table>", r.text, re.S | re.I), key=len, reverse=True)
+        return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " | ", tables[0]))[:n] if tables else re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", r.text))[:400]
+    for y, m in ((2010, 6), (2013, 6), (2016, 6), (2019, 11), (2022, 6), (2026, 11)):
+        try:
+            L = month(y, m)
+            sel = {}
+            for k in KEYS:
+                h = [(pid, t.strip()) for pid, t in L if k in t.lower()]
+                sel[k] = {"n": len(h), "eg": [t for _, t in h][:2]}
+                if h and (y in (2010, 2016, 2026) or k in ("money supply", "sectoral deployment")):
+                    sel[k]["table"] = table_text(h[-1][0], 1200 if k != "money market operations" else 900)
+            res[f"{y}-{m:02d}"] = {"n_titles": len(L), "sel": sel}
+        except Exception as e:
+            res[f"{y}-{m:02d}"] = str(e)[:150]
     return res
 
 
