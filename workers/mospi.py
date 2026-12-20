@@ -52,7 +52,7 @@ class Mospi:
     def metadata(self, dataset, **kw):
         return self.tool("get_metadata", {"dataset": dataset, **kw})
 
-    def rows(self, dataset, filters, page_size=1000, max_pages=40):
+    def rows(self, dataset, filters, page_size=100, max_pages=80):   # MOSPI rejects limits much above 100
         """All rows for a filter set, following MOSPI's pagination. Raises with MOSPI's hint on invalid filters."""
         out, page = [], 1
         while page <= max_pages:

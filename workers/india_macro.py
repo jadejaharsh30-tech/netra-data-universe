@@ -205,7 +205,7 @@ def wpi(m):
 # ---------------- GDP (NAS) ----------------
 REV_RANK = {"first advance": 1, "second advance": 2, "provisional": 3, "first revised": 4, "second revised": 5, "third revised": 6, "final": 8}
 NAS_COMP = {"gdp": r"^gross domestic product$", "pfce": r"private final consumption", "gfce": r"government final consumption",
-            "gfcf": r"gross fixed capital formation", "exports": r"^exports", "imports": r"^imports"}
+            "gfcf": r"gross fixed capital formation", "exports": r"^exports? of goods", "imports": r"^imports? of goods"}
 
 
 def nas_codes(m):
@@ -322,7 +322,7 @@ def isp(m):
 def world_bank(s):
     set_status(AGENT, task="World Bank peer comparisons")
     out = []
-    for ind, col in (("NY.GDP.PCAP.CD", "gdp_per_capita_usd"), ("NE.GFI.TOTL.CD", "gfcf_usd_bn"), ("NE.GDI.FTOT.ZS", "gfcf_pct_gdp")):
+    for ind, col in (("NY.GDP.PCAP.CD", "gdp_per_capita_usd"), ("NE.GDI.FTOT.CD", "gfcf_usd_bn"), ("NE.GDI.FTOT.ZS", "gfcf_pct_gdp")):
         url = f"https://api.worldbank.org/v2/country/{';'.join(WB_COUNTRIES)}/indicator/{ind}?format=json&per_page=2000&date=1995:2030"
         r = s.get(url, timeout=60); r.raise_for_status()
         j = r.json()
