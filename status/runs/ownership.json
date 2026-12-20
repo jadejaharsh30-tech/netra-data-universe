@@ -1,5 +1,15 @@
 [
  {
+  "started": "2026-12-20T10:42:01+00:00",
+  "trigger": "code change",
+  "url": "https://github.com/jadejaharsh30-tech/netra-data-universe/actions/runs/50614689868",
+  "outcome": "failed",
+  "finished": "2026-12-20T10:43:36+00:00",
+  "duration_s": 94.6,
+  "rows": 0,
+  "message": "AttributeError: 'list' object has no attribute 'get'"
+ },
+ {
   "started": "2026-12-20T10:37:09+00:00",
   "trigger": "code change",
   "url": "https://github.com/jadejaharsh30-tech/netra-data-universe/actions/runs/50614246256",

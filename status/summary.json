@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T10:41:59+00:00",
+ "updated": "2026-12-20T10:43:36+00:00",
  "repo": "jadejaharsh30-tech/netra-data-universe",
  "agents": [
   {
@@ -1354,17 +1354,27 @@
    "task_default": "Reading NSE insider-trading filings",
    "status": {
     "id": "ownership",
-    "state": "running",
-    "task": "Starting (push: schedule)",
-    "started": "2026-12-20T10:41:59+00:00",
-    "error": null,
-    "updated": "2026-12-20T10:41:59+00:00",
-    "finished": "2026-12-20T10:39:57+00:00",
-    "duration_s": 168.2,
-    "trace": "Traceback (most recent call last):\n  File \"/home/runner/work/netra-data-universe/netra-data-universe/workers/common.py\", line 119, in run_agent\n    res = fn() or {}\n          ^^^^\n  File \"/home/runner/work/netra-data-universe/netra-data-universe/workers/ownership.py\", line 324, in main\n    n_new, failed = pit_new(s)\n                    ^^^^^^^^^^\n  File \"/home/runner/work/netra-data-universe/netra-data-universe/workers/ownership.py\", line 157, in pit_new\n    raise RuntimeError(f\"Could not read {failed}/{len(todo)} insider XBRL files from NSE\")\nRuntimeError: Could not read 4218/4361 insider XBRL files from NSE\n",
+    "state": "failed",
+    "task": "Failed — waiting for Duty Analyst or a manual re-run",
+    "started": "2026-12-20T10:42:01+00:00",
+    "error": "AttributeError: 'list' object has no attribute 'get'",
+    "updated": "2026-12-20T10:43:36+00:00",
+    "finished": "2026-12-20T10:43:36+00:00",
+    "duration_s": 94.6,
+    "trace": "Traceback (most recent call last):\n  File \"/home/runner/work/netra-data-universe/netra-data-universe/workers/common.py\", line 119, in run_agent\n    res = fn() or {}\n          ^^^^\n  File \"/home/runner/work/netra-data-universe/netra-data-universe/workers/ownership.py\", line 340, in main\n    n_shp = shareholding(s)\n            ^^^^^^^^^^^^^^^\n  File \"/home/runner/work/netra-data-universe/netra-data-universe/workers/ownership.py\", line 185, in shareholding\n    for x in get_json(s, API + f\"corporate-share-holdings-master?index=equities&from_date={d:%d-%m-%Y}&to_date={e:%d-%m-%Y}\").get(\"data\", []):\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'list' object has no attribute 'get'\n",
     "next_run": "2026-12-21T15:07:00+00:00"
    },
    "runs": [
+    {
+     "started": "2026-12-20T10:42:01+00:00",
+     "trigger": "code change",
+     "url": "https://github.com/jadejaharsh30-tech/netra-data-universe/actions/runs/50614689868",
+     "outcome": "failed",
+     "finished": "2026-12-20T10:43:36+00:00",
+     "duration_s": 94.6,
+     "rows": 0,
+     "message": "AttributeError: 'list' object has no attribute 'get'"
+    },
     {
      "started": "2026-12-20T10:37:09+00:00",
      "trigger": "code change",
@@ -1466,6 +1476,12 @@
   }
  ],
  "events": [
+  {
+   "t": "2026-12-20T10:43:36+00:00",
+   "agent": "ownership",
+   "kind": "failure",
+   "text": "AttributeError: 'list' object has no attribute 'get'"
+  },
   {
    "t": "2026-12-20T10:39:57+00:00",
    "agent": "ownership",
@@ -1819,12 +1835,6 @@
    "agent": "supervisor",
    "kind": "stale",
    "text": "valuation: last success 05-Dec 16:22 IST (52h > 40h max_age) due to the weekend gap; today's 19:07 IST scheduled run has not started yet (GitHub cron delay). Data through 04-Dec, no action."
-  },
-  {
-   "t": "2026-12-07T14:30:29+00:00",
-   "agent": "supervisor",
-   "kind": "anomaly",
-   "text": "REER (91.28) and USD/INR (95.52) last point Oct-26, refreshed 25-Nov 23:17 IST: older than external max_age 80h + 3 days. Other checks pass: P/E 20.93, EPS 1228 (0.0% m/m), FPI 12M -$17.2bn."
   }
  ],
  "totals": {
