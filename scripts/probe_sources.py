@@ -315,9 +315,6 @@ def regime_probe2():
     return out
 
 
-json.dump({"probed": datetime.now(timezone.utc).replace(microsecond=0).isoformat(), "regime2": regime_probe2()},
-          open("status/source_probe_ownership.json", "w"), indent=1)
-raise SystemExit(0)
 def tri_ranges():
     out = []
     for nm, a in [("NIFTY 50", "01-Jan-1995"), ("NIFTY 50", "01-Jan-1999"), ("NIFTY 50", "01-Jan-2005"), ("NIFTY 50", "01-Jan-2016"),
@@ -340,6 +337,10 @@ def tri_ranges():
 
 
 json.dump({"probed": datetime.now(timezone.utc).replace(microsecond=0).isoformat(), "tri_ranges": tri_ranges()},
+          open("status/source_probe_ownership.json", "w"), indent=1)
+raise SystemExit(0)
+
+json.dump({"probed": datetime.now(timezone.utc).replace(microsecond=0).isoformat(), "regime2": regime_probe2()},
           open("status/source_probe_ownership.json", "w"), indent=1)
 raise SystemExit(0)
 pit_shape = pit_xbrl_shape()
