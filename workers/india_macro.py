@@ -5,6 +5,7 @@ monthly figures a Claude agent transcribes from press releases (GST, CGA fiscal 
 MOSPI has rebased CPI (2012 -> 2024), IIP, WPI and GDP (2011-12 -> 2022-23). Growth rates are taken within one base and the
 newest base is preferred wherever it has a year-ago value, so the joined series has no artificial jump at the switch.
 WPI is published as index levels only: MOSPI notes that the inflation rate is for DPIIT (Office of the Economic Adviser) to state."""
+import json
 import re, sys
 from datetime import datetime
 import numpy as np, pandas as pd
@@ -276,6 +277,14 @@ def gdp(m):
     qq = qq.sort_index()
     qq["real_gdp_yoy_4q_avg_pct"] = qq["real_gdp_yoy_pct"].rolling(4).mean()
     qq["nominal_gdp_yoy_4q_avg_pct"] = qq["nominal_gdp_yoy_pct"].rolling(4).mean()
+    try:   # nominal GDP growth minus the 10Y G-sec (quarter average), from the External & Rupee agent's table
+        fx = json.loads((DATA / "series" / "rupee_rates_inflation_monthly.json").read_text())
+        y10 = pd.Series({pd.Period(r[0], "M"): r[fx["columns"].index("india_10y_gsec_pct")] for r in fx["rows"]}, dtype=float).dropna()
+        y10q = y10.groupby(y10.index.asfreq("Q")).mean()
+        qq["india_10y_gsec_qavg_pct"] = y10q.reindex(qq.index)
+        qq["nominal_gdp_minus_10y_pp"] = qq["nominal_gdp_yoy_pct"] - qq["india_10y_gsec_qavg_pct"]
+    except Exception as e:
+        print("10Y join skipped:", e)
     # annual
     a = {}
     for base in ("2011-12", "2022-23"):
