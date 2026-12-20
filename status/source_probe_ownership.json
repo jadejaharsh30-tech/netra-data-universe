@@ -1,155 +1,43 @@
 {
- "probed": "2026-12-20T19:26:53+00:00",
+ "probed": "2026-12-20T19:29:45+00:00",
  "rates": {
-  "scb_2026_rows": [
-   "( 229 kb )",
-   "Date : Nov 30, 2026",
-   "Scheduled Banks\u2019 Statement of Position in India as on November 15, 2026",
-   "(Amount in \u20b9 crore)",
-   "SCHEDULED COMMERCIAL BANKS (Including RRBs, SFBs, PBs and LABs) | ALL SCHEDULED BANKS",
-   "14-Nov-2025# | 31-Oct-2026 | 15-Nov-2026 | 14-Nov-2025# | 31-Oct-2026 | 15-Nov-2026",
-   "I | LIABILITIES TO THE BKG.SYSTEM (A)",
-   "a) Demand & Time deposits from banks | 350935.17 | 425426.98 | 430427.65 | 357859.66 | 434019.14 | 438419.22**",
-   "b) Borrowings from banks | 81533.54 | 78966.99 | 84257.07 | 81560.54 | 79238.64 | 84318.11",
-   "c) Other demand & time liabilities | 26997.34 | 61113.83 | 56182.64 | 27511.99 | 61811.31 | 56905.77",
-   "II | LIABILITIES TO OTHERS (A)",
-   "a) Deposits (other than from banks) | 24092987.71 | 28251076.20 | 28046925.91 | 24599270.61 | 28816080.37 | 28610504.85",
-   "i) Demand | 2991111.67 | 3476854.41 | 3353328.67 | 3043059.16 | 3538961.77 | 3416265.45",
-   "ii) Time | 21101876.04 | 24774221.80 | 24693597.24 | 21556211.45 | 25277118.60 | 25194239.40",
-   "b) Borrowings @ | 834984.33 | 1052608.56 | 1093938.82 | 840364.29 | 1057579.09 | 1098945.51",
-   "c) Other demand & time liabilities | 1030409.23 | 1301597.37 | 1299321.43 | 1044403.44 | 1317837.99 | 1316223.24",
-   "III | BORROWINGS FROM R.B.I. (B) | 2158.00 | 29134.00 | 29358.00 | 2158.00 | 29134.00 | 29358.00",
-   "Against usance bills and / or prom. Notes",
-   "IV | CASH | 86121.79 | 83668.29 | 76752.87 | 88926.19 | 86429.02 | 79407.35",
-   "V | BALANCES WITH R.B.I. (B) | 782079.63 | 858022.76 | 844583.56 | 797972.56 | 873836.61 | 860490.08",
-   "VI | ASSETS WITH BANKING SYSTEM",
-   "a) Balances with other banks",
-   "i) In current accounts | 20316.20 | 9710.33 | 9330.67 | 22400.34 | 12513.30 | 11906.50",
-   "ii) In other accounts | 258636.43 | 310086.94 | 319117.69 | 321533.40 | 383945.95 | 392379.99",
-   "b) Money at call & short notice | 26583.20 | 45386.57 | 41846.91 | 45819.95 | 69966.42 | 63022.06",
-   "c) Advances to banks (i.e. due from bks.) | 32235.39 | 39819.59 | 40870.64 | 33043.39 | 40604.84 | 41634.79\u00c2\u00a3",
-   "d) Other assets | 63276.79 | 114819.67 | 112216.36 | 69070.94 | 118215.98 | 115777.65",
-   "VII | INVESTMENTS (At book value) | 6834736.63 | 7527599.97 | 7574711.40 | 7003390.40 | 7719494.15 | 7764260.67",
-   "a) Central & State Govt. securities+ | 6834281.41 | 7527427.77 | 7574537.60 | 6993541.62 | 7703320.87 | 7749831.54",
-   "b) Other approved securities | 455.21 | 172.20 | 173.80 | 9848.78 | 16173.28 | 14429.13",
-   "VIII | BANK CREDIT (Excluding Inter-Bank Advances) | 19370949.22 | 23182679.99 | 23111540.99 | 19854230.52 | 23703405.82 | 23632838.66",
-   "a) Loans, cash credits & Overdrafts $ | 19004884.78 | 22699188.48 | 22634924.37 | 19486338.04 | 23217684.33 | 23154067.89",
-   "b) Inland Bills purchased | 87206.51 | 119262.11 | 117212.15 | 87431.49 | 119284.10 | 117235.77",
-   "c) Inland Bills discounted | 244078.77 | 326912.07 | 322718.32 | 245095.14 | 328535.11 | 324276.97",
-   "d) Foreign Bills purchased | 12901.12 | 16043.69 | 15728.57 | 13123.83 | 16269.55 | 15937.90",
-   "e) Foreign Bills discounted | 21878.05 | 21273.65 | 20957.58 | 22242.01 | 21632.73 | 21320.13",
-   "NOTE",
-   "# | These figures relates to corresponding reporting Friday of previous year (as per old fortnight definition) and it shall continue till the publication of Press Communique as on November 30th, 2026.",
-   "(A) | Demand and Time Liabilities do not include borrowings of any Scheduled State Co-operative Bank from State Government and any reserve fund deposits maintained with such banks by any co-operative society within the a",
-   "** | This excludes deposits of Co-operative Banks with Scheduled State Co-operative Banks. These are included under item II (a).",
-   "@ | Other than from Reserve Bank, National Bank for Agriculture and Rural Development and Export Import Bank of India.",
-   "(B) | The figures relating to Scheduled Commercial Banks' Borrowings in India from Reserve Bank and balances with Reserve Bank are those shown in the statement of affairs of the Reserve Bank. Borrowings against usance bi",
-   "\u00c2\u00a3 | This excludes advances granted by Scheduled State Co-operative Banks to Co-operative banks. These are included under item VIII (a).",
-   "+ | Includes Treasury Bills, Treasury Deposits, Treasury Savings Certificates and postal obligations.",
-   "$ | Includes advances granted by Scheduled Commercial Banks and Scheduled Cooperative Banks to Public Food Procurement Agencies (viz. Food Corporation of India, State Government and their agencies under the Food consorti",
-   "Food Credit Outstanding as on",
-   "(Amount in \u20b9 crore)",
-   "Date | 14-Nov-2025# | 31-Oct-2026 | 15-Nov-2026",
-   "Scheduled Commercial Banks | 79191.01 | 123266.71 | 136789.85",
-   "Scheduled Co-operative Banks | 51974.00 | 52074.00 | 52074.00"
-  ],
-  "mmo_2013_rows": [
-   "( 307 kb )",
-   "Date : Jun 28, 2013",
-   "Money Market Operations as on June 27, 2013",
-   "(Amount in ` crore, Rate in per cent)",
-   "MONEY MARKETS @",
-   "Volume | Wtd.Avg.Rate | Range",
-   "(One Leg)",
-   "A. Overnight Segment (I+II+III+IV) | 143,855.14 | 7.05 | 6.00-7.50",
-   "I. Call Money | 21,664.74 | 7.17 | 6.00-7.30",
-   "II. CBLO | 87,926.75 | 7.00 | 6.00-7.50",
-   "III. Market Repo | 34,263.65 | 7.11 | 6.00-7.30",
-   "IV. Repo in Corporate Bond | 0.00 | - | -",
-   "B. Term Segment",
-   "I. Notice Money ** | 516.61 | 7.09 | 6.50-7.35",
-   "II. Term Money@@ | 679.00 | - | 7.50-8.50",
-   "III. CBLO | 0.00 | - | -",
-   "IV. Market Repo | 171.68 | 6.61 | 6.15-7.25",
-   "V. Repo in Corporate Bond | 0.00 | - | -",
-   "RBI OPERATIONS",
-   "Amount Outstanding | Rate",
-   "C. Liquidity Adjustment Facility",
-   "(i) Repo | (1 day) | 59,640.00 | 7.25",
-   "(ii) Reverse Repo | (1 day) | 6,975.00 | 6.25",
-   "D. Marginal Standing Facility | (1 day) | 0.00 | 8.25",
-   "E. Standing Liquidity Facility Availed from RBI | 17,183.22 | 7.25",
-   "of which",
-   "(i) Special Refinance Facility^ | 0.00",
-   "(ii) Refinance under the forex swap ~ | 10,989.28",
-   "RESERVE POSITION @",
-   "F. Cash Reserves Position of Scheduled Commercial Banks",
-   "(i) Cash balances with RBI as on # | 24/06/2013 | 293,608.00",
-   "(ii) Average daily cash reserve requirement for the fortnight ending | 28/06/2013 | 294,240.00",
-   "@ The information is based on provisional Reserve Bank of India (RBI) / Clearing Corporation of India Limited (CCIL) / Fixed Income Money Market and Derivatives Association of India (FIMMDA) Data.",
-   "- Not Applicable / No Transaction",
-   "** Relates to uncollateralized transactions of 2 to 14 days tenor",
-   "@@ Relates to uncollateralized transactions of 15 days to one year tenor",
-   "# The figure for the cash balances with RBI on Sunday is same as that of the previous day (Saturday).",
-   "^ Under Section 17(4-J) of the RBI Act 1934.",
-   "~ Under Section 17(3-A) of the RBI Act 1934.",
-   "Ajit Prasad Assistant General Manager",
-   "Press Release : 2012-2013/2195"
-  ],
-  "mmo_2019_rows": [
-   "( 322 kb )",
-   "Date : Nov 29, 2019",
-   "Money Market Operations as on November 28, 2019",
-   "(Amount in \u20b9 crore, Rate in Per cent)",
-   "MONEY MARKETS @",
-   "Volume (One Leg) | Weighted Average Rate | Range",
-   "A. Overnight Segment (I+II+III+IV) | 2,76,267.10 | 4.98 | 3.70-5.25",
-   "I. Call Money | 11,449.64 | 5.03 | 3.70-5.25",
-   "II. Triparty Repo | 1,96,630.55 | 4.99 | 4.80-5.01",
-   "III. Market Repo | 67,961.91 | 4.94 | 4.10-5.15",
-   "IV. Repo in Corporate Bond | 225.00 | 5.20 | 5.20-5.20",
-   "B. Term Segment",
-   "I. Notice Money ** | 51.50 | 4.92 | 4.45-5.10",
-   "II. Term Money @@ | 319.38 | - | 4.90-5.50",
-   "III. Triparty Repo | 1,000.00 | 5.02 | 5.02-5.02",
-   "IV. Market Repo | 200.00 | 4.75 | 4.75-4.75",
-   "V. Repo in Corporate Bond | 196.60 | 7.08 | 6.80-7.90",
-   "RBI OPERATIONS @",
-   "Auction Date | Tenor (Days) | Maturity Date | Amount Outstanding | Current Rate / Cut off Rate",
-   "C. Liquidity Adjustment Facility (LAF)",
-   "(i) Repo (Fixed Rate) | Thu, 28/11/2019 | 1 | Fri, 29/11/2019 | 3,537.00 | 5.15",
-   "(ii) Repo (Variable rate)",
-   "(ii.a) Regular 14-day | Fri, 15/11/2019 | 14 | Fri, 29/11/2019 | 1,300.00 | 5.16",
-   "Tue, 19/11/2019 | 14 | Tue, 03/12/2019 | 10,150.00 | 5.16",
-   "Fri, 22/11/2019 | 14 | Fri, 06/12/2019 | 9,375.00 | 5.16",
-   "Tue, 26/11/2019 | 14 | Tue, 10/12/2019 | 100.00 | 5.16",
-   "(ii.b) Others | - | - | - | - | -",
-   "(iii) Reverse Repo (Fixed rate) | Thu, 28/11/2019 | 1 | Fri, 29/11/2019 | 13,549.00 | 4.90",
-   "(iv) Reverse Repo (Variable rate) | Thu, 28/11/2019 | 1 | Fri, 29/11/2019 | 1,70,024.00 | 5.14",
-   "Thu, 14/11/2019 | 21 | Thu, 05/12/2019 | 25,005.00 | 5.14",
-   "Mon, 18/11/2019 | 21 | Mon, 09/12/2019 | 3,918.00 | 5.14",
-   "Thu, 07/11/2019 | 35 | Thu, 12/12/2019 | 25,004.00 | 5.12",
-   "Mon, 04/11/2019 | 42 | Mon, 16/12/2019 | 25,007.00 | 5.13",
-   "D. Marginal Standing Facility (MSF) | Thu, 28/11/2019 | 1 | Fri, 29/11/2019 | 3,330.00 | 5.40",
-   "E. Standing Liquidity Facility (SLF) Availed from RBI $ | 959",
-   "F. Net liquidity injected [injection (+)/absorption (-)] * | -2,33,756",
-   "RESERVE POSITION @",
-   "G. Cash Reserves Position of Scheduled Commercial Banks",
-   "(i) Cash balances with RBI as on # | 28/11/2019 | 5,29,601.66",
-   "(ii) Average daily cash reserve requirement for the fortnight ending | 06/12/2019 | 5,30,986.00",
-   "H. Government of India Surplus Cash Balance Reckoned for Auction as on \u00a5 | 28/11/2019 | 6,745.00",
-   "@ Based on Reserve Bank of India (RBI) / Clearing Corporation of India Limited (CCIL).",
-   "- Not Applicable / No Transaction",
-   "** Relates to uncollateralized transactions of 2 to 14 days tenor.",
-   "@@ Relates to uncollateralized transactions of 15 days to one year tenor",
-   "# The figure for the cash balances with RBI on Sunday is same as that of the previous day (Saturday).",
-   "$ Includes refinance facilities extended by RBI",
-   "\u00a5 As per the Press Release No. 2014-2015/1971 dated March 19, 2015",
-   "* Net liquidity is calculated as Repo+MSF+SLF-Reverse Repo",
-   "Ajit Prasad Director",
-   "Press Release : 2019-2020/1290"
-  ],
-  "links_money supply3": [
+  "links_money supply_0": [
+   [
+    "https://rbidocs.rbi.org.in/rdocs/content/docs/RM26112026.xlsx",
+    "Reserve Money"
+   ],
+   [
+    "https://rbidocs.rbi.org.in/rdocs/content/docs/MS26112026.xlsx",
+    "Money Supply"
+   ],
+   [
+    "#",
+    "2026"
+   ],
+   [
+    "#",
+    "All Months"
+   ],
+   [
+    "#",
+    "January"
+   ],
+   [
+    "#",
+    "February"
+   ],
+   [
+    "#",
+    "March"
+   ],
+   [
+    "#",
+    "April"
+   ],
+   [
+    "#",
+    "May"
+   ],
    [
     "#",
     "June"
@@ -173,145 +61,120 @@
    [
     "#",
     "November"
+   ]
+  ],
+  "docs_money supply_1": [
+   "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR157277220A67728D40568D342BBA20FB1B60.PDF",
+   "https://rbidocs.rbi.org.in/rdocs/content/docs/MS26112026.xlsx",
+   "https://rbidocs.rbi.org.in/rdocs/content/docs/RM26112026.xlsx",
+   "https://rbidocs.rbi.org.in/rdocs/content/pdfs/Accessibility20012026.pdf",
+   "https://rbidocs.rbi.org.in/rdocs/content/pdfs/Utkarsh202910042026.pdf"
+  ],
+  "links_sectoral deployment of bank credit_2": [
+   [
+    "#F1",
+    "1"
+   ],
+   [
+    "https://rbidocs.rbi.org.in/rdocs/content/docs/SIBC30112026EN.xlsx",
+    "Statements I and II"
+   ],
+   [
+    "#F2",
+    "2"
    ],
    [
     "#",
-    "December"
+    "2026"
    ],
    [
-    "#top",
-    "Top"
+    "#",
+    "All Months"
    ],
    [
-    "javascript:history.back()",
-    "Back to previous page"
+    "#",
+    "January"
    ],
    [
-    "/Scripts/HolidayMatrixDisplay.aspx",
-    "Bank Holidays"
+    "#",
+    "February"
    ],
    [
-    "https://shabdavali.rbi.org.in/",
-    "Banking Glossary"
+    "#",
+    "March"
    ],
    [
-    "/Scripts/CitiChart.aspx",
-    "Citizen's Charter"
+    "#",
+    "April"
    ],
    [
-    "/Scripts/Complaints.aspx",
-    "Complaints"
+    "#",
+    "May"
    ],
    [
-    "/Scripts/contactus.aspx",
-    "Contact Us"
+    "#",
+    "June"
    ],
    [
-    "https://www.rbi.org.in/scripts/bs_viewcontent.aspx?Id=3894",
-    "COVID-19 Measures"
+    "#",
+    "July"
    ],
    [
-    "https://ncfe.org.in/e-lms",
-    "E-LMS"
+    "#",
+    "August"
    ],
    [
-    "/Scripts/EventsDisplay.aspx",
-    "Events"
+    "#",
+    "September"
    ],
    [
-    "/Scripts/FAQDisplay.aspx",
-    "FAQs"
-   ],
-   [
-    "https://www.rbi.org.in/FinancialEducation/",
-    "Financial Education"
-   ],
-   [
-    "/Scripts/BS_ViewForms.aspx",
-    "Forms"
-   ],
-   [
-    "/Scripts/IFSCMICRDetails.aspx",
-    "IFSC/MICR Codes"
-   ],
-   [
-    "/Scripts/OtherLinks.aspx",
-    "Important Websites"
-   ],
-   [
-    "https://opportunities.rbi.org.in/scripts/index.aspx",
-    "Opportunities"
-   ],
-   [
-    "/Scripts/rbi_clarification.aspx",
-    "RBI Clarifications"
-   ],
-   [
-    "https://rbikehtahai.rbi.org.in/",
-    "RBI Kehta Hai"
-   ],
-   [
-    "https://rbidocs.rbi.org.in/rdocs/content/pdfs/Utkarsh202910042026.pdf",
-    "RBI\u2019s Vision and Values "
-   ],
-   [
-    "/Scripts/Righttoinfoact.aspx",
-    "Right to Information Act"
-   ],
-   [
-    "/Scripts/BS_ViewTenders.aspx",
-    "Tenders"
-   ],
-   [
-    "/Scripts/rss.aspx",
-    ""
-   ],
-   [
-    "https://twitter.com/RBI",
-    "\r\n                  "
-   ],
-   [
-    "https://www.youtube.com/channel/UCIfCOl43tunZVNYafeC4RQA",
-    ""
-   ],
-   [
-    "https://instagram.com/reservebankofindia",
-    "\r\n                  "
-   ],
-   [
-    "https://www.facebook.com/RBIsays",
-    ""
-   ],
-   [
-    "https://www.linkedin.com/company/reservebankofindia",
-    "\r\n                  "
-   ],
-   [
-    "https://www.india.gov.in",
-    "\r\n                  "
-   ],
-   [
-    "/Scripts/sitemap.aspx",
-    "Sitemap"
-   ],
-   [
-    "/Scripts/Disclaimer.aspx",
-    "Disclaimer and Website Policies"
-   ],
-   [
-    "https://www.rbi.org.in/scripts/wim.aspx",
-    "Web Information Manager"
-   ],
-   [
-    "https://rbidocs.rbi.org.in/rdocs/content/pdfs/Accessibility20012026.pdf",
-    "Accessibility Statement\r\n\t"
-   ],
-   [
-    "/scripts/ScreenReader.aspx",
-    "Screen Reader and Accessibility Help"
+    "#",
+    "October"
    ]
   ],
-  "links_sectoral deployment of bank credit4": [
+  "docs_sectoral deployment of bank credit_3": [
+   "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR159452C25AE429804F2B806FAAF170FE655C.PDF",
+   "https://rbidocs.rbi.org.in/rdocs/content/docs/SIBC30112026EN.xlsx",
+   "https://rbidocs.rbi.org.in/rdocs/content/pdfs/Accessibility20012026.pdf",
+   "https://rbidocs.rbi.org.in/rdocs/content/pdfs/Utkarsh202910042026.pdf"
+  ],
+  "links_money supply_4": [
+   [
+    "http://rbidocs.rbi.org.in/rdocs/content/docs/PR2981RM220616.xls",
+    "Reserve Money"
+   ],
+   [
+    "http://rbidocs.rbi.org.in/rdocs/content/docs/PR2981MS220616.xls",
+    "Money Supply"
+   ],
+   [
+    "#",
+    "2026"
+   ],
+   [
+    "#",
+    "All Months"
+   ],
+   [
+    "#",
+    "January"
+   ],
+   [
+    "#",
+    "February"
+   ],
+   [
+    "#",
+    "March"
+   ],
+   [
+    "#",
+    "April"
+   ],
+   [
+    "#",
+    "May"
+   ],
    [
     "#",
     "June"
@@ -335,145 +198,52 @@
    [
     "#",
     "November"
+   ]
+  ],
+  "docs_money supply_5": [
+   "http://rbidocs.rbi.org.in/rdocs/content/docs/PR2981MS220616.xls",
+   "http://rbidocs.rbi.org.in/rdocs/content/docs/PR2981RM220616.xls",
+   "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR2981F50928DA4EAD4123999D14B8714CAC9D.PDF",
+   "https://rbidocs.rbi.org.in/rdocs/content/pdfs/Accessibility20012026.pdf",
+   "https://rbidocs.rbi.org.in/rdocs/content/pdfs/Utkarsh202910042026.pdf"
+  ],
+  "links_sectoral deployment of bank credit_6": [
+   [
+    "http://rbidocs.rbi.org.in/rdocs/Content/DOCs/IEPR305730062016.xls",
+    "Statements I and II"
+   ],
+   [
+    "http://dbie.rbi.org.in/",
+    "http://dbie.rbi.org.in"
    ],
    [
     "#",
-    "December"
+    "2026"
    ],
    [
-    "#top",
-    "Top"
+    "#",
+    "All Months"
    ],
    [
-    "javascript:history.back()",
-    "Back to previous page"
+    "#",
+    "January"
    ],
    [
-    "/Scripts/HolidayMatrixDisplay.aspx",
-    "Bank Holidays"
+    "#",
+    "February"
    ],
    [
-    "https://shabdavali.rbi.org.in/",
-    "Banking Glossary"
+    "#",
+    "March"
    ],
    [
-    "/Scripts/CitiChart.aspx",
-    "Citizen's Charter"
+    "#",
+    "April"
    ],
    [
-    "/Scripts/Complaints.aspx",
-    "Complaints"
+    "#",
+    "May"
    ],
-   [
-    "/Scripts/contactus.aspx",
-    "Contact Us"
-   ],
-   [
-    "https://www.rbi.org.in/scripts/bs_viewcontent.aspx?Id=3894",
-    "COVID-19 Measures"
-   ],
-   [
-    "https://ncfe.org.in/e-lms",
-    "E-LMS"
-   ],
-   [
-    "/Scripts/EventsDisplay.aspx",
-    "Events"
-   ],
-   [
-    "/Scripts/FAQDisplay.aspx",
-    "FAQs"
-   ],
-   [
-    "https://www.rbi.org.in/FinancialEducation/",
-    "Financial Education"
-   ],
-   [
-    "/Scripts/BS_ViewForms.aspx",
-    "Forms"
-   ],
-   [
-    "/Scripts/IFSCMICRDetails.aspx",
-    "IFSC/MICR Codes"
-   ],
-   [
-    "/Scripts/OtherLinks.aspx",
-    "Important Websites"
-   ],
-   [
-    "https://opportunities.rbi.org.in/scripts/index.aspx",
-    "Opportunities"
-   ],
-   [
-    "/Scripts/rbi_clarification.aspx",
-    "RBI Clarifications"
-   ],
-   [
-    "https://rbikehtahai.rbi.org.in/",
-    "RBI Kehta Hai"
-   ],
-   [
-    "https://rbidocs.rbi.org.in/rdocs/content/pdfs/Utkarsh202910042026.pdf",
-    "RBI\u2019s Vision and Values "
-   ],
-   [
-    "/Scripts/Righttoinfoact.aspx",
-    "Right to Information Act"
-   ],
-   [
-    "/Scripts/BS_ViewTenders.aspx",
-    "Tenders"
-   ],
-   [
-    "/Scripts/rss.aspx",
-    ""
-   ],
-   [
-    "https://twitter.com/RBI",
-    "\r\n                  "
-   ],
-   [
-    "https://www.youtube.com/channel/UCIfCOl43tunZVNYafeC4RQA",
-    ""
-   ],
-   [
-    "https://instagram.com/reservebankofindia",
-    "\r\n                  "
-   ],
-   [
-    "https://www.facebook.com/RBIsays",
-    ""
-   ],
-   [
-    "https://www.linkedin.com/company/reservebankofindia",
-    "\r\n                  "
-   ],
-   [
-    "https://www.india.gov.in",
-    "\r\n                  "
-   ],
-   [
-    "/Scripts/sitemap.aspx",
-    "Sitemap"
-   ],
-   [
-    "/Scripts/Disclaimer.aspx",
-    "Disclaimer and Website Policies"
-   ],
-   [
-    "https://www.rbi.org.in/scripts/wim.aspx",
-    "Web Information Manager"
-   ],
-   [
-    "https://rbidocs.rbi.org.in/rdocs/content/pdfs/Accessibility20012026.pdf",
-    "Accessibility Statement\r\n\t"
-   ],
-   [
-    "/scripts/ScreenReader.aspx",
-    "Screen Reader and Accessibility Help"
-   ]
-  ],
-  "links_money supply5": [
    [
     "#",
     "June"
@@ -497,143 +267,137 @@
    [
     "#",
     "November"
-   ],
-   [
-    "#",
-    "December"
-   ],
-   [
-    "#top",
-    "Top"
-   ],
-   [
-    "javascript:history.back()",
-    "Back to previous page"
-   ],
-   [
-    "/Scripts/HolidayMatrixDisplay.aspx",
-    "Bank Holidays"
-   ],
-   [
-    "https://shabdavali.rbi.org.in/",
-    "Banking Glossary"
-   ],
-   [
-    "/Scripts/CitiChart.aspx",
-    "Citizen's Charter"
-   ],
-   [
-    "/Scripts/Complaints.aspx",
-    "Complaints"
-   ],
-   [
-    "/Scripts/contactus.aspx",
-    "Contact Us"
-   ],
-   [
-    "https://www.rbi.org.in/scripts/bs_viewcontent.aspx?Id=3894",
-    "COVID-19 Measures"
-   ],
-   [
-    "https://ncfe.org.in/e-lms",
-    "E-LMS"
-   ],
-   [
-    "/Scripts/EventsDisplay.aspx",
-    "Events"
-   ],
-   [
-    "/Scripts/FAQDisplay.aspx",
-    "FAQs"
-   ],
-   [
-    "https://www.rbi.org.in/FinancialEducation/",
-    "Financial Education"
-   ],
-   [
-    "/Scripts/BS_ViewForms.aspx",
-    "Forms"
-   ],
-   [
-    "/Scripts/IFSCMICRDetails.aspx",
-    "IFSC/MICR Codes"
-   ],
-   [
-    "/Scripts/OtherLinks.aspx",
-    "Important Websites"
-   ],
-   [
-    "https://opportunities.rbi.org.in/scripts/index.aspx",
-    "Opportunities"
-   ],
-   [
-    "/Scripts/rbi_clarification.aspx",
-    "RBI Clarifications"
-   ],
-   [
-    "https://rbikehtahai.rbi.org.in/",
-    "RBI Kehta Hai"
-   ],
-   [
-    "https://rbidocs.rbi.org.in/rdocs/content/pdfs/Utkarsh202910042026.pdf",
-    "RBI\u2019s Vision and Values "
-   ],
-   [
-    "/Scripts/Righttoinfoact.aspx",
-    "Right to Information Act"
-   ],
-   [
-    "/Scripts/BS_ViewTenders.aspx",
-    "Tenders"
-   ],
-   [
-    "/Scripts/rss.aspx",
-    ""
-   ],
-   [
-    "https://twitter.com/RBI",
-    "\r\n                  "
-   ],
-   [
-    "https://www.youtube.com/channel/UCIfCOl43tunZVNYafeC4RQA",
-    ""
-   ],
-   [
-    "https://instagram.com/reservebankofindia",
-    "\r\n                  "
-   ],
-   [
-    "https://www.facebook.com/RBIsays",
-    ""
-   ],
-   [
-    "https://www.linkedin.com/company/reservebankofindia",
-    "\r\n                  "
-   ],
-   [
-    "https://www.india.gov.in",
-    "\r\n                  "
-   ],
-   [
-    "/Scripts/sitemap.aspx",
-    "Sitemap"
-   ],
-   [
-    "/Scripts/Disclaimer.aspx",
-    "Disclaimer and Website Policies"
-   ],
-   [
-    "https://www.rbi.org.in/scripts/wim.aspx",
-    "Web Information Manager"
-   ],
-   [
-    "https://rbidocs.rbi.org.in/rdocs/content/pdfs/Accessibility20012026.pdf",
-    "Accessibility Statement\r\n\t"
-   ],
-   [
-    "/scripts/ScreenReader.aspx",
-    "Screen Reader and Accessibility Help"
    ]
+  ],
+  "docs_sectoral deployment of bank credit_7": [
+   "http://rbidocs.rbi.org.in/rdocs/Content/DOCs/IEPR305730062016.xls",
+   "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR3057B4C1F33E98EE4FB89166633447F3001C.PDF",
+   "https://rbidocs.rbi.org.in/rdocs/content/pdfs/Accessibility20012026.pdf",
+   "https://rbidocs.rbi.org.in/rdocs/content/pdfs/Utkarsh202910042026.pdf"
+  ],
+  "sectoral_xlsx": [
+   "https://rbidocs.rbi.org.in/rdocs/content/docs/SIBC30112026EN.xlsx"
+  ],
+  "sectoral_xlsx_files": [
+   "xl/worksheets/sheet1.xml",
+   "xl/worksheets/sheet2.xml",
+   "xl/sharedStrings.xml",
+   "xl/worksheets/_rels/sheet1.xml.rels",
+   "xl/worksheets/_rels/sheet2.xml.rels"
+  ],
+  "sectoral_strings": [
+   "Statement 1: Deployment of Gross Bank Credit by Major Sectors",
+   "(Rs. Crore)",
+   "Sector",
+   "Outstanding as on",
+   "Variation (Year-on-Year)",
+   "Variation (Financial Year)",
+   "1.Nov,2024",
+   "4.Apr,2025",
+   "31.Oct,2025",
+   "31.Mar,2026",
+   "31.Oct,2026",
+   "I. Bank Credit (II + III)",
+   "II. Food Credit",
+   "III. Non-food Credit",
+   "18.Oct,2024",
+   "1. Agriculture and Allied Activities",
+   "2. Industry (Micro and Small, Medium and Large)",
+   "  2.1. Micro and Small",
+   "  2.2. Medium",
+   "  2.3. Large",
+   "3. Services",
+   "  3.1. Transport Operators",
+   "  3.2. Computer Software",
+   "  3.3. Tourism, Hotels and Restaurants",
+   "  3.4. Shipping",
+   "  3.5. Aviation",
+   "  3.6. Professional Services",
+   "  3.7. Trade",
+   "    3.7.1. Wholesale Trade",
+   "    3.7.2. Retail Trade",
+   "  3.8. Commercial Real Estate",
+   "  3.9. Non-Banking Financial Companies (NBFCs)",
+   "            ",
+   "of which,",
+   "    3.9.1. Housing Finance Companies (HFCs)",
+   "    3.9.2. Public Financial Institutions (PFIs)",
+   "  3.10. Other Services",
+   "4. Personal Loans",
+   "  4.1. Consumer Durables",
+   "  4.2. Housing (Including Priority Sector Housing)",
+   "  4.4. Advances to Individuals against share, bonds, etc.",
+   "  4.5. Credit Card Outstanding",
+   "  4.6. Education",
+   "  4.7. Vehicle Loans",
+   "  4.8. Loans against gold jewellery",
+   "  4.9. Other Personal Loans",
+   "Priority Sector (",
+   "Memo",
+   "  (i)     Agriculture and Allied Activities",
+   "  (ii)    Micro and Small Enterprises",
+   "  (iii)   Medium Enterprises",
+   "  (iv)   Housing",
+   "  (v)    Educational Loans",
+   "  (vi)   Renewable Energy",
+   "  (vii)  Social Infrastructure",
+   "  (viii)  Export Credit",
+   "  (ix)   Others",
+   "  (x)    Weaker Sections including net PSLC- SF/MF",
+   "Notes:",
+   "31.Oct,2025 / 1.Nov,2024",
+   "31.Oct,2026 / 31.Oct,2025",
+   "31.Oct,2025 / 4.Apr,2025",
+   "31.Oct,2026 / 31.Mar,2026",
+   "31.Oct,2025 / 18.Oct,2024",
+   "Statement 2: Industry-wise Deployment of Gross Bank Credit",
+   "Industry",
+   "2.1. Mining and Quarrying (incl. Coal)",
+   "2.2. Food Processing",
+   "2.2.1. Sugar",
+   "2.2.2. Edible Oils and Vanaspati",
+   "2.2.3. Tea",
+   "2.2.4. Others",
+   "2.3. Beverage and Tobacco",
+   "2.4. Textiles",
+   "2.4.1. Cotton Textiles",
+   "2.4.2. Jute Textiles",
+   "2.4.3. Man-Made Textiles",
+   "2.4.4. Other Textiles",
+   "2.5. Leather and Leather Products",
+   "2.6. Wood and Wood Products",
+   "2.7. Paper and Paper Products",
+   "2.8. Petroleum, Coal Products and Nuclear Fuels",
+   "2.9. Chemicals and Chemical Products",
+   "2.9.1. Fertiliser",
+   "2.9.2. Drugs and Pharmaceuticals",
+   "2.9.3. Petro Chemicals",
+   "2.9.4. Others",
+   "2.10. Rubber, Plastic and their Products",
+   "2.11. Glass and Glassware",
+   "2.12. Cement and Cement Products",
+   "2.13. Basic Metal and Metal Product",
+   "2.13.1. Iron and Steel",
+   "2.13.2. Other Metal and Metal Product",
+   "2.14. All Engineering",
+   "2.14.1. Electronics",
+   "2.14.2. Others",
+   "2.15. Vehicles, Vehicle Parts and Transport Equipment",
+   "2.16. Gems and Jewellery",
+   "2.17. Construction",
+   "2.18. Infrastructure",
+   "2.18.1. Power",
+   "2.18.2. Telecommunications",
+   "2.18.3. Roads",
+   "2.18.4. Airports",
+   "2.18.5. Ports",
+   "2.18.6. Railways (other than Indian Railways)",
+   "2.18.7. Other Infrastructure",
+   "2.19. Other Industries",
+   "Industries (2.1 to 2.19)",
+   "Note: ",
+   "21.Mar,2025",
+   "31.Oct,2025 / 21.Mar,2025"
   ]
  }
 }

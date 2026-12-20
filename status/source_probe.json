@@ -1,5 +1,5 @@
 {
- "probed": "2026-12-20T19:26:53+00:00",
+ "probed": "2026-12-20T19:29:45+00:00",
  "runner": "github-actions",
  "results": [
   {
@@ -17,7 +17,7 @@
    "ok": true,
    "status": 200,
    "bytes": 588632,
-   "secs": 0.1,
+   "secs": 0.2,
    "snippet": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
   },
   {
@@ -26,7 +26,7 @@
    "ok": true,
    "status": 200,
    "bytes": 1937,
-   "secs": 2.3,
+   "secs": 4.6,
    "snippet": "KEY,FREQ,REF_AREA,ADJUSTMENT,BS_REP_SECTOR,BS_ITEM,MATURITY_ORIG,DATA_TYPE,COUNT_AREA,BS_COUNT_SECTOR,CURRENCY_TRANS,BS_SUFFIX,TIME_PERIOD,OBS_VALUE,OBS_STATUS,"
   },
   {
@@ -44,8 +44,8 @@
    "ok": true,
    "status": 200,
    "bytes": 1847,
-   "secs": 1.2,
-   "snippet": "[{\"RequestNumber\":\"pepb6393339160569007140\",\"Index Name\":\"Nifty 50\",\"pe\":\"20.96\",\"pb\":\"3.16\",\"divYield\":\"1.33\",\"DATE\":\"18 Dec 2026\"},{\"RequestNumber\":\"pepb63933"
+   "secs": 0.4,
+   "snippet": "[{\"RequestNumber\":\"pepb6393339177892349320\",\"Index Name\":\"Nifty 50\",\"pe\":\"20.96\",\"pb\":\"3.16\",\"divYield\":\"1.33\",\"DATE\":\"18 Dec 2026\"},{\"RequestNumber\":\"pepb63933"
   },
   {
    "source": "niftyindices TRI history",
@@ -53,8 +53,8 @@
    "ok": true,
    "status": 200,
    "bytes": 2001,
-   "secs": 0.8,
-   "snippet": "[{\"RequestNumber\":\"TRI63933391606424437500\",\"Index Name\":\"Nifty 50\",\"Date\":\"18 Dec 2026\",\"TotalReturnsIndex\":\"39126.47\",\"NTR_Value\":\"33917.27\"},{\"RequestNumber\""
+   "secs": 0.2,
+   "snippet": "[{\"RequestNumber\":\"TRI63933391779179195700\",\"Index Name\":\"Nifty 50\",\"Date\":\"18 Dec 2026\",\"TotalReturnsIndex\":\"39126.47\",\"NTR_Value\":\"33917.27\"},{\"RequestNumber\""
   },
   {
    "source": "nseindia.com home",
@@ -62,7 +62,7 @@
    "ok": false,
    "status": 403,
    "bytes": 370,
-   "secs": 0.2,
+   "secs": 0.1,
    "snippet": "<HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1> You don't have permission to access \"http&#58;&#47;&#47;www&#46;nseindia&#46;co"
   },
   {
@@ -71,7 +71,7 @@
    "ok": true,
    "status": 200,
    "bytes": 41332,
-   "secs": 0.4,
+   "secs": 0.5,
    "snippet": "{\"as_on_date\":\"18-Dec-2026\",\"BULK_DEALS_DATA\":[{\"buySell\":\"BUY\",\"clientName\":\"MICROCURVES TRADING PRIVATE LIMITED\",\"date\":\"18-Dec-2026\",\"name\":\"Atomberg Technol"
   },
   {
@@ -80,7 +80,7 @@
    "ok": true,
    "status": 200,
    "bytes": 15649,
-   "secs": 0.3,
+   "secs": 0.5,
    "snippet": "Date,Symbol,Security Name,Client Name,Buy/Sell,Quantity Traded,Trade Price / Wght. Avg. Price,Remarks 18-DEC-2026,ATOMBERG,Atomberg Technologies Ltd,MICROCURVES"
   },
   {
@@ -89,7 +89,7 @@
    "ok": true,
    "status": 200,
    "bytes": 16612,
-   "secs": 0.9,
+   "secs": 0.7,
    "snippet": "<!DOCTYPE html><html lang=\"en\" data-critters-container=\"\"><head> <meta charset=\"utf-8\"> <title> LIVE Stock/Share Market | Indian Stock/Share Marke"
   },
   {
@@ -107,7 +107,7 @@
    "ok": true,
    "status": 200,
    "bytes": 3326,
-   "secs": 1.0,
+   "secs": 0.9,
    "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"UTF-8\"> <script> // Fix lang attribute based on domain (function() { var hostnam"
   },
   {
@@ -115,8 +115,8 @@
    "needed_for": "rates",
    "ok": true,
    "status": 200,
-   "bytes": 62507,
-   "secs": 0.9,
+   "bytes": 62744,
+   "secs": 0.8,
    "snippet": " <!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\"> <html lang=\"en\" xmlns=\"http://www.w"
   },
   {
@@ -125,7 +125,7 @@
    "ok": true,
    "status": 200,
    "bytes": 50732,
-   "secs": 1.0,
+   "secs": 0.9,
    "snippet": "<!doctype html> <html lang=\"en\" data-critters-container> <head> <meta charset=\"utf-8\"> <title>DBIE</title> <base href=\"#\"> <meta name=\"viewport\" c"
   },
   {
@@ -134,7 +134,7 @@
    "ok": true,
    "status": 200,
    "bytes": 476134,
-   "secs": 0.2,
+   "secs": 0.1,
    "snippet": "DATE,OPEN,HIGH,LOW,CLOSE 01/02/1990,17.240000,17.240000,17.240000,17.240000 01/03/1990,18.190000,18.190000,18.190000,18.190000 01/04/1990,19.220000,19.220000,19"
   }
  ]
