@@ -1,147 +1,135 @@
 {
- "probed": "2026-12-20T12:22:40+00:00",
- "vix_gsec": [
+ "probed": "2026-12-20T13:20:08+00:00",
+ "macro": [
   {
-   "endpoint": "getHistoricaldatatabletoString",
-   "index": "INDIA VIX",
-   "range": "01-Jan-2009..31-Dec-2009",
-   "status": 200,
-   "n": 0
+   "source": "MOSPI API CPI (no token)",
+   "status": 404,
+   "bytes": 155,
+   "ctype": "text/html; charset=utf-8",
+   "title": "Error",
+   "xls_links": []
   },
   {
-   "endpoint": "getHistoricaldatatabletoString",
-   "index": "INDIA VIX",
-   "range": "01-Jan-2015..31-Dec-2015",
-   "status": 200,
-   "n": 0
+   "source": "MOSPI API IIP (no token, guess)",
+   "status": 404,
+   "bytes": 155,
+   "ctype": "text/html; charset=utf-8",
+   "title": "Error",
+   "xls_links": []
   },
   {
-   "endpoint": "getHistoricaldatatabletoString",
-   "index": "INDIA VIX",
-   "range": "01-Jan-2017..31-Dec-2017",
+   "source": "MOSPI MCP initialize",
    "status": 200,
-   "n": 0
+   "bytes": 361,
+   "ctype": "text/event-stream",
+   "head": "event: message data: {\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"protocolVersion\":\"2025-03-26\",\"capabilities\":{\"experimental\":{},\"logging\":{},\"prompts\":{\"listChanged\":false},\"resources\":{\"subscribe\":false,\"listChanged\":false},\"tools\":{\"listChanged\":false},\"extensions\":{\"io.modelcontextprotocol/ui\":{}}},\"serverInfo\":{\"name\":\"MoSPI Data Server\",\"version\":\"2.3.0\"}}} "
   },
   {
-   "endpoint": "getHistoricaldatatabletoString",
-   "index": "INDIA VIX",
-   "range": "01-Jan-2009..18-Dec-2026",
+   "source": "MOSPI MCP initialize (/mcp)",
    "status": 200,
-   "n": 2214,
-   "keys": [
-    "RequestNumber",
-    "Index Name",
-    "INDEX_NAME",
-    "HistoricalDate",
-    "OPEN",
-    "HIGH",
-    "LOW",
-    "CLOSE"
-   ],
-   "first": {
-    "Index Name": "",
-    "INDEX_NAME": "India VIX",
-    "HistoricalDate": "18 Dec 2026",
-    "OPEN": "14.1625",
-    "HIGH": "14.4425"
-   },
-   "last_date": "01 Jan 2018"
+   "bytes": 361,
+   "ctype": "text/event-stream",
+   "head": "event: message data: {\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"protocolVersion\":\"2025-03-26\",\"capabilities\":{\"experimental\":{},\"logging\":{},\"prompts\":{\"listChanged\":false},\"resources\":{\"subscribe\":false,\"listChanged\":false},\"tools\":{\"listChanged\":false},\"extensions\":{\"io.modelcontextprotocol/ui\":{}}},\"serverInfo\":{\"name\":\"MoSPI Data Server\",\"version\":\"2.3.0\"}}} "
   },
   {
-   "endpoint": "getHistoricaldatatabletoString",
-   "index": "India VIX",
-   "range": "01-Jan-2012..31-Dec-2012",
+   "source": "eSankhyiki portal",
    "status": 200,
-   "n": 0
+   "bytes": 1198,
+   "ctype": "text/html",
+   "title": "Ministry of Statistics and Program Implementation | Government Of India",
+   "xls_links": []
   },
   {
-   "endpoint": "getHistoricaldatatabletoString",
-   "index": "NIFTY 10 YR BENCHMARK G-SEC",
-   "range": "01-Dec-2026..18-Dec-2026",
-   "status": 200,
-   "n": 14,
-   "keys": [
-    "RequestNumber",
-    "Index Name",
-    "INDEX_NAME",
-    "HistoricalDate",
-    "OPEN",
-    "HIGH",
-    "LOW",
-    "CLOSE"
-   ],
-   "first": {
-    "Index Name": "",
-    "INDEX_NAME": "Nifty 10 yr Benchmark G-Sec",
-    "HistoricalDate": "18 Dec 2026",
-    "OPEN": "2666.03",
-    "HIGH": "2667.84"
-   },
-   "last_date": "01 Dec 2026"
+   "source": "OEA DPIIT (WPI, core sector)",
+   "error": "SSLError: HTTPSConnectionPool(host='eaindustry.nic.in', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLCertVer"
   },
   {
-   "endpoint": "getHistoricaldatatabletoString",
-   "index": "NIFTY 10 YR BENCHMARK G-SEC (CLEAN PRICE)",
-   "range": "01-Dec-2026..18-Dec-2026",
-   "status": 200,
-   "n": 14,
-   "keys": [
-    "RequestNumber",
-    "Index Name",
-    "INDEX_NAME",
-    "HistoricalDate",
-    "OPEN",
-    "HIGH",
-    "LOW",
-    "CLOSE"
-   ],
-   "first": {
-    "Index Name": "",
-    "INDEX_NAME": "Nifty 10 yr Benchmark G-Sec (Clean Price)",
-    "HistoricalDate": "18 Dec 2026",
-    "OPEN": "851.32",
-    "HIGH": "851.9"
-   },
-   "last_date": "01 Dec 2026"
+   "source": "OEA core sector page",
+   "error": "SSLError: HTTPSConnectionPool(host='eaindustry.nic.in', port=443): Max retries exceeded with url: /home_eight_core.asp (Caused by "
   },
   {
-   "endpoint": "getHistoricaldatatabletoString",
-   "index": "NIFTY 8-13 YR G-SEC",
-   "range": "01-Dec-2026..18-Dec-2026",
+   "source": "CGA monthly accounts",
    "status": 200,
-   "n": 14,
-   "keys": [
-    "RequestNumber",
-    "Index Name",
-    "INDEX_NAME",
-    "HistoricalDate",
-    "OPEN",
-    "HIGH",
-    "LOW",
-    "CLOSE"
-   ],
-   "first": {
-    "Index Name": "",
-    "INDEX_NAME": "Nifty 8-13 yr G-Sec",
-    "HistoricalDate": "18 Dec 2026",
-    "OPEN": "3048.46",
-    "HIGH": "3049.64"
-   },
-   "last_date": "01 Dec 2026"
+   "bytes": 395801,
+   "ctype": "text/html; charset=utf-8",
+   "title": "\r\n\tMonthly Report : CGA\r\n",
+   "xls_links": []
   },
   {
-   "endpoint": "getHistoricaldatatabletoString",
-   "index": "NIFTY 10 YR BENCHMARK G-SEC",
-   "range": "01-Jan-2001..31-Jan-2001",
+   "source": "CGA home",
    "status": 200,
-   "n": 0
+   "bytes": 296134,
+   "ctype": "text/html; charset=utf-8",
+   "title": "\r\n\tHome : CONTROLLER GENERAL OF ACCOUNTS\r\n",
+   "xls_links": []
   },
   {
-   "endpoint": "getTotalReturnIndexString",
-   "index": "NIFTY 8-13 YR G-SEC",
-   "range": "01-Dec-2026..18-Dec-2026",
+   "source": "RBI DBIE",
    "status": 200,
-   "n": 0
+   "bytes": 50732,
+   "ctype": "text/html; charset=UTF-8",
+   "title": "DBIE",
+   "xls_links": []
+  },
+  {
+   "source": "RBI WSS",
+   "status": 200,
+   "bytes": 62744,
+   "ctype": "text/html; charset=utf-8",
+   "title": "Weekly Statistical Supplement - Extract | Official Website of Reserve Bank of India ",
+   "xls_links": []
+  },
+  {
+   "source": "PPAC consumption",
+   "status": 200,
+   "bytes": 247012,
+   "ctype": "text/html; charset=UTF-8",
+   "title": "\r\n\t\tConsumption Of Petroleum Products | Petroleum Planning & Analysis Cell | Government of",
+   "xls_links": []
+  },
+  {
+   "source": "Grid-India reports",
+   "error": "ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))"
+  },
+  {
+   "source": "GST statistics",
+   "status": 200,
+   "bytes": 23214,
+   "ctype": "text/html;charset=UTF-8",
+   "title": "Goods & Services Tax (GST) | Returns",
+   "xls_links": [
+    "//tutorial.gst.gov.in/offlineutilities/gst_statistics/GSTR-1-2017-2018.xlsx",
+    "//tutorial.gst.gov.in/offlineutilities/gst_statistics/GSTR-1-2018-2019.xlsx",
+    "//tutorial.gst.gov.in/offlineutilities/gst_statistics/GSTR-1-2019-2020.xlsx",
+    "//tutorial.gst.gov.in/offlineutilities/gst_statistics/GSTR-1-2020-2021.xlsx",
+    "//tutorial.gst.gov.in/offlineutilities/gst_statistics/GSTR-1-2021-2022.xlsx",
+    "//tutorial.gst.gov.in/offlineutilities/gst_statistics/GSTR-1-2022-2023.xlsx",
+    "//tutorial.gst.gov.in/offlineutilities/gst_statistics/GSTR-1-2023-2024.xlsx",
+    "//tutorial.gst.gov.in/offlineutilities/gst_statistics/GSTR-1-2024-2025.xlsx"
+   ]
+  },
+  {
+   "source": "IMF DataMapper GDP per capita",
+   "status": 403,
+   "bytes": 444,
+   "ctype": "text/html",
+   "title": "",
+   "xls_links": []
+  },
+  {
+   "source": "World Bank WDI GFCF",
+   "status": 200,
+   "bytes": 102,
+   "ctype": "application/json;charset=utf-8",
+   "head": "[{\"message\":[{\"id\":\"120\",\"key\":\"Invalid value\",\"value\":\"The provided parameter value is not valid\"}]}]"
+  },
+  {
+   "source": "MOSPI press releases",
+   "status": 200,
+   "bytes": 3326,
+   "ctype": "text/html; charset=utf-8",
+   "title": "Ministry of Statistics and Program Implementation | Government Of India",
+   "xls_links": []
   }
  ]
 }
