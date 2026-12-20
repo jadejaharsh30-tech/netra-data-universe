@@ -1,69 +1,288 @@
 {
- "probed": "2026-12-20T19:19:03+00:00",
+ "probed": "2026-12-20T19:24:01+00:00",
  "rates": {
-  "n_links": 49,
-  "form_fields": [
-   "__EVENTTARGET",
-   "__EVENTARGUMENT",
-   "__VIEWSTATE",
-   "__VIEWSTATEGENERATOR",
-   "__EVENTVALIDATION",
-   "hdnYear",
-   "hdnMonth",
-   "UsrFontCntr$txtSearch",
-   "UsrFontCntr$btn"
-  ],
-  "titles_Money Market Operations": [
-   "Money Market Operations as on December 17, 2026",
-   "Money Market Operations as on December 16, 2026",
-   "Money Market Operations as on December 15, 2026"
-  ],
-  "release_Money Market Operations": {
-   "prid": "64215",
-   "n_tables": 4,
-   "biggest": [
-    " | | RBI OPERATIONS | @ | | --> | | | | RBI OPERATIONS | @ | | | | --> | | RBI Operations | @ | | | Auction Date | | Tenor (Days) | | Maturity Date | | Amount | | Current Rate / | Cut off Rate | | | | C. Liquidity Adjustment Facility (LAF), Marginal Standing Facility (MSF) & Standing Deposit Facility (SDF) | | | | I. Today's Operations | | | | 1. Fixed Rate | | | | | | | | | | | | | | 2. Variable Rate | & | | | | | | | | | | | | | | | (a) Repo Operation | | Thu, 17/12/2026 | | 14 | | Thu, 31/12/2026 | | 75,004.00 | | 6.01 | | | | (b) Reverse Repo Operation | | | | | | | | | | | | | | 3. MSF | # | | | Thu, 17/12/2026 | | 1 | | Fri, 18/12/2026 | | 4,644.00 | | 6.25 | | | | 4. SDF | \u0394# | | | Thu, 17/12/2026 | | 1 | | Fri, 18/12/2026 | | 1,17,217.00 | | 5.75 | | | | 5. Net liquidity injected from today's operations [injection (+)/absorption (-)]* | | | | | | | | -37,569.00 | | | | | | II. Outstanding Operations | | | | 1. Fixed Rate | | | | | | | | | | | | | | 2. Variable Rate | & | | | | | | | | | | | | | | | (a) Repo Operation | | Tue, 08/12/2026 | | 14 | | Tue, 22/12/2026 | | 1,00,016.00 | | 6.01 | | | | Mon, 14/12/2026 | | 14 | | Mon, 28/12/2026 | | 47,797.00 | | 6.01 | | | | Wed, 16/12/2026 | | 14 | | Wed, 30/12/2026 | | 1,83,708.00 | | 6.01 | | | | (b) Reverse Repo Operation | | | | | | | | | | | | | | 3. MSF | # | | | | | | | | | | | | | | | 4. SDF | \u0394# | | | | | | | | | | | | | | | D. Standing Liquidity Facility (SLF) Availed from RBI | $ | | | | | | | | | 12,488.71 | | | | | | E. Net liquidity injected from outstanding operations [injection (+)/absorption (-)]* | | | | | | 3,44,009.71 | | | | | | F. Net liquidity injected (outstanding including today's | | operations) [injection (+)/absorption (-)]* | | | | | | 3,06,440.71 | | | | | | ",
-    " | | MONEY MARKETS | @ | | --> | | | Money Markets | @ | | | Volume | (One Leg) | | Weighted | Average Rate | | Range | | | | A. Overnight Segment (I+II+III+IV) | | 7,39,322.99 | | 6.04 | | 4.80-8.25 | | | | I. Call Money | | 16,375.45 | | 6.11 | | 4.80-6.30 | | | | II. Triparty Repo | | 5,20,570.70 | | 6.00 | | 5.30-6.22 | | | | III. Market Repo | | 1,92,039.24 | | 6.12 | | 5.00-6.40 | | | | IV. Repo in Corporate Bond | | 10,337.60 | | 6.36 | | 6.18-8.25 | | | | B. Term Segment | | | | | | | | | | I. Notice Money | ** | | | 191.50 | | 5.87 | | 5.60-6.10 | | | | II. Term Money | @@ | | | 913.48 | | - | | 6.60-7.65 | | | | III. Triparty Repo | | 722.00 | | 5.98 | | 5.95-6.03 | | | | IV. Market Repo | | 1,158.58 | | 6.32 | | 6.20-6.35 | | | | V. Repo in Corporate Bond | | 0.00 | | - | | - | | | | "
-   ],
-   "xls": []
+  "2010-06": {
+   "n_titles": 178,
+   "sel": {
+    "money market operations": {
+     "n": 26,
+     "eg": [
+      "Money Market Operations as on June 29, 2010",
+      "Money Market Operations as on June 28, 2010"
+     ],
+     "table": " | | | | | | | | | | | | | | | | | | | | | | (Amount in Rupees crore, Rate in per cent) | | | | | | | | | MONEY MARKETS @ | | | | | | Volume | | Wtd.Avg.Rate | | Range | | | | | | | | (One Leg) | | | | | | | | A. Overnight Segment (I+II+III) | | | | | 70,705.39 | | | | 5.11 | | | | 2.80-5.50 | | | | | I. Call Money | | | | | 11,362.04 | | | | 5.00 | | | | 2.80-5.30 | | | | | II. CBLO | | | | | 45,754.30 | | | | 5.11 | | | | 4.65-5.50 | | | | | III. Market Repo | | | | | 13,589.05 | | | | 5.19 | | | | 4.65-5.35 | | | | | B. Term Segment | | | | | | | | | | | | | | | | | | I. Notice Money | ** | | | | | | 32.67 | | | | 4.79 | | | | 2.60-5.00 | | | | | II. Term Money@@ | | | | | 5.00 | | | | - | | | | 5.20-5.20 | | | | | | III. CBLO | | | | | | 0.00 | | | | - | | | | - | | | | | I | V | . Market Repo | | | | | 0.00 | | | | - | | | | - | | | | | RBI OPERATIONS | | | | | | Amount Outstanding "
+    },
+    "statement of position": {
+     "n": 3,
+     "eg": [
+      "Scheduled Banks' Statement of Position in India as on Friday, June 18, 2010",
+      "Scheduled Banks' Statement of Position in India as on Friday, June 04, 2010"
+     ],
+     "table": " | | | | | | | ( | 85 kb | ) | | | | | Date : Jun 02, 2010 | | | | | | Scheduled Banks' Statement of Position in India as on Friday, May 21, 2010 | | | | | | | | | | | | | (Amount in Rupees crore) | | | | | | | | | | | | | | | | Scheduled Commercial Banks (SCBs) | (including RRBs) | | | | | | | All Scheduled Banks | | | | | | | | | | | | | | | | 22.05.2009 | | | | | | | | 07.05.2010 | | | | | | | | | | | | 21.05.2010 | | | | | | | | | | | | 22.05.2009 | | | | | | | | 07.05.2010 | | | | | | | | | | | | 21.05.2010 | | | | | | | | | | | | I | | | | | Liabilities to the Banking System (A) | | | | | | | | | * | | | | | | * | | | | | | | | * | | | | | | * | | | | | | | | | a) Demand & time deposits from banks | | | 48702.81 | | | | 61709.54 | | | | | | | | 61083.29 | | | | | | | | 53226.77 | | | | 64395.86 | | | | | | 63841.18 | | | | ** | | | | | | | | | b) Borrowings from banks | | | 19888.12 | | | | 20906.72 | | | | | | | | 17767.39 | | | | | | 19969.18 | | | | 20908.97 | | | | | | 17848.96 | | | | | | | | | | | | | c) Other demand & time liabilities | | | 19142.50 | | | | 7483.26 | | | | | | 7490.02 | | | | | | 19176.01 | | | | 7488.45 | | | | | | 7491.76 | | | | | | | | II | | | | |"
+    },
+    "money supply": {
+     "n": 0,
+     "eg": []
+    },
+    "sectoral deployment": {
+     "n": 0,
+     "eg": []
+    },
+    "reserve money": {
+     "n": 0,
+     "eg": []
+    },
+    "liquidity adjustment facility": {
+     "n": 44,
+     "eg": [
+      "Second Liquidity Adjustment Facility : Auction Results",
+      "Liquidity Adjustment Facility : Auction Results"
+     ],
+     "table": " | | | | | | | ( | 53 kb | ) | | | | | Date : Jun 01, 2010 | | | | | | Liquidity Adjustment Facility : Auction Results | | | | | | .table{ font-family: Arial; font-size: 13px; font-weight: normal; background-color: #F2F8FD; height: 22px; padding-right: 2px; padding-left: 2px; color: #000000; padding-top: 3px; padding-bottom: 3px;} .head {font-family:Arial, Helvetica, sans-serif; font-weight:bold; font-size:13px;} .td{font-family:Arial; color:#000000; text-align:justify; font-size:13px;} .links {color: #0000FF} | | | | | | The results of the RBI Repo/Reverse Repo auctions held on June 1, 2010 are: | | | Amount (face value in Rs. crore) | | | | | | | | | | | Item | | | | | | 1 day Reverse Repo Auction | (Sale of securities by RBI) | | | | | | 1 day Repo Auction | | | (Purchase of securities by RBI) | | | | | | | | 3.75% Fixed Rate | | | | | | | | 5.25% Fixed Rate | | | | | | | | | | 1. | | Bids received | | | | | | | | | | | | | | | | | | | (i) | | | | | | Number | | | | | | 4 | | | | 9 | | | | | | (ii) | | | | | | Amount | | | | | | 545 | | | | 5,840 | | | | | | | 2. | | Bids accepted | | | | | | | | | | | | | | | (i) | | | | | | Number | | | | | | 4 | | | | 9 | | | | | | (ii) | | |"
+    }
+   }
   },
-  "titles_Scheduled Banks": [
-   "Scheduled Banks\u2019 Statement of Position in India as on November 30, 2026"
-  ],
-  "release_Scheduled Banks": {
-   "prid": "64196",
-   "n_tables": 3,
-   "biggest": [
-    " | | | | | | | ( | 319 kb | ) | | | | | Date : Dec 15, 2026 | | | | | | Scheduled Banks\u2019 Statement of Position in India as on November 30, 2026 | | | | | | | | | | | (Amount in \u20b9 crore) | | | | | | | SCHEDULED COMMERCIAL BANKS | (Including RRBs, SFBs, PBs and LABs) | | | | ALL SCHEDULED BANKS | | | | | | 28-Nov-2025# | | | | 15-Nov-2026 | | | | 30-Nov-2026 | | | | 28-Nov-2025# | | | | 15-Nov-2026 | | | | 30-Nov-2026 | | | | | I | | LIABILITIES TO THE BKG.SYSTEM (A) | | | | | | | | | | | | | | | | | | a) Demand & Time deposits from banks | | 322855.52 | | 430427.65 | | 444532.04 | | 330192.55 | | 438419.22 | | 452263.11** | | | | | | b) Borrowings from banks | | 78658.89 | | 84257.07 | | 87363.52 | | 78736.89 | | 84318.11 | | 87966.01 | | | | | | c) Other demand & time liabilities | | 31092.93 | | 56182.64 | | 54688.66 | | 31558.75 | | 56905.77 | | 55396.00 | | | | II | | LIABILITIES TO OTHERS (A) | | | | | | | | | | | | | | | | | | a) Deposits (other than from banks) | | 24259498.80 | | 28046925.91 | | 28335254.00 | | 24764569.79 | | 28610504.85 | | 28900673.39 | | | | | | i) Demand | | 3012860.92 | | 3353328.67 | | 3491913.49 | | 3063406.99 | | 3416265.45 | | 3554286.93 | | | | | | ii) Time | | 21246637.88 | | 24693597.24 | | 24843340.52 | | 21701162.80 | | 25194239.40 | | 25346386.46 | | | | | | b) Borrowings @ | | 879199.45 | | 1093938.82 | | 1040934.05 | | 884674.14 | | 1098945.51 | | 1045892.97 | | | | | | c) Other demand & time liabilities | | 1055135.43 | | 1299321.43 | | 1325886.78 | | 1070342.02 | | 1316223.24 | | 1342826.98 | | | | III | | BORROWINGS FROM R.B.I. (B) | | 2144.00 | | 29358.00 | | 127817.00 | | 2144.00 | | 29358.00 | | 127817.00 | | | | | | Against usance bills and / or prom. Notes | | | | | | | | | | | | | | | | IV | | CASH | | 82870.50 | | 7675",
-    " | | | | NOTE | | | | | # | | These figures relates to corresponding reporting Friday of previous year (as per old fortnight definition) and it shall continue till the publication of Press Communique as on November 30th, 2026. | | | | (A) | | Demand and Time Liabilities do not include borrowings of any Scheduled State Co-operative Bank from State Government and any reserve fund deposits maintained with such banks by any co-operative society within the areas of operation of such banks. | | | | ** | | This excludes deposits of Co-operative Banks with Scheduled State Co-operative Banks. These are included under item II (a). | | | | @ | | Other than from Reserve Bank, National Bank for Agriculture and Rural Development and Export Import Bank of India. | | | | (B) | | The figures relating to Scheduled Commercial Banks' Borrowings in India from Reserve Bank and balances with Reserve Bank are those shown in the statement of affairs of the Reserve Bank. Borrowings against usance bills and/ or promissory notes are under Section 17(4)(c) of the Reserve Bank of India Act, 1934.Following a change in the accounting practise for LAF transactions with effect from July 11, 2014, as per the recommendations of Malegam Committee formed to Review the Format of Balance Sheet and the Profit and Loss Account of the Bank, the transactions in case of Repo / Term Repo / MSF are reflected under 'Borrowings from RBI'. | | | | \u00c2\u00a3 | | This excludes advances granted by Scheduled State Co-operative Banks to Co-operative banks. These are included under item VIII (a). | | | | + | | Includes Treasury Bills, Treasury Deposits, Treasury Savings Certificates and postal obligations. | | | | $ | | Includes advances granted by Scheduled Commercial Banks and Scheduled Cooperative Banks to Public Food Procuremen"
-   ],
-   "xls": []
+  "2013-06": {
+   "n_titles": 183,
+   "sel": {
+    "money market operations": {
+     "n": 24,
+     "eg": [
+      "Money Market Operations as on June 27, 2013",
+      "Money Market Operations as on June 26, 2013"
+     ]
+    },
+    "statement of position": {
+     "n": 2,
+     "eg": [
+      "Scheduled Bank's Statement of Position in India as on Friday June 14, 2013",
+      "Scheduled Bank's Statement of Position in India as on Friday May 31, 2013"
+     ]
+    },
+    "money supply": {
+     "n": 2,
+     "eg": [
+      "Reserve Money for the week ended June 21, 2013 and Money Supply for the fortnight ended May 14, 2013",
+      "Reserve Money for the week ended  June 7, 2013 and Money Supply for the fortnight ended May 31, 2013"
+     ],
+     "table": " | | | | | | | ( | 111 kb | ) | | | | | Date : Jun 12, 2013 | | | | | | Reserve Money for the week ended June 7, 2013 and Money Supply for the fortnight ended May 31, 2013 | | | | | | | | | The Reserve Bank has today released data on | Reserve Money | for the week ended June 7 | , | 2013 and | Money Supply | for the fortnight ended May 31 | , | 2013. | | | Ajit Prasad | | Assistant General Manager | | Press Release : 2012-2013/2086 | | | | "
+    },
+    "sectoral deployment": {
+     "n": 1,
+     "eg": [
+      "Sectoral Deployment of Bank Credit \u2013 May 2013"
+     ],
+     "table": " | | | | | | | ( | 305 kb | ) | | | | | Date : Jun 28, 2013 | | | | | | Sectoral Deployment of Bank Credit \u2013 May 2013 | | | | | | | | | Data for the month of May 2013 on sectoral deployment of credit collected from select 47 scheduled commercial banks, accounting for about 95 per cent of the total non-food credit deployed by all scheduled commercial banks, are set out in | Statements I | and | II | . These data are also available in the Real-Time Handbook of Statistics on the Indian Economy ( | http://dbie.rbi.org.in | ). | | Highlights of the data are given below: | | | | On a year-on-year (y-o-y) basis, non-food bank credit increased by 14.9 per cent in May 2013 as compared with the increase of 16.7 per cent in May 2012. | | | | Credit to agriculture increased by 11.2 per cent in May 2013, as compared with the increase of 14.2 per cent in May 2012. | | | | Credit to industry increased by 15.5 per cent in May 2013 as compared with the increase of 19.4 per cent in May 2012. Deceleration in credit growth to industry was observed in all the major sub-sectors, barring food processing, textiles, leather & leather products, wood & wood products, cement & cement products, gems & jeweller"
+    },
+    "reserve money": {
+     "n": 4,
+     "eg": [
+      "Reserve Money for the week ended June 21, 2013 and Money Supply for the fortnight ended May 14, 2013",
+      "Reserve Money for the week ended June 14, 2013"
+     ]
+    },
+    "liquidity adjustment facility": {
+     "n": 40,
+     "eg": [
+      "Liquidity Adjustment Facility : Auction Results",
+      "Liquidity Adjustment Facility : Auction Result"
+     ]
+    }
+   }
   },
-  "titles_Money Supply": [],
-  "titles_Sectoral Deployment": [],
-  "titles_Reserve Money": [],
-  "titles_Lending and Deposit Rates": [],
-  "titles_Weighted Average": [],
-  "archive_2019_06": {
-   "status": 200,
-   "hidden": [
-    "__EVENTTARGET",
-    "__EVENTARGUMENT",
-    "__VIEWSTATE",
-    "__VIEWSTATEGENERATOR",
-    "__EVENTVALIDATION",
-    "hdnMonth"
-   ],
-   "first": [
-    "RBI opens third office of the Ombudsman at New Delhi",
-    "RBI releases data on ECB/FCCB/RDB for May 2019",
-    "Auction of State Government Securities"
-   ],
-   "last": [
-    "Liquidity Adjustment Facility: Fixed Rate Repo Operations",
-    "Liquidity Adjustment Facility: Fixed Rate Reverse Repo Operations"
-   ],
-   "n": 257
+  "2016-06": {
+   "n_titles": 269,
+   "sel": {
+    "money market operations": {
+     "n": 24,
+     "eg": [
+      "Money Market Operations as on June 29, 2016",
+      "Money Market Operations as on June 28, 2016"
+     ],
+     "table": " | | | RBI OPERATIONS | @ | | | | | | | Auction Date | | Tenor (Days) | | Maturity Date | | Amount Outstanding | | Current Rate / | Cut off Rate | | | | C. Liquidity Adjustment Facility | | | | (i) Repo (Fixed Rate) | | 31/05/2016 | | 1 | | 01/06/2016 | | 87.85 | | 6.50 | | | | (ii) Repo (Variable rate) | | 20/05/2016 | | 14 | | 03/06/2016 | | 185.03 | | 6.53 | | | | | | 24/05/2016 | | 14 | | 07/06/2016 | | 185.05 | | 6.54 | | | | | | 27/05/2016 | | 14 | | 10/06/2016 | | 166.00 | | 6.51 | | | | | | 31/05/2016 | | 14 | | 14/06/2016 | | 86.05 | | 6.51 | | | | | | 17/05/2016 | | 28 | | 14/06/2016 | | 200.04 | | 6.51 | | | | (iii) Reverse Repo (Fixed rate) | | 31/05/2016 | | 1 | | 01/06/2016 | | 77.90 | | 6.00 | | | | (iv) Reverse Repo (Variable rate) | | - | | - | | - | | | - | | | - | | | | D. Marginal Standing Facility | | 31/05/2016 | | 1 | | 01/06/2016 | | | 0.00 | | | 7.00 | | | | E. S"
+    },
+    "statement of position": {
+     "n": 2,
+     "eg": [
+      "Scheduled Bank's Statement of Position in India as on Friday, June 10, 2016",
+      "Scheduled Bank's Statement of Position in India as on Friday, May 27, 2016"
+     ],
+     "table": " | | | | | | | ( | 357 kb | ) | | | | | Date : Jun 08, 2016 | | | | | | Scheduled Bank's Statement of Position in India as on Friday, May 27, 2016 | | | | | | | | | | | (Amount in Billions of \u20b9) | | | | | | | SCHEDULED COMMERCIAL BANKS | (Including RRBs) | | | | ALL SCHEDULED BANKS | | | | | | 29-MAY- | 2015 | | | | 13-MAY- | 2016 * | | | | 27-MAY- | 2016 * | | | | 29-MAY- | 2015 | | | | 13-MAY- | 2016 * | | | | 27-MAY- | 2016 * | | | | | I | | LIABILITIES TO THE BKG.SYSTEM (A) | | | | | | | | | | | | | | | | | | a) Demand & Time deposits from bks. | | 1174.71 | | 1478.68 | | 1471.28 | | 1244.59 | | 1545.67 | | 1537.82 ** | | | | | | b) Borrowings from banks | | 394.49 | | 508.89 | | 575.52 | | 396.81 | | 512.32 | | 578.61 | | | | | | c) Other demand & time liabilities | | 70.48 | | 73.9 | | 110.33 | | 71.01 | | 73.9 | | 110.33 | | | | II | | LIABILITIES TO OTHERS (A) | | | | | | | | | | | | | | | | | | a) Deposits (other than from banks) | | 87384.19 | | 95429.94 | | 95664.28 | | 89702.77 | | 98005.9 | | 98237.44 | | | | | | i) Demand | | 8097.8 | | 8516.03 | | 8854.49 | | 8290.06 | | 8729.49 | | 9063.21 | | | | | | ii) Time | | 79286.38 | | 86913.95 | | 86809.83 | | 81412.71 | | "
+    },
+    "money supply": {
+     "n": 2,
+     "eg": [
+      "Reserve Money for the week ended June 17, 2016 and Money Supply for the fortnight ended June 10, 2016",
+      "Reserve Money for the week ended June 03, 2016 and Money Supply for the fortnight ended May 27, 2016"
+     ],
+     "table": " | | | | | | | ( | 158 kb | ) | | | | | Date : Jun 08, 2016 | | | | | | Reserve Money for the week ended June 03, 2016 and Money Supply for the fortnight ended May 27, 2016 | | | | | | | | | The Reserve Bank has today released data on | Reserve Money | for the week ended June 03, 2016 and | Money Supply | for the fortnight ended May 27, 2016. | | | Sangeeta Das | | Director | | Press Release: 2015-2016/2856 | | | | "
+    },
+    "sectoral deployment": {
+     "n": 1,
+     "eg": [
+      "Sectoral Deployment of Bank Credit \u2013 May 2016"
+     ],
+     "table": " | | | | | | | ( | 95 kb | ) | | | | | Date : Jun 30, 2016 | | | | | | Sectoral Deployment of Bank Credit \u2013 May 2016 | | | | | | | | | Data on sectoral deployment of bank credit collected on a monthly basis from select 46 scheduled commercial banks, accounting for about 95 per cent of the total non-food credit deployed by all scheduled commercial banks, for the month of May 2016 are set out in | Statements I and II | . These data are also available in the Real-Time Handbook of Statistics on the Indian Economy ( | http://dbie.rbi.org.in | ). | | Highlights of the sectoral deployment of bank credit are given below: | | | | On a year-on-year (y-o-y) basis, non-food bank credit increased by 8.4 per cent in May 2016 as compared with the increase of 9.0 per cent in May 2015. | | | | Credit to agriculture and allied activities increased by 15.6 per cent in May 2016 as compared with the increase of 11.0 per cent in May 2015. | | | | Credit to industry increased by 0.9 per cent in May 2016 as compared with the increase of 5.2 per cent in May 2015. Credit declined to several sub-sectors, some of which include food processing, infrastructure and vehicles, vehicle parts & transport equipment. "
+    },
+    "reserve money": {
+     "n": 5,
+     "eg": [
+      "Reserve Money for the week ended June 24, 2016",
+      "Reserve Money for the week ended June 17, 2016 and Money Supply for the fortnight ended June 10, 2016"
+     ],
+     "table": " | | | | | | | ( | 385 kb | ) | | | | | Date : Jun 01, 2016 | | | | | | Reserve Money for the week ended May 27, 2016 | | | | | | | | | The Reserve Bank of India has today released data on | Reserve Money | for the week ended May 27, 2016. | | | Ajit Prasad | | Assistant Adviser | | Press Release: 2015-2016/2798 | | | | "
+    },
+    "liquidity adjustment facility": {
+     "n": 50,
+     "eg": [
+      "Liquidity Adjustment Facility: Fixed Rate Repo Operations",
+      "Liquidity Adjustment Facility: Fixed Rate Reverse Repo Operations"
+     ],
+     "table": " | | | | | | | ( | 96 kb | ) | | | | | Date : Jun 01, 2016 | | | | | | Liquidity Adjustment Facility: Fixed Rate Reverse Repo Operations | | | | | | | | | The result of the RBI Fixed Rate Reverse Repo Operations held on May 31, 2016 (evening) is as under: | | | | Amount (face value in \u20b9 Billion) | | | | | Item | | | | Overnight Reverse Repo Operations | (Sale of Securities by RBI) | | | | | | 6.00% Fixed Rate | | | | | 1. Bids received | | | | | | (i) | | Number | | 26 | | | | (ii) | | Amount | | 77.90 | | | | 2. Bids accepted | | | | | | (i) | | Number | | 26 | | | | (ii) | | Amount | | 77.90 | | | "
+    }
+   }
+  },
+  "2019-11": {
+   "n_titles": 239,
+   "sel": {
+    "money market operations": {
+     "n": 23,
+     "eg": [
+      "Money Market Operations as on November 28, 2019",
+      "Money Market Operations as on November 27, 2019"
+     ]
+    },
+    "statement of position": {
+     "n": 2,
+     "eg": [
+      "Scheduled Banks\u2019 Statement of Position in India as on Friday, November 08, 2019",
+      "Scheduled Banks\u2019 Statement of Position in India as on Friday, October 25, 2019"
+     ]
+    },
+    "money supply": {
+     "n": 2,
+     "eg": [
+      "Reserve Money for the week ended November 15, 2019 and Money Supply for the fortnight ended November 08, 2019",
+      "Reserve Money for the week ended November 01, 2019 and Money Supply for the fortnight ended October 25, 2019"
+     ],
+     "table": " | | | | | | | ( | 265 kb | ) | | | | | Date : Nov 06, 2019 | | | | | | Reserve Money for the week ended November 01, 2019 and Money Supply for the fortnight ended October 25, 2019 | | | | | | | | | The Reserve Bank has today released data on | Reserve Money | for the week ended November 01, 2019 and | Money Supply | for the fortnight ended October 25, 2019. | | | Ajit Prasad | | Director | | Press Release: 2019-2020/1122 | | | | "
+    },
+    "sectoral deployment": {
+     "n": 1,
+     "eg": [
+      "Sectoral Deployment of Bank Credit \u2013 October 2019"
+     ],
+     "table": " | | | | | | | ( | 320 kb | ) | | | | | Date : Nov 29, 2019 | | | | | | Sectoral Deployment of Bank Credit \u2013 October 2019 | | | | | | | | | Data on sectoral deployment of bank credit collected from select 39 scheduled commercial banks, accounting for about 90 per cent of the total non-food credit deployed by all scheduled commercial banks, for the month of October 2019 are set out in | Statements I and II | . | | Highlights of the sectoral deployment of bank credit are given below: | | | | On a year-on-year (y-o-y) basis, non-food bank credit growth decelerated to 8.3 per cent in October 2019 from 13.4 per cent in October 2018. | | | | Credit growth to agriculture & allied activities decelerated to 7.1 per cent in October 2019 from 8.0 per cent in October 2018. | | | | Credit growth to industry decelerated marginally to 3.4 per cent in October 2019 from 3.7 per cent in October 2018. Within industry, credit growth to \u2018cement & cement products\u2019, \u2018beverage & tobacco\u2019, \u2018paper & paper products\u2019 and \u2018all engineering\u2019 accelerated. However, credit growth to \u2018infrastructure\u2019, \u2018food processing\u2019, \u2018textiles\u2019, \u2018basic metal & metal products\u2019, \u2018gems & jewellery\u2019 and \u2018chemicals & chemical products"
+    },
+    "reserve money": {
+     "n": 4,
+     "eg": [
+      "Reserve Money for the week ended November 22, 2019",
+      "Reserve Money for the week ended November 15, 2019 and Money Supply for the fortnight ended November 08, 2019"
+     ]
+    },
+    "liquidity adjustment facility": {
+     "n": 47,
+     "eg": [
+      "Liquidity Adjustment Facility: Fixed Rate Repo Operations",
+      "Liquidity Adjustment Facility: Fixed Rate Reverse Repo Operations"
+     ]
+    }
+   }
+  },
+  "2022-06": {
+   "n_titles": 160,
+   "sel": {
+    "money market operations": {
+     "n": 28,
+     "eg": [
+      "Money Market Operations as on June 29, 2022",
+      "Money Market Operations as on June 28, 2022"
+     ]
+    },
+    "statement of position": {
+     "n": 3,
+     "eg": [
+      "Scheduled Banks\u2019 Statement of Position in India as on Friday, June 17, 2022",
+      "Scheduled Banks\u2019 Statement of Position in India as on Friday, June 03, 2022"
+     ]
+    },
+    "money supply": {
+     "n": 3,
+     "eg": [
+      "Money Supply for the fortnight ended June 17, 2022",
+      "Reserve Money for the week ended June 10, 2022 and Money Supply for the fortnight ended June 03, 2022"
+     ],
+     "table": " | | | | | | | ( | 289 kb | ) | | | | | Date : Jun 07, 2022 | | | | | | Money Supply for the fortnight ended May 20, 2022 | | | | | | | | | The Reserve Bank has today released data on | Money Supply | for the fortnight ended May 20, 2022. | | | Rupambara | | Director (Communications) | | Press Release: 2022-2023/323 | | | | "
+    },
+    "sectoral deployment": {
+     "n": 1,
+     "eg": [
+      "Sectoral Deployment of Bank Credit \u2013 May 2022"
+     ],
+     "table": " | | | | | | | ( | 326 kb | ) | | | | | Date : Jun 30, 2022 | | | | | | Sectoral Deployment of Bank Credit \u2013 May 2022 | | | | | | | | | Data on sectoral deployment of bank credit for the month of May 2022 collected from select 40 scheduled commercial banks that account for about 93 per cent of the total non-food credit deployed by all scheduled commercial banks, are set out in | Statements I and II. | | | On a year-on-year (y-o-y) basis, non-food bank credit | | 1 | | registered a growth of 12.6 per cent in May 2022 as compared with 4.9 per cent a year ago. | | Highlights of the sectoral deployment of bank credit are given below: | | | Credit to agriculture and allied activities grew by 11.8 per cent in May 2022 as compared with 9.4 per cent a year ago. | | | | Credit growth to industry accelerated to 8.7 per cent in May 2022 from 0.2 per cent in May 2021. Size-wise, credit to medium industries grew by 49.3 per cent in May 2022 as compared with 47.9 per cent last year. Credit growth to micro and small industries continued to perform well, registering accelerated growth of 33.0 per cent from 8.9 per cent, while credit to large industries recorded a growth of 1.9 per cent against a c"
+    },
+    "reserve money": {
+     "n": 5,
+     "eg": [
+      "Reserve Money for the week ended June 24, 2022",
+      "Reserve Money for the week ended June 17, 2022"
+     ]
+    },
+    "liquidity adjustment facility": {
+     "n": 0,
+     "eg": []
+    }
+   }
+  },
+  "2026-11": {
+   "n_titles": 188,
+   "sel": {
+    "money market operations": {
+     "n": 31,
+     "eg": [
+      "Money Market Operations as on November 29, 2026",
+      "Money Market Operations as on November 28, 2026"
+     ],
+     "table": " | | RBI OPERATIONS | @ | | --> | | | | RBI OPERATIONS | @ | | | | --> | | RBI Operations | @ | | | Auction Date | | Tenor (Days) | | Maturity Date | | Amount | | Current Rate / | Cut off Rate | | | | C. Liquidity Adjustment Facility (LAF), Marginal Standing Facility (MSF) & Standing Deposit Facility (SDF) | | | | I. Today's Operations | | | | 1. Fixed Rate | | | | | | | | | | | | | | 2. Variable Rate | & | | | | | | | | | | | | | | | (a) Repo Operation | | | | | | | | | | | | | | (b) Reverse Repo Operation | | | | | | | | | | | | | | 3. MSF | # | | | Fri, 30/10/2026 | | 1 | | Sat, 31/10/2026 | | 43,865.00 | | 5.75 | | | | Fri, 30/10/2026 | | 2 | | Sun, 01/11/2026 | | 0.00 | | 5.75 | | | | Fri, 30/10/2026 | | 3 | | Mon, 02/11/2026 | | 4,300.00 | | 5.75 | | | | 4. SDF | \u0394# | | | Fri, 30/10/2026 | | 1 | | Sat, 31/10/2026 | | 1,69,921.00 | | 5.25 | | | | Fri, 30/10/2026 | | 2 | | Sun, 01/11"
+    },
+    "statement of position": {
+     "n": 2,
+     "eg": [
+      "Scheduled Banks\u2019 Statement of Position in India as on November 15, 2026",
+      "Scheduled Banks\u2019 Statement of Position in India as on October 31, 2026"
+     ],
+     "table": " | | | | | | | ( | 323 kb | ) | | | | | Date : Nov 13, 2026 | | | | | | Scheduled Banks\u2019 Statement of Position in India as on October 31, 2026 | | | | | | | | | | | (Amount in \u20b9 crore) | | | | | | | SCHEDULED COMMERCIAL BANKS | (Including RRBs, SFBs, PBs and LABs) | | | | ALL SCHEDULED BANKS | | | | | | 31-Oct-2025# | | | | 15-Oct-2026 | | | | 31-Oct-2026 | | | | 31-Oct-2025# | | | | 15-Oct-2026 | | | | 31-Oct-2026 | | | | | I | | LIABILITIES TO THE BKG.SYSTEM (A) | | | | | | | | | | | | | | | | | | a) Demand & Time deposits from banks | | 324591.97 | | 409869.12 | | 425426.98 | | 331731.37 | | 417736.16 | | 434019.14** | | | | | | b) Borrowings from banks | | 85106.05 | | 78959.86 | | 78966.99 | | 85106.05 | | 79060.60 | | 79238.64 | | | | | | c) Other demand & time liabilities | | 27465.23 | | 59435.83 | | 61113.83 | | 27923.07 | | 60083.04 | | 61811.31 | | | | II | | LIABILITIES TO OTHERS (A) | | | | | | | | | | | | | | | | | | a) Deposits (other than from banks) | | 24175756.75 | | 27875909.92 | | 28251076.20 | | 24679734.94 | | 28436892.21 | | 28816080.37 | | | | | | i) Demand | | 3100947.18 | | 3299047.77 | | 3476854.41 | | 3151638.47 | | 3360417.99 | | 3538961.77 | | | | | |"
+    },
+    "money supply": {
+     "n": 2,
+     "eg": [
+      "Reserve Money and Money Supply for the fortnight ended on November 15, 2026",
+      "Reserve Money and Money Supply for the fortnight ended on October 31, 2026"
+     ],
+     "table": " | | | | | | | ( | 263 kb | ) | | | | | Date : Nov 11, 2026 | | | | | | Reserve Money and Money Supply for the fortnight ended on October 31, 2026 | | | | | | | | | The Reserve Bank has today released data on | Reserve Money | and | Money Supply | for the fortnight ended on October 31, 2026. | | | Ajit Prasad | | Deputy General Manager | (Communications) | | Press Release: 2026-2027/1479 | | | | "
+    },
+    "sectoral deployment": {
+     "n": 3,
+     "eg": [
+      "Sectoral Deployment of Credit by NBFC \u2013 October 2026",
+      "Sectoral Deployment of Bank Credit \u2013 October 2026"
+     ],
+     "table": " | | | | | | | ( | 360 kb | ) | | | | | Date : Nov 06, 2026 | | | | | | Sectoral Deployment of Credit by NBFC \u2013 September 2026 | | | | | | | | | Data on sectoral deployment of credit by non-banking financial companies (NBFCs) for the month of September 2026, collected from major NBFCs and housing finance companies (HFCs), are set out in the | Statement | | | 1 | | . | | On a year-on-year (y-o-y) basis, NBFCs\u2019 credit registered a growth of 15.4 per cent in September 2026 as compared to 13.3 per cent a year ago. | | Highlights of the sectoral deployment of credit by NBFCs for the month ended September 30, 2026, are given below: | | | | Credit to agriculture and allied activities recorded a robust growth of 17.8 per cent (y-o-y) in September 2026 as against 5.2 per cent a year ago. | | | | Credit growth in industry sector declined to 7.4 per cent (y-o-y) in September 2026 as compared with 10.2 per cent in September 2025. Within industry, credit growth in \u2018infrastructure\u2019 remained subdued. | | | | Credit growth in services sector moderated to 17.3 per cent (y-o-y) in September 2026 from 23.0 per cent a year ago. While credit to \u2018commercial real estate\u2019 marked buoyant expansion, \u2018trade\u2019"
+    },
+    "reserve money": {
+     "n": 2,
+     "eg": [
+      "Reserve Money and Money Supply for the fortnight ended on November 15, 2026",
+      "Reserve Money and Money Supply for the fortnight ended on October 31, 2026"
+     ],
+     "table": " | | | | | | | ( | 263 kb | ) | | | | | Date : Nov 11, 2026 | | | | | | Reserve Money and Money Supply for the fortnight ended on October 31, 2026 | | | | | | | | | The Reserve Bank has today released data on | Reserve Money | and | Money Supply | for the fortnight ended on October 31, 2026. | | | Ajit Prasad | | Deputy General Manager | (Communications) | | Press Release: 2026-2027/1479 | | | | "
+    },
+    "liquidity adjustment facility": {
+     "n": 0,
+     "eg": []
+    }
+   }
   }
  }
 }
