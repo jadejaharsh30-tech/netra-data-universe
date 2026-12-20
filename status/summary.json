@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T14:32:35+00:00",
+ "updated": "2026-12-20T19:52:47+00:00",
  "repo": "jadejaharsh30-tech/netra-data-universe",
  "agents": [
   {
@@ -353,7 +353,7 @@
    "metrics": {
     "live": 16,
     "snapshot": 0,
-    "recipe": 46
+    "recipe": 45
    }
   },
   {
@@ -1715,31 +1715,52 @@
    "metrics": {
     "live": 14,
     "snapshot": 0,
-    "recipe": 28
+    "recipe": 26
    }
   },
   {
    "id": "rates",
    "name": "Rates & Credit",
    "runner": "github-actions",
-   "phase": "planned",
+   "phase": "live",
    "sections": [
-    "13"
+    "13",
+    "11",
+    "04"
    ],
-   "schedule": "Weekly",
+   "schedule": "Weekdays 20:13 IST",
    "sources": [
-    "RBI WSS/DBIE, CCIL, FBIL"
+    "RBI press releases: Money Market Operations, Scheduled Banks' Statement, Sectoral Deployment, Money Supply",
+    "BIS statistics API (policy rate, credit-to-GDP, credit gap, DSR)"
    ],
-   "role": "G-sec curve, liquidity, bank credit and deposits, M3, CP/CD rates.",
+   "role": "Repo, call rate and system liquidity; VRR operations; bank credit and deposit growth (ex-merger), C/D ratios; credit by sector; M3 and market cap/M3; 10Y–repo curve and real rates; credit impulse, credit gap and debt-service ratio.",
+   "workflow": "rates.yml",
+   "cron": [
+    "43 14 * * 1-5"
+   ],
+   "max_age_hours": 80,
+   "datasets": [
+    "rates_liquidity_daily",
+    "rates_liquidity_monthly",
+    "bank_credit_fortnightly",
+    "money_supply_fortnightly",
+    "credit_by_sector_monthly",
+    "credit_cycle_quarterly"
+   ],
+   "task_default": "Reading RBI releases",
    "status": {
     "id": "rates",
-    "state": "planned"
+    "state": "running",
+    "task": "Starting (push: schedule)",
+    "started": "2026-12-20T19:52:47+00:00",
+    "error": null,
+    "updated": "2026-12-20T19:52:47+00:00"
    },
    "runs": [],
    "metrics": {
     "live": 0,
     "snapshot": 0,
-    "recipe": 16
+    "recipe": 19
    }
   }
  ],
