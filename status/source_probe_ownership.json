@@ -1,5 +1,5 @@
 {
- "probed": "2026-12-20T13:35:31+00:00",
+ "probed": "2026-12-20T13:38:08+00:00",
  "mcp": {
   "schema_get_metadata": {
    "additionalProperties": false,
@@ -236,858 +236,406 @@
    "type": "object"
   },
   "desc_get_data": "Fetches statistical data from a MoSPI dataset.\n\nThis is the final step of the workflow. It requires filter values from\nget_metadata - filter codes are arbitrary (e.g., indicator_code=3 means\n\"Unemployment Rate\" in PLFS but something different in other datasets).\n\nAll filter parameters including limit and page go inside the filters dict,\nnot as top-level arguments.\n\nStep 4 of: list_datasets -> get_indicators -> get_metadata -> get_data",
-  "md_NAS_{\"indicator_code\": \"5\", \"base_year\": \"2022-23\"}": {
-   "year": [
-    {
-     "year": "2025-26"
-    },
-    {
-     "year": "2024-25"
-    },
-    {
-     "year": "2023-24"
-    },
-    {
-     "year": "2022-23"
-    }
-   ],
-   "revision": [
-    {
-     "revision_code": 3,
-     "revision_name": "Provisional Estimates"
-    },
-    {
-     "revision_code": 4,
-     "revision_name": "First Revised Estimates"
-    },
-    {
-     "revision_code": 8,
-     "revision_name": "Final Estimates"
-    }
-   ],
-   "next_step": "get_data(dataset, filters) using the filter values returned above."
-  },
-  "md_NAS_{\"indicator_code\": \"5\", \"base_year\": \"2011-12\"}": {
-   "year": [
-    {
-     "year": "2025-26"
-    },
-    {
-     "year": "2024-25"
-    },
-    {
-     "year": "2023-24"
-    },
-    {
-     "year": "2022-23"
-    },
-    {
-     "year": "2021-22"
-    },
-    {
-     "year": "2020-21"
-    }
-   ],
-   "approach": [
-    {
-     "approach_code": 1,
-     "approach_name": "Expenditure"
-    },
-    {
-     "approach_code": 2,
-     "approach_name": "Production"
-    }
-   ],
-   "revision": [
-    {
-     "revision_code": 1,
-     "revision_name": "First Advance Estimates"
-    },
-    {
-     "revision_code": 2,
-     "revision_name": "Second Advance Estimates"
-    },
-    {
-     "revision_code": 3,
-     "revision_name": "Provisional Estimates"
-    },
-    {
-     "revision_code": 4,
-     "revision_name": "First Revised Estimates"
-    },
-    {
-     "revision_code": 5,
-     "revision_name": "Second Revised Estimates"
-    },
-    {
-     "revision_code": 6,
-     "revision_name": "Third Revised Estimates"
-    }
-   ],
-   "next_step": "get_data(dataset, filters) using the filter values returned above."
-  },
-  "md_CPI_{\"base_year\": \"2024\", \"level\": \"Group\"}": {
-   "data": "[{'series': [{'series': 'Current', 'viz': 'line'}, {'series': 'Back', 'viz': 'line'}], 'year': [{'year': 2025, 'series': 'Current'}, {'year': 2026, 'series': 'Current'}], 'state': [{'state_code': 1, 'state_name': 'All India'}, {'state_code': 2, 'state_name': 'Andaman And Nicobar Islands'}, {'state_code': 3, 'state_name': 'Andhra Pradesh'}, {'state_code': 4, 'state_name': 'Arunachal Pradesh'}, {'state_code': 5, 'state_name': 'Assam'}, {'state_code': 6, 'state_name': 'Bihar'}, {'state_code': 7, 'state_name': 'Chandigarh'}, {'state_code': 8, 'state_name': 'Chhattisgarh'}, {'state_code': 9, 'state_name': 'Goa'}, {'state_code': 10, 'state_name': 'Gujarat'}, {'state_code': 11, 'state_name': 'Haryana'}, {'state_code': 12, 'state_name': 'Himachal Pradesh'}, {'state_code': 13, 'state_name': 'Jammu ",
-   "next_step": "get_data(dataset, filters) using the filter values returned above."
-  },
-  "md_CPI_{\"base_year\": \"2012\", \"level\": \"Group\"}": {
-   "series": [
-    {
-     "series": "Current"
-    },
-    {
-     "series": "Back"
-    }
-   ],
-   "year": [
-    {
-     "year": 2025
-    },
-    {
-     "year": 2024
-    },
-    {
-     "year": 2023
-    },
-    {
-     "year": 2022
-    },
-    {
-     "year": 2021
-    },
-    {
-     "year": 2020
-    }
-   ],
-   "month": [
-    {
-     "month_code": 1,
-     "month_name": "January"
-    },
-    {
-     "month_code": 2,
-     "month_name": "February"
-    },
-    {
-     "month_code": 3,
-     "month_name": "March"
-    },
-    {
-     "month_code": 4,
-     "month_name": "April"
-    },
-    {
-     "month_code": 5,
-     "month_name": "May"
-    },
-    {
-     "month_code": 6,
-     "month_name": "June"
-    }
-   ],
-   "state": [
-    {
-     "state_code": 99,
-     "state_name": "All India"
-    },
-    {
-     "state_code": 35,
-     "state_name": "Andaman & Nicobar Islands"
-    },
-    {
-     "state_code": 28,
-     "state_name": "Andhra Pradesh"
-    },
-    {
-     "state_code": 12,
-     "state_name": "Arunachal Pradesh"
-    },
-    {
-     "state_code": 18,
-     "state_name": "Assam"
-    },
-    {
-     "state_code": 10,
-     "state_name": "Bihar"
-    }
-   ],
-   "sector": [
-    {
-     "sector_code": 1,
-     "sector_name": "Rural"
-    },
-    {
-     "sector_code": 2,
-     "sector_name": "Urban"
-    },
-    {
-     "sector_code": 3,
-     "sector_name": "Combined"
-    }
-   ],
-   "group": [
-    {
-     "group_code": "0",
-     "group_name": "General"
-    },
-    {
-     "group_code": "1",
-     "group_name": "Food and Beverages"
-    },
-    {
-     "group_code": "2",
-     "group_name": "Pan, Tobacco and Intoxicants"
-    },
-    {
-     "group_code": "3",
-     "group_name": "Clothing and Footwear"
-    },
-    {
-     "group_code": "4",
-     "group_name": "Housing"
-    },
-    {
-     "group_code": "5",
-     "group_name": "Fuel and Light"
-    }
-   ],
-   "subgroup": [
-    {
-     "subgroup_code": "0.99",
-     "group_code": "0",
-     "subgroup_name": "General-Overall"
-    },
-    {
-     "subgroup_code": "1.1.01",
-     "group_code": "1",
-     "subgroup_name": "Cereals and Products"
-    },
-    {
-     "subgroup_code": "1.1.02",
-     "group_code": "1",
-     "subgroup_name": "Meat and Fish"
-    },
-    {
-     "subgroup_code": "1.1.03",
-     "group_code": "1",
-     "subgroup_name": "Egg"
-    },
-    {
-     "subgroup_code": "1.1.04",
-     "group_code": "1",
-     "subgroup_name": "Milk and Products"
-    },
-    {
-     "subgroup_code": "1.1.05",
-     "group_code": "1",
-     "subgroup_name": "Oils and Fats"
-    }
-   ],
-   "next_step": "get_data(dataset, filters) using the filter values returned above."
-  },
-  "md_IIP_{\"base_year\": \"2022-23\", \"frequency\": \"Monthly\"}": {
-   "year": [
-    {
-     "year": 2026
-    },
-    {
-     "year": 2025
-    },
-    {
-     "year": 2024
-    },
-    {
-     "year": 2023
-    }
-   ],
-   "month": [
-    {
-     "month_code": 1,
-     "month_name": "January"
-    },
-    {
-     "month_code": 2,
-     "month_name": "February"
-    },
-    {
-     "month_code": 3,
-     "month_name": "March"
-    },
-    {
-     "month_code": 4,
-     "month_name": "April"
-    },
-    {
-     "month_code": 5,
-     "month_name": "May"
-    },
-    {
-     "month_code": 6,
-     "month_name": "June"
-    }
-   ],
-   "type": [
-    {
-     "type": "General"
-    },
-    {
-     "type": "Sectoral"
-    },
-    {
-     "type": "Use-based category"
-    }
-   ],
-   "category": [
-    {
-     "category_code": 12,
-     "category_name": "Mining & Quarrying",
-     "type": "Sectoral",
-     "order_code": 1
-    },
-    {
-     "category_code": 2,
-     "category_name": "Manufacturing",
-     "type": "Sectoral",
-     "order_code": 3
-    },
-    {
-     "category_code": 4,
-     "category_name": "General",
-     "type": "General",
-     "order_code": 5
-    },
-    {
-     "category_code": 5,
-     "category_name": "Primary Goods",
-     "type": "Use-based category",
-     "order_code": 6
-    },
-    {
-     "category_code": 6,
-     "category_name": "Capital Goods",
-     "type": "Use-based category",
-     "order_code": 7
-    },
-    {
-     "category_code": 7,
-     "category_name": "Intermediate Goods",
-     "type": "Use-based category",
-     "order_code": 8
-    }
-   ],
-   "subcategory": [
-    {
-     "subcategory_code": "022011-1210",
-     "category_code": 2,
-     "subcategory_name": "Manufacture of Food Products"
-    },
-    {
-     "subcategory_code": "022011-1211",
-     "category_code": 2,
-     "subcategory_name": "Manufacture of Beverages"
-    },
-    {
-     "subcategory_code": "022011-1212",
-     "category_code": 2,
-     "subcategory_name": "Manufacture of Tobacco Products"
-    },
-    {
-     "subcategory_code": "022011-1213",
-     "category_code": 2,
-     "subcategory_name": "Manufacture of Textiles"
-    },
-    {
-     "subcategory_code": "022011-1214",
-     "category_code": 2,
-     "subcategory_name": "Manufacture of Wearing Apparel"
-    },
-    {
-     "subcategory_code": "022011-1215",
-     "category_code": 2,
-     "subcategory_name": "Manufacture of Leather and Related Products"
-    }
-   ],
-   "next_step": "get_data(dataset, filters) using the filter values returned above."
-  },
-  "md_WPI_{\"base_year\": \"2022-23\"}": {
-   "year": [
-    {
-     "year": 2026
-    },
-    {
-     "year": 2025
-    },
-    {
-     "year": 2024
-    },
-    {
-     "year": 2023
-    }
-   ],
-   "month": [
-    {
-     "month_code": 1,
-     "label": "January"
-    },
-    {
-     "month_code": 2,
-     "label": "February"
-    },
-    {
-     "month_code": 3,
-     "label": "March"
-    },
-    {
-     "month_code": 4,
-     "label": "April"
-    },
-    {
-     "month_code": 5,
-     "label": "May"
-    },
-    {
-     "month_code": 6,
-     "label": "June"
-    }
-   ],
-   "major_group": [
-    {
-     "major_group_code": "1000000000",
-     "label": "Wholesale Price Index"
-    },
-    {
-     "major_group_code": "1100000000",
-     "label": "Primary Articles"
-    },
-    {
-     "major_group_code": "1200000000",
-     "label": "Fuel & Power"
-    },
-    {
-     "major_group_code": "1300000000",
-     "label": "Manufactured Products"
-    },
-    {
-     "major_group_code": "1400000000",
-     "label": "Food Index"
-    }
-   ],
-   "group": [
-    {
-     "group_code": "1101000000",
-     "label": "Food Articles",
-     "major_group_code": "1100000000"
-    },
-    {
-     "group_code": "1102000000",
-     "label": "Non-Food Articles",
-     "major_group_code": "1100000000"
-    },
-    {
-     "group_code": "1103000000",
-     "label": "Minerals",
-     "major_group_code": "1100000000"
-    },
-    {
-     "group_code": "1201000000",
-     "label": "Coal And Lignite",
-     "major_group_code": "1200000000"
-    },
-    {
-     "group_code": "1202000000",
-     "label": "Mineral Oils",
-     "major_group_code": "1200000000"
-    },
-    {
-     "group_code": "1203000000",
-     "label": "Electricity",
-     "major_group_code": "1200000000"
-    }
-   ],
-   "sub_group": [
-    {
-     "sub_group_code": "1101010000",
-     "label": "Food Grains (Cereals+Pulses)",
-     "group_code": "1101000000",
-     "major_group_code": "1100000000"
-    },
-    {
-     "sub_group_code": "1101020000",
-     "label": "Fruits & Vegetables",
-     "group_code": "1101000000",
-     "major_group_code": "1100000000"
-    },
-    {
-     "sub_group_code": "1101030000",
-     "label": "Milk",
-     "group_code": "1101000000",
-     "major_group_code": "1100000000"
-    },
-    {
-     "sub_group_code": "1101040000",
-     "label": "Eggs, Meat & Fish",
-     "group_code": "1101000000",
-     "major_group_code": "1100000000"
-    },
-    {
-     "sub_group_code": "1101050000",
-     "label": "Condiments & Spices",
-     "group_code": "1101000000",
-     "major_group_code": "1100000000"
-    },
-    {
-     "sub_group_code": "1101060000",
-     "label": "Other Food Articles",
-     "group_code": "1101000000",
-     "major_group_code": "1100000000"
-    }
-   ],
-   "sub_sub_group": [
-    {
-     "sub_sub_group_code": "1101010100",
-     "label": "Cereals",
-     "sub_group_code": "1101010000",
-     "group_code": "1101000000",
-     "major_group_code": "1100000000"
-    },
-    {
-     "sub_sub_group_code": "1101010200",
-     "label": "Pulses",
-     "sub_group_code": "1101010000",
-     "group_code": "1101000000",
-     "major_group_code": "1100000000"
-    },
-    {
-     "sub_sub_group_code": "1101020100",
-     "label": "Vegetables",
-     "sub_group_code": "1101020000",
-     "group_code": "1101000000",
-     "major_group_code": "1100000000"
-    },
-    {
-     "sub_sub_group_code": "1101020200",
-     "label": "Fruits",
-     "sub_group_code": "1101020000",
-     "group_code": "1101000000",
-     "major_group_code": "1100000000"
-    },
-    {
-     "sub_sub_group_code": "1201010100",
-     "label": "Coking Coal",
-     "sub_group_code": "1201010000",
-     "group_code": "1201000000",
-     "major_group_code": "1200000000"
-    },
-    {
-     "sub_sub_group_code": "1201020100",
-     "label": "Non-Coking Coal G1 To G6 [Gcv Exceeding 5500 Kcal/Kg.]",
-     "sub_group_code": "1201020000",
-     "group_code": "1201000000",
-     "major_group_code": "1200000000"
-    }
-   ],
-   "item": [
-    {
-     "item_code": "1101010101",
-     "label": "Paddy",
-     "sub_sub_group_code": "1101010100",
-     "sub_group_code": "1101010000",
-     "group_code": "1101000000",
-     "major_group_code": "1100000000"
-    },
-    {
-     "item_code": "1101010102",
-     "label": "Wheat",
-     "sub_sub_group_code": "1101010100",
-     "sub_group_code": "1101010000",
-     "group_code": "1101000000",
-     "major_group_code": "1100000000"
-    },
-    {
-     "item_code": "1101010103",
-     "label": "Maize",
-     "sub_sub_group_code": "1101010100",
-     "sub_group_code": "1101010000",
-     "group_code": "1101000000",
-     "major_group_code": "1100000000"
-    },
-    {
-     "item_code": "1101010104",
-     "label": "Bajra",
-     "sub_sub_group_code": "1101010100",
-     "sub_group_code": "1101010000",
-     "group_code": "1101000000",
-     "major_group_code": "1100000000"
-    },
-    {
-     "item_code": "1101010105",
-     "label": "Jowar",
-     "sub_sub_group_code": "1101010100",
-     "sub_group_code": "1101010000",
-     "group_code": "1101000000",
-     "major_group_code": "1100000000"
-    },
-    {
-     "item_code": "1101010106",
-     "label": "Ragi",
-     "sub_sub_group_code": "1101010100",
-     "sub_group_code": "1101010000",
-     "group_code": "1101000000",
-     "major_group_code": "1100000000"
-    }
-   ],
-   "next_step": "get_data(dataset, filters) using the filter values returned above."
-  },
-  "md_PLFS_{\"indicator_code\": \"3\", \"frequency_code\": \"2\"}": {
-   "dataset": "PLFS",
-   "filter_values": {
-    "data": {
-     "year": [
-      {
-       "year": "2026"
-      },
-      {
-       "year": "2025"
-      }
-     ],
-     "quarter": [
-      {
-       "description": "Apr-Jun",
-       "quarter_code": 5
-      },
-      {
-       "description": "Jan-Mar",
-       "quarter_code": 4
-      },
-      {
-       "description": "Jul-Sep",
-       "quarter_code": 2
-      },
-      {
-       "description": "Oct-Dec",
-       "quarter_code": 3
-      }
-     ],
-     "age": [
-      {
-       "age_code": 2,
-       "description": "15-29 years"
-      },
-      {
-       "age_code": 1,
-       "description": "15 years and above"
-      },
-      {
-       "age_code": 4,
-       "description": "All ages"
-      }
-     ],
-     "gender": [
-      {
-       "description": "female",
-       "gender_code": 2
-      },
-      {
-       "description": "male",
-       "gender_code": 1
-      },
-      {
-       "description": "person",
-       "gender_code": 3
-      }
-     ],
-     "sector": [
-      {
-       "description": "rural",
-       "sector_code": 1
-      },
-      {
-       "description": "rural + urban",
-       "sector_code": 3
-      },
-      {
-       "description": "urban",
-       "sector_code": 2
-      }
-     ],
-     "state": [
-      {
-       "state_code": 99,
-       "description": "All India"
-      },
-      {
-       "state_code": 1,
-       "description": "Andhra Pradesh"
-      },
-      {
-       "state_code": 3,
-       "description": "Assam"
-      },
-      {
-       "state_code": 4,
-       "description": "Bihar"
-      },
-      {
-       "state_code": 5,
-       "description": "Chhattisgarh"
-      },
-      {
-       "state_code": 6,
-       "description": "Delhi"
-      },
-      {
-       "state_code": 8,
-       "description": "Gujarat"
-      },
-      {
-       "state_code": 9,
-       "description": "Haryana"
-      },
-      {
-       "state_code": 10,
-       "description": "Himachal Pradesh"
-      },
-      {
-       "state_code": 11,
-       "description": "Jammu & Kashmir"
-      },
-      {
-       "state_code": 12,
-       "description": "Jharkhand"
-      },
-      {
-       "state_code": 13,
-       "description": "Karnataka"
-      },
-      {
-       "state_code": 14,
-       "description": "Kerala"
-      },
-      {
-       "state_code": 15,
-       "description": "Madhya Pradesh"
-      },
-      {
-       "state_code": 16,
-       "description": "Maharashtra"
-      },
-      {
-       "state_code": 21,
-       "description": "Odisha"
-      },
-      {
-       "state_code": 22,
-       "description": "Punjab"
-      },
-      {
-       "state_code": 23,
-       "description": "Rajasthan"
-      },
-      {
-       "state_code": 25,
-       "description": "Tamil Nadu"
-      },
-      {
-       "state_code": 26,
-       "description": "Telangana"
-      },
-      {
-       "state_code": 28,
-       "description": "Uttarakhand"
-      },
-      {
-       "state_code": 29,
-       "description": "Uttar Pradesh"
-      },
-      {
-       "state_code": 30,
-       "description": "West Bengal"
-      }
-     ]
-    },
-    "msg": "Data fetched successfully",
-    "statusCode": true
-   },
-   "api_params": [
-    {
-     "name": "indicator_code",
-     "required": true,
-     "in": "query",
-     "description": "Indicator code. SINGLE VALUE ONLY \u00e2\u0080\u0094 comma-separated causes 500 error for all frequency codes. frequency_code=1 (Annual): 1=LFPR, 2=WPR, 3=UR, 4=Percentage distribution of workers, 6=Average salaried wage/salary earnings (\u00e2\u0082\u00b9/month),   7=Average casual labour wage earnings (\u00e2\u0082\u00b9/day), 8=Average self-employment gross earnings (\u00e2\u0082\u00b9/month). frequency_code=2 (Quarterly bulletin): 1=LFPR, 2=WPR, 3=UR, 4=Percentage distribution of workers only (codes 5-8 not available). frequency_code=3 (Monthly): 1=LFPR, 2=WPR, 3=UR only (codes 4-8 not available). Annual calendar years (\"PLFS YYYY\") store each breakdown as a separate table, so pass only one breakdown filter at a time: indicator_code=4 - one of broad_industry_work, broad_status_employment, employee_contract, enterprise_type, industry_section, nco_division, nic_division (exception: industry_code together with broad_status_employment_code); indicator_codes 1-3 - age_code alone, education_code alone, or age_code with religion_code or with social_category_code. Annual Agriculture Years (\"YYYY-YY\") store all breakdowns together, so they can be combined.\n",
-     "schema": {
-      "type": "string",
-      "pattern": "^\\d+$"
-     }
-    },
-    {
-     "name": "frequency_code",
-     "required": true,
-     "in": "query",
-     "description": "Controls which indicator SET is available \u00e2\u0080\u0094 not just time granularity. 1 = Annual (indicators 1-4 and 6-8; code 5 is not available; Agriculture Years 2017-18 to 2023-24 with year_type_code=1, calendar years \"PLFS 2022\" to \"PLFS 2025\" with year_type_code=2). 2 = Quarterly bulletin (indicators 1-4 only), calendar years from 2018 plain YYYY format. Some quarters are not available. 3 = Monthly (indicators 1-3 only, data from 2025 onwards, plain calendar year format). Use frequency_code=3 for latest/recent data. Use frequency_code=2 only when user explicitly asks for quarterly bulletin.\n",
-     "schema": {
-      "type": "string",
-      "pattern": "^\\d+$"
-     }
-    },
-    {
-     "name": "year",
-     "in": "query",
-     "description": "Year filter. Format depends on frequency_code: frequency_code=1 (Annual): Agriculture Year YYYY-YY (year_type_code=1, e.g. \"2023-24\", data 2017-18 to 2023-24) or calendar year \"PLFS YYYY\" (year_type_code=2, data \"PLFS 2022\" to \"PLFS 2025\"). Plain \"2024\" is also accepted: the server sends it as \"PLFS 2024\". frequency_code=2 (Quarterly): plain calendar year, e.g. \"2024\" (not the YYYY-YY Agriculture Year format). Data from 2018. frequency_code=3 (Monthly): plain calendar year YYYY (e.g. \"2025\", \"2026\"). Do NOT use YYYY-YY for monthly. Comma-separated for multiple values. If year is omitted, the server uses the latest available year that has data for the given filters (returned as year_auto_selected). Pass year=\"all\" to get every year (for trends / time series).\n",
-     "schema": {
-      "type": "string",
-      "pattern": "^(all|(PLFS \\d{4}|\\d{4}(-\\d{2})?)(,(PLFS \\d{4}|\\d{4}(-\\d{2})?))*)$"
-     }
-    },
-    {
-     "name": "month_code",
-     "in": "query",
-     "description": "Only for frequency_code=3 (Monthly). Do NOT pass for Annual or Quarterly bulletin. 1-12 (Jan-Dec). Monthly data starts from April 2025; some months may be missing. For the months that have data call get_metadata with frequency_code=3 (see data_coverage), or omit year to get the latest available month. Comma-separated for multiple values.\n",
-     "schema": {
-      "type": "string",
-      "pattern": "^\\d+(,\\d+)*$"
-     }
-    },
-    {
-     "name": "state_code",
-     "in": "query",
-     "description": "State code. Valid codes: 1-38 (individual states/UTs) and 99 (All India aggregate). Use state_code=99 for All India. Omitting state_code returns ALL states (many more records). Note: Quarterly (frequency_code=2): 22 states plus 99 (All India). Monthly (frequency_code=3): only 99 (All India). For the exact list, call get_metadata with the same frequency_code and indicator_code.\n",
-     "schema": {
-      "type": "string",
-      "pattern": "^\\d+(,\\d+)*$"
-     }
-    },
-    {
-     "name": "gender_code",
-     "in": "query",
-     "description": "1=Male, 2=Female, 3=Person (all genders combined). Default to 3 unless user asks for gender breakdown. Available for all frequency codes. Comma-separated for multiple values.\n",
-     "schema": {
-      "type": "string",
-      "pattern": "^\\d+(,\\d+)*$"
-     }
-    }
-   ],
-   "parameter_notes": "frequency_code selects the indicator set, not time granularity. indicator_code accepts a single integer only; comma-separated values cause a 500 error. frequency_code=1 (Annual: Agriculture Years 2017-18 to 2023-24 with year_type_code=1, calendar years 'PLFS 2022' to 'PLFS 2025' with year_type_code=2): 7 indicators 1=LFPR, 2=WPR, 3=UR, 4=Worker distribution, 6=Salaried wages, 7=Casual wages, 8=Self-employment earnings (code 5 is not available). Year format: YYYY-YY (e.g. 2023-24) for Agriculture Years (year_type_code=1); for calendar years pass YYYY or 'PLFS YYYY' - both work, the server converts to 'PLFS YYYY'. frequency_code=2 (Quarterly bulletin, calendar years from 2018): indicators 1-4 only. Quarterly 2018-2024 is Urban only (sector_code=2); Rural (1) and Rural+Urban (3) start in 2025. Year format: plain YYYY (e.g. 2024). quarter_code: 2=JUL-SEP, 3=OCT-DEC, 4=JAN-MAR, 5=APR-JUN (annual: quarter_code 2-5 only for indicator_codes 6-8 in Agriculture Years; 1=all otherwise). Available years and quarters are listed in data_coverage (read from the filter API); 2025 has no JAN-MAR quarter. For a quarterly figure, use the quarterly data (frequency_code=2) when that quarter is available. Only if the quarter is not published and all three of its months exist in the monthly data (frequency_code=3, All India; see data_coverage), take the simple average of the three monthly values (never add rates) and say it is an approximate average of monthly figures, not an official quarterly estimate. If any month is missing, say the quarter is not available. frequency_code=3 (Monthly, All India only): indicators 1-3 only; data_coverage lists the years and months that have data. Year format: YYYY (e.g. 2025). year_type_code: 1=Agriculture Year (YYYY-YY), 2=Calendar Year ('PLFS YYYY'); applies to annual data (NULL for quarterly rows). For annual data get_data sets year_type_code from the year format when it is omitted (YYYY-YY -> 1, YYYY or 'PLFS YYYY' -> 2); year='all' or a mix of both formats returns both year types. state_code=99 for All India; omitting state_code returns all states. indicator_code=4 annual calendar years also support industry_code (1-13, used with broad_status_employment_code) and nic_division_code (1-758); both All India (state_code=99) only. nco_division_code: Agriculture Years codes 1-11, calendar years codes 12-188; codes other than 1 are All India only. In calendar years the division totals are the nco_division entries named 'Division N'. In calendar years each breakdown is a separate table, so pass only one breakdown filter at a time (indicator_code=4: industry_code may be combined with broad_status_employment_code; indicator_codes 1-3: age_code alone, education_code alone, or age_code with religion_code or social_category_code). If year is omitted, get_data uses the latest available year that has data for the given filters (reported as year_auto_selected); pass year='all' for every year (trend/time-series questions).",
-   "next_step": "get_data(dataset, filters) using the filter values returned above.",
-   "data_coverage": {
-    "year": [
-     "2025",
-     "2026"
-    ],
-    "quarter": [
-     2,
-     3,
-     4,
-     5
-    ]
+  "data_NAS_{\"base_year\": \"2022-23\", \"indicator_code\": \"5\", \"limit\": \"60\"}": {
+   "n": null,
+   "keys": null,
+   "rows": "{'error': 'Invalid parameters', 'valid': False, 'missing_required': ['series', 'frequency_code'], 'hint': \"Missing required params: ['series', 'frequency_code'].\"}",
+   "other": {
+    "error": "Invalid parameters",
+    "valid": "False",
+    "missing_required": "['series', 'frequency_code']",
+    "hint": "Missing required params: ['series', 'frequency_code']."
    }
   },
-  "md_ISP_{}": {
-   "data": "[{'frequency': [{'frequency_code': 1, 'description': 'Yearly'}, {'frequency_code': 2, 'description': 'Monthly'}], 'year': [{'year': '2026-27'}, {'year': '2025-26'}], 'month': [{'month_code': 1, 'description': 'April'}, {'month_code': 2, 'description': 'May'}, {'month_code': 3, 'description': 'June'}, {'month_code': 4, 'description': 'July'}, {'month_code': 5, 'description': 'August'}, {'month_code': 6, 'description': 'September'}, {'month_code': 7, 'description': 'October'}, {'month_code': 8, 'description': 'November'}, {'month_code': 9, 'description': 'December'}, {'month_code': 10, 'description': 'January'}, {'month_code': 11, 'description': 'February'}, {'month_code': 12, 'description': 'March'}], 'broad_sub_sector': [{'broad_sub_sector_code': 1, 'description': 'Wholesale Trade'}, {'bro",
-   "next_step": "get_data(dataset, filters) using the filter values returned above."
+  "data_NAS_{\"base_year\": \"2022-23\", \"indicator_code\": \"5\", \"frequency_code\": \"2\", \"limit\": \"60\"}": {
+   "n": null,
+   "keys": null,
+   "rows": "{'error': 'Invalid parameters', 'valid': False, 'missing_required': ['series'], 'hint': \"Missing required params: ['series'].\"}",
+   "other": {
+    "error": "Invalid parameters",
+    "valid": "False",
+    "missing_required": "['series']",
+    "hint": "Missing required params: ['series']."
+   }
   },
-  "md_RBI_{\"indicator_code\": \"22\"}": {
-   "data": "[{'sub_indicator_code': 22, 'label': 'Balance of Payments \u00e2\\x80\\x91 Indicators', 'dimensions': {'year': [{'id': '2024-25', 'label': '2024-25'}, {'id': '2023-24', 'label': '2023-24'}, {'id': '2022-23', 'label': '2022-23'}, {'id': '2021-22', 'label': '2021-22'}, {'id': '2020-21', 'label': '2020-21'}, {'id': '2019-20', 'label': '2019-20'}, {'id': '2018-19', 'label': '2018-19'}, {'id': '2017-18', 'label': '2017-18'}, {'id': '2016-17', 'label': '2016-17'}, {'id': '2015-16', 'label': '2015-16'}, {'id': '2014-15', 'label': '2014-15'}, {'id': '2013-14', 'label': '2013-14'}, {'id': '2012-13', 'label': '2012-13'}, {'id': '2011-12', 'label': '2011-12'}, {'id': '2010-11', 'label': '2010-11'}, {'id': '2009-10', 'label': '2009-10'}, {'id': '2008-09', 'label': '2008-09'}, {'id': '2007-08', 'label': '2007",
-   "next_step": "get_data(dataset, filters) using the filter values returned above."
+  "data_NAS_{\"base_year\": \"2011-12\", \"indicator_code\": \"5\", \"frequency_code\": \"2\", \"series\": \"Current\", \"limit\": \"60\"}": {
+   "n": 58,
+   "keys": [
+    "base_year",
+    "series",
+    "year",
+    "indicator",
+    "frequency",
+    "revision",
+    "quarter",
+    "current_price",
+    "constant_price",
+    "unit"
+   ],
+   "rows": [
+    {
+     "base_year": "2011-12",
+     "series": "Current",
+     "year": "2025-26",
+     "indicator": "Gross Domestic Product",
+     "frequency": "Quarterly",
+     "revision": null,
+     "quarter": "Q1",
+     "current_price": "8605364",
+     "constant_price": "4788623",
+     "unit": "\u00e2\u0082\u00b9 Crore"
+    },
+    {
+     "base_year": "2011-12",
+     "series": "Current",
+     "year": "2025-26",
+     "indicator": "Gross Domestic Product",
+     "frequency": "Quarterly",
+     "revision": null,
+     "quarter": "Q2",
+     "current_price": "8525069",
+     "constant_price": "4863340",
+     "unit": "\u00e2\u0082\u00b9 Crore"
+    },
+    {
+     "base_year": "2011-12",
+     "series": "Current",
+     "year": "2024-25",
+     "indicator": "Gross Domestic Product",
+     "frequency": "Quarterly",
+     "revision": null,
+     "quarter": "Q1",
+     "current_price": "7907894",
+     "constant_price": "4441663",
+     "unit": "\u00e2\u0082\u00b9 Crore"
+    }
+   ],
+   "other": {
+    "meta_data": "{'page': 1, 'totalRecords': 58, 'totalPages': 1, 'recordPerPage': 60}",
+    "msg": "Data fetched successfully",
+    "statusCode": "True"
+   }
+  },
+  "data_NAS_{\"base_year\": \"2011-12\", \"indicator_code\": \"5\", \"series\": \"Back\", \"limit\": \"60\"}": {
+   "n": null,
+   "keys": null,
+   "rows": "{'error': 'Invalid parameters', 'valid': False, 'missing_required': ['frequency_code'], 'hint': \"Missing required params: ['frequency_code'].\"}",
+   "other": {
+    "error": "Invalid parameters",
+    "valid": "False",
+    "missing_required": "['frequency_code']",
+    "hint": "Missing required params: ['frequency_code']."
+   }
+  },
+  "data_CPI_{\"base_year\": \"2024\", \"year\": \"2026\", \"sector_code\": \"3\", \"limit\": \"60\"}": {
+   "n": null,
+   "keys": null,
+   "rows": "{'error': 'Invalid parameters', 'valid': False, 'missing_required': ['series'], 'hint': \"Missing required params: ['series'].\"}",
+   "other": {
+    "error": "Invalid parameters",
+    "valid": "False",
+    "missing_required": "['series']",
+    "hint": "Missing required params: ['series']."
+   }
+  },
+  "data_CPI_{\"base_year\": \"2012\", \"series\": \"Current\", \"year\": \"2025\", \"state_code\": \"99\", \"sector_code\": \"3\", \"group_code\": \"0\", \"limit\": \"30\"}": {
+   "n": 12,
+   "keys": [
+    "baseyear",
+    "year",
+    "month",
+    "state",
+    "sector",
+    "group",
+    "subgroup",
+    "index",
+    "inflation",
+    "status"
+   ],
+   "rows": [
+    {
+     "baseyear": "2012",
+     "year": 2025,
+     "month": "December",
+     "state": "All India",
+     "sector": "Combined",
+     "group": "General",
+     "subgroup": "General-Overall",
+     "index": "198.0",
+     "inflation": "1.33",
+     "status": "F"
+    },
+    {
+     "baseyear": "2012",
+     "year": 2025,
+     "month": "November",
+     "state": "All India",
+     "sector": "Combined",
+     "group": "General",
+     "subgroup": "General-Overall",
+     "index": "197.9",
+     "inflation": "0.71",
+     "status": "F"
+    },
+    {
+     "baseyear": "2012",
+     "year": 2025,
+     "month": "October",
+     "state": "All India",
+     "sector": "Combined",
+     "group": "General",
+     "subgroup": "General-Overall",
+     "index": "197.3",
+     "inflation": "0.25",
+     "status": "F"
+    }
+   ],
+   "other": {
+    "meta_data": "{'page': 1, 'totalRecords': 12, 'totalPages': 1, 'recordPerPage': 30}",
+    "msg": "Data fetched successfully",
+    "statusCode": "True"
+   }
+  },
+  "data_CPI_{\"base_year\": \"2012\", \"series\": \"Back\", \"state_code\": \"99\", \"sector_code\": \"3\", \"group_code\": \"0\", \"limit\": \"30\"}": {
+   "n": 29,
+   "keys": [
+    "baseyear",
+    "year",
+    "month",
+    "state",
+    "sector",
+    "group",
+    "subgroup",
+    "index",
+    "inflation",
+    "status"
+   ],
+   "rows": [
+    {
+     "baseyear": "2012",
+     "year": 2013,
+     "month": "May",
+     "state": "All India",
+     "sector": "Combined",
+     "group": "General",
+     "subgroup": "General-Overall",
+     "index": "107.5",
+     "inflation": "9.03",
+     "status": "F"
+    },
+    {
+     "baseyear": "2012",
+     "year": 2013,
+     "month": "April",
+     "state": "All India",
+     "sector": "Combined",
+     "group": "General",
+     "subgroup": "General-Overall",
+     "index": "106.7",
+     "inflation": "9.10",
+     "status": "F"
+    },
+    {
+     "baseyear": "2012",
+     "year": 2013,
+     "month": "March",
+     "state": "All India",
+     "sector": "Combined",
+     "group": "General",
+     "subgroup": "General-Overall",
+     "index": "106.1",
+     "inflation": "10.06",
+     "status": "F"
+    }
+   ],
+   "other": {
+    "meta_data": "{'page': 1, 'totalRecords': 29, 'totalPages': 1, 'recordPerPage': 30}",
+    "msg": "Data fetched successfully",
+    "statusCode": "True"
+   }
+  },
+  "data_IIP_{\"base_year\": \"2022-23\", \"frequency\": \"Monthly\", \"year\": \"2026\", \"category_code\": \"4\", \"limit\": \"30\"}": {
+   "n": null,
+   "keys": null,
+   "rows": "{'error': 'Invalid parameters', 'valid': False, 'missing_required': ['type'], 'hint': \"Missing required params: ['type'].\"}",
+   "other": {
+    "error": "Invalid parameters",
+    "valid": "False",
+    "missing_required": "['type']",
+    "hint": "Missing required params: ['type']."
+   }
+  },
+  "data_IIP_{\"base_year\": \"2011-12\", \"frequency\": \"Monthly\", \"year\": \"2025\", \"category_code\": \"4\", \"limit\": \"30\"}": {
+   "n": null,
+   "keys": null,
+   "rows": "{'error': 'Invalid parameters', 'valid': False, 'missing_required': ['type'], 'hint': \"Missing required params: ['type'].\"}",
+   "other": {
+    "error": "Invalid parameters",
+    "valid": "False",
+    "missing_required": "['type']",
+    "hint": "Missing required params: ['type']."
+   }
+  },
+  "data_WPI_{\"base_year\": \"2022-23\", \"year\": \"2026\", \"major_group_code\": \"1000000000\", \"limit\": \"30\"}": {
+   "n": 11,
+   "keys": [
+    "base_year",
+    "year",
+    "month",
+    "major_group",
+    "group",
+    "sub_group",
+    "sub_sub_group",
+    "item",
+    "index_value"
+   ],
+   "rows": [
+    {
+     "base_year": "2022-23",
+     "year": 2026,
+     "month": "November",
+     "major_group": "Wholesale Price Index",
+     "group": null,
+     "sub_group": null,
+     "sub_sub_group": null,
+     "item": null,
+     "index_value": "113.6"
+    },
+    {
+     "base_year": "2022-23",
+     "year": 2026,
+     "month": "October",
+     "major_group": "Wholesale Price Index",
+     "group": null,
+     "sub_group": null,
+     "sub_sub_group": null,
+     "item": null,
+     "index_value": "113.3"
+    },
+    {
+     "base_year": "2022-23",
+     "year": 2026,
+     "month": "September",
+     "major_group": "Wholesale Price Index",
+     "group": null,
+     "sub_group": null,
+     "sub_sub_group": null,
+     "item": null,
+     "index_value": "112.5"
+    }
+   ],
+   "other": {
+    "meta_data": "{'page': 1, 'totalRecords': 11, 'totalPages': 1, 'recordPerPage': 30}",
+    "msg": "Data fetched successfully",
+    "statusCode": "True",
+    "note": "The API returns the WPI index value, not the inflation rate. The data is owned by another department of the Government of India, which is authorized to calculate the inflation rate. Show this note as it is; do not calculate inflation or say how to calculate it."
+   }
+  },
+  "data_PLFS_{\"indicator_code\": \"3\", \"frequency_code\": \"3\", \"limit\": \"30\"}": {
+   "n": 30,
+   "keys": [
+    "frequency",
+    "indicator",
+    "year",
+    "month",
+    "state",
+    "AgeGroup",
+    "gender",
+    "sector",
+    "value",
+    "unit"
+   ],
+   "rows": [
+    {
+     "frequency": "Monthly",
+     "indicator": "UR (Unemployment Rate, in per cent)",
+     "year": "2026",
+     "month": "November",
+     "state": "All India",
+     "AgeGroup": "15-29 years",
+     "gender": "male",
+     "sector": "rural",
+     "value": "12.1",
+     "unit": "%"
+    },
+    {
+     "frequency": "Monthly",
+     "indicator": "UR (Unemployment Rate, in per cent)",
+     "year": "2026",
+     "month": "November",
+     "state": "All India",
+     "AgeGroup": "15 years and above",
+     "gender": "male",
+     "sector": "rural",
+     "value": "4.1",
+     "unit": "%"
+    },
+    {
+     "frequency": "Monthly",
+     "indicator": "UR (Unemployment Rate, in per cent)",
+     "year": "2026",
+     "month": "November",
+     "state": "All India",
+     "AgeGroup": "All ages",
+     "gender": "male",
+     "sector": "rural",
+     "value": "4.1",
+     "unit": "%"
+    }
+   ],
+   "other": {
+    "meta_data": "{'page': 1, 'totalRecords': 297, 'totalPages': 10, 'recordPerPage': 30}",
+    "msg": "Data fetched successfully",
+    "statusCode": "True",
+    "year_auto_selected": "2026",
+    "year_note": "No year was given, so the latest available year with data for these filters was used. Pass year='all' to get every year, or a specific year."
+   }
+  },
+  "data_ISP_{\"frequency_code\": \"2\", \"year\": \"2025-26\", \"broad_sub_sector_code\": \"23\", \"limit\": \"30\"}": {
+   "n": 12,
+   "keys": [
+    "base_year",
+    "year",
+    "frequency",
+    "month",
+    "broad_sub_sector",
+    "index",
+    "growth_rate"
+   ],
+   "rows": [
+    {
+     "base_year": "2024-25",
+     "year": "2025-26",
+     "frequency": "Monthly",
+     "month": "March",
+     "broad_sub_sector": "All India ISP",
+     "index": "135.9",
+     "growth_rate": null
+    },
+    {
+     "base_year": "2024-25",
+     "year": "2025-26",
+     "frequency": "Monthly",
+     "month": "February",
+     "broad_sub_sector": "All India ISP",
+     "index": "114.3",
+     "growth_rate": null
+    },
+    {
+     "base_year": "2024-25",
+     "year": "2025-26",
+     "frequency": "Monthly",
+     "month": "January",
+     "broad_sub_sector": "All India ISP",
+     "index": "118.8",
+     "growth_rate": null
+    }
+   ],
+   "other": {
+    "meta_data": "{'page': 1, 'totalRecords': 12, 'totalPages': 1, 'recordPerPage': 30}",
+    "msg": "Data fetched successfully",
+    "statusCode": "True"
+   }
   }
  }
 }
