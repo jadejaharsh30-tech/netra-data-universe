@@ -156,9 +156,44 @@ def api_paths(page):
     return out
 
 
-pages = [api_paths(p) for p in ["companies-listing/corporate-filings-insider-trading",
-                                "companies-listing/corporate-filings-insider-trading-archive-data",
-                                "companies-listing/corporate-filings-pledged-data",
-                                "companies-listing/corporate-filings-sast-regulation-29"]]
-json.dump({"probed": datetime.now(timezone.utc).replace(microsecond=0).isoformat(), "pages": pages},
+WANT = ["corporates-pit-gg", "corporates-pit", "XBRL-announcements", "corporate-pledgedata-sast3132", "corporate-pledge-holding",
+        "corporate-pledgedata", "corporate-sast-reg29", "corporate-further-issues-qip", "corporate-IT-PIT-Annual"]
+
+
+def contexts(page):
+    """Where the page scripts call the wanted APIs: ~260 chars around each call, to read the query parameters."""
+    r = s.get("https://www.nseindia.com/" + page, timeout=30)
+    srcs = sorted(set(re.findall(r'src="([^"]+\.js[^"]*)"', r.text)))
+    ctx = {}
+    for src in srcs[:40]:
+        u = src if src.startswith("http") else "https://www.nseindia.com" + (src if src.startswith("/") else "/" + src)
+        try:
+            js = s.get(u, timeout=30).text
+        except Exception:
+            continue
+        for w in WANT:
+            for m_ in re.finditer(re.escape("api/" + w) + r"(?![A-Za-z0-9_\-])", js):
+                snippet = re.sub(r"\s+", " ", js[max(0, m_.start() - 120): m_.end() + 260])
+                ctx.setdefault(w, [])
+                if len(ctx[w]) < 3 and snippet not in ctx[w]:
+                    ctx[w].append(snippet)
+    return ctx
+
+
+def tryget(name, url):
+    rec = raw(name, url)
+    return {k: rec.get(k) for k in ("source", "status", "bytes", "n", "keys", "date_fields", "categories", "head", "top_keys")}
+
+
+cx = contexts("companies-listing/corporate-filings-insider-trading")
+tests = [tryget(n, API + u) for n, u in [
+    ("pit-gg Dec", "corporates-pit-gg?index=equities&from_date=01-12-2026&to_date=19-12-2026"),
+    ("pit-gg no dates", "corporates-pit-gg?index=equities"),
+    ("XBRL-announcements PIT", "XBRL-announcements?index=equities&type=Prohibition%20of%20Insider%20Trading&from_date=01-12-2026&to_date=19-12-2026"),
+    ("pledgedata-sast3132", "corporate-pledgedata-sast3132?index=equities&from_date=01-11-2026&to_date=19-12-2026"),
+    ("pledge-holding", "corporate-pledge-holding?index=equities"),
+    ("sast-reg29", "corporate-sast-reg29?index=equities&from_date=01-11-2026&to_date=19-12-2026"),
+    ("further-issues-qip", "corporate-further-issues-qip?index=FIQIPIP&from_date=01-01-2026&to_date=19-12-2026"),
+]]
+json.dump({"probed": datetime.now(timezone.utc).replace(microsecond=0).isoformat(), "contexts": cx, "tests": tests},
           open("status/source_probe_ownership.json", "w"), indent=1)
