@@ -94,18 +94,57 @@ def shape(name, url, kind="json"):
 
 
 API = "https://www.nseindia.com/api/"
-own = [
-    shape("PIT insider trades, Nov-2026", API + "corporates-pit?index=equities&from_date=01-11-2026&to_date=30-11-2026"),
-    shape("PIT insider trades, Jan-2018", API + "corporates-pit?index=equities&from_date=01-01-2018&to_date=31-01-2018"),
-    shape("PIT insider trades, 12 months", API + "corporates-pit?index=equities&from_date=01-12-2025&to_date=30-11-2026"),
-    shape("Shareholding master, Oct–Nov 2026", API + "corporate-share-holdings-master?index=equities&from_date=01-10-2026&to_date=30-11-2026"),
-    shape("Shareholding master, Apr–May 2018", API + "corporate-share-holdings-master?index=equities&from_date=01-04-2018&to_date=31-05-2018"),
-    shape("Pledge data", API + "corporate-pledgedata?index=equities"),
-    shape("Bulk deals history, Nov-2026", API + "historical/bulk-deals?from=01-11-2026&to=30-11-2026"),
-    shape("Block deals history, Nov-2026", API + "historical/block-deals?from=01-11-2026&to=30-11-2026"),
-    shape("Past public issues", API + "public-past-issues"),
-    shape("PR bhavcopy zip 18-Dec-2026", "https://nsearchives.nseindia.com/archives/equities/bhavcopy/pr/PR181226.zip", "zip"),
-    shape("PR bhavcopy zip 28-Sep-2018", "https://nsearchives.nseindia.com/archives/equities/bhavcopy/pr/PR280918.zip", "zip"),
-]
-json.dump({"probed": datetime.now(timezone.utc).replace(microsecond=0).isoformat(), "results": own},
+from collections import Counter as _C
+
+
+def pit_months(name, url):
+    rec = shape(name, url)
+    try:
+        if rec.get("status") == 200:
+            j = s.get(url, timeout=30, headers={"Referer": "https://www.nseindia.com/companies-listing/corporate-filings-insider-trading"}).json()
+            rows = j.get("data", []) if isinstance(j, dict) else j
+            rec["top_keys"] = list(j)[:10] if isinstance(j, dict) else "list"
+            rec["by_month"] = dict(sorted(_C(datetime.strptime(x["date"][:11], "%d-%b-%Y").strftime("%Y-%m") for x in rows if x.get("date")).items()))
+            rec["promoter_sales"] = sum(1 for x in rows if x.get("personCategory") in ("Promoters", "Promoter Group") and x.get("tdpTransactionType") == "Sell")
+            if not rows:
+                rec["raw"] = str(j)[:200]
+    except Exception as e:
+        rec["by_month_error"] = f"{type(e).__name__}: {e}"[:150]
+    return rec
+
+
+def raw(name, url):
+    rec = shape(name, url)
+    try:
+        r = s.get(url, timeout=30, headers={"Referer": "https://www.nseindia.com/report-detail/display-bulk-and-block-deals"})
+        rec["head"] = re.sub(r"\s+", " ", r.text[:220]); rec["ctype"] = r.headers.get("content-type")
+    except Exception as e:
+        rec["head"] = str(e)[:120]
+    return rec
+
+
+def mcap_member(d):
+    url = f"https://nsearchives.nseindia.com/archives/equities/bhavcopy/pr/PR{d}.zip"
+    try:
+        r = s.get(url, timeout=30)
+        if r.status_code != 200:
+            return {"date": d, "status": r.status_code}
+        names = _zip.ZipFile(_io.BytesIO(r.content)).namelist()
+        return {"date": d, "status": 200, "mcap": [n for n in names if n.lower().startswith("mcap")]}
+    except Exception as e:
+        return {"date": d, "error": str(e)[:100]}
+
+
+own = [pit_months("PIT default (no dates)", API + "corporates-pit?index=equities")]
+for a, b in [("01-12-2026", "07-12-2026"), ("08-12-2026", "14-12-2026"), ("15-12-2026", "19-12-2026"), ("18-12-2026", "18-12-2026"),
+             ("01-11-2026", "07-11-2026"), ("01-10-2026", "31-10-2026"), ("01-06-2026", "30-06-2026"), ("01-01-2025", "31-01-2025"),
+             ("01-01-2022", "31-01-2022"), ("01-12-2025", "30-11-2026")]:
+    own.append(pit_months(f"PIT {a}..{b}", API + f"corporates-pit?index=equities&from_date={a}&to_date={b}"))
+own += [raw("Pledge default", API + "corporate-pledgedata?index=equities"),
+        raw("Pledge with dates", API + "corporate-pledgedata?index=equities&from_date=01-11-2026&to_date=19-12-2026"),
+        raw("Bulk deals historicalOR", API + "historicalOR/bulk-block-short-deals?optionType=bulk_deals&from=01-11-2026&to=30-11-2026"),
+        raw("Block deals historicalOR", API + "historicalOR/bulk-block-short-deals?optionType=block_deals&from=01-11-2026&to=30-11-2026"),
+        raw("Bulk deals historical (old path)", API + "historical/bulk-deals?from=01-11-2026&to=30-11-2026")]
+mc = [mcap_member(d) for d in ["290319", "300919", "310320", "300920", "310321", "301221", "300622", "301222", "290623", "291223", "280624"]]
+json.dump({"probed": datetime.now(timezone.utc).replace(microsecond=0).isoformat(), "results": own, "mcap_history": mc},
           open("status/source_probe_ownership.json", "w"), indent=1)
