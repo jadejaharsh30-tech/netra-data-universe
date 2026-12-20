@@ -166,9 +166,13 @@ def pit_new(s):
             batch, pending = pending[:60], pending[60:]
             for f, tx, code in ex.map(fetch, batch):
                 codes[str(code)] = codes.get(str(code), 0) + 1
-                if tx is None:
-                    failed += 1; continue
                 k = datetime.strptime(f["broadcastDateTime"][:11], "%d-%b-%Y").strftime("%Y-%m")
+                if tx is None:
+                    failed += 1
+                    if code == 404:   # NSE removed the file: remember it so later runs don't retry
+                        rows.append({"appId": str(f["appId"]), "prevAppId": str(f.get("prevAppId") or ""), "month": k, "symbol": f.get("symbol"),
+                                     "promoter": 0, "side": "missing", "mode": "none", "value_rs": 0.0, "n": 0})
+                    continue
                 agg = {}
                 for prom, side, mode, v in tx:
                     agg.setdefault((prom, side, mode), [0.0, 0]); agg[(prom, side, mode)][0] += v; agg[(prom, side, mode)][1] += 1
@@ -185,7 +189,7 @@ def pit_new(s):
         have = pd.concat([have[~have["appId"].astype(str).isin(revised)], new], ignore_index=True)   # a revision replaces its original
         have.to_csv(P["pit_new"], index=False)
     read = len(todo) - len(pending) - failed
-    if todo and read == 0:
+    if len(todo) >= 10 and read == 0:
         raise RuntimeError(f"Could not read any of {len(todo)} insider XBRL files from NSE; responses: {codes}")
     return read, failed, len(pending), codes
 
