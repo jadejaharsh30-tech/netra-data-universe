@@ -185,15 +185,34 @@ def tryget(name, url):
     return {k: rec.get(k) for k in ("source", "status", "bytes", "n", "keys", "date_fields", "categories", "head", "top_keys")}
 
 
-cx = contexts("companies-listing/corporate-filings-insider-trading")
-tests = [tryget(n, API + u) for n, u in [
-    ("pit-gg Dec", "corporates-pit-gg?index=equities&from_date=01-12-2026&to_date=19-12-2026"),
-    ("pit-gg no dates", "corporates-pit-gg?index=equities"),
-    ("XBRL-announcements PIT", "XBRL-announcements?index=equities&type=Prohibition%20of%20Insider%20Trading&from_date=01-12-2026&to_date=19-12-2026"),
-    ("pledgedata-sast3132", "corporate-pledgedata-sast3132?index=equities&from_date=01-11-2026&to_date=19-12-2026"),
-    ("pledge-holding", "corporate-pledge-holding?index=equities"),
-    ("sast-reg29", "corporate-sast-reg29?index=equities&from_date=01-11-2026&to_date=19-12-2026"),
-    ("further-issues-qip", "corporate-further-issues-qip?index=FIQIPIP&from_date=01-01-2026&to_date=19-12-2026"),
-]]
-json.dump({"probed": datetime.now(timezone.utc).replace(microsecond=0).isoformat(), "contexts": cx, "tests": tests},
+def pit_xbrl_shape():
+    """Fetch three new-format PIT filings and record their XBRL element names and the values of category-like fields only."""
+    j = s.get(API + "corporates-pit-gg?index=equities&from_date=15-12-2026&to_date=19-12-2026", timeout=30).json()
+    rows = j.get("data", [])
+    out = {"filings": len(rows), "regulation_values": sorted({str(r.get("regulation")) for r in rows}),
+           "submission_types": sorted({str(r.get("typeOfSubmission")) for r in rows}), "files": []}
+    for r in rows[:3]:
+        f = {"xmlFileName_pattern": re.sub(r"[0-9]{3,}", "N", str(r.get("xmlFileName")))[:200], "ixbrl_pattern": re.sub(r"[0-9]{3,}", "N", str(r.get("ixbrl")))[:200]}
+        url = r.get("xmlFileName") or ""
+        if url and not url.startswith("http"):
+            url = "https://nsearchives.nseindia.com/" + url.lstrip("/")
+        try:
+            x = s.get(url, timeout=30)
+            f["status"], f["bytes"] = x.status_code, len(x.content)
+            tags = re.findall(r"<([A-Za-z0-9_\-]+:[A-Za-z0-9_\-]+)[ >]", x.text)
+            f["tags"] = sorted(set(tags))[:200]
+            keep = {}
+            for t in set(tags):
+                if re.search(r"Category|Mode|TypeOf|Nature|Transaction|Security|Exchange|Currency|Unit", t.split(":")[1]):
+                    keep[t] = sorted(set(re.findall(r"<" + re.escape(t) + r"[^>]*>([^<]{0,60})<", x.text)))[:8]
+            f["category_values"] = keep
+            f["has_value_tags"] = [t for t in set(tags) if re.search(r"Value|Consideration|Price", t)]
+        except Exception as e:
+            f["error"] = str(e)[:120]
+        out["files"].append(f)
+    return out
+
+
+pit_shape = pit_xbrl_shape()
+json.dump({"probed": datetime.now(timezone.utc).replace(microsecond=0).isoformat(), "pit_xbrl": pit_shape},
           open("status/source_probe_ownership.json", "w"), indent=1)
