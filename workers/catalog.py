@@ -140,7 +140,7 @@ def fmt(v, col):
     if "usd_bn" in col and "pct" not in col:
         return (("-" if v < 0 else "+") + f"${abs(v):,.1f}bn") if "roll" in col or "change" in col else f"${v:,.1f}bn"
     if "lakh_cr" in col:
-        return (f"₹{v:+,.2f} lakh cr" if "surplus" in col else f"₹{v:,.2f} lakh cr")
+        return (f"{'+' if v >= 0 else '−'}₹{abs(v):,.2f} lakh cr {'surplus' if v >= 0 else 'deficit'}" if "surplus" in col else f"₹{v:,.2f} lakh cr")
     if col.endswith("_cr") or "_cr_" in col:
         return f"₹{v:,.0f} cr"
     if col.startswith("pct_"):

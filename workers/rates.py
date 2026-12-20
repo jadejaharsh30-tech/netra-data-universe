@@ -218,8 +218,12 @@ def parse_mmo(page, title):
             vrepo += amt
         if cur == "msf" and "msf_cr" not in rec and not is_cont:
             rec["msf_cr"] = amt * mult
+            if len(nums) >= 2 and 0 < nums[-1] < 20:
+                rec["msf_rate"] = nums[-1]
         if cur == "rev" and ("sdf" in lab or "standing deposit" in lab) and "sdf_cr" not in rec:
             rec["sdf_cr"] = amt * mult
+            if len(nums) >= 2 and 0 < nums[-1] < 20:
+                rec["sdf_rate"] = nums[-1]
     if "net_liq_cr" not in rec and derived_n:
         rec["net_liq_cr"] = derived * mult; rec["net_liq_source"] = "derived"
     rec["var_repo_outstanding_cr"] = vrepo * mult
@@ -276,6 +280,11 @@ def parse_sect(content, ext, title):
         head = " ".join(str(v) for v in df.head(6).values.ravel() if isinstance(v, str))
         mult = unit_mult(head)
         vals = df.values
+        yoy_start = None
+        for hr in vals[:10]:
+            hit = [j for j, v in enumerate(hr) if isinstance(v, str) and "year-on-year" in v.lower()]
+            if hit:
+                yoy_start = hit[0]; break
         for i in range(len(vals)):
             row = vals[i]
             li = next((j for j, v in enumerate(row) if isinstance(v, str) and re.search(r"[A-Za-z]{3}", v)
@@ -287,17 +296,24 @@ def parse_sect(content, ext, title):
             if not key or key in seen:
                 continue
             pos = [(j, num(v)) for j, v in enumerate(row) if j > li and not np.isnan(num(v))]
-            if len(pos) < 7:
+            if yoy_start is not None:
+                lv = [p for p in pos if p[0] < yoy_start]
+                yy = [p for p in pos if p[0] >= yoy_start]
+                if not lv or len(yy) < 2:
+                    continue
+                level, (yoy_col, yoy) = lv[-1][1], yy[1]
+            elif len(pos) >= 7:
+                level, (yoy_col, yoy) = pos[4][1], pos[6]
+            else:
                 continue
             seen.add(key)
-            yoy_col = pos[6][0]
             xm = np.nan
             if i + 1 < len(vals):
                 nxt = vals[i + 1]
                 if yoy_col < len(nxt) and isinstance(nxt[yoy_col], str):
                     m = re.search(r"\((-?\d+(?:\.\d+)?)\)", nxt[yoy_col])
                     xm = float(m.group(1)) if m else np.nan
-            out.append({"month": month, "series": key, "level_cr": pos[4][1] * mult, "yoy_pct": pos[6][1], "yoy_xm_pct": xm})
+            out.append({"month": month, "series": key, "level_cr": level * mult, "yoy_pct": yoy, "yoy_xm_pct": xm})
     return out if month else []
 
 
@@ -319,6 +335,8 @@ def parse_ms(content, ext, title):
 # ---------------- fetching ----------------
 def fetch_releases(s, idx):
     tabs = {k: load_table(f"rates_{k}") for k in ("mmo", "scb", "sect", "ms")}
+    if len(tabs["mmo"]) and "msf_rate" not in tabs["mmo"].columns:      # one-off: re-read liquidity releases for the policy corridor
+        idx.loc[(idx["kind"] == "mmo") & (idx["status"].astype(str) == "done"), "status"] = ""
     todo = idx[(idx["kind"].isin(KINDS)) & (~idx["status"].astype(str).isin(["done", "skip"])) & (idx["tries"].fillna(0) < 3)]
     todo = todo.sort_values("prid", ascending=False)
     new = {k: [] for k in tabs}
@@ -392,6 +410,14 @@ def build(tabs, repo_d, cycle):
         m["date"] = pd.to_datetime(m["date"])
         m = m.sort_values("date").drop_duplicates("date", keep="last").set_index("date")
         rp = repo_d.reindex(m.index.union(repo_d.index)).ffill().reindex(m.index) if len(repo_d) else pd.Series(np.nan, index=m.index)
+        # RBI's corridor is printed every day: repo = midpoint of SDF and MSF (Apr-2022 on), MSF − 25 bp (Apr-2017 to Apr-2022).
+        # BIS's daily series can lag a policy change by weeks, so the corridor wins where it exists.
+        msf_r = m["msf_rate"] if "msf_rate" in m else pd.Series(np.nan, index=m.index)
+        sdf_r = m["sdf_rate"] if "sdf_rate" in m else pd.Series(np.nan, index=m.index)
+        corr = ((msf_r + sdf_r) / 2).where(msf_r.notna() & sdf_r.notna() & ((msf_r - sdf_r).round(2) == 0.5))
+        corr = corr.fillna((msf_r - 0.25).where(m.index >= pd.Timestamp("2017-04-06")))
+        rp = corr.round(2).fillna(rp)
+        repo_d = pd.concat([repo_d[repo_d.index < m.index.min()], rp.dropna()]).sort_index() if len(rp.dropna()) else repo_d
         dd = pd.DataFrame(index=m.index)
         dd["repo_rate"] = rp
         dd["call_rate_wacr"] = m.get("call_rate")
