@@ -1,0 +1,447 @@
+{
+ "probed": "2026-12-20T10:19:29+00:00",
+ "results": [
+  {
+   "source": "PIT insider trades, Nov-2026",
+   "url_pattern": "https://www.nseindia.com/api/corporates-pit?index=equities&from_date=DD-MM-YYYY&to_date=DD-MM-YYYY",
+   "status": 200,
+   "bytes": 28,
+   "secs": 0.4,
+   "n": 0
+  },
+  {
+   "source": "PIT insider trades, Jan-2018",
+   "url_pattern": "https://www.nseindia.com/api/corporates-pit?index=equities&from_date=DD-MM-YYYY&to_date=DD-MM-YYYY",
+   "status": 200,
+   "bytes": 2831628,
+   "secs": 0.8,
+   "n": 3831,
+   "keys": [
+    "acqMode",
+    "acqName",
+    "acqfromDt",
+    "acqtoDt",
+    "afterAcqSharesNo",
+    "afterAcqSharesPer",
+    "anex",
+    "befAcqSharesNo",
+    "befAcqSharesPer",
+    "buyQuantity",
+    "buyValue",
+    "company",
+    "date",
+    "derivativeType",
+    "did",
+    "exchange",
+    "intimDt",
+    "personCategory",
+    "pid",
+    "remarks",
+    "secAcq",
+    "secType",
+    "secVal",
+    "securitiesTypePost",
+    "sellValue",
+    "sellquantity",
+    "symbol",
+    "tdpDerivativeContractType",
+    "tdpTransactionType",
+    "tkdAcqm",
+    "xbrl",
+    "xbrlFileSize"
+   ],
+   "date_fields": {
+    "date": [
+     "01-Jan-2018 09:04",
+     "31-Jan-2018 20:39"
+    ]
+   },
+   "categories": {
+    "personCategory": [
+     "Connected Person",
+     "Director",
+     "EMPLOYEE OF THE SUBSIDIARY COMPANY",
+     "Employee of Subsidiary Company",
+     "Employees/Designated Employees",
+     "Immediate Relative of Promoter/ Promoter Group",
+     "Immediate relative",
+     "Key Managerial Personnel",
+     "MARKET MAKER",
+     "Other",
+     "Past Employee",
+     "Promoter Group",
+     "Promoters"
+    ],
+    "acqMode": [
+     "-",
+     "Bonus",
+     "Conversion of security",
+     "ESOP",
+     "Gift",
+     "Inter-se-Transfer",
+     "Invocation of pledge",
+     "Market Purchase",
+     "Market Sale",
+     "Off Market",
+     "Others",
+     "Pledge Creation",
+     "Preferential Offer",
+     "Public Right",
+     "Revokation of Pledge",
+     "Scheme of Amalgamation/Merger/Demerger/Arrangement"
+    ],
+    "tdpTransactionType": [
+     "-",
+     "Buy",
+     "Pledge",
+     "Pledge Invoke",
+     "Pledge Revoke",
+     "Sell"
+    ],
+    "secType": [
+     "ADR/GDR/FCCB",
+     "Debentures",
+     "EQUETY",
+     "EQUITY",
+     "EQUITY SHARES",
+     "Equity Shares",
+     "None",
+     "Warrants"
+    ]
+   }
+  },
+  {
+   "source": "PIT insider trades, 12 months",
+   "url_pattern": "https://www.nseindia.com/api/corporates-pit?index=equities&from_date=DD-MM-YYYY&to_date=DD-MM-YYYY",
+   "status": 200,
+   "bytes": 5098207,
+   "secs": 0.9,
+   "n": 6182,
+   "keys": [
+    "acqMode",
+    "acqName",
+    "acqfromDt",
+    "acqtoDt",
+    "afterAcqSharesNo",
+    "afterAcqSharesPer",
+    "anex",
+    "befAcqSharesNo",
+    "befAcqSharesPer",
+    "buyQuantity",
+    "buyValue",
+    "company",
+    "date",
+    "derivativeType",
+    "did",
+    "exchange",
+    "intimDt",
+    "personCategory",
+    "pid",
+    "remarks",
+    "secAcq",
+    "secType",
+    "secVal",
+    "securitiesTypePost",
+    "sellValue",
+    "sellquantity",
+    "symbol",
+    "tdpDerivativeContractType",
+    "tdpTransactionType",
+    "tkdAcqm",
+    "xbrl",
+    "xbrlFileSize"
+   ],
+   "date_fields": {
+    "date": [
+     "01-Apr-2026 10:08",
+     "31-Mar-2026 20:41"
+    ]
+   },
+   "categories": {
+    "personCategory": [
+     "-",
+     "Director",
+     "Employees/Designated Employees",
+     "Immediate relative",
+     "Key Managerial Personnel",
+     "Other",
+     "Promoter Group",
+     "Promoters"
+    ],
+    "acqMode": [
+     "-",
+     "Bonus",
+     "Conversion of security",
+     "ESOP",
+     "Gift",
+     "Inter-se-Transfer",
+     "Invocation of pledge",
+     "Market Purchase",
+     "Market Sale",
+     "Off Market",
+     "Others",
+     "Pledge Creation",
+     "Preferential Offer",
+     "Public Right",
+     "Revokation of Pledge",
+     "Scheme of Amalgamation/Merger/Demerger/Arrangement"
+    ],
+    "tdpTransactionType": [
+     "-",
+     "Buy",
+     "Pledge",
+     "Pledge Invoke",
+     "Pledge Revoke",
+     "Sell"
+    ],
+    "secType": [
+     "ADR/GDR/FCCB",
+     "Convertible Debenture",
+     "Debentures",
+     "Equity Shares",
+     "None",
+     "Preference Shares",
+     "Warrants"
+    ]
+   }
+  },
+  {
+   "source": "Shareholding master, Oct\u2013Nov 2026",
+   "url_pattern": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&from_date=DD-MM-YYYY&to_date=DD-MM-YYYY",
+   "status": 200,
+   "bytes": 2719711,
+   "secs": 0.6,
+   "n": 2510,
+   "keys": [
+    "broadcastDate",
+    "cgTimeStamp",
+    "countString",
+    "date",
+    "desc",
+    "employeeTrusts",
+    "format",
+    "index",
+    "industry",
+    "isin",
+    "name",
+    "newColumn",
+    "pr_and_prgrp",
+    "promoterDematNotes",
+    "publicShareholdingNotes",
+    "public_val",
+    "recordId",
+    "remarksWeb",
+    "revisedData",
+    "revisedDate",
+    "revisedRemark",
+    "revisedStatus",
+    "revisionDate",
+    "revisionRemark",
+    "shareholdingPatternNotes",
+    "submissionDate",
+    "symbol",
+    "systemDate",
+    "timeDifference",
+    "typeOfSubmission",
+    "underlyingDrs",
+    "xbrl",
+    "xbrlFileSize"
+   ],
+   "date_fields": {
+    "broadcastDate": [
+     "01-DEC-2026 13:08:58",
+     "31-OCT-2026 15:08:29"
+    ],
+    "date": [
+     "01-AUG-2026",
+     "31-OCT-2026"
+    ],
+    "revisionDate": [
+     "01-DEC-2026",
+     "30-OCT-2026"
+    ],
+    "submissionDate": [
+     "01-NOV-2026",
+     "31-OCT-2026"
+    ],
+    "systemDate": [
+     "01-DEC-2026 13:09:03",
+     "31-OCT-2026 15:08:34"
+    ]
+   }
+  },
+  {
+   "source": "Shareholding master, Apr\u2013May 2018",
+   "url_pattern": "https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&from_date=DD-MM-YYYY&to_date=DD-MM-YYYY",
+   "status": 200,
+   "bytes": 1446912,
+   "secs": 0.6,
+   "n": 1812,
+   "keys": [
+    "broadcastDate",
+    "cgTimeStamp",
+    "countString",
+    "date",
+    "desc",
+    "employeeTrusts",
+    "format",
+    "index",
+    "industry",
+    "isin",
+    "name",
+    "newColumn",
+    "pr_and_prgrp",
+    "promoterDematNotes",
+    "publicShareholdingNotes",
+    "public_val",
+    "recordId",
+    "remarksWeb",
+    "revisedData",
+    "revisedDate",
+    "revisedRemark",
+    "revisedStatus",
+    "revisionDate",
+    "revisionRemark",
+    "shareholdingPatternNotes",
+    "submissionDate",
+    "symbol",
+    "systemDate",
+    "timeDifference",
+    "typeOfSubmission",
+    "underlyingDrs",
+    "xbrl",
+    "xbrlFileSize"
+   ],
+   "date_fields": {
+    "broadcastDate": [
+     "03-APR-2018 18:30:37",
+     "31-MAY-2018 17:40:05"
+    ],
+    "date": [
+     "01-FEB-2018",
+     "31-MAR-2018"
+    ],
+    "revisionDate": [
+     "01-AUG-2022",
+     "30-SEP-2022"
+    ],
+    "submissionDate": [
+     "02-APR-2018",
+     "31-MAY-2018"
+    ],
+    "systemDate": [
+     "03-NOV-2023 11:05:21",
+     "11-SEP-2024 13:26:36"
+    ]
+   }
+  },
+  {
+   "source": "Pledge data",
+   "url_pattern": "https://www.nseindia.com/api/corporate-pledgedata?index=equities",
+   "status": 200,
+   "bytes": 28,
+   "secs": 0.4,
+   "n": 0
+  },
+  {
+   "source": "Bulk deals history, Nov-2026",
+   "url_pattern": "https://www.nseindia.com/api/historical/bulk-deals?from=DD-MM-YYYY&to=DD-MM-YYYY",
+   "status": 200,
+   "bytes": 22083,
+   "secs": 0.3,
+   "result": "JSONDecodeError: Expecting value: line 2 column 1 (char 1)"
+  },
+  {
+   "source": "Block deals history, Nov-2026",
+   "url_pattern": "https://www.nseindia.com/api/historical/block-deals?from=DD-MM-YYYY&to=DD-MM-YYYY",
+   "status": 200,
+   "bytes": 22083,
+   "secs": 0.3,
+   "result": "JSONDecodeError: Expecting value: line 2 column 1 (char 1)"
+  },
+  {
+   "source": "Past public issues",
+   "url_pattern": "https://www.nseindia.com/api/public-past-issues",
+   "status": 200,
+   "bytes": 470365,
+   "secs": 0.3,
+   "n": 1523,
+   "keys": [
+    "companyName",
+    "ipoEndDate",
+    "ipoStartDate",
+    "issuePrice",
+    "issueType",
+    "listingDate",
+    "oldSymbol",
+    "priceRange",
+    "securityType",
+    "symbol",
+    "company"
+   ],
+   "date_fields": {
+    "ipoEndDate": [
+     "01-AUG-2017",
+     "31-OCT-2025"
+    ],
+    "ipoStartDate": [
+     "01-AUG-2016",
+     "31-OCT-2025"
+    ],
+    "listingDate": [
+     "-",
+     "31-OCT-2024"
+    ]
+   }
+  },
+  {
+   "source": "PR bhavcopy zip 18-Dec-2026",
+   "url_pattern": "https://nsearchives.nseindia.com/archives/equities/bhavcopy/pr/PR181226.zip",
+   "status": 200,
+   "bytes": 655898,
+   "secs": 0.3,
+   "members": [
+    "an18122026.txt",
+    "bc18122026.csv",
+    "bh18122026.csv",
+    "bm18122026.txt",
+    "corpbond18122026.csv",
+    "etf18122026.csv",
+    "gl18122026.csv",
+    "hl18122026.csv",
+    "mcap18122026.csv",
+    "pd18122026.csv",
+    "pr18122026.csv",
+    "readme.txt",
+    "sme18122026.csv",
+    "tt18122026.csv"
+   ],
+   "mcap_header": "Trade Date,Symbol,Series,Security Name,Category,Last Trade Date,Face Value(Rs.),Issue Size,Close Price/Paid up value(Rs.),Market Cap(Rs.)              ",
+   "mcap_rows": 3277
+  },
+  {
+   "source": "PR bhavcopy zip 28-Sep-2018",
+   "url_pattern": "https://nsearchives.nseindia.com/archives/equities/bhavcopy/pr/PR280918.zip",
+   "status": 200,
+   "bytes": 533704,
+   "secs": 0.3,
+   "members": [
+    "An280918.txt",
+    "Bc280918.csv",
+    "bh280918.csv",
+    "Bm280918.txt",
+    "cd28092018.zip",
+    "corpbond280918.csv",
+    "etf280918.csv",
+    "fo28092018.zip",
+    "Gl280918.csv",
+    "HL280918.csv",
+    "Pd280918.csv",
+    "Pr280918.csv",
+    "Readme.txt",
+    "sme280918.csv",
+    "Tt280918.csv"
+   ]
+  }
+ ]
+}
