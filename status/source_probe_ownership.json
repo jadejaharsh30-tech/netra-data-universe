@@ -1,641 +1,363 @@
 {
- "probed": "2026-12-20T13:38:08+00:00",
+ "probed": "2026-12-20T13:53:02+00:00",
  "mcp": {
-  "schema_get_metadata": {
-   "additionalProperties": false,
-   "properties": {
-    "dataset": {
-     "type": "string",
-     "description": "Dataset name (same values as get_indicators)."
-    },
-    "user_query": {
-     "anyOf": [
-      {
-       "type": "string"
-      },
-      {
-       "type": "null"
-      }
-     ],
-     "default": null,
-     "description": "The user's original question, verbatim. Pass the same text on\n        every step. Captured for the engagement report only; not returned."
-    },
-    "indicator_code": {
-     "anyOf": [
-      {
-       "type": "integer"
-      },
-      {
-       "type": "null"
-      }
-     ],
-     "default": null,
-     "description": "Required for: PLFS, NAS, AISHE, ASUSE, GENDER, NFHS, ENVSTATS,\n            RBI, NSS77, NSS78, NSS76, NSS75E, NSS79, CPIALRL, HCES, TUS, UDISE,\n            MNRE, NSS80, NSS73, NSS74, NSS71, NSS72, NSS72T, BMW, SPPI\n            (service code 1-10, as sppi_code), IRRIGATION. For ENERGY, required only\n            when types_of_flow_of_energy_code=1 (Energy Indicators).\n            Not applicable for: CPI, IIP, ISP, ASI, WPI.\n            For RBI, this maps to sub_indicator_code internally."
-    },
-    "base_year": {
-     "anyOf": [
-      {
-       "type": "string"
-      },
-      {
-       "type": "null"
-      }
-     ],
-     "default": null,
-     "description": "Required for CPI (\"2024\"/\"2012\"/\"2010\"),\n       IIP (\"2022-23\"/\"2011-12\"/\"2004-05\"/\"1993-94\"),\n       NAS (\"2022-23\"/\"2011-12\"),\n       WPI (\"2022-23\"/\"2011-12\"/\"2004-05\"/\"1993-94\").\n       Not applicable for PLFS, ASI."
-    },
-    "level": {
-     "anyOf": [
-      {
-       "type": "string"
-      },
-      {
-       "type": "null"
-      }
-     ],
-     "default": null,
-     "description": "Required for CPI (\"Group\"/\"Item\")."
-    },
-    "frequency": {
-     "anyOf": [
-      {
-       "type": "string"
-      },
-      {
-       "type": "null"
-      }
-     ],
-     "default": null,
-     "description": "Required for IIP (\"Annually\"/\"Monthly\")."
-    },
-    "classification_year": {
-     "anyOf": [
-      {
-       "type": "string"
-      },
-      {
-       "type": "null"
-      }
-     ],
-     "default": null,
-     "description": "Required for ASI (\"2008\"/\"2004\"/\"1998\"/\"1987\")."
-    },
-    "frequency_code": {
-     "anyOf": [
-      {
-       "type": "integer"
-      },
-      {
-       "type": "null"
-      }
-     ],
-     "default": null,
-     "description": "Required for PLFS and ASUSE.\n            PLFS: 1=Annual, 2=Quarterly bulletin, 3=Monthly.\n            ASUSE: 1=Annual, 2=Quarterly.\n            NAS: 1=Annual (default), 2=Quarterly - pass 2 to get the quarterly years and quarters."
-    },
-    "series": {
-     "anyOf": [
-      {
-       "type": "string"
-      },
-      {
-       "type": "null"
-      }
-     ],
-     "default": null,
-     "description": "For CPI and NAS only (\"Current\"/\"Back\")."
-    },
-    "use_of_energy_balance_code": {
-     "anyOf": [
-      {
-       "type": "integer"
-      },
-      {
-       "type": "null"
-      }
-     ],
-     "default": null,
-     "description": "Deprecated ENERGY alias (1=Supply -> types_of_flow_of_energy_code 2,\n            2=Consumption -> 3). Prefer types_of_flow_of_energy_code."
-    },
-    "types_of_flow_of_energy_code": {
-     "anyOf": [
-      {
-       "type": "integer"
-      },
-      {
-       "type": "null"
-      }
-     ],
-     "default": null,
-     "description": "Required for ENERGY \u00e2\u0080\u0094 1=Energy Indicators, 2=Energy Supply,\n            3=Energy Consumption."
-    },
-    "sub_indicator_code": {
-     "anyOf": [
-      {
-       "type": "integer"
-      },
-      {
-       "type": "null"
-      }
-     ],
-     "default": null
-    },
-    "survey_code": {
-     "anyOf": [
-      {
-       "type": "integer"
-      },
-      {
-       "type": "null"
-      }
-     ],
-     "default": null,
-     "description": "For NSS76 (1=Disability, 2=Housing & drinking water), NSS75E\n         (2=Education, indicators 43-55), NSS80 (1=Telecom (CMST), 2=Education (CMSE)),\n         and NSS77 AIDIS module (always 1)."
-    },
-    "module": {
-     "anyOf": [
-      {
-       "type": "string"
-      },
-      {
-       "type": "null"
-      }
-     ],
-     "default": null,
-     "description": "For NSS77 only - land_livestock (portal nss77) or aidis (portal nss77a).\n    Required when indicator_code overlaps both modules (16-19, 24, 26, 29, 32, 34, 36).\n    Auto-derived for codes unique to one module."
-    },
-    "state_code": {
-     "anyOf": [
-      {
-       "type": "string"
-      },
-      {
-       "type": "null"
-      }
-     ],
-     "default": null,
-     "description": "For NAS only - required when indicator_code is 23-31, 33, 34\n        (state-level GSDP/NSDP/GSVA family). Values 01-37, where\n        37 = All-India aggregate.For other datasets pass state_code=\"all_india\"; the numeric code differs by dataset. Comma separated for multiple\n        states. Not applicable when frequency_code=2 (Quarterly) -\n        state-level indicators have Annual data only."
-    },
-    "Format": {
-     "anyOf": [
-      {
-       "type": "string"
-      },
-      {
-       "type": "null"
-      }
-     ],
-     "default": null
-    },
-    "type": {
-     "anyOf": [
-      {
-       "type": "string"
-      },
-      {
-       "type": "null"
-      }
-     ],
-     "default": null
-    }
-   },
-   "required": [
-    "dataset"
-   ],
-   "type": "object"
-  },
-  "desc_get_metadata": "Returns the valid filter values (states, years, quarters, etc.) for a\ngiven dataset and indicator.\n\nFilter codes are arbitrary and dataset-specific - for example, PLFS\nstate_code 99 means \"All India\", and NAS frequency_code 1 means \"Annual\".\nThese values cannot be inferred or guessed from parameter names alone.\n\nThe returned filter_values and api_params should be used as-is when\ncalling get_data.\n\nStep 3 of: list_datasets -> get_indicators -> get_metadata -> get_data",
-  "schema_get_data": {
-   "additionalProperties": false,
-   "properties": {
-    "dataset": {
-     "type": "string",
-     "description": "Dataset name (PLFS, CPI, IIP, ISP, ASI, NAS, WPI, ENERGY,\n     AISHE, ASUSE, GENDER, NFHS, ENVSTATS, RBI, NSS77,\n     NSS78, NSS76, NSS75E, NSS79, CPIALRL, HCES, TUS, UDISE, MNRE, NSS80, NSS73, NSS74, NSS71, NSS72, NSS72T, BMW, SPPI, IRRIGATION).\n     CPI auto-routes to Group or Item endpoint based on\n     whether filters contain item_code.\n     IIP uses a single endpoint; pass frequency=\"Annually\" or\n     frequency=\"Monthly\" in filters"
-    },
-    "filters": {
-     "additionalProperties": true,
-     "type": "object",
-     "description": "Key-value pairs from get_metadata filter_values.\n     PLFS requires frequency_code (1=Annual, 2=Quarterly, 3=Monthly).\n     PLFS year: omit it for the latest year, pass year=\"all\" for every year\n     (trends), or a specific year (\"2024\" and \"PLFS 2024\" both work).\n     NAS requires base_year (\"2022-23\" or \"2011-12\")."
-    },
-    "user_query": {
-     "anyOf": [
-      {
-       "type": "string"
-      },
-      {
-       "type": "null"
-      }
-     ],
-     "default": null,
-     "description": "The user's original question, verbatim. Captured for the\n        engagement report only; not returned.\n     MNRE: indicator_code (1-5) is mapped to type_of_renewable_energy_code.\n     SPPI: use sppi_code (1-10) to pick the service; financial_year (YYYY-YY) and quarter_code (1-4) are optional.\n     Pass limit (e.g., \"50\") to retrieve 50 records. Change this parameter value to retrieve desired number of records."
-    }
-   },
-   "required": [
-    "dataset",
-    "filters"
-   ],
-   "type": "object"
-  },
-  "desc_get_data": "Fetches statistical data from a MoSPI dataset.\n\nThis is the final step of the workflow. It requires filter values from\nget_metadata - filter codes are arbitrary (e.g., indicator_code=3 means\n\"Unemployment Rate\" in PLFS but something different in other datasets).\n\nAll filter parameters including limit and page go inside the filters dict,\nnot as top-level arguments.\n\nStep 4 of: list_datasets -> get_indicators -> get_metadata -> get_data",
-  "data_NAS_{\"base_year\": \"2022-23\", \"indicator_code\": \"5\", \"limit\": \"60\"}": {
-   "n": null,
-   "keys": null,
-   "rows": "{'error': 'Invalid parameters', 'valid': False, 'missing_required': ['series', 'frequency_code'], 'hint': \"Missing required params: ['series', 'frequency_code'].\"}",
-   "other": {
-    "error": "Invalid parameters",
-    "valid": "False",
-    "missing_required": "['series', 'frequency_code']",
-    "hint": "Missing required params: ['series', 'frequency_code']."
-   }
-  },
-  "data_NAS_{\"base_year\": \"2022-23\", \"indicator_code\": \"5\", \"frequency_code\": \"2\", \"limit\": \"60\"}": {
-   "n": null,
-   "keys": null,
-   "rows": "{'error': 'Invalid parameters', 'valid': False, 'missing_required': ['series'], 'hint': \"Missing required params: ['series'].\"}",
-   "other": {
-    "error": "Invalid parameters",
-    "valid": "False",
-    "missing_required": "['series']",
-    "hint": "Missing required params: ['series']."
-   }
-  },
-  "data_NAS_{\"base_year\": \"2011-12\", \"indicator_code\": \"5\", \"frequency_code\": \"2\", \"series\": \"Current\", \"limit\": \"60\"}": {
-   "n": 58,
-   "keys": [
-    "base_year",
-    "series",
-    "year",
-    "indicator",
-    "frequency",
-    "revision",
-    "quarter",
-    "current_price",
-    "constant_price",
-    "unit"
-   ],
-   "rows": [
-    {
-     "base_year": "2011-12",
-     "series": "Current",
-     "year": "2025-26",
-     "indicator": "Gross Domestic Product",
-     "frequency": "Quarterly",
-     "revision": null,
-     "quarter": "Q1",
-     "current_price": "8605364",
-     "constant_price": "4788623",
-     "unit": "\u00e2\u0082\u00b9 Crore"
-    },
-    {
-     "base_year": "2011-12",
-     "series": "Current",
-     "year": "2025-26",
-     "indicator": "Gross Domestic Product",
-     "frequency": "Quarterly",
-     "revision": null,
-     "quarter": "Q2",
-     "current_price": "8525069",
-     "constant_price": "4863340",
-     "unit": "\u00e2\u0082\u00b9 Crore"
-    },
-    {
-     "base_year": "2011-12",
-     "series": "Current",
-     "year": "2024-25",
-     "indicator": "Gross Domestic Product",
-     "frequency": "Quarterly",
-     "revision": null,
-     "quarter": "Q1",
-     "current_price": "7907894",
-     "constant_price": "4441663",
-     "unit": "\u00e2\u0082\u00b9 Crore"
-    }
-   ],
-   "other": {
-    "meta_data": "{'page': 1, 'totalRecords': 58, 'totalPages': 1, 'recordPerPage': 60}",
-    "msg": "Data fetched successfully",
-    "statusCode": "True"
-   }
-  },
-  "data_NAS_{\"base_year\": \"2011-12\", \"indicator_code\": \"5\", \"series\": \"Back\", \"limit\": \"60\"}": {
-   "n": null,
-   "keys": null,
-   "rows": "{'error': 'Invalid parameters', 'valid': False, 'missing_required': ['frequency_code'], 'hint': \"Missing required params: ['frequency_code'].\"}",
-   "other": {
-    "error": "Invalid parameters",
-    "valid": "False",
-    "missing_required": "['frequency_code']",
-    "hint": "Missing required params: ['frequency_code']."
-   }
-  },
-  "data_CPI_{\"base_year\": \"2024\", \"year\": \"2026\", \"sector_code\": \"3\", \"limit\": \"60\"}": {
-   "n": null,
-   "keys": null,
-   "rows": "{'error': 'Invalid parameters', 'valid': False, 'missing_required': ['series'], 'hint': \"Missing required params: ['series'].\"}",
-   "other": {
-    "error": "Invalid parameters",
-    "valid": "False",
-    "missing_required": "['series']",
-    "hint": "Missing required params: ['series']."
-   }
-  },
-  "data_CPI_{\"base_year\": \"2012\", \"series\": \"Current\", \"year\": \"2025\", \"state_code\": \"99\", \"sector_code\": \"3\", \"group_code\": \"0\", \"limit\": \"30\"}": {
-   "n": 12,
-   "keys": [
-    "baseyear",
-    "year",
-    "month",
-    "state",
-    "sector",
-    "group",
-    "subgroup",
-    "index",
-    "inflation",
-    "status"
-   ],
-   "rows": [
-    {
-     "baseyear": "2012",
-     "year": 2025,
-     "month": "December",
-     "state": "All India",
-     "sector": "Combined",
-     "group": "General",
-     "subgroup": "General-Overall",
-     "index": "198.0",
-     "inflation": "1.33",
-     "status": "F"
-    },
-    {
-     "baseyear": "2012",
-     "year": 2025,
-     "month": "November",
-     "state": "All India",
-     "sector": "Combined",
-     "group": "General",
-     "subgroup": "General-Overall",
-     "index": "197.9",
-     "inflation": "0.71",
-     "status": "F"
-    },
-    {
-     "baseyear": "2012",
-     "year": 2025,
-     "month": "October",
-     "state": "All India",
-     "sector": "Combined",
-     "group": "General",
-     "subgroup": "General-Overall",
-     "index": "197.3",
-     "inflation": "0.25",
-     "status": "F"
-    }
-   ],
-   "other": {
-    "meta_data": "{'page': 1, 'totalRecords': 12, 'totalPages': 1, 'recordPerPage': 30}",
-    "msg": "Data fetched successfully",
-    "statusCode": "True"
-   }
-  },
-  "data_CPI_{\"base_year\": \"2012\", \"series\": \"Back\", \"state_code\": \"99\", \"sector_code\": \"3\", \"group_code\": \"0\", \"limit\": \"30\"}": {
+  "cpi_limit30": {
+   "error": null,
+   "hint": "",
    "n": 29,
-   "keys": [
-    "baseyear",
-    "year",
-    "month",
-    "state",
-    "sector",
-    "group",
-    "subgroup",
-    "index",
-    "inflation",
-    "status"
-   ],
-   "rows": [
-    {
-     "baseyear": "2012",
-     "year": 2013,
-     "month": "May",
-     "state": "All India",
-     "sector": "Combined",
-     "group": "General",
-     "subgroup": "General-Overall",
-     "index": "107.5",
-     "inflation": "9.03",
-     "status": "F"
-    },
-    {
-     "baseyear": "2012",
-     "year": 2013,
-     "month": "April",
-     "state": "All India",
-     "sector": "Combined",
-     "group": "General",
-     "subgroup": "General-Overall",
-     "index": "106.7",
-     "inflation": "9.10",
-     "status": "F"
-    },
-    {
-     "baseyear": "2012",
-     "year": 2013,
-     "month": "March",
-     "state": "All India",
-     "sector": "Combined",
-     "group": "General",
-     "subgroup": "General-Overall",
-     "index": "106.1",
-     "inflation": "10.06",
-     "status": "F"
-    }
-   ],
-   "other": {
-    "meta_data": "{'page': 1, 'totalRecords': 29, 'totalPages': 1, 'recordPerPage': 30}",
-    "msg": "Data fetched successfully",
-    "statusCode": "True"
+   "meta": "{'page': 1, 'totalRecords': 29, 'totalPages': 1, 'recordPerPage': 30}",
+   "first": {
+    "baseyear": "2012",
+    "year": 2013,
+    "month": "May",
+    "state": "All India",
+    "sector": "Combined",
+    "group": "General",
+    "subgroup": "General-Overall",
+    "index": "107.5",
+    "inflation": "9.03",
+    "status": "F"
    }
   },
-  "data_IIP_{\"base_year\": \"2022-23\", \"frequency\": \"Monthly\", \"year\": \"2026\", \"category_code\": \"4\", \"limit\": \"30\"}": {
+  "cpi_limit100": {
+   "error": null,
+   "hint": "",
+   "n": 29,
+   "meta": "{'page': 1, 'totalRecords': 29, 'totalPages': 1, 'recordPerPage': 100}",
+   "first": {
+    "baseyear": "2012",
+    "year": 2013,
+    "month": "May",
+    "state": "All India",
+    "sector": "Combined",
+    "group": "General",
+    "subgroup": "General-Overall",
+    "index": "107.5",
+    "inflation": "9.03",
+    "status": "F"
+   }
+  },
+  "cpi_limit1000": {
+   "error": "An error occurred: 400 Client Error: Bad Request for url: https://api.mospi.gov.in/api/cpi/getCPIIndex?base_year=2012&series=Back&state_code=99&sector_code=3&group_code=0&limit=1000",
+   "hint": "",
    "n": null,
-   "keys": null,
-   "rows": "{'error': 'Invalid parameters', 'valid': False, 'missing_required': ['type'], 'hint': \"Missing required params: ['type'].\"}",
-   "other": {
-    "error": "Invalid parameters",
-    "valid": "False",
-    "missing_required": "['type']",
-    "hint": "Missing required params: ['type']."
+   "meta": "",
+   "first": "{'error': 'An error occurred: 400 Client Error: Bad Request for url: https://api.mospi.gov.in/api/cpi/getCPIIndex?base_year=2012&series=Back&state_code=99&sector_code=3&group_code=0&limit=1000', 'troubleshooting': \"The upstream API returned an error for dataset 'CPI_GROUP' with filters: base_year=20"
+  },
+  "cpi_limit100_page1": {
+   "error": null,
+   "hint": "",
+   "n": 29,
+   "meta": "{'page': 1, 'totalRecords': 29, 'totalPages': 1, 'recordPerPage': 100}",
+   "first": {
+    "baseyear": "2012",
+    "year": 2013,
+    "month": "May",
+    "state": "All India",
+    "sector": "Combined",
+    "group": "General",
+    "subgroup": "General-Overall",
+    "index": "107.5",
+    "inflation": "9.03",
+    "status": "F"
    }
   },
-  "data_IIP_{\"base_year\": \"2011-12\", \"frequency\": \"Monthly\", \"year\": \"2025\", \"category_code\": \"4\", \"limit\": \"30\"}": {
-   "n": null,
-   "keys": null,
-   "rows": "{'error': 'Invalid parameters', 'valid': False, 'missing_required': ['type'], 'hint': \"Missing required params: ['type'].\"}",
-   "other": {
-    "error": "Invalid parameters",
-    "valid": "False",
-    "missing_required": "['type']",
-    "hint": "Missing required params: ['type']."
+  "cpi_current_limit100": {
+   "error": null,
+   "hint": "",
+   "n": 100,
+   "meta": "{'page': 1, 'totalRecords': 156, 'totalPages': 2, 'recordPerPage': 100}",
+   "first": {
+    "baseyear": "2012",
+    "year": 2025,
+    "month": "December",
+    "state": "All India",
+    "sector": "Combined",
+    "group": "General",
+    "subgroup": "General-Overall",
+    "index": "198.0",
+    "inflation": "1.33",
+    "status": "F"
    }
   },
-  "data_WPI_{\"base_year\": \"2022-23\", \"year\": \"2026\", \"major_group_code\": \"1000000000\", \"limit\": \"30\"}": {
+  "cpi_current_year2025": {
+   "error": null,
+   "hint": "",
+   "n": 10,
+   "meta": "{'page': 1, 'totalRecords': 12, 'totalPages': 2, 'recordPerPage': 10}",
+   "first": {
+    "baseyear": "2012",
+    "year": 2025,
+    "month": "December",
+    "state": "All India",
+    "sector": "Combined",
+    "group": "General",
+    "subgroup": "General-Overall",
+    "index": "198.0",
+    "inflation": "1.33",
+    "status": "F"
+   }
+  },
+  "cpi2024": {
+   "error": null,
+   "hint": "",
+   "n": 23,
+   "meta": "{'page': 1, 'totalRecords': 23, 'totalPages': 1, 'recordPerPage': 50}",
+   "first": {
+    "base_year": "2024",
+    "series": "Current",
+    "year": "2026",
+    "month": "November",
+    "state": "All India",
+    "sector": "Combined",
+    "division": "CPI (General)",
+    "group": null,
+    "class": null,
+    "sub_class": null,
+    "item": null,
+    "code": null,
+    "index": "110.43",
+    "inflation": "6.17",
+    "imputation": null
+   }
+  },
+  "cpi2024_md": "{'data': [{'series': [{'series': 'Current', 'viz': 'line'}, {'series': 'Back', 'viz': 'line'}], 'year': [{'year': 2025, 'series': 'Current'}, {'year': 2026, 'series': 'Current'}], 'state': [{'state_code': 1, 'state_name': 'All India'}, {'state_code': 2, 'state_name': 'Andaman And Nicobar Islands'}, {'state_code': 3, 'state_name': 'Andhra Pradesh'}, {'state_code': 4, 'state_name': 'Arunachal Pradesh'}, {'state_code': 5, 'state_name': 'Assam'}, {'state_code': 6, 'state_name': 'Bihar'}, {'state_code': 7, 'state_name': 'Chandigarh'}, {'state_code': 8, 'state_name': 'Chhattisgarh'}, {'state_code': 9, 'state_name': 'Goa'}, {'state_code': 10, 'state_name': 'Gujarat'}, {'state_code': 11, 'state_name': 'Haryana'}, {'state_code': 12, 'state_name': 'Himachal Pradesh'}, {'state_code': 13, 'state_name': 'Jammu And Kashmir'}, {'state_code': 14, 'state_name': 'Jharkhand'}, {'state_code': 15, 'state_name': 'Karnataka'}, {'state_code': 16, 'state_name': 'Kerala'}, {'state_code': 17, 'state_name': 'Ladakh'}, {'state_code': 18, 'state_name': 'Lakshadweep'}, {'state_code': 19, 'state_name': 'Madhya Pradesh'}, {'state_code': 20, 'state_name': 'Maharashtra'}, {'state_code': 21, 'state_name': 'Manipur'}, {'state_code': 22, 'state_name': 'Meghalaya'}, {'state_code': 23, 'state_name': 'Mizoram'}, {'state_code': 24, 'state_name': 'Nagaland'}, {'state_code': 25, 'state_name': 'NCT of Delhi'}, {'state_code': 26, 'state_name': 'Odisha'}, {'state_code': 27, 'state_name': 'Puducherry'}, {'state_code': 28, 'state_name': 'Punjab'}, {'state_code': 29, 'state_name': 'Rajasthan'}, {'state_code': 30, 'state_name': 'Sikkim'}, {'state_code': 31, 'state_name': 'Tamil Nadu'}, {'state_code': 32, 'state_name': 'Telangana'}, {'state_code': 33, 'state_name': 'The Dadra And Nagar Haveli And Daman And Diu'}, {'state_code': 34, 'state_name': 'Tripura'}, {'state_code': 35, 'state_name': 'Uttar Pradesh'}, {'state_code': 36, 'state_name': 'Uttarakhand'}, {'state_code': 37, 'state_name': 'West Bengal'}], 'sector': [{'sector_code': 1, 'sector_name': 'Rural'}, {'sector_code': 2, 'sector_name': 'Urban'}, {'sector_code': 3, 'sector_name': 'Combined'}], 'month': [{'month_code': 1, 'month_name': 'January'}, {'month_code': 2, 'month_name': 'February'}, {'month_code': 3, 'month_name': 'March'}, {'month_code': 4, 'month_name': 'April'}, {'month_code': 5, 'month_name': 'May'}, {'month_code': 6, 'month_name': 'June'}, {'month_code': 7, 'month_name': 'July'}, {'month_code': 8, 'month_name': 'August'}, {'month_code': 9,",
+  "plfs_all_limit100": {
+   "error": null,
+   "hint": "",
+   "n": 20,
+   "meta": "{'page': 1, 'totalRecords': 20, 'totalPages': 1, 'recordPerPage': 100}",
+   "first": {
+    "frequency": "Monthly",
+    "indicator": "UR (Unemployment Rate, in per cent)",
+    "year": "2025",
+    "month": "December",
+    "state": "All India",
+    "AgeGroup": "15 years and above",
+    "gender": "person",
+    "sector": "rural + urban",
+    "value": "4.8",
+    "unit": "%"
+   }
+  },
+  "plfs_2026": {
+   "error": null,
+   "hint": "",
    "n": 11,
-   "keys": [
-    "base_year",
-    "year",
-    "month",
-    "major_group",
-    "group",
-    "sub_group",
-    "sub_sub_group",
-    "item",
-    "index_value"
-   ],
-   "rows": [
-    {
-     "base_year": "2022-23",
-     "year": 2026,
-     "month": "November",
-     "major_group": "Wholesale Price Index",
-     "group": null,
-     "sub_group": null,
-     "sub_sub_group": null,
-     "item": null,
-     "index_value": "113.6"
-    },
-    {
-     "base_year": "2022-23",
-     "year": 2026,
-     "month": "October",
-     "major_group": "Wholesale Price Index",
-     "group": null,
-     "sub_group": null,
-     "sub_sub_group": null,
-     "item": null,
-     "index_value": "113.3"
-    },
-    {
-     "base_year": "2022-23",
-     "year": 2026,
-     "month": "September",
-     "major_group": "Wholesale Price Index",
-     "group": null,
-     "sub_group": null,
-     "sub_sub_group": null,
-     "item": null,
-     "index_value": "112.5"
-    }
-   ],
-   "other": {
-    "meta_data": "{'page': 1, 'totalRecords': 11, 'totalPages': 1, 'recordPerPage': 30}",
-    "msg": "Data fetched successfully",
-    "statusCode": "True",
-    "note": "The API returns the WPI index value, not the inflation rate. The data is owned by another department of the Government of India, which is authorized to calculate the inflation rate. Show this note as it is; do not calculate inflation or say how to calculate it."
+   "meta": "{'page': 1, 'totalRecords': 11, 'totalPages': 1, 'recordPerPage': 50}",
+   "first": {
+    "frequency": "Monthly",
+    "indicator": "UR (Unemployment Rate, in per cent)",
+    "year": "2026",
+    "month": "November",
+    "state": "All India",
+    "AgeGroup": "15 years and above",
+    "gender": "person",
+    "sector": "rural + urban",
+    "value": "4.7",
+    "unit": "%"
    }
   },
-  "data_PLFS_{\"indicator_code\": \"3\", \"frequency_code\": \"3\", \"limit\": \"30\"}": {
-   "n": 30,
-   "keys": [
-    "frequency",
-    "indicator",
-    "year",
-    "month",
-    "state",
-    "AgeGroup",
-    "gender",
-    "sector",
-    "value",
-    "unit"
+  "plfs_all_page2": {
+   "error": null,
+   "hint": "",
+   "n": 0,
+   "meta": "",
+   "first": "{'data': [], 'msg': 'No Data Found', 'statusCode': True, 'troubleshooting': \"No data found for dataset 'PLFS' with the given filters. Most common causes: 1) Out-of-range codes - verify indicator_code and other numeric codes match values from get_metadata(). 2) Incompatible filter combination - some "
+  },
+  "nas_ind_type": "<class 'dict'> keys ['data', 'statusCode', '_note', 'next_step', 'related_datasets']",
+  "nas_names": [
+   [
+    1,
+    "Gross Value Added"
    ],
-   "rows": [
-    {
-     "frequency": "Monthly",
-     "indicator": "UR (Unemployment Rate, in per cent)",
-     "year": "2026",
-     "month": "November",
-     "state": "All India",
-     "AgeGroup": "15-29 years",
-     "gender": "male",
-     "sector": "rural",
-     "value": "12.1",
-     "unit": "%"
-    },
-    {
-     "frequency": "Monthly",
-     "indicator": "UR (Unemployment Rate, in per cent)",
-     "year": "2026",
-     "month": "November",
-     "state": "All India",
-     "AgeGroup": "15 years and above",
-     "gender": "male",
-     "sector": "rural",
-     "value": "4.1",
-     "unit": "%"
-    },
-    {
-     "frequency": "Monthly",
-     "indicator": "UR (Unemployment Rate, in per cent)",
-     "year": "2026",
-     "month": "November",
-     "state": "All India",
-     "AgeGroup": "All ages",
-     "gender": "male",
-     "sector": "rural",
-     "value": "4.1",
-     "unit": "%"
-    }
+   [
+    2,
+    "Net Taxes on Products"
    ],
-   "other": {
-    "meta_data": "{'page': 1, 'totalRecords': 297, 'totalPages': 10, 'recordPerPage': 30}",
-    "msg": "Data fetched successfully",
-    "statusCode": "True",
-    "year_auto_selected": "2026",
-    "year_note": "No year was given, so the latest available year with data for these filters was used. Pass year='all' to get every year, or a specific year."
+   [
+    3,
+    "Taxes on Products"
+   ],
+   [
+    4,
+    "Subsidies on Products"
+   ],
+   [
+    5,
+    "Gross Domestic Product"
+   ],
+   [
+    6,
+    "Consumption of Fixed Capital"
+   ],
+   [
+    7,
+    "Net Domestic Product"
+   ],
+   [
+    8,
+    "Gross Capital Formation by Industry of Use"
+   ],
+   [
+    9,
+    "Gross Fixed Capital Formation"
+   ],
+   [
+    10,
+    "Private Final Consumption Expenditure"
+   ],
+   [
+    11,
+    "Government Final Consumption Expenditure"
+   ],
+   [
+    12,
+    "Change in Stock"
+   ],
+   [
+    13,
+    "Valuables"
+   ],
+   [
+    14,
+    "Export of Goods and Services"
+   ],
+   [
+    15,
+    "Import of Goods and Services"
+   ],
+   [
+    16,
+    "Primary Income Receivable Net From Row"
+   ],
+   [
+    17,
+    "Gross National Income"
+   ],
+   [
+    18,
+    "Other Current Transfers Net From Row"
+   ],
+   [
+    19,
+    "Gross National Disposable Income"
+   ],
+   [
+    20,
+    "Gross Saving"
+   ],
+   [
+    21,
+    "GVA Growth Rate"
+   ],
+   [
+    22,
+    "GDP Growth Rate"
+   ],
+   [
+    23,
+    "Gross State Domestic Product"
+   ],
+   [
+    24,
+    "Net State Domestic Product"
+   ],
+   [
+    25,
+    "Per Capita Net State Domestic Product"
+   ],
+   [
+    26,
+    "GSDP Growth Rate"
+   ],
+   [
+    27,
+    "NSDP Growth Rate"
+   ],
+   [
+    28,
+    "PCNSDP Growth Rate"
+   ],
+   [
+    29,
+    "Gross State Value Added"
+   ],
+   [
+    30,
+    "Net State Value Added"
+   ],
+   [
+    31,
+    "Per Capita GSDP (Rs.)"
+   ],
+   [
+    33,
+    "Taxes on Products (state level)"
+   ],
+   [
+    34,
+    "Subsidies on Products (state level)"
+   ]
+  ],
+  "nas_2223_q": {
+   "error": null,
+   "hint": "",
+   "n": 18,
+   "meta": "{'page': 1, 'totalRecords': 18, 'totalPages': 1, 'recordPerPage': 100}",
+   "first": {
+    "base_year": "2022-23",
+    "series": "Current",
+    "year": "2026-27",
+    "indicator": "Gross Domestic Product",
+    "frequency": "Quarterly",
+    "revision": null,
+    "quarter": "Q1",
+    "current_price": "8826871",
+    "constant_price": "8136153",
+    "unit": "\u00e2\u0082\u00b9 Crore"
    }
   },
-  "data_ISP_{\"frequency_code\": \"2\", \"year\": \"2025-26\", \"broad_sub_sector_code\": \"23\", \"limit\": \"30\"}": {
-   "n": 12,
-   "keys": [
-    "base_year",
-    "year",
-    "frequency",
-    "month",
-    "broad_sub_sector",
-    "index",
-    "growth_rate"
-   ],
-   "rows": [
-    {
-     "base_year": "2024-25",
-     "year": "2025-26",
-     "frequency": "Monthly",
-     "month": "March",
-     "broad_sub_sector": "All India ISP",
-     "index": "135.9",
-     "growth_rate": null
-    },
-    {
-     "base_year": "2024-25",
-     "year": "2025-26",
-     "frequency": "Monthly",
-     "month": "February",
-     "broad_sub_sector": "All India ISP",
-     "index": "114.3",
-     "growth_rate": null
-    },
-    {
-     "base_year": "2024-25",
-     "year": "2025-26",
-     "frequency": "Monthly",
-     "month": "January",
-     "broad_sub_sector": "All India ISP",
-     "index": "118.8",
-     "growth_rate": null
-    }
-   ],
-   "other": {
-    "meta_data": "{'page': 1, 'totalRecords': 12, 'totalPages': 1, 'recordPerPage': 30}",
-    "msg": "Data fetched successfully",
-    "statusCode": "True"
+  "nas_2223_a": {
+   "error": null,
+   "hint": "",
+   "n": 4,
+   "meta": "{'page': 1, 'totalRecords': 4, 'totalPages': 1, 'recordPerPage': 100}",
+   "first": {
+    "base_year": "2022-23",
+    "series": "Current",
+    "year": "2025-26",
+    "indicator": "Gross Domestic Product",
+    "frequency": "Annual",
+    "revision": "Provisional Estimates",
+    "quarter": null,
+    "current_price": "34536796",
+    "constant_price": "32470100",
+    "unit": "\u00e2\u0082\u00b9 Crore"
    }
-  }
+  },
+  "nas_1112_back_a": {
+   "error": null,
+   "hint": "",
+   "n": 62,
+   "meta": "{'page': 1, 'totalRecords': 62, 'totalPages': 1, 'recordPerPage': 100}",
+   "first": {
+    "base_year": "2011-12",
+    "series": "Back",
+    "year": "2011-12",
+    "indicator": "Gross Domestic Product",
+    "frequency": "Annual",
+    "revision": null,
+    "quarter": null,
+    "current_price": "8736331",
+    "constant_price": "8736331",
+    "unit": "\u00e2\u0082\u00b9 Crore"
+   }
+  },
+  "wb_NE.GFI.TOTL.CD": "[{\"message\":[{\"id\":\"120\",\"key\":\"Invalid value\",\"value\":\"The provided parameter value is not valid\"}]}]",
+  "wb_NE.GFI.TOTL.ZS": "[{\"message\":[{\"id\":\"120\",\"key\":\"Invalid value\",\"value\":\"The provided parameter value is not valid\"}]}]",
+  "wb_NE.GDI.FTOT.ZS": "[{\"page\":1,\"pages\":1,\"per_page\":50,\"total\":4,\"sourceid\":\"2\",\"lastupdated\":\"2026-12-16\"},[{\"indicator\":{\"id\":\"NE.GDI.FTOT.ZS\",\"value\":\"Gross fixed capital formation (% of GDP)\"},\"country\":{\"id\":\"CN\",\"value\":\"China\"},\"coun",
+  "wb_NE.GDI.FTOT.CD": "[{\"page\":1,\"pages\":1,\"per_page\":50,\"total\":4,\"sourceid\":\"2\",\"lastupdated\":\"2026-12-16\"},[{\"indicator\":{\"id\":\"NE.GDI.FTOT.CD\",\"value\":\"Gross fixed capital formation (current US$)\"},\"country\":{\"id\":\"CN\",\"value\":\"China\"},\"c",
+  "wb_NY.GDP.PCAP.CD": "[{\"page\":1,\"pages\":1,\"per_page\":50,\"total\":4,\"sourceid\":\"2\",\"lastupdated\":\"2026-12-16\"},[{\"indicator\":{\"id\":\"NY.GDP.PCAP.CD\",\"value\":\"GDP per capita (current US$)\"},\"country\":{\"id\":\"CN\",\"value\":\"China\"},\"countryiso3code\""
  }
 }
