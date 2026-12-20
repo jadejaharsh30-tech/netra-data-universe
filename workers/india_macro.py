@@ -6,7 +6,7 @@ MOSPI has rebased CPI (2012 -> 2024), IIP, WPI and GDP (2011-12 -> 2022-23). Gro
 newest base is preferred wherever it has a year-ago value, so the joined series has no artificial jump at the switch.
 WPI is published as index levels only: MOSPI notes that the inflation rate is for DPIIT (Office of the Economic Adviser) to state."""
 import json
-import re, sys
+import re, sys, time
 from datetime import datetime
 import numpy as np, pandas as pd
 from .common import STORE, DATA, IST, run_agent, session, write_series, set_status, rj
@@ -235,6 +235,9 @@ def nas_frame(rows, quarterly):
     return d[["real", "nom"]]
 
 
+GDP_GAPS = []
+
+
 def gdp(m):
     codes = nas_codes(m)
     q_series, a_series = {}, {}
@@ -244,14 +247,23 @@ def gdp(m):
         for base, sers in (("2022-23", ("Current",)), ("2011-12", ("Back", "Current"))):
             set_status(AGENT, task=f"GDP {comp} (base {base})")
             for fq, store in (("2", q_series), ("1", a_series)):
-                rows = []
+                rows, err = [], None
                 for ser in sers:
-                    try:
-                        rows += m.rows("NAS", {"base_year": base, "indicator_code": str(code), "series": ser, "frequency_code": fq})
-                    except RuntimeError as e:
-                        print("NAS", comp, base, ser, fq, e)
+                    for attempt in range(3):   # MOSPI drops requests now and then; a silent gap would swap in the old base
+                        try:
+                            rows += m.rows("NAS", {"base_year": base, "indicator_code": str(code), "series": ser, "frequency_code": fq})
+                            break
+                        except RuntimeError as e:
+                            err = e; print("NAS", comp, base, ser, fq, "attempt", attempt + 1, e)
+                            time.sleep(5 * (attempt + 1))
+                    else:
+                        GDP_GAPS.append(f"{comp} {base} {ser} f{fq}")
                 if rows:
                     store.setdefault(comp, {})[base] = nas_frame(rows, fq == "2")
+    for base in ("2022-23", "2011-12"):
+        for nm, st in (("quarterly", q_series), ("annual", a_series)):
+            if st.get("gdp", {}).get(base) is None:
+                raise RuntimeError(f"NAS {nm} GDP base {base} missing after retries; keeping the last published GDP tables")
     q = {}
     for base in ("2011-12", "2022-23"):
         g = q_series.get("gdp", {}).get(base)
@@ -373,6 +385,8 @@ def main():
             warnings.append(f"{name}: {type(e).__name__}: {str(e)[:200]}"); print(warnings[-1])
     try:
         qq, aa = gdp(m); done.append("gdp")
+        if GDP_GAPS:
+            warnings.append("gdp components missing: " + ", ".join(GDP_GAPS[:6]))
     except Exception as e:
         qq = aa = None; warnings.append(f"gdp: {type(e).__name__}: {str(e)[:200]}"); print(warnings[-1])
     try:
