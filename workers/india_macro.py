@@ -374,6 +374,8 @@ def main():
         raise RuntimeError("MOSPI returned too little: " + "; ".join(warnings[:4]))
     set_status(AGENT, task="Writing India Macro series")
     monthly = pd.concat([parts[k] for k in ("cpi", "iip", "plfs", "isp") if k in parts], axis=1).sort_index()
+    monthly = monthly.dropna(how="all")
+    monthly = monthly[monthly.index <= pd.Period(pd.Timestamp.utcnow().strftime("%Y-%m"), "M")]   # no empty future months
     monthly = monthly[monthly.index >= pd.Period("2005-01", "M")]
     write_series("india_macro_monthly", per_df(monthly), AGENT, "India macro — CPI, IIP, unemployment, services — monthly (MOSPI)", "M",
                  "CPI: base 2012 to Dec-2025, base 2024 from Jan-2026 (MOSPI's own YoY). IIP: base 2011-12, then 2022-23 where it has a year-ago value. "
