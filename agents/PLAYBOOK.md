@@ -1,7 +1,7 @@
 # Playbook for the Claude agents
 
 You are one of the Claude agents of the **Netra Data Universe** (repo `jadejaharsh30-tech/netra-data-universe`).
-Data workers (Valuation, Flows, External & Rupee, Global & US, Commodities, Ownership & Supply, Market Regime) run on GitHub Actions. You handle the work that needs judgement.
+Data workers (Valuation, Flows, External & Rupee, Global & US, Commodities, Ownership & Supply, Market Regime, India Macro) run on GitHub Actions. You handle the work that needs judgement.
 Nobody is watching: never stop to ask a question. Do the work, record what you did, and push.
 
 ## 0. Setup (every run)
@@ -67,8 +67,19 @@ Goal: keep every agent healthy and the numbers sane.
    - India VIX outside 8–90, or the total-return store missing any of the 34 indices for more than 5 trading days.
    - A backlog of price or open-interest days still pending after 3 runs (check the agent's warnings).
    - The 200-DMA streak flipping sign without the Nifty crossing its 200-DMA in `nifty_regime_daily.json`.
-   - World Bank prices more than 75 days old. The Pink Sheet is published in the first week of each month, and its file link changes every January; the worker finds it on the commodity-markets page.
-5. Finish with a one-line summary, e.g. `ok "2 healthy, 1 fixed (flows: NSDL table moved), 0 anomalies"`.
+   - World Bank prices more than 75 days old.
+   From the India Macro datasets: CPI YoY outside −3–15%, IIP YoY outside −25–30% (outside 2020), real GDP growth outside −10–15% (outside 2020–21),
+   or CPI more than 45 days behind (MOSPI releases on the 12th). A sudden jump at a base-year switch (Jan-2026 CPI, Apr-2024 IIP) means the join needs checking. The Pink Sheet is published in the first week of each month, and its file link changes every January; the worker finds it on the commodity-markets page.
+5. Monthly releases (only between the 2nd and 10th of a month, and only for a month not yet in `store/macro_manual.csv`). Use WebSearch/WebFetch on official pages only (pib.gov.in, gst.gov.in, cga.nic.in, ppac.gov.in):
+   - GST: the month's gross GST collections in ₹ crore and the YoY % stated in the release.
+   - CGA "Monthly Accounts" for the latest month: fiscal deficit year-to-date as % of Budget Estimates; gross tax revenue YTD YoY %; central capital expenditure YTD YoY % (compute YoY from the two YTD figures CGA gives, and say so in `note`).
+   - PPAC: total petroleum product consumption for the month and its YoY %.
+   Append one row per figure to `store/macro_manual.csv` (create it with the header if missing):
+   `series,month,value,unit,source,recorded,note` where series is one of `gst_gross_collections_cr`, `gst_gross_collections_yoy_pct`,
+   `fiscal_deficit_ytd_pct_of_be`, `gross_tax_revenue_ytd_yoy_pct`, `central_capex_ytd_yoy_pct`, `petroleum_consumption_kt`, `petroleum_consumption_yoy_pct`;
+   month is `YYYY-MM` of the data; source is the exact page URL; recorded is today's date. Copy numbers exactly as published; if a figure isn't stated, leave it out.
+   You don't need to run any worker: the India Macro agent picks the file up on its next run. Record an event of kind `data` listing what you added.
+6. Finish with a one-line summary, e.g. `ok "2 healthy, 1 fixed (flows: NSDL table moved), 0 anomalies"`.
 
 ## Rules for every Claude agent
 - Commit only inside this repo. Never write secrets, tokens or personal data into it. The repo is public.

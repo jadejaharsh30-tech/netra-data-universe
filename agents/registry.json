@@ -246,17 +246,33 @@
    "id": "india_macro",
    "name": "India Macro",
    "runner": "github-actions",
-   "phase": "planned",
+   "phase": "live",
    "sections": [
     "10",
     "11",
     "14"
    ],
-   "schedule": "On release dates",
+   "schedule": "Weekdays 18:41 IST",
    "sources": [
-    "MOSPI eSankhyiki API, RBI DBIE, GST portal, CGA"
+    "MOSPI eSankhyiki MCP server (NAS, CPI, IIP, WPI, PLFS, ISP)",
+    "World Bank WDI API",
+    "GST/CGA/PPAC releases transcribed monthly by Supervisor"
    ],
-   "role": "GDP, CPI, IIP, PMI, GST, core sector, fiscal, capex cycle."
+   "role": "GDP growth and its components, CPI (headline, food, rural/urban), IIP (use-based), WPI index, unemployment, services production, peers’ GDP per capita and investment; GST, fiscal and fuel figures each month.",
+   "workflow": "india_macro.yml",
+   "cron": [
+    "11 13 * * 1-5"
+   ],
+   "max_age_hours": 80,
+   "datasets": [
+    "india_macro_monthly",
+    "india_wpi_monthly",
+    "india_gdp_quarterly",
+    "india_gdp_annual",
+    "world_peers_annual",
+    "india_highfreq_monthly"
+   ],
+   "task_default": "Reading MOSPI datasets"
   },
   {
    "id": "rates",

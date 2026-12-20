@@ -61,6 +61,24 @@ OVERRIDE = {
     "PSU share of total market cap": ("psu_pse_share_of_mcap_pct", None, "nifty_regime_monthly"),
     "Metals: Bank/Metal ratio": ("bank_vs_metal_tri_ratio", None, "market_structure_signals_monthly"),
     "SMID vs large-cap relative price": ("smallcap250_vs_nifty100_ratio_pctile", None, "market_structure_signals_monthly"),
+    # India Macro agent
+    "Nominal GDP growth": ("nominal_gdp_yoy_4q_avg_pct", None, "india_gdp_quarterly"),
+    "Real GDP growth decomposition": ("gfcf_contrib_pp", None, "india_gdp_quarterly"),
+    "Frequency of 8%+ real GDP growth": ("years_8pct_plus_cumulative", None, "india_gdp_annual"),
+    "GDP per capita path": ("gdp_per_capita_usd", "India", "world_peers_annual"),
+    "Private final consumption (PFCE)": ("pfce_real_yoy_pct", None, "india_gdp_quarterly"),
+    "Gross fixed capital formation by segment": ("gfcf_share_nominal_pct", None, "india_gdp_quarterly"),
+    "IIP (headline, capital goods": ("iip_yoy_pct", None, "india_macro_monthly"),
+    "Employment: EPFO": ("unemployment_rate_cws_15plus_pct", None, "india_macro_monthly"),
+    "Rural vs urban CPI": ("cpi_rural_yoy_pct", None, "india_macro_monthly"),
+    "Food inflation after monsoon": ("cpi_food_bev_yoy_pct", None, "india_macro_monthly"),
+    "DSP Capex Tracker — Cement volumes": ("nonmetallic_minerals_yoy_pct", None, "india_macro_monthly"),
+    "DSP Capex Tracker — IIP capital goods": ("capital_goods_yoy_pct", None, "india_macro_monthly"),
+    "GFCF in US$ by country": ("gfcf_usd_bn", "India", "world_peers_annual"),
+    "High-frequency indicators: PMI": ("gst_gross_collections_yoy_pct", None, "india_highfreq_monthly"),
+    "DSP Capex Tracker — Central govt capex": ("central_capex_ytd_yoy_pct", None, "india_highfreq_monthly"),
+    "Centre gross fiscal deficit": ("fiscal_deficit_ytd_pct_of_be", None, "india_highfreq_monthly"),
+    "Gross tax revenue growth": ("gross_tax_revenue_ytd_yoy_pct", None, "india_highfreq_monthly"),
 }
 
 

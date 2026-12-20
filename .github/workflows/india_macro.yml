@@ -1,0 +1,44 @@
+name: "Agent · India Macro"
+on:
+  schedule:
+    - cron: "11 13 * * 1-5"
+  push:
+    branches: [main]
+    paths: ["workers/india_macro.py", "workers/mospi.py", "workers/common.py", "requirements.txt"]
+  workflow_dispatch:
+    inputs:
+      reason:
+        description: "Why are you running it? (shows in the Control Room)"
+        required: false
+        default: "manual run"
+permissions:
+  contents: write
+concurrency:
+  group: agent-india_macro
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    env:
+      PYTHONUNBUFFERED: "1"
+      FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -q -r requirements.txt
+      - name: Mark running
+        run: |
+          python -m workers.status start india_macro "Starting (${{ github.event_name }}: ${{ inputs.reason || 'schedule' }})"
+          python -m workers.catalog
+          bash scripts/commit.sh "india_macro: running"
+      - name: Run agent
+        run: python -m workers.india_macro
+      - name: Publish
+        if: always()
+        run: |
+          python -m workers.catalog
+          bash scripts/commit.sh "india_macro: run ${{ github.run_id }}"

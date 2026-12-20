@@ -1,8 +1,8 @@
 """External & Rupee agent: USD/INR, BIS REER/NEER (India + EM peers), India-US rates, real rates, EM FX volatility.
 Source: FRED (fredgraph.csv, no key). India CPI after FRED's OECD series ends falls back to the frozen TradingView seed."""
-import io, os, sys
+import io, json, os, sys
 import numpy as np, pandas as pd
-from .common import STORE, run_agent, session, write_series, set_status
+from .common import STORE, DATA, run_agent, session, write_series, set_status
 
 AGENT = "external"
 SERIES = ["DEXINUS", "EXINUS", "RBINBIS", "NBINBIS", "INDIRLTLT01STM", "GS10", "CPIAUCSL", "DFII10", "INDCPIALLMINMEI",
@@ -68,6 +68,13 @@ def main():
     tv = pd.read_csv(STORE / "tv_india_seed.csv", parse_dates=["date"])
     tvs = lambda n: tv[tv.series == n].set_index("date")["value"].pipe(lambda x: x.set_axis(x.index.to_period("M")))
     in_cpi = tvs("IN_CPI_YOY_PCT").combine_first(m(load("INDCPIALLMINMEI")).pct_change(12) * 100)
+    mos = DATA / "series" / "india_macro_monthly.json"
+    if mos.exists():   # official MOSPI CPI from the India Macro agent takes precedence over the frozen seed
+        j = json.load(open(mos)); c = j["columns"]
+        if "cpi_headline_yoy_pct" in c:
+            ci = c.index("cpi_headline_yoy_pct")
+            mo = pd.Series({pd.Period(r[0], "M"): r[ci] for r in j["rows"] if r[ci] is not None}, dtype=float)
+            in_cpi = mo.combine_first(in_cpi)
     fx = pd.DataFrame({"india_reer_bis_broad": m(load("RBINBIS")), "india_neer_bis_broad": m(load("NBINBIS")),
                        "usdinr_monthly_avg": m(load("EXINUS")), "usdinr_month_end": m(load("DEXINUS")),
                        "india_cpi_yoy_pct": in_cpi, "us_cpi_yoy_pct": m(load("CPIAUCSL")).pct_change(12) * 100,
@@ -84,7 +91,7 @@ def main():
     fx["india_us_10y_spread_pp"] = fx["india_10y_gsec_pct"] - fx["us_10y_pct"]
     fx = fx.dropna(how="all").rename_axis("month").reset_index(); fx["month"] = fx["month"].astype(str)
     write_series("rupee_rates_inflation_monthly", fx, AGENT, "Rupee, REER, India–US rates and real rates — monthly", "M",
-                 "REER/NEER: BIS broad, 2020=100. India 10Y: OECD long-term rate via FRED. CPI after 2025 from the TradingView seed until the India Macro agent takes over.")
+                 "REER/NEER: BIS broad, 2020=100. India 10Y: OECD long-term rate via FRED. India CPI: MOSPI (India Macro agent) where available, else the TradingView seed / OECD.")
     reer = pd.DataFrame({k: m(load(v)) for k, v in
                          {"india": "RBINBIS", "china": "RBCNBIS", "korea": "RBKRBIS", "taiwan": "RBTWBIS", "brazil": "RBBRBIS"}.items()})
     reer = reer.rename_axis("month").reset_index(); reer["month"] = reer["month"].astype(str)
