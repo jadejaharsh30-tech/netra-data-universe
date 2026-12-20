@@ -1,5 +1,15 @@
 [
  {
+  "started": "2026-12-20T13:03:19+00:00",
+  "trigger": "code change",
+  "url": "https://github.com/jadejaharsh30-tech/netra-data-universe/actions/runs/50628640193",
+  "outcome": "failed",
+  "finished": "2026-12-20T13:03:25+00:00",
+  "duration_s": 5.6,
+  "rows": 0,
+  "message": "JSONDecodeError: Expecting value: line 2 column 1 (char 1)"
+ },
+ {
   "started": "2026-12-20T11:12:11+00:00",
   "trigger": "code change",
   "url": "https://github.com/jadejaharsh30-tech/netra-data-universe/actions/runs/50617622968",
