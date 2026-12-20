@@ -70,17 +70,27 @@ def rates_probe():
             if cells:
                 out.append(" | ".join(cells)[:220])
         return out
-    L26 = month(2026, 11)
+    L26 = month(2026, 11); L16 = month(2016, 6)
     pick = lambda L, k: [pid for pid, t in L if k in t.lower()]
-    scb = pick(L26, "statement of position")[0]
-    res["scb_2026_rows"] = rows(page(scb))[:90]
-    L13 = month(2013, 6)
-    res["mmo_2013_rows"] = rows(page(pick(L13, "money market operations")[0]))[:60]
-    L19 = month(2019, 11)
-    res["mmo_2019_rows"] = rows(page(pick(L19, "money market operations")[0]))[:70]
-    for k, L in (("money supply", L26), ("sectoral deployment of bank credit", L26), ("money supply", L13)):
+    for k, L in (("money supply", L26), ("sectoral deployment of bank credit", L26), ("money supply", L16), ("sectoral deployment of bank credit", L16)):
         h = page(pick(L, k)[0])
-        res["links_" + k + str(len(res))] = re.findall(r"href=['\"]?([^'\" >]+)['\"]?[^>]*>([^<]{0,60})<", h)[-40:]
+        body = h[h.find("Date :"):]
+        res[f"links_{k}_{len(res)}"] = re.findall(r"href=['\"]?([^'\" >]+)['\"]?[^>]*>([^<]{0,60})<", body)[:15]
+        res[f"docs_{k}_{len(res)}"] = sorted(set(re.findall(r"https?://rbidocs[^'\" >]+", h)))
+    # follow the first xlsx of the latest sectoral deployment release: sheet names and first rows
+    try:
+        import io as _io2, zipfile as _z2
+        h = page(pick(L26, "sectoral deployment of bank credit")[0])
+        docs = [d for d in re.findall(r"https?://rbidocs[^'\" >]+", h) if d.lower().endswith((".xlsx", ".xls"))]
+        res["sectoral_xlsx"] = docs[:4]
+        if docs:
+            r = s.get(docs[0], timeout=60)
+            z = _z2.ZipFile(_io2.BytesIO(r.content))
+            res["sectoral_xlsx_files"] = [n for n in z.namelist() if "sheet" in n or "shared" in n][:10]
+            ss = z.read("xl/sharedStrings.xml").decode("utf8", "ignore") if "xl/sharedStrings.xml" in z.namelist() else ""
+            res["sectoral_strings"] = re.findall(r"<t[^>]*>([^<]{2,80})</t>", ss)[:120]
+    except Exception as e:
+        res["sectoral_xlsx_err"] = str(e)[:200]
     return res
 
 
