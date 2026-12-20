@@ -1,5 +1,5 @@
 {
- "probed": "2026-12-20T10:27:24+00:00",
+ "probed": "2026-12-20T10:29:34+00:00",
  "runner": "github-actions",
  "results": [
   {
@@ -8,7 +8,7 @@
    "ok": true,
    "status": 200,
    "bytes": 56195,
-   "secs": 0.1,
+   "secs": 0.2,
    "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\" /> <script defer=\"defer\" type=\"text/javascript"
   },
   {
@@ -26,7 +26,7 @@
    "ok": true,
    "status": 200,
    "bytes": 1937,
-   "secs": 1.2,
+   "secs": 1.1,
    "snippet": "KEY,FREQ,REF_AREA,ADJUSTMENT,BS_REP_SECTOR,BS_ITEM,MATURITY_ORIG,DATA_TYPE,COUNT_AREA,BS_COUNT_SECTOR,CURRENCY_TRANS,BS_SUFFIX,TIME_PERIOD,OBS_VALUE,OBS_STATUS,"
   },
   {
@@ -44,8 +44,8 @@
    "ok": true,
    "status": 200,
    "bytes": 1847,
-   "secs": 0.4,
-   "snippet": "[{\"RequestNumber\":\"pepb6393335923737188290\",\"Index Name\":\"Nifty 50\",\"pe\":\"20.96\",\"pb\":\"3.16\",\"divYield\":\"1.33\",\"DATE\":\"18 Dec 2026\"},{\"RequestNumber\":\"pepb63933"
+   "secs": 0.3,
+   "snippet": "[{\"RequestNumber\":\"pepb6393335936851488610\",\"Index Name\":\"Nifty 50\",\"pe\":\"20.96\",\"pb\":\"3.16\",\"divYield\":\"1.33\",\"DATE\":\"18 Dec 2026\"},{\"RequestNumber\":\"pepb63933"
   },
   {
    "source": "niftyindices TRI history",
@@ -54,7 +54,7 @@
    "status": 200,
    "bytes": 2001,
    "secs": 0.3,
-   "snippet": "[{\"RequestNumber\":\"TRI63933359237627679600\",\"Index Name\":\"Nifty 50\",\"Date\":\"18 Dec 2026\",\"TotalReturnsIndex\":\"39126.47\",\"NTR_Value\":\"33917.27\"},{\"RequestNumber\""
+   "snippet": "[{\"RequestNumber\":\"TRI63933359368764931500\",\"Index Name\":\"Nifty 50\",\"Date\":\"18 Dec 2026\",\"TotalReturnsIndex\":\"39126.47\",\"NTR_Value\":\"33917.27\"},{\"RequestNumber\""
   },
   {
    "source": "nseindia.com home",
@@ -71,7 +71,7 @@
    "ok": true,
    "status": 200,
    "bytes": 41332,
-   "secs": 0.5,
+   "secs": 0.4,
    "snippet": "{\"as_on_date\":\"18-Dec-2026\",\"BULK_DEALS_DATA\":[{\"buySell\":\"BUY\",\"clientName\":\"MICROCURVES TRADING PRIVATE LIMITED\",\"date\":\"18-Dec-2026\",\"name\":\"Atomberg Technol"
   },
   {
@@ -80,7 +80,7 @@
    "ok": true,
    "status": 200,
    "bytes": 15649,
-   "secs": 0.4,
+   "secs": 0.3,
    "snippet": "Date,Symbol,Security Name,Client Name,Buy/Sell,Quantity Traded,Trade Price / Wght. Avg. Price,Remarks 18-DEC-2026,ATOMBERG,Atomberg Technologies Ltd,MICROCURVES"
   },
   {
@@ -89,7 +89,7 @@
    "ok": true,
    "status": 200,
    "bytes": 16612,
-   "secs": 1.3,
+   "secs": 0.7,
    "snippet": "<!DOCTYPE html><html lang=\"en\" data-critters-container=\"\"><head> <meta charset=\"utf-8\"> <title> LIVE Stock/Share Market | Indian Stock/Share Marke"
   },
   {
@@ -98,7 +98,7 @@
    "ok": true,
    "status": 200,
    "bytes": 486,
-   "secs": 1.6,
+   "secs": 1.4,
    "snippet": "<!doctype html><html lang=\"en\"><head><meta charset=\"UTF-8\"><title>Ministry of Statistics and Program Implementation | Government Of India</title><link rel=\"styl"
   },
   {
@@ -107,7 +107,7 @@
    "ok": true,
    "status": 200,
    "bytes": 3326,
-   "secs": 0.9,
+   "secs": 1.1,
    "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"UTF-8\"> <script> // Fix lang attribute based on domain (function() { var hostnam"
   },
   {
