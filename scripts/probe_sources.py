@@ -51,6 +51,70 @@ json.dump({"probed": datetime.now(timezone.utc).replace(microsecond=0).isoformat
           open("status/source_probe.json", "w"), indent=1)
 
 
+# ---- Rates & Credit: which RBI / FBIL / CCIL / BIS / FRED feeds give data (shape only) ----
+def rates_probe():
+    res = {}
+    def g(name, url, method="GET", find=None, **kw):
+        t0 = time.time()
+        try:
+            r = s.request(method, url, timeout=30, **kw)
+            ct = r.headers.get("content-type", "")
+            rec = {"status": r.status_code, "bytes": len(r.content), "ct": ct[:40], "secs": round(time.time() - t0, 1)}
+            txt = r.text if ("text" in ct or "json" in ct or "xml" in ct or "csv" in ct) else ""
+            if find and txt:
+                rec["hits"] = sorted(set(re.findall(find, txt, re.I)))[:40]
+            elif txt:
+                rec["snippet"] = re.sub(r"\s+", " ", txt[:300]).replace(KEY or "\0", "***")
+            res[name] = rec
+            return r
+        except Exception as e:
+            res[name] = f"{type(e).__name__}: {str(e)[:150]}".replace(KEY or "\0", "***")
+    # RBI website pages: list data links
+    g("rbi_wss_page", "https://www.rbi.org.in/Scripts/BS_ViewWssExtractdetails.aspx", find=r'href="([^"]+\.(?:xlsx?|pdf|zip|aspx\?[^"]*))"')
+    g("rbi_wss_index", "https://www.rbi.org.in/Scripts/WSSView.aspx", find=r'href="([^"]+)"')
+    g("rbi_press_list", "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx", find=r'>([^<]*(?:Money Market Operations|Sectoral Deployment|Scheduled Banks|Money Supply|Reserve Money|Auction|Statement of Position)[^<]*)<')
+    g("rbi_sectoral_listing", "https://www.rbi.org.in/Scripts/Data_Sectoral_Deployment.aspx", find=r'href="([^"]+\.(?:xlsx?|XLSX?|pdf|PDF))"')
+    g("rbi_mmo_listing", "https://www.rbi.org.in/Scripts/BS_ViewMMO.aspx", find=r'href="([^"]+)"')
+    g("rbi_handbook", "https://www.rbi.org.in/Scripts/AnnualPublications.aspx?head=Handbook%20of%20Statistics%20on%20Indian%20Economy", find=r'href="([^"]+\.(?:xlsx?|XLSX?))"')
+    # DBIE SPA: find its API host and paths in the JS bundles
+    r = g("dbie_home", "https://data.rbi.org.in/DBIE/", find=r'src="([^"]+\.js)"')
+    hits = set()
+    if r is not None and r.status_code == 200:
+        for js in re.findall(r'src="([^"]+\.js)"', r.text)[:8]:
+            u = js if js.startswith("http") else "https://data.rbi.org.in/DBIE/" + js.lstrip("/")
+            try:
+                t = s.get(u, timeout=30).text
+                hits |= set(re.findall(r'https?://[a-zA-Z0-9.\-]+(?:/[A-Za-z0-9_\-./]*)?', t))
+                hits |= set(re.findall(r'["\'](/?(?:api|DBIE|dbie|CIMS|cims)[A-Za-z0-9_/\-.]{3,60})["\']', t))
+            except Exception as e:
+                hits.add("ERR " + str(e)[:60])
+    res["dbie_js_urls"] = sorted(h for h in hits if "w3.org" not in h)[:120]
+    # FBIL, CCIL
+    g("fbil_home", "https://www.fbil.org.in/", find=r'(?:href|src)="([^"]+)"')
+    g("fbil_gsec_page", "https://www.fbil.org.in/#/home", find=r'src="([^"]+\.js)"')
+    g("ccil_home", "https://www.ccilindia.com/", find=r'href="([^"]+(?:yield|curve|zcyc|tenor|rate)[^"]*)"')
+    # BIS statistics API (policy rate, credit to private sector, credit gap, DSR)
+    for nm, key in (("bis_policy_rate", "WS_CBPOL/1.0/M.IN"), ("bis_total_credit", "WS_TC/2.0/Q.IN.P.A.M.770.A"),
+                    ("bis_credit_gap", "WS_CREDIT_GAP/1.0/Q.IN.P.A.C"), ("bis_dsr", "WS_DSR/1.0/Q.IN.P"),
+                    ("bis_eer_check", "WS_EER/1.0/M.N.B.IN")):
+        g(nm, f"https://stats.bis.org/api/v2/data/dataflow/BIS/{key}?lastNObservations=3&format=csv")
+    # FRED India series (API)
+    if KEY:
+        for sid in ("INDIRLTLT01STM", "IR3TIB01INM156N", "INTDSRINM193N", "MABMM301INM189S", "QINPAM770A", "CRDQINAPABIS", "INDLOCOSTORSTM", "MYAGM3INM189N"):
+            g("fred_" + sid, f"https://api.stlouisfed.org/fred/series/observations?series_id={sid}&api_key={KEY}&file_type=json&sort_order=desc&limit=2")
+    # niftyindices bond indices (yield column?)
+    H = {"Referer": "https://www.niftyindices.com/", "Content-Type": "application/json; charset=UTF-8", "X-Requested-With": "XMLHttpRequest"}
+    for nm in ("NIFTY 10 YR BENCHMARK G-SEC", "NIFTY 5 YR BENCHMARK G-SEC", "NIFTY AAA CORPORATE BOND", "NIFTY 1D RATE INDEX", "NIFTY 91 DAY T-BILL"):
+        g("ni_" + nm, "https://www.niftyindices.com/BackPage/getHistoricaldatatabletoString", method="POST", headers=H,
+          json={"cinfo": "{'name':'%s','startDate':'01-Dec-2026','endDate':'18-Dec-2026','indexName':'%s'}" % (nm, nm)})
+    return res
+
+
+json.dump({"probed": datetime.now(timezone.utc).replace(microsecond=0).isoformat(), "rates": rates_probe()},
+          open("status/source_probe_ownership.json", "w"), indent=1)
+raise SystemExit(0)
+
+
 # ---- Ownership & Supply feeds: record shape only (keys, counts, date span) — never values or names (public repo) ----
 import io as _io, zipfile as _zip
 
