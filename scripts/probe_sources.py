@@ -213,6 +213,77 @@ def pit_xbrl_shape():
     return out
 
 
+# ---- Market Regime feeds ----
+NI = "https://www.niftyindices.com/BackPage/"
+NIH = {"Referer": "https://www.niftyindices.com/reports/historical-data", "Content-Type": "application/json; charset=UTF-8",
+       "X-Requested-With": "XMLHttpRequest"}
+
+
+def ni(endpoint, name, a="01-Dec-2026", b="18-Dec-2026"):
+    body = {"cinfo": "{'name':'%s','startDate':'%s','endDate':'%s','indexName':'%s'}" % (name, a, b, name)}
+    rec = {"endpoint": endpoint, "index": name, "range": f"{a}..{b}"}
+    try:
+        r = s.post(NI + endpoint, json=body, headers=NIH, timeout=40)
+        rec["status"] = r.status_code
+        j = r.json(); d = json.loads(j["d"]) if isinstance(j, dict) and "d" in j else j
+        rec["n"] = len(d) if isinstance(d, list) else None
+        if isinstance(d, list) and d:
+            rec["keys"] = list(d[0].keys()); rec["first"] = {k: d[0][k] for k in list(d[0])[:6] if k != "RequestNumber"}
+            rec["last_date"] = d[-1].get("Date") or d[-1].get("DATE") or d[-1].get("HistoricalDate")
+    except Exception as e:
+        rec["error"] = f"{type(e).__name__}: {str(e)[:120]}"
+    return rec
+
+
+def regime_probe():
+    out = {"tri": [], "other": []}
+    for nm in ["NIFTY 200", "NIFTY200 MOMENTUM 30", "NIFTY200 QUALITY 30", "NIFTY100 LOW VOLATILITY 30", "NIFTY ALPHA 50",
+               "NIFTY HEALTHCARE INDEX", "NIFTY CONSUMER DURABLES", "NIFTY OIL & GAS", "NIFTY PSE", "NIFTY MEDIA",
+               "NIFTY 10 YR BENCHMARK G-SEC", "NIFTY 50"]:
+        out["tri"].append(ni("getTotalReturnIndexString", nm))
+    out["tri"].append(ni("getTotalReturnIndexString", "NIFTY200 MOMENTUM 30", "01-Jan-2005", "18-Dec-2026"))   # full history in one call?
+    out["tri"].append(ni("getHistoricaldatatabletoString", "NIFTY 10 YR BENCHMARK G-SEC"))
+    for ep in ["getVixHistoricaldata", "getVixHistoricaldatatabletoString", "getIndiaVIXHistoricaldata"]:
+        out["other"].append(ni(ep, "INDIA VIX"))
+    for name, url in [
+        ("NSE VIX history API", "https://www.nseindia.com/api/historical/vixhistory?from=01-12-2026&to=18-12-2026"),
+        ("NSE VIX history API (old dates)", "https://www.nseindia.com/api/historical/vixhistory?from=01-03-2008&to=31-03-2008"),
+        ("Nifty 500 list (nsearchives)", "https://nsearchives.nseindia.com/content/indices/ind_nifty500list.csv"),
+        ("Nifty 500 list (niftyindices)", "https://www.niftyindices.com/IndexConstituent/ind_nifty500list.csv"),
+        ("Nifty PSE list (niftyindices)", "https://www.niftyindices.com/IndexConstituent/ind_niftypselist.csv"),
+        ("Bhavcopy full 18-Dec-2026", "https://nsearchives.nseindia.com/products/content/sec_bhavdata_full_18122026.csv"),
+        ("Bhavcopy full 02-Jan-2024", "https://nsearchives.nseindia.com/products/content/sec_bhavdata_full_02012024.csv"),
+        ("Participant OI 18-Dec-2026", "https://nsearchives.nseindia.com/content/nsccl/fao_participant_oi_18122026.csv"),
+        ("Participant OI 01-Jan-2019", "https://nsearchives.nseindia.com/content/nsccl/fao_participant_oi_01012019.csv"),
+        ("MTF zip 18-Dec-2026", "https://nsearchives.nseindia.com/content/equities/mrg_trading_181226.zip"),
+        ("MTF csv 18-Dec-2026", "https://nsearchives.nseindia.com/content/equities/mrg_trading_18122026.csv"),
+        ("FINRA margin statistics page", "https://www.finra.org/rules-guidance/key-topics/margin-accounts/margin-statistics"),
+    ]:
+        rec = {"source": name}
+        try:
+            r = s.get(url, timeout=40, headers={"Referer": "https://www.nseindia.com/"} if "nse" in url else {})
+            rec.update(status=r.status_code, bytes=len(r.content), ctype=r.headers.get("content-type"))
+            if r.status_code == 200:
+                txt = r.text if "zip" not in (r.headers.get("content-type") or "") else ""
+                if url.endswith(".zip"):
+                    rec["members"] = _zip.ZipFile(_io.BytesIO(r.content)).namelist()
+                elif "finra" in url:
+                    rec["xlsx_links"] = sorted(set(re.findall(r'href="([^"]+\.xlsx)"', txt)))[:5]
+                elif "json" in (r.headers.get("content-type") or ""):
+                    j = r.json(); d = j.get("data", j) if isinstance(j, dict) else j
+                    rec["n"] = len(d) if isinstance(d, list) else None
+                    if isinstance(d, list) and d: rec["keys"] = list(d[0])[:15]
+                else:
+                    lines = txt.splitlines(); rec["header"] = lines[0][:300] if lines else ""; rec["rows"] = len(lines) - 1
+        except Exception as e:
+            rec["error"] = f"{type(e).__name__}: {str(e)[:120]}"
+        out["other"].append(rec)
+    return out
+
+
+json.dump({"probed": datetime.now(timezone.utc).replace(microsecond=0).isoformat(), "regime": regime_probe()},
+          open("status/source_probe_ownership.json", "w"), indent=1)
+raise SystemExit(0)
 pit_shape = pit_xbrl_shape()
 json.dump({"probed": datetime.now(timezone.utc).replace(microsecond=0).isoformat(), "pit_xbrl": pit_shape},
           open("status/source_probe_ownership.json", "w"), indent=1)
