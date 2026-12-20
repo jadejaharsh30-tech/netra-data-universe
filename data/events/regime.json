@@ -1,0 +1,8 @@
+[
+ {
+  "t": "2026-12-20T11:48:45+00:00",
+  "agent": "regime",
+  "kind": "failure",
+  "text": "RuntimeError: niftyindices getTotalReturnIndexString did not answer for NIFTY 50"
+ }
+]

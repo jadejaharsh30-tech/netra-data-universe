@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T11:48:22+00:00",
+ "updated": "2026-12-20T11:48:45+00:00",
  "repo": "jadejaharsh30-tech/netra-data-universe",
  "agents": [
   {
@@ -1473,13 +1473,28 @@
    "task_default": "Reading total-return indices",
    "status": {
     "id": "regime",
-    "state": "running",
-    "task": "Starting (push: schedule)",
-    "started": "2026-12-20T11:48:22+00:00",
-    "error": null,
-    "updated": "2026-12-20T11:48:22+00:00"
+    "state": "failed",
+    "task": "Failed — waiting for Duty Analyst or a manual re-run",
+    "started": "2026-12-20T11:48:23+00:00",
+    "error": "RuntimeError: niftyindices getTotalReturnIndexString did not answer for NIFTY 50",
+    "updated": "2026-12-20T11:48:45+00:00",
+    "finished": "2026-12-20T11:48:45+00:00",
+    "duration_s": 21.4,
+    "trace": "Traceback (most recent call last):\n  File \"/home/runner/work/netra-data-universe/netra-data-universe/workers/common.py\", line 119, in run_agent\n    res = fn() or {}\n          ^^^^\n  File \"/home/runner/work/netra-data-universe/netra-data-universe/workers/regime.py\", line 475, in main\n    n_tri = update_tri(s)\n            ^^^^^^^^^^^^^\n  File \"/home/runner/work/netra-data-universe/netra-data-universe/workers/regime.py\", line 78, in update_tri\n    d = ni(s, \"getTotalReturnIndexString\", nm, start, today)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/netra-data-universe/netra-data-universe/workers/regime.py\", line 65, in ni\n    raise RuntimeError(f\"niftyindices {endpoint} did not answer for {name}\")\nRuntimeError: niftyindices getTotalReturnIndexString did not answer for NIFTY 50\n",
+    "next_run": "2026-12-21T14:17:00+00:00"
    },
-   "runs": [],
+   "runs": [
+    {
+     "started": "2026-12-20T11:48:23+00:00",
+     "trigger": "code change",
+     "url": "https://github.com/jadejaharsh30-tech/netra-data-universe/actions/runs/50621066306",
+     "outcome": "failed",
+     "finished": "2026-12-20T11:48:45+00:00",
+     "duration_s": 21.4,
+     "rows": 0,
+     "message": "RuntimeError: niftyindices getTotalReturnIndexString did not answer for NIFTY 50"
+    }
+   ],
    "metrics": {
     "live": 0,
     "snapshot": 7,
@@ -1538,6 +1553,12 @@
   }
  ],
  "events": [
+  {
+   "t": "2026-12-20T11:48:45+00:00",
+   "agent": "regime",
+   "kind": "failure",
+   "text": "RuntimeError: niftyindices getTotalReturnIndexString did not answer for NIFTY 50"
+  },
   {
    "t": "2026-12-20T11:12:36+00:00",
    "agent": "ownership",
@@ -1891,12 +1912,6 @@
    "agent": "supervisor",
    "kind": "blocked",
    "text": "external: FRED (fred.stlouisfed.org) still refuses GitHub runners (08-Dec 17:56 IST run, ConnectionError on DEXINUS, read timeouts). FRED_API_KEY repo secret still not set. Day 14; data last updated 25-Nov. No code change."
-  },
-  {
-   "t": "2026-12-08T13:24:21+00:00",
-   "agent": "valuation",
-   "kind": "data",
-   "text": "1 new trading day(s) to 08-Dec. Nifty 50 P/E 21.13x (pctile 53), EPS 1227, ROE 15.0%"
   }
  ],
  "totals": {
