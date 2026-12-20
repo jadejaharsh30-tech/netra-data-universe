@@ -135,16 +135,30 @@ def mcap_member(d):
         return {"date": d, "error": str(e)[:100]}
 
 
-own = [pit_months("PIT default (no dates)", API + "corporates-pit?index=equities")]
-for a, b in [("01-12-2026", "07-12-2026"), ("08-12-2026", "14-12-2026"), ("15-12-2026", "19-12-2026"), ("18-12-2026", "18-12-2026"),
-             ("01-11-2026", "07-11-2026"), ("01-10-2026", "31-10-2026"), ("01-06-2026", "30-06-2026"), ("01-01-2025", "31-01-2025"),
-             ("01-01-2022", "31-01-2022"), ("01-12-2025", "30-11-2026")]:
-    own.append(pit_months(f"PIT {a}..{b}", API + f"corporates-pit?index=equities&from_date={a}&to_date={b}"))
-own += [raw("Pledge default", API + "corporate-pledgedata?index=equities"),
-        raw("Pledge with dates", API + "corporate-pledgedata?index=equities&from_date=01-11-2026&to_date=19-12-2026"),
-        raw("Bulk deals historicalOR", API + "historicalOR/bulk-block-short-deals?optionType=bulk_deals&from=01-11-2026&to=30-11-2026"),
-        raw("Block deals historicalOR", API + "historicalOR/bulk-block-short-deals?optionType=block_deals&from=01-11-2026&to=30-11-2026"),
-        raw("Bulk deals historical (old path)", API + "historical/bulk-deals?from=01-11-2026&to=30-11-2026")]
-mc = [mcap_member(d) for d in ["290319", "300919", "310320", "300920", "310321", "301221", "300622", "301222", "290623", "291223", "280624"]]
-json.dump({"probed": datetime.now(timezone.utc).replace(microsecond=0).isoformat(), "results": own, "mcap_history": mc},
+def api_paths(page):
+    """Read an NSE page and its scripts from GitHub and list the /api/ paths they call."""
+    out = {"page": page}
+    try:
+        r = s.get("https://www.nseindia.com/" + page, timeout=30)
+        out["status"] = r.status_code
+        srcs = sorted(set(re.findall(r'src="([^"]+\.js[^"]*)"', r.text)))
+        out["scripts"] = len(srcs)
+        found = set(re.findall(r'["\'`](/api/[A-Za-z0-9_\-/]+)', r.text))
+        for src in srcs[:40]:
+            u = src if src.startswith("http") else "https://www.nseindia.com" + (src if src.startswith("/") else "/" + src)
+            try:
+                found |= set(re.findall(r'["\'`](/?api/[A-Za-z0-9_\-/]+)', s.get(u, timeout=30).text))
+            except Exception:
+                pass
+        out["api_paths"] = sorted(found)
+    except Exception as e:
+        out["error"] = str(e)[:120]
+    return out
+
+
+pages = [api_paths(p) for p in ["companies-listing/corporate-filings-insider-trading",
+                                "companies-listing/corporate-filings-insider-trading-archive-data",
+                                "companies-listing/corporate-filings-pledged-data",
+                                "companies-listing/corporate-filings-sast-regulation-29"]]
+json.dump({"probed": datetime.now(timezone.utc).replace(microsecond=0).isoformat(), "pages": pages},
           open("status/source_probe_ownership.json", "w"), indent=1)
