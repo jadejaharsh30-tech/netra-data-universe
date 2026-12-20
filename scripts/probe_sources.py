@@ -49,3 +49,63 @@ for name, method, url, body, need in TARGETS:
 os.makedirs("status", exist_ok=True)
 json.dump({"probed": datetime.now(timezone.utc).replace(microsecond=0).isoformat(), "runner": "github-actions", "results": out},
           open("status/source_probe.json", "w"), indent=1)
+
+
+# ---- Ownership & Supply feeds: record shape only (keys, counts, date span) — never values or names (public repo) ----
+import io as _io, zipfile as _zip
+
+
+def shape(name, url, kind="json"):
+    t0 = time.time()
+    rec = {"source": name, "url_pattern": re.sub(r"\d{2}-\d{2}-\d{4}", "DD-MM-YYYY", url)}
+    try:
+        r = s.get(url, timeout=30, headers={"Referer": "https://www.nseindia.com/companies-listing/corporate-filings-insider-trading",
+                                            "Accept": "application/json, text/plain, */*"})
+        rec.update(status=r.status_code, bytes=len(r.content), secs=round(time.time() - t0, 1))
+        if r.status_code != 200:
+            return rec
+        if kind == "zip":
+            z = _zip.ZipFile(_io.BytesIO(r.content))
+            rec["members"] = z.namelist()
+            mc = [n for n in z.namelist() if n.lower().startswith("mcap")]
+            if mc:
+                lines = z.read(mc[0]).decode("latin-1").splitlines()
+                rec.update(mcap_header=lines[0], mcap_rows=len(lines) - 1)
+            return rec
+        j = r.json()
+        rows = j.get("data", j) if isinstance(j, dict) else j
+        if isinstance(rows, dict):
+            rec["top_keys"] = list(rows)[:20]; rows = next((v for v in rows.values() if isinstance(v, list)), [])
+        rec["n"] = len(rows) if isinstance(rows, list) else None
+        if isinstance(rows, list) and rows and isinstance(rows[0], dict):
+            rec["keys"] = list(rows[0].keys())
+            for k in rec["keys"]:
+                if re.search(r"date|dt$|Date", k):
+                    vals = sorted(str(x.get(k)) for x in rows if x.get(k))
+                    if vals:
+                        rec.setdefault("date_fields", {})[k] = [vals[0][:20], vals[-1][:20]]
+            for k in ("personCategory", "acqMode", "tdpTransactionType", "secType", "buySell", "BD_BUY_SELL"):
+                if k in rec["keys"]:
+                    rec.setdefault("categories", {})[k] = sorted({str(x.get(k)) for x in rows})[:25]
+    except Exception as e:
+        rec["result"] = f"{type(e).__name__}: {str(e)[:120]}"
+    print(("OK  " if rec.get("status") == 200 else "FAIL") + f" {name}: {rec.get('status', rec.get('result'))} n={rec.get('n')}", flush=True)
+    return rec
+
+
+API = "https://www.nseindia.com/api/"
+own = [
+    shape("PIT insider trades, Nov-2026", API + "corporates-pit?index=equities&from_date=01-11-2026&to_date=30-11-2026"),
+    shape("PIT insider trades, Jan-2018", API + "corporates-pit?index=equities&from_date=01-01-2018&to_date=31-01-2018"),
+    shape("PIT insider trades, 12 months", API + "corporates-pit?index=equities&from_date=01-12-2025&to_date=30-11-2026"),
+    shape("Shareholding master, Oct–Nov 2026", API + "corporate-share-holdings-master?index=equities&from_date=01-10-2026&to_date=30-11-2026"),
+    shape("Shareholding master, Apr–May 2018", API + "corporate-share-holdings-master?index=equities&from_date=01-04-2018&to_date=31-05-2018"),
+    shape("Pledge data", API + "corporate-pledgedata?index=equities"),
+    shape("Bulk deals history, Nov-2026", API + "historical/bulk-deals?from=01-11-2026&to=30-11-2026"),
+    shape("Block deals history, Nov-2026", API + "historical/block-deals?from=01-11-2026&to=30-11-2026"),
+    shape("Past public issues", API + "public-past-issues"),
+    shape("PR bhavcopy zip 18-Dec-2026", "https://nsearchives.nseindia.com/archives/equities/bhavcopy/pr/PR181226.zip", "zip"),
+    shape("PR bhavcopy zip 28-Sep-2018", "https://nsearchives.nseindia.com/archives/equities/bhavcopy/pr/PR280918.zip", "zip"),
+]
+json.dump({"probed": datetime.now(timezone.utc).replace(microsecond=0).isoformat(), "results": own},
+          open("status/source_probe_ownership.json", "w"), indent=1)
