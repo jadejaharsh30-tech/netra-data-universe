@@ -1,21 +1,16 @@
 {
  "id": "india_macro",
- "state": "running",
- "task": "Starting (push: schedule)",
- "started": "2026-12-20T13:55:26+00:00",
+ "state": "ok",
+ "task": "Idle — waiting for next schedule",
+ "started": "2026-12-20T13:55:28+00:00",
  "error": null,
- "updated": "2026-12-20T13:55:26+00:00",
- "finished": "2026-12-20T13:47:53+00:00",
- "last_success": "2026-12-20T13:47:53+00:00",
- "duration_s": 40.1,
- "rows_updated": 0,
- "message": "MOSPI iip, wpi, isp",
- "data_through": null,
- "warnings": [
-  "cpi: RuntimeError: MOSPI CPI {'base_year': '2012', 'series': 'Back', 'state_code': '99', 'sector_code': '3', 'group_code': '0'}: An error occurred: 400 Client Error: Bad Request for url: https://api.mospi.gov.in/api/cpi",
-  "plfs: RuntimeError: MOSPI PLFS {'indicator_code': '3', 'frequency_code': '3', 'year': 'all', 'state_code': '99', 'age_code': '1', 'gender_code': '3', 'sector_code': '3'}: An error occurred: 400 Client Error: Bad Request ",
-  "gdp: StopIteration: ",
-  "world_bank: RuntimeError: World Bank NE.GFI.TOTL.CD: [{'message': [{'id': '120', 'key': 'Invalid value', 'value': 'The provided parameter value is not valid'}]}]"
- ],
+ "updated": "2026-12-20T14:03:41+00:00",
+ "finished": "2026-12-20T14:03:41+00:00",
+ "last_success": "2026-12-20T14:03:41+00:00",
+ "duration_s": 493.0,
+ "rows_updated": 2605,
+ "message": "MOSPI cpi, iip, wpi, plfs, isp, gdp, world_bank",
+ "data_through": "2026-11",
+ "warnings": [],
  "next_run": "2026-12-21T13:11:00+00:00"
 }
