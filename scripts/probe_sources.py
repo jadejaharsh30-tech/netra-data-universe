@@ -380,14 +380,30 @@ def mcp_probe():
             out["schema_" + t["name"]] = t.get("inputSchema", {})
             out["desc_" + t["name"]] = t.get("description", "")[:2500]
     q = "netra-data-universe India Macro agent: monthly macro series"
-    for d, args in [("NAS", {"indicator_code": "5", "base_year": "2022-23"}), ("NAS", {"indicator_code": "5", "base_year": "2011-12"}),
-                    ("CPI", {"base_year": "2024", "level": "Group"}), ("CPI", {"base_year": "2012", "level": "Group"}),
-                    ("IIP", {"base_year": "2022-23", "frequency": "Monthly"}), ("WPI", {"base_year": "2022-23"}),
-                    ("PLFS", {"indicator_code": "3", "frequency_code": "2"}), ("ISP", {}), ("RBI", {"indicator_code": "22"})]:
+    samples = [("NAS", {"base_year": "2022-23", "indicator_code": "5", "limit": "60"}),
+               ("NAS", {"base_year": "2022-23", "indicator_code": "5", "frequency_code": "2", "limit": "60"}),
+               ("NAS", {"base_year": "2011-12", "indicator_code": "5", "frequency_code": "2", "series": "Current", "limit": "60"}),
+               ("NAS", {"base_year": "2011-12", "indicator_code": "5", "series": "Back", "limit": "60"}),
+               ("CPI", {"base_year": "2024", "year": "2026", "sector_code": "3", "limit": "60"}),
+               ("CPI", {"base_year": "2012", "series": "Current", "year": "2025", "state_code": "99", "sector_code": "3", "group_code": "0", "limit": "30"}),
+               ("CPI", {"base_year": "2012", "series": "Back", "state_code": "99", "sector_code": "3", "group_code": "0", "limit": "30"}),
+               ("IIP", {"base_year": "2022-23", "frequency": "Monthly", "year": "2026", "category_code": "4", "limit": "30"}),
+               ("IIP", {"base_year": "2011-12", "frequency": "Monthly", "year": "2025", "category_code": "4", "limit": "30"}),
+               ("WPI", {"base_year": "2022-23", "year": "2026", "major_group_code": "1000000000", "limit": "30"}),
+               ("PLFS", {"indicator_code": "3", "frequency_code": "3", "limit": "30"}),
+               ("ISP", {"frequency_code": "2", "year": "2025-26", "broad_sub_sector_code": "23", "limit": "30"})]
+    for d, f in samples:
         try:
-            out[f"md_{d}_{json.dumps(args)}"] = summarize(m.tool("get_metadata", {"dataset": d, "user_query": q, **args}))
+            r = m.tool("get_data", {"dataset": d, "filters": f, "user_query": q})
+            rows = r.get("data") if isinstance(r, dict) else None
+            if isinstance(rows, dict):
+                rows = next((v for v in rows.values() if isinstance(v, list)), rows)
+            out[f"data_{d}_{json.dumps(f)}"] = {"n": len(rows) if isinstance(rows, list) else None,
+                                                 "keys": list(rows[0]) if isinstance(rows, list) and rows and isinstance(rows[0], dict) else None,
+                                                 "rows": rows[:3] if isinstance(rows, list) else str(r)[:900],
+                                                 "other": {k: str(v)[:300] for k, v in r.items() if k != "data"} if isinstance(r, dict) else None}
         except Exception as e:
-            out[f"md_{d}_{json.dumps(args)}"] = f"error {e}"[:300]
+            out[f"data_{d}_{json.dumps(f)}"] = f"error {e}"[:300]
     return out
 
 
