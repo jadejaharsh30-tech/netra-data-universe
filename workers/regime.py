@@ -335,8 +335,8 @@ def compute():
     mr = mr.loc[pd.Period("2000-01", "M"):].dropna(how="all")
 
     # ---- episode tables ----
-    below = (daily["nifty50"] < daily["dma200"]).where(daily["dma200"].notna()).fillna(False).astype(bool)
-    eps_ = episodes(below, daily, 20, lambda a, b: daily["dist_from_dma200_pct"].iloc[a:b + 1].min())
+    below = (dd["nifty50"] < dd["dma200"]).where(dd["dma200"].notna()).fillna(False).astype(bool)   # full history from 1999
+    eps_ = episodes(below, dd, 20, lambda a, b: dd["dist_from_dma200_pct"].iloc[a:b + 1].min())
     t200 = pd.DataFrame([(str(a.date()), "ongoing" if on else str(b.date()), n, v) for a, b, n, v, on in eps_],
                         columns=["start", "end", "days", "max_distance_pct"]).sort_values("days", ascending=False).head(20)
     def streaks(px, min_len):
@@ -350,10 +350,14 @@ def compute():
     vrows = []
     if "india_vix" in daily:
         v = daily["india_vix"].dropna(); hiv = v > 25
+        spikes = []
         for a, b, n, mx, on in episodes(hiv, v, 1, lambda a, b: v.iloc[a:b + 1].max()):
-            if vrows and vrows[-1][1] != "ongoing" and (a - pd.Timestamp(vrows[-1][1])).days < 30:
-                continue   # merge spikes less than a month apart
-            p0 = n50.asof(a); row = [str(a.date()), str(b.date()) if not on else "ongoing", round(mx, 1)]
+            if spikes and (a - spikes[-1][1]).days < 30:   # spikes less than a month apart are one episode
+                spikes[-1] = [spikes[-1][0], b, max(spikes[-1][2], mx), on]
+            else:
+                spikes.append([a, b, mx, on])
+        for a, b, mx, on in spikes:
+            p0 = n50.asof(a); row = [str(a.date()), "ongoing" if on else str(b.date()), round(mx, 1)]
             for mths in (3, 6, 12):
                 t_ = a + pd.DateOffset(months=mths)
                 row.append((n50.asof(t_) / p0 - 1) * 100 if t_ <= n50.index[-1] else np.nan)
@@ -505,7 +509,9 @@ def main():
              "pe_change_by_sigma_band": "σ = distance of P/E from its expanding mean in standard deviations.",
              "sector_base_rates": "Score 0–10 = 10 minus the average of the 3Y and 5Y TRI CAGR percentiles in the sector's own history /10 (10 = most washed out, DSP's convention).",
              "sip_10y_outcomes": "Monthly ₹1 SIP into Nifty 50 TRI over every 10-year window; debt = same SIP into the NIFTY 10 yr Benchmark G-Sec index.",
-             "factor_profiles": "Odds = share of 3-year windows in which the factor index beat the Nifty 200 (TRI)."}
+             "factor_profiles": "Odds = share of 3-year windows in which the factor index beat the Nifty 200 (TRI).",
+             "india_vix_spikes": "niftyindices keeps India VIX from 2018 only, so earlier spikes (2008, 2011) are missing.",
+             "india_multi_asset_cagr": "G-sec = NIFTY 10 yr Benchmark G-Sec total-return index (from 2011, so no 20-year figure)."}
     for name, t in tables.items():
         write_series(name, t, AGENT, name.replace("_", " ").capitalize(), "T", notes.get(name, ""))
     cur = mr.iloc[-1]
