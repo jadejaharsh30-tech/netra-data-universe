@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T12:04:14+00:00",
+ "updated": "2026-12-20T12:19:06+00:00",
  "repo": "jadejaharsh30-tech/netra-data-universe",
  "agents": [
   {
@@ -1473,17 +1473,32 @@
    "task_default": "Reading total-return indices",
    "status": {
     "id": "regime",
-    "state": "running",
-    "task": "Starting (push: schedule)",
-    "started": "2026-12-20T12:04:14+00:00",
+    "state": "ok",
+    "task": "Idle — waiting for next schedule",
+    "started": "2026-12-20T12:04:16+00:00",
     "error": null,
-    "updated": "2026-12-20T12:04:14+00:00",
-    "finished": "2026-12-20T11:48:45+00:00",
-    "duration_s": 21.4,
+    "updated": "2026-12-20T12:19:05+00:00",
+    "finished": "2026-12-20T12:19:05+00:00",
+    "duration_s": 889.6,
     "trace": "Traceback (most recent call last):\n  File \"/home/runner/work/netra-data-universe/netra-data-universe/workers/common.py\", line 119, in run_agent\n    res = fn() or {}\n          ^^^^\n  File \"/home/runner/work/netra-data-universe/netra-data-universe/workers/regime.py\", line 475, in main\n    n_tri = update_tri(s)\n            ^^^^^^^^^^^^^\n  File \"/home/runner/work/netra-data-universe/netra-data-universe/workers/regime.py\", line 78, in update_tri\n    d = ni(s, \"getTotalReturnIndexString\", nm, start, today)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/netra-data-universe/netra-data-universe/workers/regime.py\", line 65, in ni\n    raise RuntimeError(f\"niftyindices {endpoint} did not answer for {name}\")\nRuntimeError: niftyindices getTotalReturnIndexString did not answer for NIFTY 50\n",
-    "next_run": "2026-12-21T14:17:00+00:00"
+    "next_run": "2026-12-21T14:17:00+00:00",
+    "last_success": "2026-12-20T12:19:05+00:00",
+    "rows_updated": 204186,
+    "message": "34 TRI indices, VIX, G-sec; 2079 OI days and 927 price days read",
+    "data_through": "2026-12-18",
+    "warnings": []
    },
    "runs": [
+    {
+     "started": "2026-12-20T12:04:16+00:00",
+     "trigger": "code change",
+     "url": "https://github.com/jadejaharsh30-tech/netra-data-universe/actions/runs/50622639937",
+     "outcome": "ok",
+     "finished": "2026-12-20T12:19:05+00:00",
+     "duration_s": 889.6,
+     "rows": 204186,
+     "message": "34 TRI indices, VIX, G-sec; 2079 OI days and 927 price days read"
+    },
     {
      "started": "2026-12-20T11:48:23+00:00",
      "trigger": "code change",
@@ -1496,9 +1511,9 @@
     }
    ],
    "metrics": {
-    "live": 0,
-    "snapshot": 7,
-    "recipe": 38
+    "live": 32,
+    "snapshot": 0,
+    "recipe": 13
    }
   },
   {
@@ -1553,6 +1568,12 @@
   }
  ],
  "events": [
+  {
+   "t": "2026-12-20T12:19:05+00:00",
+   "agent": "regime",
+   "kind": "data",
+   "text": "Nifty above its 200-DMA for 31 days; drawdown -1.6%; India VIX 13.4; 48% of Nifty 500 above 200-DMA"
+  },
   {
    "t": "2026-12-20T11:48:45+00:00",
    "agent": "regime",
@@ -1906,17 +1927,11 @@
    "agent": "supervisor",
    "kind": "anomaly",
    "text": "REER (91.28) and USD/INR (95.52) last point Oct-26, refreshed 25-Nov 23:17 IST (309h ago): older than external max_age 80h + 3 days. Other checks pass: P/E 21.13, EPS 1227 (-0.1% m/m, no >8% move in 12M), FPI 12M -$17.2bn (Nov)."
-  },
-  {
-   "t": "2026-12-08T14:30:18+00:00",
-   "agent": "supervisor",
-   "kind": "blocked",
-   "text": "external: FRED (fred.stlouisfed.org) still refuses GitHub runners (08-Dec 17:56 IST run, ConnectionError on DEXINUS, read timeouts). FRED_API_KEY repo secret still not set. Day 14; data last updated 25-Nov. No code change."
   }
  ],
  "totals": {
-  "live": 56,
-  "snapshot": 7,
-  "recipe": 246
+  "live": 88,
+  "snapshot": 0,
+  "recipe": 221
  }
 }
