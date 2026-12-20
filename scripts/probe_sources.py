@@ -354,20 +354,40 @@ class MCP:
             return txt
 
 
+def summarize(md):
+    """Keys of a metadata reply with the first few values of each list."""
+    if not isinstance(md, dict):
+        return str(md)[:1500]
+    d = md.get("data", md)
+    out = {}
+    if isinstance(d, dict):
+        for k, v in d.items():
+            out[k] = v[:6] if isinstance(v, list) else v
+    else:
+        out["data"] = str(d)[:800]
+    for k in ("_note", "note", "next_step"):
+        if k in md:
+            out[k] = str(md[k])[:900]
+    return out
+
+
 def mcp_probe():
     out = {}
     m = MCP("https://mcp.mospi.gov.in/")
     tl = m.call_raw("tools/list")
-    out["tools"] = [{"name": t["name"], "desc": t.get("description", "")[:300], "schema": t.get("inputSchema", {})} for t in tl.get("result", {}).get("tools", [])]
+    for t in tl.get("result", {}).get("tools", []):
+        if t["name"] in ("get_data", "get_metadata"):
+            out["schema_" + t["name"]] = t.get("inputSchema", {})
+            out["desc_" + t["name"]] = t.get("description", "")[:2500]
     q = "netra-data-universe India Macro agent: monthly macro series"
-    ds = m.tool("list_datasets", {"user_query": q})
-    out["list_datasets_tail"] = str(ds)[5500:9000]
-    for d in ["CPI", "IIP", "NAS", "WPI", "RBI", "ENERGY", "PLFS"]:
-        ind = m.tool("get_indicators", {"dataset": d, "user_query": q})
-        out[f"indicators_{d}"] = str(ind)[:3500]
-    for d, args in [("CPI", {}), ("IIP", {}), ("NAS", {"indicator_code": "1"}), ("WPI", {}), ("RBI", {})]:
-        md = m.tool("get_metadata", {"dataset": d, "user_query": q, **args})
-        out[f"metadata_{d}"] = str(md)[:3500]
+    for d, args in [("NAS", {"indicator_code": "5", "base_year": "2022-23"}), ("NAS", {"indicator_code": "5", "base_year": "2011-12"}),
+                    ("CPI", {"base_year": "2024", "level": "Group"}), ("CPI", {"base_year": "2012", "level": "Group"}),
+                    ("IIP", {"base_year": "2022-23", "frequency": "Monthly"}), ("WPI", {"base_year": "2022-23"}),
+                    ("PLFS", {"indicator_code": "3", "frequency_code": "2"}), ("ISP", {}), ("RBI", {"indicator_code": "22"})]:
+        try:
+            out[f"md_{d}_{json.dumps(args)}"] = summarize(m.tool("get_metadata", {"dataset": d, "user_query": q, **args}))
+        except Exception as e:
+            out[f"md_{d}_{json.dumps(args)}"] = f"error {e}"[:300]
     return out
 
 
