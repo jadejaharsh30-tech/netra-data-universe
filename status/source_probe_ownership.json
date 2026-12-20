@@ -1,71 +1,147 @@
 {
- "probed": "2026-12-20T12:01:11+00:00",
- "tri_ranges": [
+ "probed": "2026-12-20T12:22:40+00:00",
+ "vix_gsec": [
   {
-   "index": "NIFTY 50",
-   "from": "01-Jan-1995",
+   "endpoint": "getHistoricaldatatabletoString",
+   "index": "INDIA VIX",
+   "range": "01-Jan-2009..31-Dec-2009",
    "status": 200,
-   "bytes": 967954,
-   "secs": 0.5,
-   "head": "[{\"RequestNumber\":\"TRI63933364871962605000\",\"Index Name\":\"Nifty 50\",\"Date\":\"18 Dec 2026\",\"TotalReturnsIndex\":\"39126.47\",\"NTR_Value\":\"33917.27\"},{\"RequestNumber\"",
-   "n": 6834,
-   "first": "30 Jun 1999",
-   "last": "18 Dec 2026"
+   "n": 0
   },
   {
-   "index": "NIFTY 50",
-   "from": "01-Jan-1999",
+   "endpoint": "getHistoricaldatatabletoString",
+   "index": "INDIA VIX",
+   "range": "01-Jan-2015..31-Dec-2015",
    "status": 200,
-   "bytes": 967954,
-   "secs": 0.4,
-   "head": "[{\"RequestNumber\":\"TRI63933364872425745900\",\"Index Name\":\"Nifty 50\",\"Date\":\"18 Dec 2026\",\"TotalReturnsIndex\":\"39126.47\",\"NTR_Value\":\"33917.27\"},{\"RequestNumber\"",
-   "n": 6834,
-   "first": "30 Jun 1999",
-   "last": "18 Dec 2026"
+   "n": 0
   },
   {
-   "index": "NIFTY 50",
-   "from": "01-Jan-2005",
+   "endpoint": "getHistoricaldatatabletoString",
+   "index": "INDIA VIX",
+   "range": "01-Jan-2017..31-Dec-2017",
    "status": 200,
-   "bytes": 773475,
-   "secs": 0.4,
-   "head": "[{\"RequestNumber\":\"TRI63933364872853264300\",\"Index Name\":\"Nifty 50\",\"Date\":\"18 Dec 2026\",\"TotalReturnsIndex\":\"39126.47\",\"NTR_Value\":\"33917.27\"},{\"RequestNumber\"",
-   "n": 5448,
-   "first": "03 Jan 2005",
-   "last": "18 Dec 2026"
+   "n": 0
   },
   {
-   "index": "NIFTY 50",
-   "from": "01-Jan-2016",
+   "endpoint": "getHistoricaldatatabletoString",
+   "index": "INDIA VIX",
+   "range": "01-Jan-2009..18-Dec-2026",
    "status": 200,
-   "bytes": 388093,
-   "secs": 0.3,
-   "head": "[{\"RequestNumber\":\"TRI63933364873269487100\",\"Index Name\":\"Nifty 50\",\"Date\":\"18 Dec 2026\",\"TotalReturnsIndex\":\"39126.47\",\"NTR_Value\":\"33917.27\"},{\"RequestNumber\"",
-   "n": 2717,
-   "first": "01 Jan 2016",
-   "last": "18 Dec 2026"
+   "n": 2214,
+   "keys": [
+    "RequestNumber",
+    "Index Name",
+    "INDEX_NAME",
+    "HistoricalDate",
+    "OPEN",
+    "HIGH",
+    "LOW",
+    "CLOSE"
+   ],
+   "first": {
+    "Index Name": "",
+    "INDEX_NAME": "India VIX",
+    "HistoricalDate": "18 Dec 2026",
+    "OPEN": "14.1625",
+    "HIGH": "14.4425"
+   },
+   "last_date": "01 Jan 2018"
   },
   {
-   "index": "NIFTY 500",
-   "from": "01-Jan-1995",
+   "endpoint": "getHistoricaldatatabletoString",
+   "index": "India VIX",
+   "range": "01-Jan-2012..31-Dec-2012",
    "status": 200,
-   "bytes": 1098325,
-   "secs": 0.5,
-   "head": "[{\"RequestNumber\":\"TRI63933364873572026000\",\"Index Name\":\"Nifty 500\",\"Date\":\"18 Dec 2026\",\"TotalReturnsIndex\":\"38840.19\",\"NTR_Value\":\"35665.19\"},{\"RequestNumber",
-   "n": 7922,
-   "first": "01 Jan 1995",
-   "last": "18 Dec 2026"
+   "n": 0
   },
   {
-   "index": "NIFTY200 MOMENTUM 30",
-   "from": "01-Jan-2005",
+   "endpoint": "getHistoricaldatatabletoString",
+   "index": "NIFTY 10 YR BENCHMARK G-SEC",
+   "range": "01-Dec-2026..18-Dec-2026",
    "status": 200,
-   "bytes": 794242,
-   "secs": 0.4,
-   "head": "[{\"RequestNumber\":\"TRI63933364874097610200\",\"Index Name\":\"Nifty200 Momentum 30\",\"Date\":\"18 Dec 2026\",\"TotalReturnsIndex\":\"38578.94\",\"NTR_Value\":\"-\"},{\"RequestNu",
-   "n": 5387,
-   "first": "01 Apr 2005",
-   "last": "18 Dec 2026"
+   "n": 14,
+   "keys": [
+    "RequestNumber",
+    "Index Name",
+    "INDEX_NAME",
+    "HistoricalDate",
+    "OPEN",
+    "HIGH",
+    "LOW",
+    "CLOSE"
+   ],
+   "first": {
+    "Index Name": "",
+    "INDEX_NAME": "Nifty 10 yr Benchmark G-Sec",
+    "HistoricalDate": "18 Dec 2026",
+    "OPEN": "2666.03",
+    "HIGH": "2667.84"
+   },
+   "last_date": "01 Dec 2026"
+  },
+  {
+   "endpoint": "getHistoricaldatatabletoString",
+   "index": "NIFTY 10 YR BENCHMARK G-SEC (CLEAN PRICE)",
+   "range": "01-Dec-2026..18-Dec-2026",
+   "status": 200,
+   "n": 14,
+   "keys": [
+    "RequestNumber",
+    "Index Name",
+    "INDEX_NAME",
+    "HistoricalDate",
+    "OPEN",
+    "HIGH",
+    "LOW",
+    "CLOSE"
+   ],
+   "first": {
+    "Index Name": "",
+    "INDEX_NAME": "Nifty 10 yr Benchmark G-Sec (Clean Price)",
+    "HistoricalDate": "18 Dec 2026",
+    "OPEN": "851.32",
+    "HIGH": "851.9"
+   },
+   "last_date": "01 Dec 2026"
+  },
+  {
+   "endpoint": "getHistoricaldatatabletoString",
+   "index": "NIFTY 8-13 YR G-SEC",
+   "range": "01-Dec-2026..18-Dec-2026",
+   "status": 200,
+   "n": 14,
+   "keys": [
+    "RequestNumber",
+    "Index Name",
+    "INDEX_NAME",
+    "HistoricalDate",
+    "OPEN",
+    "HIGH",
+    "LOW",
+    "CLOSE"
+   ],
+   "first": {
+    "Index Name": "",
+    "INDEX_NAME": "Nifty 8-13 yr G-Sec",
+    "HistoricalDate": "18 Dec 2026",
+    "OPEN": "3048.46",
+    "HIGH": "3049.64"
+   },
+   "last_date": "01 Dec 2026"
+  },
+  {
+   "endpoint": "getHistoricaldatatabletoString",
+   "index": "NIFTY 10 YR BENCHMARK G-SEC",
+   "range": "01-Jan-2001..31-Jan-2001",
+   "status": 200,
+   "n": 0
+  },
+  {
+   "endpoint": "getTotalReturnIndexString",
+   "index": "NIFTY 8-13 YR G-SEC",
+   "range": "01-Dec-2026..18-Dec-2026",
+   "status": 200,
+   "n": 0
   }
  ]
 }
