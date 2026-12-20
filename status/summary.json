@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T13:03:00+00:00",
+ "updated": "2026-12-20T13:03:08+00:00",
  "repo": "jadejaharsh30-tech/netra-data-universe",
  "agents": [
   {
@@ -1294,11 +1294,11 @@
    "task_default": "Reading World Bank commodity prices",
    "status": {
     "id": "commodities",
-    "state": "ok",
-    "task": "Idle — waiting for next schedule",
-    "started": "2026-12-19T10:02:52+00:00",
+    "state": "running",
+    "task": "Starting (push: schedule)",
+    "started": "2026-12-20T13:03:03+00:00",
     "error": null,
-    "updated": "2026-12-19T10:02:57+00:00",
+    "updated": "2026-12-20T13:03:03+00:00",
     "finished": "2026-12-19T10:02:57+00:00",
     "last_success": "2026-12-19T10:02:57+00:00",
     "duration_s": 4.2,
