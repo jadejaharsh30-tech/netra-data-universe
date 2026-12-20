@@ -53,44 +53,37 @@ json.dump({"probed": datetime.now(timezone.utc).replace(microsecond=0).isoformat
 
 # ---- Rates & Credit: which RBI / FBIL / CCIL / BIS / FRED feeds give data (shape only) ----
 def rates_probe():
+    """Save a handful of raw RBI releases to tmp_samples/ so the parser can be written offline (deleted after the build)."""
     res = {}
     base = "https://www.rbi.org.in/Scripts/"
+    os.makedirs("tmp_samples", exist_ok=True)
     pl = s.get(base + "BS_PressReleaseDisplay.aspx", timeout=30).text
     hidden = dict(re.findall(r'<input type="hidden" name="([^"]+)" id="[^"]*" value="([^"]*)"', pl))
     def month(y, m):
         r = s.post(base + "BS_PressReleaseDisplay.aspx", data={**hidden, "hdnYear": str(y), "hdnMonth": str(m), "UsrFontCntr$txtSearch": "", "UsrFontCntr$btn": ""}, timeout=40)
-        return re.findall(r"prid=(\d+)['\"]?>([^<]+)</a>", r.text)
-    def page(pid):
-        return s.get(base + "BS_PressReleaseDisplay.aspx?prid=" + pid, timeout=30).text
-    def rows(html):
-        out = []
-        for tr in re.findall(r"<tr.*?</tr>", html, re.S | re.I):
-            cells = [re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", c)).strip() for c in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", tr, re.S | re.I)]
-            cells = [c for c in cells if c]
-            if cells:
-                out.append(" | ".join(cells)[:220])
-        return out
-    L26 = month(2026, 11); L16 = month(2016, 6)
-    pick = lambda L, k: [pid for pid, t in L if k in t.lower()]
-    for k, L in (("money supply", L26), ("sectoral deployment of bank credit", L26), ("money supply", L16), ("sectoral deployment of bank credit", L16)):
-        h = page(pick(L, k)[0])
-        body = h[h.find("Date :"):]
-        res[f"links_{k}_{len(res)}"] = re.findall(r"href=['\"]?([^'\" >]+)['\"]?[^>]*>([^<]{0,60})<", body)[:15]
-        res[f"docs_{k}_{len(res)}"] = sorted(set(re.findall(r"https?://rbidocs[^'\" >]+", h)))
-    # follow the first xlsx of the latest sectoral deployment release: sheet names and first rows
-    try:
-        import io as _io2, zipfile as _z2
-        h = page(pick(L26, "sectoral deployment of bank credit")[0])
-        docs = [d for d in re.findall(r"https?://rbidocs[^'\" >]+", h) if d.lower().endswith((".xlsx", ".xls"))]
-        res["sectoral_xlsx"] = docs[:4]
-        if docs:
-            r = s.get(docs[0], timeout=60)
-            z = _z2.ZipFile(_io2.BytesIO(r.content))
-            res["sectoral_xlsx_files"] = [n for n in z.namelist() if "sheet" in n or "shared" in n][:10]
-            ss = z.read("xl/sharedStrings.xml").decode("utf8", "ignore") if "xl/sharedStrings.xml" in z.namelist() else ""
-            res["sectoral_strings"] = re.findall(r"<t[^>]*>([^<]{2,80})</t>", ss)[:120]
-    except Exception as e:
-        res["sectoral_xlsx_err"] = str(e)[:200]
+        return r.text
+    for y, m in ((2008, 6), (2010, 6), (2013, 6), (2016, 6), (2018, 6), (2019, 11), (2022, 6), (2023, 8), (2026, 11)):
+        try:
+            h = month(y, m)
+            if (y, m) == (2026, 11):
+                open("tmp_samples/list_2026_11.html", "w").write(h)
+            L = re.findall(r"prid=(\d+)['\"]?>([^<]+)</a>", h)
+            for key, tag in (("money market operations", "mmo"), ("statement of position", "scb"), ("money supply", "ms"), ("sectoral deployment of bank credit", "sect")):
+                hit = [pid for pid, t in L if key in t.lower()]
+                if not hit:
+                    continue
+                pg = s.get(base + "BS_PressReleaseDisplay.aspx?prid=" + hit[0], timeout=30).text
+                open(f"tmp_samples/{tag}_{y}_{m:02d}.html", "w").write(pg)
+                res[f"{tag}_{y}_{m:02d}"] = len(pg)
+                if tag in ("ms", "sect"):
+                    for d in re.findall(r"href=['\"]?(https?://rbidocs[^'\" >]+\.(?:xlsx?|XLSX?))", pg)[:2]:
+                        if tag == "ms" and "MS" not in d.split("/")[-1].upper()[:8]:
+                            continue
+                        r = s.get(d.replace("http://", "https://"), timeout=60)
+                        fn = f"tmp_samples/{tag}_{y}_{m:02d}." + d.rsplit(".", 1)[-1].lower()
+                        open(fn, "wb").write(r.content); res[fn] = [d, r.status_code, len(r.content)]
+        except Exception as e:
+            res[f"err_{y}"] = str(e)[:150]
     return res
 
 
