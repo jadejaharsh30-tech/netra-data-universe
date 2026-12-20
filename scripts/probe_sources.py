@@ -318,6 +318,30 @@ def regime_probe2():
 json.dump({"probed": datetime.now(timezone.utc).replace(microsecond=0).isoformat(), "regime2": regime_probe2()},
           open("status/source_probe_ownership.json", "w"), indent=1)
 raise SystemExit(0)
+def tri_ranges():
+    out = []
+    for nm, a in [("NIFTY 50", "01-Jan-1995"), ("NIFTY 50", "01-Jan-1999"), ("NIFTY 50", "01-Jan-2005"), ("NIFTY 50", "01-Jan-2016"),
+                  ("NIFTY 500", "01-Jan-1995"), ("NIFTY200 MOMENTUM 30", "01-Jan-2005")]:
+        body = {"cinfo": "{'name':'%s','startDate':'%s','endDate':'18-Dec-2026','indexName':'%s'}" % (nm, a, nm)}
+        t0 = time.time(); rec = {"index": nm, "from": a}
+        try:
+            r = s.post(NI + "getTotalReturnIndexString", json=body, headers=NIH, timeout=90)
+            rec.update(status=r.status_code, bytes=len(r.content), secs=round(time.time() - t0, 1), head=r.text[:160])
+            try:
+                j = r.json(); d = json.loads(j["d"]) if isinstance(j, dict) and "d" in j else j
+                rec["n"] = len(d) if isinstance(d, list) else str(d)[:120]
+                if isinstance(d, list) and d: rec["first"] = d[-1].get("Date"); rec["last"] = d[0].get("Date")
+            except Exception as e:
+                rec["parse"] = str(e)[:120]
+        except Exception as e:
+            rec["error"] = f"{type(e).__name__}: {str(e)[:150]}"; rec["secs"] = round(time.time() - t0, 1)
+        out.append(rec)
+    return out
+
+
+json.dump({"probed": datetime.now(timezone.utc).replace(microsecond=0).isoformat(), "tri_ranges": tri_ranges()},
+          open("status/source_probe_ownership.json", "w"), indent=1)
+raise SystemExit(0)
 pit_shape = pit_xbrl_shape()
 json.dump({"probed": datetime.now(timezone.utc).replace(microsecond=0).isoformat(), "pit_xbrl": pit_shape},
           open("status/source_probe_ownership.json", "w"), indent=1)
