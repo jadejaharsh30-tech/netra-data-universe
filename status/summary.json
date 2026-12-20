@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T13:47:05+00:00",
+ "updated": "2026-12-20T13:47:12+00:00",
  "repo": "jadejaharsh30-tech/netra-data-universe",
  "agents": [
   {
@@ -1627,7 +1627,11 @@
    "task_default": "Reading MOSPI datasets",
    "status": {
     "id": "india_macro",
-    "state": "pending"
+    "state": "running",
+    "task": "Starting (push: schedule)",
+    "started": "2026-12-20T13:47:07+00:00",
+    "error": null,
+    "updated": "2026-12-20T13:47:07+00:00"
    },
    "runs": [],
    "metrics": {
