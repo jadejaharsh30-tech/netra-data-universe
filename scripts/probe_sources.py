@@ -54,27 +54,30 @@ json.dump({"probed": datetime.now(timezone.utc).replace(microsecond=0).isoformat
 # ---- Rates & Credit: which RBI / FBIL / CCIL / BIS / FRED feeds give data (shape only) ----
 def rates_probe():
     res = {}
-    def ctx(text, p, w=300, n=5):
-        hs = []
-        for mm in re.finditer(p, text):
-            hs.append(re.sub(r"\s+", " ", text[max(0, mm.start() - w): mm.end() + w]))
-            if len(hs) >= n:
-                break
-        return hs
+    base = "https://www.rbi.org.in/Scripts/"
+    pl = s.get(base + "BS_PressReleaseDisplay.aspx", timeout=30).text
+    links = re.findall(r"href=(?:'|\")?BS_PressReleaseDisplay\.aspx\?prid=(\d+)(?:'|\")?>([^<]+)</a>", pl)
+    res["n_links"] = len(links)
+    res["form_fields"] = re.findall(r'<(?:input|select)[^>]+name="([^"]+)"', pl)[:30]
+    for key in ("Money Market Operations", "Scheduled Banks", "Money Supply", "Sectoral Deployment", "Reserve Money", "Lending and Deposit Rates", "Weighted Average"):
+        hit = [(pid, t) for pid, t in links if key.lower() in t.lower()]
+        res["titles_" + key] = [t for _, t in hit][:3]
+        if hit:
+            r = s.get(base + "BS_PressReleaseDisplay.aspx?prid=" + hit[0][0], timeout=30)
+            tables = re.findall(r"<table.*?</table>", r.text, re.S | re.I)
+            txt = lambda h: re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " | ", h))
+            big = sorted(tables, key=len, reverse=True)[:2]
+            res["release_" + key] = {"prid": hit[0][0], "n_tables": len(tables), "biggest": [txt(t)[:1800] for t in big],
+                                     "xls": re.findall(r"href=['\"]?([^'\" >]+\.(?:xlsx?|XLSX?))", r.text)[:4]}
+    # archive: year/month form
     try:
-        home = s.get("https://data.rbi.org.in/DBIE/", timeout=30).text
-        js = [j for j in re.findall(r'src="([^"]+\.js)"', home) if j.startswith("main")][0]
-        t = s.get("https://data.rbi.org.in/DBIE/" + js, timeout=60).text
-        for i, p in enumerate([r"ui\.url\b", r"ed\.url\b", r"wssreport2", r"WSS", r"getWss|wssData|WssData", r"encrypt|CryptoJS|AES\.", r"publicKey|JSEncrypt"]):
-            res[f"dbie_{i}_{p[:12]}"] = ctx(t, p, n=4)
+        hidden = dict(re.findall(r'<input type="hidden" name="([^"]+)" id="[^"]*" value="([^"]*)"', pl))
+        data = {**hidden, "hdnYear": "2019", "hdnMonth": "6", "UsrFontCntr$txtSearch": "", "UsrFontCntr$btn": ""}
+        r = s.post(base + "BS_PressReleaseDisplay.aspx", data=data, timeout=30)
+        t2 = re.findall(r"prid=\d+>([^<]+)</a>", r.text)
+        res["archive_2019_06"] = {"status": r.status_code, "hidden": list(hidden)[:10], "first": t2[:3], "last": t2[-2:], "n": len(t2)}
     except Exception as e:
-        res["dbie_err"] = str(e)[:200]
-    try:
-        pl = s.get("https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx", timeout=30).text
-        res["press_html"] = ctx(pl, r"Money Market Operations as on", w=400, n=2)
-        res["press_scb"] = ctx(pl, r"Scheduled Banks|Money Supply|Sectoral Deployment", w=400, n=3)
-    except Exception as e:
-        res["press_err"] = str(e)[:200]
+        res["archive_err"] = str(e)[:200]
     return res
 
 
