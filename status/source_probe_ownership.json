@@ -1,117 +1,71 @@
 {
- "probed": "2026-12-20T11:57:42+00:00",
- "regime2": {
-  "ni": [
-   {
-    "endpoint": "getHistoricaldatatabletoString",
-    "index": "INDIA VIX",
-    "range": "01-Dec-2026..18-Dec-2026",
-    "status": 200,
-    "n": 14,
-    "keys": [
-     "RequestNumber",
-     "Index Name",
-     "INDEX_NAME",
-     "HistoricalDate",
-     "OPEN",
-     "HIGH",
-     "LOW",
-     "CLOSE"
-    ],
-    "first": {
-     "Index Name": "",
-     "INDEX_NAME": "India VIX",
-     "HistoricalDate": "18 Dec 2026",
-     "OPEN": "14.1625",
-     "HIGH": "14.4425"
-    },
-    "last_date": "01 Dec 2026"
-   },
-   {
-    "endpoint": "getHistoricaldatatabletoString",
-    "index": "India VIX",
-    "range": "01-Dec-2026..18-Dec-2026",
-    "status": 200,
-    "n": 14,
-    "keys": [
-     "RequestNumber",
-     "Index Name",
-     "INDEX_NAME",
-     "HistoricalDate",
-     "OPEN",
-     "HIGH",
-     "LOW",
-     "CLOSE"
-    ],
-    "first": {
-     "Index Name": "",
-     "INDEX_NAME": "India VIX",
-     "HistoricalDate": "18 Dec 2026",
-     "OPEN": "14.1625",
-     "HIGH": "14.4425"
-    },
-    "last_date": "01 Dec 2026"
-   },
-   {
-    "endpoint": "getTotalReturnIndexString",
-    "index": "NIFTY HEALTHCARE",
-    "range": "01-Dec-2026..18-Dec-2026",
-    "status": 200,
-    "n": 14,
-    "keys": [
-     "RequestNumber",
-     "Index Name",
-     "Date",
-     "TotalReturnsIndex",
-     "NTR_Value"
-    ],
-    "first": {
-     "Index Name": "Nifty Healthcare",
-     "Date": "18 Dec 2026",
-     "TotalReturnsIndex": "23036.88",
-     "NTR_Value": "-"
-    },
-    "last_date": "01 Dec 2026"
-   },
-   {
-    "endpoint": "getTotalReturnIndexString",
-    "index": "NIFTY HEALTHCARE INDEX",
-    "range": "01-Dec-2026..18-Dec-2026",
-    "status": 200,
-    "n": 0
-   },
-   {
-    "endpoint": "getHistoricaldatatabletoString",
-    "index": "INDIA VIX",
-    "range": "01-Mar-2008..31-Mar-2008",
-    "status": 200,
-    "n": 0
-   }
-  ],
-  "hits": {
-   "all-reports :: VIX": [
-    " <a id=\"reportleftnav20\" href=\"/reports-indices-historical-vix\" class=\"nav-link\" aria-selected=\"false\" target=\"_blank\">Historical India VIX Data</a> </li> ",
-    " <div class=\"col-md-9\"> <h2 class=\"mb-0\">Historical Data for India VIX for the period 01-01-2019 to 05-01-2019 <a id=\"h_report_indices_link2_downloadbtn\" "
-   ],
-   "reports/vix-historical-data :: VIX": [
-    "ED INCOME INDICES\": \"/products-services/indices-fixed-income\", \"NIFTY 500\": \"/products-services/indices-nifty500-index\", \"INDIA VIX\": \"/products-services/indices-indiavix-index\", \"NIFTY50 TR 2X LEVERAGE\": \"/products-services/indices-strategy\", \"NIFTY50 PR 2X LEVERAGE\": \"/product",
-    " === 'NIFTY50 USD') { _uri6 = false; } else { if ([\"INDIA VIX\", // \"NIFTY 500\", // Commented to enable link generation for indices page \"NIFTY50 TR 2X LEVERAGE\", \"NI"
-   ],
-   "market-data/india-vix :: VIX": [
-    "ED INCOME INDICES\": \"/products-services/indices-fixed-income\", \"NIFTY 500\": \"/products-services/indices-nifty500-index\", \"INDIA VIX\": \"/products-services/indices-indiavix-index\", \"NIFTY50 TR 2X LEVERAGE\": \"/products-services/indices-strategy\", \"NIFTY50 PR 2X LEVERAGE\": \"/product",
-    " === 'NIFTY50 USD') { _uri6 = false; } else { if ([\"INDIA VIX\", // \"NIFTY 500\", // Commented to enable link generation for indices page \"NIFTY50 TR 2X LEVERAGE\", \"NI"
-   ],
-   "all-reports-derivatives :: VIX": [
-    "ED INCOME INDICES\": \"/products-services/indices-fixed-income\", \"NIFTY 500\": \"/products-services/indices-nifty500-index\", \"INDIA VIX\": \"/products-services/indices-indiavix-index\", \"NIFTY50 TR 2X LEVERAGE\": \"/products-services/indices-strategy\", \"NIFTY50 PR 2X LEVERAGE\": \"/product",
-    " === 'NIFTY50 USD') { _uri6 = false; } else { if ([\"INDIA VIX\", // \"NIFTY 500\", // Commented to enable link generation for indices page \"NIFTY50 TR 2X LEVERAGE\", \"NI"
-   ]
+ "probed": "2026-12-20T12:01:11+00:00",
+ "tri_ranges": [
+  {
+   "index": "NIFTY 50",
+   "from": "01-Jan-1995",
+   "status": 200,
+   "bytes": 967954,
+   "secs": 0.5,
+   "head": "[{\"RequestNumber\":\"TRI63933364871962605000\",\"Index Name\":\"Nifty 50\",\"Date\":\"18 Dec 2026\",\"TotalReturnsIndex\":\"39126.47\",\"NTR_Value\":\"33917.27\"},{\"RequestNumber\"",
+   "n": 6834,
+   "first": "30 Jun 1999",
+   "last": "18 Dec 2026"
   },
-  "vix_in_ind_close_all": [
-   "India VIX,18-12-2026,14.1625,14.4425,13.265,13.39,-0.77,-5.44,-,-,-,-,-"
-  ],
-  "ind_close_all_2008": {
-   "status": 404,
-   "vix": []
+  {
+   "index": "NIFTY 50",
+   "from": "01-Jan-1999",
+   "status": 200,
+   "bytes": 967954,
+   "secs": 0.4,
+   "head": "[{\"RequestNumber\":\"TRI63933364872425745900\",\"Index Name\":\"Nifty 50\",\"Date\":\"18 Dec 2026\",\"TotalReturnsIndex\":\"39126.47\",\"NTR_Value\":\"33917.27\"},{\"RequestNumber\"",
+   "n": 6834,
+   "first": "30 Jun 1999",
+   "last": "18 Dec 2026"
+  },
+  {
+   "index": "NIFTY 50",
+   "from": "01-Jan-2005",
+   "status": 200,
+   "bytes": 773475,
+   "secs": 0.4,
+   "head": "[{\"RequestNumber\":\"TRI63933364872853264300\",\"Index Name\":\"Nifty 50\",\"Date\":\"18 Dec 2026\",\"TotalReturnsIndex\":\"39126.47\",\"NTR_Value\":\"33917.27\"},{\"RequestNumber\"",
+   "n": 5448,
+   "first": "03 Jan 2005",
+   "last": "18 Dec 2026"
+  },
+  {
+   "index": "NIFTY 50",
+   "from": "01-Jan-2016",
+   "status": 200,
+   "bytes": 388093,
+   "secs": 0.3,
+   "head": "[{\"RequestNumber\":\"TRI63933364873269487100\",\"Index Name\":\"Nifty 50\",\"Date\":\"18 Dec 2026\",\"TotalReturnsIndex\":\"39126.47\",\"NTR_Value\":\"33917.27\"},{\"RequestNumber\"",
+   "n": 2717,
+   "first": "01 Jan 2016",
+   "last": "18 Dec 2026"
+  },
+  {
+   "index": "NIFTY 500",
+   "from": "01-Jan-1995",
+   "status": 200,
+   "bytes": 1098325,
+   "secs": 0.5,
+   "head": "[{\"RequestNumber\":\"TRI63933364873572026000\",\"Index Name\":\"Nifty 500\",\"Date\":\"18 Dec 2026\",\"TotalReturnsIndex\":\"38840.19\",\"NTR_Value\":\"35665.19\"},{\"RequestNumber",
+   "n": 7922,
+   "first": "01 Jan 1995",
+   "last": "18 Dec 2026"
+  },
+  {
+   "index": "NIFTY200 MOMENTUM 30",
+   "from": "01-Jan-2005",
+   "status": 200,
+   "bytes": 794242,
+   "secs": 0.4,
+   "head": "[{\"RequestNumber\":\"TRI63933364874097610200\",\"Index Name\":\"Nifty200 Momentum 30\",\"Date\":\"18 Dec 2026\",\"TotalReturnsIndex\":\"38578.94\",\"NTR_Value\":\"-\"},{\"RequestNu",
+   "n": 5387,
+   "first": "01 Apr 2005",
+   "last": "18 Dec 2026"
   }
- }
+ ]
 }
