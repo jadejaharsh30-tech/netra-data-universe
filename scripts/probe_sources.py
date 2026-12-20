@@ -57,26 +57,30 @@ def rates_probe():
     base = "https://www.rbi.org.in/Scripts/"
     pl = s.get(base + "BS_PressReleaseDisplay.aspx", timeout=30).text
     hidden = dict(re.findall(r'<input type="hidden" name="([^"]+)" id="[^"]*" value="([^"]*)"', pl))
-    KEYS = ("money market operations", "statement of position", "money supply", "sectoral deployment", "reserve money", "liquidity adjustment facility")
     def month(y, m):
         r = s.post(base + "BS_PressReleaseDisplay.aspx", data={**hidden, "hdnYear": str(y), "hdnMonth": str(m), "UsrFontCntr$txtSearch": "", "UsrFontCntr$btn": ""}, timeout=40)
         return re.findall(r"prid=(\d+)['\"]?>([^<]+)</a>", r.text)
-    def table_text(pid, n=1400):
-        r = s.get(base + "BS_PressReleaseDisplay.aspx?prid=" + pid, timeout=30)
-        tables = sorted(re.findall(r"<table.*?</table>", r.text, re.S | re.I), key=len, reverse=True)
-        return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " | ", tables[0]))[:n] if tables else re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", r.text))[:400]
-    for y, m in ((2010, 6), (2013, 6), (2016, 6), (2019, 11), (2022, 6), (2026, 11)):
-        try:
-            L = month(y, m)
-            sel = {}
-            for k in KEYS:
-                h = [(pid, t.strip()) for pid, t in L if k in t.lower()]
-                sel[k] = {"n": len(h), "eg": [t for _, t in h][:2]}
-                if h and (y in (2010, 2016, 2026) or k in ("money supply", "sectoral deployment")):
-                    sel[k]["table"] = table_text(h[-1][0], 1200 if k != "money market operations" else 900)
-            res[f"{y}-{m:02d}"] = {"n_titles": len(L), "sel": sel}
-        except Exception as e:
-            res[f"{y}-{m:02d}"] = str(e)[:150]
+    def page(pid):
+        return s.get(base + "BS_PressReleaseDisplay.aspx?prid=" + pid, timeout=30).text
+    def rows(html):
+        out = []
+        for tr in re.findall(r"<tr.*?</tr>", html, re.S | re.I):
+            cells = [re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", c)).strip() for c in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", tr, re.S | re.I)]
+            cells = [c for c in cells if c]
+            if cells:
+                out.append(" | ".join(cells)[:220])
+        return out
+    L26 = month(2026, 11)
+    pick = lambda L, k: [pid for pid, t in L if k in t.lower()]
+    scb = pick(L26, "statement of position")[0]
+    res["scb_2026_rows"] = rows(page(scb))[:90]
+    L13 = month(2013, 6)
+    res["mmo_2013_rows"] = rows(page(pick(L13, "money market operations")[0]))[:60]
+    L19 = month(2019, 11)
+    res["mmo_2019_rows"] = rows(page(pick(L19, "money market operations")[0]))[:70]
+    for k, L in (("money supply", L26), ("sectoral deployment of bank credit", L26), ("money supply", L13)):
+        h = page(pick(L, k)[0])
+        res["links_" + k + str(len(res))] = re.findall(r"href=['\"]?([^'\" >]+)['\"]?[^>]*>([^<]{0,60})<", h)[-40:]
     return res
 
 
