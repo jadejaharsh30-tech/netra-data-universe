@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T11:02:18+00:00",
+ "updated": "2026-12-20T11:04:53+00:00",
  "repo": "jadejaharsh30-tech/netra-data-universe",
  "agents": [
   {
@@ -1354,11 +1354,11 @@
    "task_default": "Reading NSE insider-trading filings",
    "status": {
     "id": "ownership",
-    "state": "ok",
-    "task": "Idle — waiting for next schedule",
-    "started": "2026-12-20T10:47:21+00:00",
+    "state": "running",
+    "task": "Starting (push: schedule)",
+    "started": "2026-12-20T11:04:53+00:00",
     "error": null,
-    "updated": "2026-12-20T11:02:18+00:00",
+    "updated": "2026-12-20T11:04:53+00:00",
     "finished": "2026-12-20T11:02:18+00:00",
     "duration_s": 896.6,
     "trace": "Traceback (most recent call last):\n  File \"/home/runner/work/netra-data-universe/netra-data-universe/workers/common.py\", line 119, in run_agent\n    res = fn() or {}\n          ^^^^\n  File \"/home/runner/work/netra-data-universe/netra-data-universe/workers/ownership.py\", line 340, in main\n    n_shp = shareholding(s)\n            ^^^^^^^^^^^^^^^\n  File \"/home/runner/work/netra-data-universe/netra-data-universe/workers/ownership.py\", line 185, in shareholding\n    for x in get_json(s, API + f\"corporate-share-holdings-master?index=equities&from_date={d:%d-%m-%Y}&to_date={e:%d-%m-%Y}\").get(\"data\", []):\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'list' object has no attribute 'get'\n",
