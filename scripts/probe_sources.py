@@ -359,8 +359,15 @@ def mcp_probe():
     m = MCP("https://mcp.mospi.gov.in/")
     tl = m.call_raw("tools/list")
     out["tools"] = [{"name": t["name"], "desc": t.get("description", "")[:300], "schema": t.get("inputSchema", {})} for t in tl.get("result", {}).get("tools", [])]
-    ds = m.tool("list_datasets", {})
-    out["list_datasets"] = ds if isinstance(ds, (dict, list)) and len(json.dumps(ds)) < 20000 else str(ds)[:6000]
+    q = "netra-data-universe India Macro agent: monthly macro series"
+    ds = m.tool("list_datasets", {"user_query": q})
+    out["list_datasets_tail"] = str(ds)[5500:9000]
+    for d in ["CPI", "IIP", "NAS", "WPI", "RBI", "ENERGY", "PLFS"]:
+        ind = m.tool("get_indicators", {"dataset": d, "user_query": q})
+        out[f"indicators_{d}"] = str(ind)[:3500]
+    for d, args in [("CPI", {}), ("IIP", {}), ("NAS", {"indicator_code": "1"}), ("WPI", {}), ("RBI", {})]:
+        md = m.tool("get_metadata", {"dataset": d, "user_query": q, **args})
+        out[f"metadata_{d}"] = str(md)[:3500]
     return out
 
 
