@@ -1,403 +1,102 @@
 {
- "probed": "2026-12-20T19:29:45+00:00",
+ "probed": "2026-12-20T19:33:33+00:00",
  "rates": {
-  "links_money supply_0": [
-   [
-    "https://rbidocs.rbi.org.in/rdocs/content/docs/RM26112026.xlsx",
-    "Reserve Money"
-   ],
-   [
-    "https://rbidocs.rbi.org.in/rdocs/content/docs/MS26112026.xlsx",
-    "Money Supply"
-   ],
-   [
-    "#",
-    "2026"
-   ],
-   [
-    "#",
-    "All Months"
-   ],
-   [
-    "#",
-    "January"
-   ],
-   [
-    "#",
-    "February"
-   ],
-   [
-    "#",
-    "March"
-   ],
-   [
-    "#",
-    "April"
-   ],
-   [
-    "#",
-    "May"
-   ],
-   [
-    "#",
-    "June"
-   ],
-   [
-    "#",
-    "July"
-   ],
-   [
-    "#",
-    "August"
-   ],
-   [
-    "#",
-    "September"
-   ],
-   [
-    "#",
-    "October"
-   ],
-   [
-    "#",
-    "November"
-   ]
+  "mmo_2008_06": 117437,
+  "scb_2008_06": 153968,
+  "mmo_2010_06": 128217,
+  "scb_2010_06": 146413,
+  "mmo_2013_06": 130395,
+  "scb_2013_06": 135001,
+  "ms_2013_06": 112820,
+  "sect_2013_06": 114314,
+  "tmp_samples/sect_2013_06.xls": [
+   "http://rbidocs.rbi.org.in/rdocs/content/docs/IEPR2208SD0613_2.xls",
+   200,
+   27136
   ],
-  "docs_money supply_1": [
-   "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR157277220A67728D40568D342BBA20FB1B60.PDF",
-   "https://rbidocs.rbi.org.in/rdocs/content/docs/MS26112026.xlsx",
-   "https://rbidocs.rbi.org.in/rdocs/content/docs/RM26112026.xlsx",
-   "https://rbidocs.rbi.org.in/rdocs/content/pdfs/Accessibility20012026.pdf",
-   "https://rbidocs.rbi.org.in/rdocs/content/pdfs/Utkarsh202910042026.pdf"
-  ],
-  "links_sectoral deployment of bank credit_2": [
-   [
-    "#F1",
-    "1"
-   ],
-   [
-    "https://rbidocs.rbi.org.in/rdocs/content/docs/SIBC30112026EN.xlsx",
-    "Statements I and II"
-   ],
-   [
-    "#F2",
-    "2"
-   ],
-   [
-    "#",
-    "2026"
-   ],
-   [
-    "#",
-    "All Months"
-   ],
-   [
-    "#",
-    "January"
-   ],
-   [
-    "#",
-    "February"
-   ],
-   [
-    "#",
-    "March"
-   ],
-   [
-    "#",
-    "April"
-   ],
-   [
-    "#",
-    "May"
-   ],
-   [
-    "#",
-    "June"
-   ],
-   [
-    "#",
-    "July"
-   ],
-   [
-    "#",
-    "August"
-   ],
-   [
-    "#",
-    "September"
-   ],
-   [
-    "#",
-    "October"
-   ]
-  ],
-  "docs_sectoral deployment of bank credit_3": [
-   "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR159452C25AE429804F2B806FAAF170FE655C.PDF",
-   "https://rbidocs.rbi.org.in/rdocs/content/docs/SIBC30112026EN.xlsx",
-   "https://rbidocs.rbi.org.in/rdocs/content/pdfs/Accessibility20012026.pdf",
-   "https://rbidocs.rbi.org.in/rdocs/content/pdfs/Utkarsh202910042026.pdf"
-  ],
-  "links_money supply_4": [
-   [
-    "http://rbidocs.rbi.org.in/rdocs/content/docs/PR2981RM220616.xls",
-    "Reserve Money"
-   ],
-   [
-    "http://rbidocs.rbi.org.in/rdocs/content/docs/PR2981MS220616.xls",
-    "Money Supply"
-   ],
-   [
-    "#",
-    "2026"
-   ],
-   [
-    "#",
-    "All Months"
-   ],
-   [
-    "#",
-    "January"
-   ],
-   [
-    "#",
-    "February"
-   ],
-   [
-    "#",
-    "March"
-   ],
-   [
-    "#",
-    "April"
-   ],
-   [
-    "#",
-    "May"
-   ],
-   [
-    "#",
-    "June"
-   ],
-   [
-    "#",
-    "July"
-   ],
-   [
-    "#",
-    "August"
-   ],
-   [
-    "#",
-    "September"
-   ],
-   [
-    "#",
-    "October"
-   ],
-   [
-    "#",
-    "November"
-   ]
-  ],
-  "docs_money supply_5": [
+  "mmo_2016_06": 122009,
+  "scb_2016_06": 127009,
+  "ms_2016_06": 112873,
+  "tmp_samples/ms_2016_06.xls": [
    "http://rbidocs.rbi.org.in/rdocs/content/docs/PR2981MS220616.xls",
-   "http://rbidocs.rbi.org.in/rdocs/content/docs/PR2981RM220616.xls",
-   "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR2981F50928DA4EAD4123999D14B8714CAC9D.PDF",
-   "https://rbidocs.rbi.org.in/rdocs/content/pdfs/Accessibility20012026.pdf",
-   "https://rbidocs.rbi.org.in/rdocs/content/pdfs/Utkarsh202910042026.pdf"
+   200,
+   36864
   ],
-  "links_sectoral deployment of bank credit_6": [
-   [
-    "http://rbidocs.rbi.org.in/rdocs/Content/DOCs/IEPR305730062016.xls",
-    "Statements I and II"
-   ],
-   [
-    "http://dbie.rbi.org.in/",
-    "http://dbie.rbi.org.in"
-   ],
-   [
-    "#",
-    "2026"
-   ],
-   [
-    "#",
-    "All Months"
-   ],
-   [
-    "#",
-    "January"
-   ],
-   [
-    "#",
-    "February"
-   ],
-   [
-    "#",
-    "March"
-   ],
-   [
-    "#",
-    "April"
-   ],
-   [
-    "#",
-    "May"
-   ],
-   [
-    "#",
-    "June"
-   ],
-   [
-    "#",
-    "July"
-   ],
-   [
-    "#",
-    "August"
-   ],
-   [
-    "#",
-    "September"
-   ],
-   [
-    "#",
-    "October"
-   ],
-   [
-    "#",
-    "November"
-   ]
-  ],
-  "docs_sectoral deployment of bank credit_7": [
+  "sect_2016_06": 114059,
+  "tmp_samples/sect_2016_06.xls": [
    "http://rbidocs.rbi.org.in/rdocs/Content/DOCs/IEPR305730062016.xls",
-   "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR3057B4C1F33E98EE4FB89166633447F3001C.PDF",
-   "https://rbidocs.rbi.org.in/rdocs/content/pdfs/Accessibility20012026.pdf",
-   "https://rbidocs.rbi.org.in/rdocs/content/pdfs/Utkarsh202910042026.pdf"
+   200,
+   65024
   ],
-  "sectoral_xlsx": [
-   "https://rbidocs.rbi.org.in/rdocs/content/docs/SIBC30112026EN.xlsx"
+  "mmo_2018_06": 119978,
+  "scb_2018_06": 126876,
+  "ms_2018_06": 112646,
+  "tmp_samples/ms_2018_06.xlsx": [
+   "http://rbidocs.rbi.org.in/rdocs/content/docs/PR3334MS21062018.xlsx",
+   200,
+   18401
   ],
-  "sectoral_xlsx_files": [
-   "xl/worksheets/sheet1.xml",
-   "xl/worksheets/sheet2.xml",
-   "xl/sharedStrings.xml",
-   "xl/worksheets/_rels/sheet1.xml.rels",
-   "xl/worksheets/_rels/sheet2.xml.rels"
+  "sect_2018_06": 114066,
+  "tmp_samples/sect_2018_06.xlsx": [
+   "http://rbidocs.rbi.org.in/rdocs/content/docs/PR3420SD290618.xlsx",
+   200,
+   34238
   ],
-  "sectoral_strings": [
-   "Statement 1: Deployment of Gross Bank Credit by Major Sectors",
-   "(Rs. Crore)",
-   "Sector",
-   "Outstanding as on",
-   "Variation (Year-on-Year)",
-   "Variation (Financial Year)",
-   "1.Nov,2024",
-   "4.Apr,2025",
-   "31.Oct,2025",
-   "31.Mar,2026",
-   "31.Oct,2026",
-   "I. Bank Credit (II + III)",
-   "II. Food Credit",
-   "III. Non-food Credit",
-   "18.Oct,2024",
-   "1. Agriculture and Allied Activities",
-   "2. Industry (Micro and Small, Medium and Large)",
-   "  2.1. Micro and Small",
-   "  2.2. Medium",
-   "  2.3. Large",
-   "3. Services",
-   "  3.1. Transport Operators",
-   "  3.2. Computer Software",
-   "  3.3. Tourism, Hotels and Restaurants",
-   "  3.4. Shipping",
-   "  3.5. Aviation",
-   "  3.6. Professional Services",
-   "  3.7. Trade",
-   "    3.7.1. Wholesale Trade",
-   "    3.7.2. Retail Trade",
-   "  3.8. Commercial Real Estate",
-   "  3.9. Non-Banking Financial Companies (NBFCs)",
-   "            ",
-   "of which,",
-   "    3.9.1. Housing Finance Companies (HFCs)",
-   "    3.9.2. Public Financial Institutions (PFIs)",
-   "  3.10. Other Services",
-   "4. Personal Loans",
-   "  4.1. Consumer Durables",
-   "  4.2. Housing (Including Priority Sector Housing)",
-   "  4.4. Advances to Individuals against share, bonds, etc.",
-   "  4.5. Credit Card Outstanding",
-   "  4.6. Education",
-   "  4.7. Vehicle Loans",
-   "  4.8. Loans against gold jewellery",
-   "  4.9. Other Personal Loans",
-   "Priority Sector (",
-   "Memo",
-   "  (i)     Agriculture and Allied Activities",
-   "  (ii)    Micro and Small Enterprises",
-   "  (iii)   Medium Enterprises",
-   "  (iv)   Housing",
-   "  (v)    Educational Loans",
-   "  (vi)   Renewable Energy",
-   "  (vii)  Social Infrastructure",
-   "  (viii)  Export Credit",
-   "  (ix)   Others",
-   "  (x)    Weaker Sections including net PSLC- SF/MF",
-   "Notes:",
-   "31.Oct,2025 / 1.Nov,2024",
-   "31.Oct,2026 / 31.Oct,2025",
-   "31.Oct,2025 / 4.Apr,2025",
-   "31.Oct,2026 / 31.Mar,2026",
-   "31.Oct,2025 / 18.Oct,2024",
-   "Statement 2: Industry-wise Deployment of Gross Bank Credit",
-   "Industry",
-   "2.1. Mining and Quarrying (incl. Coal)",
-   "2.2. Food Processing",
-   "2.2.1. Sugar",
-   "2.2.2. Edible Oils and Vanaspati",
-   "2.2.3. Tea",
-   "2.2.4. Others",
-   "2.3. Beverage and Tobacco",
-   "2.4. Textiles",
-   "2.4.1. Cotton Textiles",
-   "2.4.2. Jute Textiles",
-   "2.4.3. Man-Made Textiles",
-   "2.4.4. Other Textiles",
-   "2.5. Leather and Leather Products",
-   "2.6. Wood and Wood Products",
-   "2.7. Paper and Paper Products",
-   "2.8. Petroleum, Coal Products and Nuclear Fuels",
-   "2.9. Chemicals and Chemical Products",
-   "2.9.1. Fertiliser",
-   "2.9.2. Drugs and Pharmaceuticals",
-   "2.9.3. Petro Chemicals",
-   "2.9.4. Others",
-   "2.10. Rubber, Plastic and their Products",
-   "2.11. Glass and Glassware",
-   "2.12. Cement and Cement Products",
-   "2.13. Basic Metal and Metal Product",
-   "2.13.1. Iron and Steel",
-   "2.13.2. Other Metal and Metal Product",
-   "2.14. All Engineering",
-   "2.14.1. Electronics",
-   "2.14.2. Others",
-   "2.15. Vehicles, Vehicle Parts and Transport Equipment",
-   "2.16. Gems and Jewellery",
-   "2.17. Construction",
-   "2.18. Infrastructure",
-   "2.18.1. Power",
-   "2.18.2. Telecommunications",
-   "2.18.3. Roads",
-   "2.18.4. Airports",
-   "2.18.5. Ports",
-   "2.18.6. Railways (other than Indian Railways)",
-   "2.18.7. Other Infrastructure",
-   "2.19. Other Industries",
-   "Industries (2.1 to 2.19)",
-   "Note: ",
-   "21.Mar,2025",
-   "31.Oct,2025 / 21.Mar,2025"
+  "mmo_2019_11": 123328,
+  "scb_2019_11": 127189,
+  "ms_2019_11": 112901,
+  "tmp_samples/ms_2019_11.xlsx": [
+   "https://rbidocs.rbi.org.in/rdocs/content/docs/PR1231MS20112019.xlsx",
+   200,
+   16571
+  ],
+  "sect_2019_11": 114039,
+  "tmp_samples/sect_2019_11.xlsx": [
+   "https://rbidocs.rbi.org.in/rdocs/content/docs/PR1300SDB29112019.xlsx",
+   200,
+   33582
+  ],
+  "mmo_2022_06": 135370,
+  "scb_2022_06": 127233,
+  "ms_2022_06": 112621,
+  "tmp_samples/ms_2022_06.xlsx": [
+   "https://rbidocs.rbi.org.in/rdocs/content/docs/MS30062022.xlsx",
+   200,
+   16542
+  ],
+  "sect_2022_06": 115245,
+  "tmp_samples/sect_2022_06.xlsx": [
+   "https://rbidocs.rbi.org.in/rdocs/content/docs/PR444SDBC30062022.xlsx",
+   200,
+   30951
+  ],
+  "mmo_2023_08": 132341,
+  "scb_2023_08": 128199,
+  "ms_2023_08": 112903,
+  "tmp_samples/ms_2023_08.xlsx": [
+   "https://rbidocs.rbi.org.in/rdocs/content/docs/MS23082023.xlsx",
+   200,
+   19758
+  ],
+  "sect_2023_08": 115249,
+  "tmp_samples/sect_2023_08.xlsx": [
+   "https://rbidocs.rbi.org.in/rdocs/content/docs/PR842SD31082023.xlsx",
+   200,
+   32687
+  ],
+  "mmo_2026_11": 144666,
+  "scb_2026_11": 127716,
+  "ms_2026_11": 112836,
+  "tmp_samples/ms_2026_11.xlsx": [
+   "https://rbidocs.rbi.org.in/rdocs/content/docs/MS26112026.xlsx",
+   200,
+   58571
+  ],
+  "sect_2026_11": 116191,
+  "tmp_samples/sect_2026_11.xlsx": [
+   "https://rbidocs.rbi.org.in/rdocs/content/docs/SIBC30112026EN.xlsx",
+   200,
+   32415
   ]
  }
 }
