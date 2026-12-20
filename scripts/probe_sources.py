@@ -315,28 +315,18 @@ def regime_probe2():
     return out
 
 
-def tri_ranges():
+def vix_gsec():
     out = []
-    for nm, a in [("NIFTY 50", "01-Jan-1995"), ("NIFTY 50", "01-Jan-1999"), ("NIFTY 50", "01-Jan-2005"), ("NIFTY 50", "01-Jan-2016"),
-                  ("NIFTY 500", "01-Jan-1995"), ("NIFTY200 MOMENTUM 30", "01-Jan-2005")]:
-        body = {"cinfo": "{'name':'%s','startDate':'%s','endDate':'18-Dec-2026','indexName':'%s'}" % (nm, a, nm)}
-        t0 = time.time(); rec = {"index": nm, "from": a}
-        try:
-            r = s.post(NI + "getTotalReturnIndexString", json=body, headers=NIH, timeout=90)
-            rec.update(status=r.status_code, bytes=len(r.content), secs=round(time.time() - t0, 1), head=r.text[:160])
-            try:
-                j = r.json(); d = json.loads(j["d"]) if isinstance(j, dict) and "d" in j else j
-                rec["n"] = len(d) if isinstance(d, list) else str(d)[:120]
-                if isinstance(d, list) and d: rec["first"] = d[-1].get("Date"); rec["last"] = d[0].get("Date")
-            except Exception as e:
-                rec["parse"] = str(e)[:120]
-        except Exception as e:
-            rec["error"] = f"{type(e).__name__}: {str(e)[:150]}"; rec["secs"] = round(time.time() - t0, 1)
-        out.append(rec)
+    for nm, a_, b_ in [("INDIA VIX", "01-Jan-2009", "31-Dec-2009"), ("INDIA VIX", "01-Jan-2015", "31-Dec-2015"), ("INDIA VIX", "01-Jan-2017", "31-Dec-2017"),
+                       ("INDIA VIX", "01-Jan-2009", "18-Dec-2026"), ("India VIX", "01-Jan-2012", "31-Dec-2012"),
+                       ("NIFTY 10 YR BENCHMARK G-SEC", "01-Dec-2026", "18-Dec-2026"), ("NIFTY 10 YR BENCHMARK G-SEC (CLEAN PRICE)", "01-Dec-2026", "18-Dec-2026"),
+                       ("NIFTY 8-13 YR G-SEC", "01-Dec-2026", "18-Dec-2026"), ("NIFTY 10 YR BENCHMARK G-SEC", "01-Jan-2001", "31-Jan-2001")]:
+        out.append(ni("getHistoricaldatatabletoString", nm, a_, b_))
+    out.append(ni("getTotalReturnIndexString", "NIFTY 8-13 YR G-SEC", "01-Dec-2026", "18-Dec-2026"))
     return out
 
 
-json.dump({"probed": datetime.now(timezone.utc).replace(microsecond=0).isoformat(), "tri_ranges": tri_ranges()},
+json.dump({"probed": datetime.now(timezone.utc).replace(microsecond=0).isoformat(), "vix_gsec": vix_gsec()},
           open("status/source_probe_ownership.json", "w"), indent=1)
 raise SystemExit(0)
 
