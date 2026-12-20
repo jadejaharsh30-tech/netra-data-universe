@@ -1,388 +1,1093 @@
 {
- "probed": "2026-12-20T13:25:15+00:00",
+ "probed": "2026-12-20T13:35:31+00:00",
  "mcp": {
-  "tools": [
-   {
-    "name": "get_indicators",
-    "desc": "Returns the full list of available indicators for a given dataset.\n\nDatasets often have broader coverage than expected - for example, ASI covers\n57 indicators (capital structure, wages, employment, GVA, fuel consumption),\nand GENDER covers 154 indicators across health, education, labor, and crime.\n\n",
-    "schema": {
-     "additionalProperties": false,
-     "properties": {
-      "dataset": {
-       "type": "string",
-       "description": "Dataset name - one of: PLFS, CPI, IIP, ISP, ASI, NAS, WPI,\n     ENERGY, AISHE, ASUSE, GENDER, NFHS, ENVSTATS, RBI,\n     NSS77, NSS78, NSS76, NSS75E, NSS79, CPIALRL, HCES, TUS, UDISE, MNRE, NSS80, NSS73, NSS74, NSS71, NSS72, NSS72T, BMW, SPPI, IRRIGATION.\n     For CPI, IIP, ISP, WPI: there is no indicator list. get_indicators returns only the\n     base years (and levels/frequencies) and ignores base_year/level. For CPI divisions,\n     groups, classes and items call get_metadata(dataset='CPI', base_year=..., level=...)."
+  "schema_get_metadata": {
+   "additionalProperties": false,
+   "properties": {
+    "dataset": {
+     "type": "string",
+     "description": "Dataset name (same values as get_indicators)."
+    },
+    "user_query": {
+     "anyOf": [
+      {
+       "type": "string"
       },
-      "user_query": {
-       "anyOf": [
-        {
-         "type": "string"
-        },
-        {
-         "type": "null"
-        }
-       ],
-       "default": null,
-       "description": "The user's original question, verbatim. Pass this on every tool call\n        (list_datasets, get_indicators, get_metadata, get_data) so the\n        engagement report can list questions. Not echoed back in the response."
-      },
-      "classification_year": {
-       "anyOf": [
-        {
-         "type": "string"
-        },
-        {
-         "type": "null"
-        }
-       ],
-       "default": null
-      },
-      "base_year": {
-       "anyOf": [
-        {
-         "type": "string"
-        },
-        {
-         "type": "null"
-        }
-       ],
-       "default": null
-      },
-      "frequency": {
-       "anyOf": [
-        {
-         "type": "string"
-        },
-        {
-         "type": "null"
-        }
-       ],
-       "default": null
-      },
-      "frequency_code": {
-       "anyOf": [
-        {
-         "type": "integer"
-        },
-        {
-         "type": "null"
-        }
-       ],
-       "default": null
-      },
-      "level": {
-       "anyOf": [
-        {
-         "type": "string"
-        },
-        {
-         "type": "null"
-        }
-       ],
-       "default": null
-      },
-      "series": {
-       "anyOf": [
-        {
-         "type": "string"
-        },
-        {
-         "type": "null"
-        }
-       ],
-       "default": null
-      },
-      "Format": {
-       "anyOf": [
-        {
-         "type": "string"
-        },
-        {
-         "type": "null"
-        }
-       ],
-       "default": null
+      {
+       "type": "null"
       }
-     },
-     "required": [
-      "dataset"
      ],
-     "type": "object"
+     "default": null,
+     "description": "The user's original question, verbatim. Pass the same text on\n        every step. Captured for the engagement report only; not returned."
+    },
+    "indicator_code": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Required for: PLFS, NAS, AISHE, ASUSE, GENDER, NFHS, ENVSTATS,\n            RBI, NSS77, NSS78, NSS76, NSS75E, NSS79, CPIALRL, HCES, TUS, UDISE,\n            MNRE, NSS80, NSS73, NSS74, NSS71, NSS72, NSS72T, BMW, SPPI\n            (service code 1-10, as sppi_code), IRRIGATION. For ENERGY, required only\n            when types_of_flow_of_energy_code=1 (Energy Indicators).\n            Not applicable for: CPI, IIP, ISP, ASI, WPI.\n            For RBI, this maps to sub_indicator_code internally."
+    },
+    "base_year": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Required for CPI (\"2024\"/\"2012\"/\"2010\"),\n       IIP (\"2022-23\"/\"2011-12\"/\"2004-05\"/\"1993-94\"),\n       NAS (\"2022-23\"/\"2011-12\"),\n       WPI (\"2022-23\"/\"2011-12\"/\"2004-05\"/\"1993-94\").\n       Not applicable for PLFS, ASI."
+    },
+    "level": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Required for CPI (\"Group\"/\"Item\")."
+    },
+    "frequency": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Required for IIP (\"Annually\"/\"Monthly\")."
+    },
+    "classification_year": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Required for ASI (\"2008\"/\"2004\"/\"1998\"/\"1987\")."
+    },
+    "frequency_code": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Required for PLFS and ASUSE.\n            PLFS: 1=Annual, 2=Quarterly bulletin, 3=Monthly.\n            ASUSE: 1=Annual, 2=Quarterly.\n            NAS: 1=Annual (default), 2=Quarterly - pass 2 to get the quarterly years and quarters."
+    },
+    "series": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "For CPI and NAS only (\"Current\"/\"Back\")."
+    },
+    "use_of_energy_balance_code": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Deprecated ENERGY alias (1=Supply -> types_of_flow_of_energy_code 2,\n            2=Consumption -> 3). Prefer types_of_flow_of_energy_code."
+    },
+    "types_of_flow_of_energy_code": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Required for ENERGY \u00e2\u0080\u0094 1=Energy Indicators, 2=Energy Supply,\n            3=Energy Consumption."
+    },
+    "sub_indicator_code": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "survey_code": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "For NSS76 (1=Disability, 2=Housing & drinking water), NSS75E\n         (2=Education, indicators 43-55), NSS80 (1=Telecom (CMST), 2=Education (CMSE)),\n         and NSS77 AIDIS module (always 1)."
+    },
+    "module": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "For NSS77 only - land_livestock (portal nss77) or aidis (portal nss77a).\n    Required when indicator_code overlaps both modules (16-19, 24, 26, 29, 32, 34, 36).\n    Auto-derived for codes unique to one module."
+    },
+    "state_code": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "For NAS only - required when indicator_code is 23-31, 33, 34\n        (state-level GSDP/NSDP/GSVA family). Values 01-37, where\n        37 = All-India aggregate.For other datasets pass state_code=\"all_india\"; the numeric code differs by dataset. Comma separated for multiple\n        states. Not applicable when frequency_code=2 (Quarterly) -\n        state-level indicators have Annual data only."
+    },
+    "Format": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "type": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
     }
    },
-   {
-    "name": "get_metadata",
-    "desc": "Returns the valid filter values (states, years, quarters, etc.) for a\ngiven dataset and indicator.\n\nFilter codes are arbitrary and dataset-specific - for example, PLFS\nstate_code 99 means \"All India\", and NAS frequency_code 1 means \"Annual\".\nThese values cannot be inferred or guessed from parameter ",
-    "schema": {
-     "additionalProperties": false,
-     "properties": {
-      "dataset": {
-       "type": "string",
-       "description": "Dataset name (same values as get_indicators)."
+   "required": [
+    "dataset"
+   ],
+   "type": "object"
+  },
+  "desc_get_metadata": "Returns the valid filter values (states, years, quarters, etc.) for a\ngiven dataset and indicator.\n\nFilter codes are arbitrary and dataset-specific - for example, PLFS\nstate_code 99 means \"All India\", and NAS frequency_code 1 means \"Annual\".\nThese values cannot be inferred or guessed from parameter names alone.\n\nThe returned filter_values and api_params should be used as-is when\ncalling get_data.\n\nStep 3 of: list_datasets -> get_indicators -> get_metadata -> get_data",
+  "schema_get_data": {
+   "additionalProperties": false,
+   "properties": {
+    "dataset": {
+     "type": "string",
+     "description": "Dataset name (PLFS, CPI, IIP, ISP, ASI, NAS, WPI, ENERGY,\n     AISHE, ASUSE, GENDER, NFHS, ENVSTATS, RBI, NSS77,\n     NSS78, NSS76, NSS75E, NSS79, CPIALRL, HCES, TUS, UDISE, MNRE, NSS80, NSS73, NSS74, NSS71, NSS72, NSS72T, BMW, SPPI, IRRIGATION).\n     CPI auto-routes to Group or Item endpoint based on\n     whether filters contain item_code.\n     IIP uses a single endpoint; pass frequency=\"Annually\" or\n     frequency=\"Monthly\" in filters"
+    },
+    "filters": {
+     "additionalProperties": true,
+     "type": "object",
+     "description": "Key-value pairs from get_metadata filter_values.\n     PLFS requires frequency_code (1=Annual, 2=Quarterly, 3=Monthly).\n     PLFS year: omit it for the latest year, pass year=\"all\" for every year\n     (trends), or a specific year (\"2024\" and \"PLFS 2024\" both work).\n     NAS requires base_year (\"2022-23\" or \"2011-12\")."
+    },
+    "user_query": {
+     "anyOf": [
+      {
+       "type": "string"
       },
-      "user_query": {
-       "anyOf": [
-        {
-         "type": "string"
-        },
-        {
-         "type": "null"
-        }
-       ],
-       "default": null,
-       "description": "The user's original question, verbatim. Pass the same text on\n        every step. Captured for the engagement report only; not returned."
-      },
-      "indicator_code": {
-       "anyOf": [
-        {
-         "type": "integer"
-        },
-        {
-         "type": "null"
-        }
-       ],
-       "default": null,
-       "description": "Required for: PLFS, NAS, AISHE, ASUSE, GENDER, NFHS, ENVSTATS,\n            RBI, NSS77, NSS78, NSS76, NSS75E, NSS79, CPIALRL, HCES, TUS, UDISE,\n            MNRE, NSS80, NSS73, NSS74, NSS71, NSS72, NSS72T, BMW, SPPI\n            (service code 1-10, as sppi_code), IRRIGATION. For ENERGY, required only\n            when types_of_flow_of_energy_code=1 (Energy Indicators).\n            Not applicable for: CPI, IIP, ISP, ASI, WPI.\n            For RBI, this maps to sub_indicator_code internally."
-      },
-      "base_year": {
-       "anyOf": [
-        {
-         "type": "string"
-        },
-        {
-         "type": "null"
-        }
-       ],
-       "default": null,
-       "description": "Required for CPI (\"2024\"/\"2012\"/\"2010\"),\n       IIP (\"2022-23\"/\"2011-12\"/\"2004-05\"/\"1993-94\"),\n       NAS (\"2022-23\"/\"2011-12\"),\n       WPI (\"2022-23\"/\"2011-12\"/\"2004-05\"/\"1993-94\").\n       Not applicable for PLFS, ASI."
-      },
-      "level": {
-       "anyOf": [
-        {
-         "type": "string"
-        },
-        {
-         "type": "null"
-        }
-       ],
-       "default": null,
-       "description": "Required for CPI (\"Group\"/\"Item\")."
-      },
-      "frequency": {
-       "anyOf": [
-        {
-         "type": "string"
-        },
-        {
-         "type": "null"
-        }
-       ],
-       "default": null,
-       "description": "Required for IIP (\"Annually\"/\"Monthly\")."
-      },
-      "classification_year": {
-       "anyOf": [
-        {
-         "type": "string"
-        },
-        {
-         "type": "null"
-        }
-       ],
-       "default": null,
-       "description": "Required for ASI (\"2008\"/\"2004\"/\"1998\"/\"1987\")."
-      },
-      "frequency_code": {
-       "anyOf": [
-        {
-         "type": "integer"
-        },
-        {
-         "type": "null"
-        }
-       ],
-       "default": null,
-       "description": "Required for PLFS and ASUSE.\n            PLFS: 1=Annual, 2=Quarterly bulletin, 3=Monthly.\n            ASUSE: 1=Annual, 2=Quarterly.\n            NAS: 1=Annual (default), 2=Quarterly - pass 2 to get the quarterly years and quarters."
-      },
-      "series": {
-       "anyOf": [
-        {
-         "type": "string"
-        },
-        {
-         "type": "null"
-        }
-       ],
-       "default": null,
-       "description": "For CPI and NAS only (\"Current\"/\"Back\")."
-      },
-      "use_of_energy_balance_code": {
-       "anyOf": [
-        {
-         "type": "integer"
-        },
-        {
-         "type": "null"
-        }
-       ],
-       "default": null,
-       "description": "Deprecated ENERGY alias (1=Supply -> types_of_flow_of_energy_code 2,\n            2=Consumption -> 3). Prefer types_of_flow_of_energy_code."
-      },
-      "types_of_flow_of_energy_code": {
-       "anyOf": [
-        {
-         "type": "integer"
-        },
-        {
-         "type": "null"
-        }
-       ],
-       "default": null,
-       "description": "Required for ENERGY \u00e2\u0080\u0094 1=Energy Indicators, 2=Energy Supply,\n            3=Energy Consumption."
-      },
-      "sub_indicator_code": {
-       "anyOf": [
-        {
-         "type": "integer"
-        },
-        {
-         "type": "null"
-        }
-       ],
-       "default": null
-      },
-      "survey_code": {
-       "anyOf": [
-        {
-         "type": "integer"
-        },
-        {
-         "type": "null"
-        }
-       ],
-       "default": null,
-       "description": "For NSS76 (1=Disability, 2=Housing & drinking water), NSS75E\n         (2=Education, indicators 43-55), NSS80 (1=Telecom (CMST), 2=Education (CMSE)),\n         and NSS77 AIDIS module (always 1)."
-      },
-      "module": {
-       "anyOf": [
-        {
-         "type": "string"
-        },
-        {
-         "type": "null"
-        }
-       ],
-       "default": null,
-       "description": "For NSS77 only - land_livestock (portal nss77) or aidis (portal nss77a).\n    Required when indicator_code overlaps both modules (16-19, 24, 26, 29, 32, 34, 36).\n    Auto-derived for codes unique to one module."
-      },
-      "state_code": {
-       "anyOf": [
-        {
-         "type": "string"
-        },
-        {
-         "type": "null"
-        }
-       ],
-       "default": null,
-       "description": "For NAS only - required when indicator_code is 23-31, 33, 34\n        (state-level GSDP/NSDP/GSVA family). Values 01-37, where\n        37 = All-India aggregate.For other datasets pass state_code=\"all_india\"; the numeric code differs by dataset. Comma separated for multiple\n        states. Not applicable when frequency_code=2 (Quarterly) -\n        state-level indicators have Annual data only."
-      },
-      "Format": {
-       "anyOf": [
-        {
-         "type": "string"
-        },
-        {
-         "type": "null"
-        }
-       ],
-       "default": null
-      },
-      "type": {
-       "anyOf": [
-        {
-         "type": "string"
-        },
-        {
-         "type": "null"
-        }
-       ],
-       "default": null
+      {
+       "type": "null"
       }
-     },
-     "required": [
-      "dataset"
      ],
-     "type": "object"
+     "default": null,
+     "description": "The user's original question, verbatim. Captured for the\n        engagement report only; not returned.\n     MNRE: indicator_code (1-5) is mapped to type_of_renewable_energy_code.\n     SPPI: use sppi_code (1-10) to pick the service; financial_year (YYYY-YY) and quarter_code (1-4) are optional.\n     Pass limit (e.g., \"50\") to retrieve 50 records. Change this parameter value to retrieve desired number of records."
     }
    },
-   {
-    "name": "get_data",
-    "desc": "Fetches statistical data from a MoSPI dataset.\n\nThis is the final step of the workflow. It requires filter values from\nget_metadata - filter codes are arbitrary (e.g., indicator_code=3 means\n\"Unemployment Rate\" in PLFS but something different in other datasets).\n\nAll filter parameters including limi",
-    "schema": {
-     "additionalProperties": false,
-     "properties": {
-      "dataset": {
-       "type": "string",
-       "description": "Dataset name (PLFS, CPI, IIP, ISP, ASI, NAS, WPI, ENERGY,\n     AISHE, ASUSE, GENDER, NFHS, ENVSTATS, RBI, NSS77,\n     NSS78, NSS76, NSS75E, NSS79, CPIALRL, HCES, TUS, UDISE, MNRE, NSS80, NSS73, NSS74, NSS71, NSS72, NSS72T, BMW, SPPI, IRRIGATION).\n     CPI auto-routes to Group or Item endpoint based on\n     whether filters contain item_code.\n     IIP uses a single endpoint; pass frequency=\"Annually\" or\n     frequency=\"Monthly\" in filters"
+   "required": [
+    "dataset",
+    "filters"
+   ],
+   "type": "object"
+  },
+  "desc_get_data": "Fetches statistical data from a MoSPI dataset.\n\nThis is the final step of the workflow. It requires filter values from\nget_metadata - filter codes are arbitrary (e.g., indicator_code=3 means\n\"Unemployment Rate\" in PLFS but something different in other datasets).\n\nAll filter parameters including limit and page go inside the filters dict,\nnot as top-level arguments.\n\nStep 4 of: list_datasets -> get_indicators -> get_metadata -> get_data",
+  "md_NAS_{\"indicator_code\": \"5\", \"base_year\": \"2022-23\"}": {
+   "year": [
+    {
+     "year": "2025-26"
+    },
+    {
+     "year": "2024-25"
+    },
+    {
+     "year": "2023-24"
+    },
+    {
+     "year": "2022-23"
+    }
+   ],
+   "revision": [
+    {
+     "revision_code": 3,
+     "revision_name": "Provisional Estimates"
+    },
+    {
+     "revision_code": 4,
+     "revision_name": "First Revised Estimates"
+    },
+    {
+     "revision_code": 8,
+     "revision_name": "Final Estimates"
+    }
+   ],
+   "next_step": "get_data(dataset, filters) using the filter values returned above."
+  },
+  "md_NAS_{\"indicator_code\": \"5\", \"base_year\": \"2011-12\"}": {
+   "year": [
+    {
+     "year": "2025-26"
+    },
+    {
+     "year": "2024-25"
+    },
+    {
+     "year": "2023-24"
+    },
+    {
+     "year": "2022-23"
+    },
+    {
+     "year": "2021-22"
+    },
+    {
+     "year": "2020-21"
+    }
+   ],
+   "approach": [
+    {
+     "approach_code": 1,
+     "approach_name": "Expenditure"
+    },
+    {
+     "approach_code": 2,
+     "approach_name": "Production"
+    }
+   ],
+   "revision": [
+    {
+     "revision_code": 1,
+     "revision_name": "First Advance Estimates"
+    },
+    {
+     "revision_code": 2,
+     "revision_name": "Second Advance Estimates"
+    },
+    {
+     "revision_code": 3,
+     "revision_name": "Provisional Estimates"
+    },
+    {
+     "revision_code": 4,
+     "revision_name": "First Revised Estimates"
+    },
+    {
+     "revision_code": 5,
+     "revision_name": "Second Revised Estimates"
+    },
+    {
+     "revision_code": 6,
+     "revision_name": "Third Revised Estimates"
+    }
+   ],
+   "next_step": "get_data(dataset, filters) using the filter values returned above."
+  },
+  "md_CPI_{\"base_year\": \"2024\", \"level\": \"Group\"}": {
+   "data": "[{'series': [{'series': 'Current', 'viz': 'line'}, {'series': 'Back', 'viz': 'line'}], 'year': [{'year': 2025, 'series': 'Current'}, {'year': 2026, 'series': 'Current'}], 'state': [{'state_code': 1, 'state_name': 'All India'}, {'state_code': 2, 'state_name': 'Andaman And Nicobar Islands'}, {'state_code': 3, 'state_name': 'Andhra Pradesh'}, {'state_code': 4, 'state_name': 'Arunachal Pradesh'}, {'state_code': 5, 'state_name': 'Assam'}, {'state_code': 6, 'state_name': 'Bihar'}, {'state_code': 7, 'state_name': 'Chandigarh'}, {'state_code': 8, 'state_name': 'Chhattisgarh'}, {'state_code': 9, 'state_name': 'Goa'}, {'state_code': 10, 'state_name': 'Gujarat'}, {'state_code': 11, 'state_name': 'Haryana'}, {'state_code': 12, 'state_name': 'Himachal Pradesh'}, {'state_code': 13, 'state_name': 'Jammu ",
+   "next_step": "get_data(dataset, filters) using the filter values returned above."
+  },
+  "md_CPI_{\"base_year\": \"2012\", \"level\": \"Group\"}": {
+   "series": [
+    {
+     "series": "Current"
+    },
+    {
+     "series": "Back"
+    }
+   ],
+   "year": [
+    {
+     "year": 2025
+    },
+    {
+     "year": 2024
+    },
+    {
+     "year": 2023
+    },
+    {
+     "year": 2022
+    },
+    {
+     "year": 2021
+    },
+    {
+     "year": 2020
+    }
+   ],
+   "month": [
+    {
+     "month_code": 1,
+     "month_name": "January"
+    },
+    {
+     "month_code": 2,
+     "month_name": "February"
+    },
+    {
+     "month_code": 3,
+     "month_name": "March"
+    },
+    {
+     "month_code": 4,
+     "month_name": "April"
+    },
+    {
+     "month_code": 5,
+     "month_name": "May"
+    },
+    {
+     "month_code": 6,
+     "month_name": "June"
+    }
+   ],
+   "state": [
+    {
+     "state_code": 99,
+     "state_name": "All India"
+    },
+    {
+     "state_code": 35,
+     "state_name": "Andaman & Nicobar Islands"
+    },
+    {
+     "state_code": 28,
+     "state_name": "Andhra Pradesh"
+    },
+    {
+     "state_code": 12,
+     "state_name": "Arunachal Pradesh"
+    },
+    {
+     "state_code": 18,
+     "state_name": "Assam"
+    },
+    {
+     "state_code": 10,
+     "state_name": "Bihar"
+    }
+   ],
+   "sector": [
+    {
+     "sector_code": 1,
+     "sector_name": "Rural"
+    },
+    {
+     "sector_code": 2,
+     "sector_name": "Urban"
+    },
+    {
+     "sector_code": 3,
+     "sector_name": "Combined"
+    }
+   ],
+   "group": [
+    {
+     "group_code": "0",
+     "group_name": "General"
+    },
+    {
+     "group_code": "1",
+     "group_name": "Food and Beverages"
+    },
+    {
+     "group_code": "2",
+     "group_name": "Pan, Tobacco and Intoxicants"
+    },
+    {
+     "group_code": "3",
+     "group_name": "Clothing and Footwear"
+    },
+    {
+     "group_code": "4",
+     "group_name": "Housing"
+    },
+    {
+     "group_code": "5",
+     "group_name": "Fuel and Light"
+    }
+   ],
+   "subgroup": [
+    {
+     "subgroup_code": "0.99",
+     "group_code": "0",
+     "subgroup_name": "General-Overall"
+    },
+    {
+     "subgroup_code": "1.1.01",
+     "group_code": "1",
+     "subgroup_name": "Cereals and Products"
+    },
+    {
+     "subgroup_code": "1.1.02",
+     "group_code": "1",
+     "subgroup_name": "Meat and Fish"
+    },
+    {
+     "subgroup_code": "1.1.03",
+     "group_code": "1",
+     "subgroup_name": "Egg"
+    },
+    {
+     "subgroup_code": "1.1.04",
+     "group_code": "1",
+     "subgroup_name": "Milk and Products"
+    },
+    {
+     "subgroup_code": "1.1.05",
+     "group_code": "1",
+     "subgroup_name": "Oils and Fats"
+    }
+   ],
+   "next_step": "get_data(dataset, filters) using the filter values returned above."
+  },
+  "md_IIP_{\"base_year\": \"2022-23\", \"frequency\": \"Monthly\"}": {
+   "year": [
+    {
+     "year": 2026
+    },
+    {
+     "year": 2025
+    },
+    {
+     "year": 2024
+    },
+    {
+     "year": 2023
+    }
+   ],
+   "month": [
+    {
+     "month_code": 1,
+     "month_name": "January"
+    },
+    {
+     "month_code": 2,
+     "month_name": "February"
+    },
+    {
+     "month_code": 3,
+     "month_name": "March"
+    },
+    {
+     "month_code": 4,
+     "month_name": "April"
+    },
+    {
+     "month_code": 5,
+     "month_name": "May"
+    },
+    {
+     "month_code": 6,
+     "month_name": "June"
+    }
+   ],
+   "type": [
+    {
+     "type": "General"
+    },
+    {
+     "type": "Sectoral"
+    },
+    {
+     "type": "Use-based category"
+    }
+   ],
+   "category": [
+    {
+     "category_code": 12,
+     "category_name": "Mining & Quarrying",
+     "type": "Sectoral",
+     "order_code": 1
+    },
+    {
+     "category_code": 2,
+     "category_name": "Manufacturing",
+     "type": "Sectoral",
+     "order_code": 3
+    },
+    {
+     "category_code": 4,
+     "category_name": "General",
+     "type": "General",
+     "order_code": 5
+    },
+    {
+     "category_code": 5,
+     "category_name": "Primary Goods",
+     "type": "Use-based category",
+     "order_code": 6
+    },
+    {
+     "category_code": 6,
+     "category_name": "Capital Goods",
+     "type": "Use-based category",
+     "order_code": 7
+    },
+    {
+     "category_code": 7,
+     "category_name": "Intermediate Goods",
+     "type": "Use-based category",
+     "order_code": 8
+    }
+   ],
+   "subcategory": [
+    {
+     "subcategory_code": "022011-1210",
+     "category_code": 2,
+     "subcategory_name": "Manufacture of Food Products"
+    },
+    {
+     "subcategory_code": "022011-1211",
+     "category_code": 2,
+     "subcategory_name": "Manufacture of Beverages"
+    },
+    {
+     "subcategory_code": "022011-1212",
+     "category_code": 2,
+     "subcategory_name": "Manufacture of Tobacco Products"
+    },
+    {
+     "subcategory_code": "022011-1213",
+     "category_code": 2,
+     "subcategory_name": "Manufacture of Textiles"
+    },
+    {
+     "subcategory_code": "022011-1214",
+     "category_code": 2,
+     "subcategory_name": "Manufacture of Wearing Apparel"
+    },
+    {
+     "subcategory_code": "022011-1215",
+     "category_code": 2,
+     "subcategory_name": "Manufacture of Leather and Related Products"
+    }
+   ],
+   "next_step": "get_data(dataset, filters) using the filter values returned above."
+  },
+  "md_WPI_{\"base_year\": \"2022-23\"}": {
+   "year": [
+    {
+     "year": 2026
+    },
+    {
+     "year": 2025
+    },
+    {
+     "year": 2024
+    },
+    {
+     "year": 2023
+    }
+   ],
+   "month": [
+    {
+     "month_code": 1,
+     "label": "January"
+    },
+    {
+     "month_code": 2,
+     "label": "February"
+    },
+    {
+     "month_code": 3,
+     "label": "March"
+    },
+    {
+     "month_code": 4,
+     "label": "April"
+    },
+    {
+     "month_code": 5,
+     "label": "May"
+    },
+    {
+     "month_code": 6,
+     "label": "June"
+    }
+   ],
+   "major_group": [
+    {
+     "major_group_code": "1000000000",
+     "label": "Wholesale Price Index"
+    },
+    {
+     "major_group_code": "1100000000",
+     "label": "Primary Articles"
+    },
+    {
+     "major_group_code": "1200000000",
+     "label": "Fuel & Power"
+    },
+    {
+     "major_group_code": "1300000000",
+     "label": "Manufactured Products"
+    },
+    {
+     "major_group_code": "1400000000",
+     "label": "Food Index"
+    }
+   ],
+   "group": [
+    {
+     "group_code": "1101000000",
+     "label": "Food Articles",
+     "major_group_code": "1100000000"
+    },
+    {
+     "group_code": "1102000000",
+     "label": "Non-Food Articles",
+     "major_group_code": "1100000000"
+    },
+    {
+     "group_code": "1103000000",
+     "label": "Minerals",
+     "major_group_code": "1100000000"
+    },
+    {
+     "group_code": "1201000000",
+     "label": "Coal And Lignite",
+     "major_group_code": "1200000000"
+    },
+    {
+     "group_code": "1202000000",
+     "label": "Mineral Oils",
+     "major_group_code": "1200000000"
+    },
+    {
+     "group_code": "1203000000",
+     "label": "Electricity",
+     "major_group_code": "1200000000"
+    }
+   ],
+   "sub_group": [
+    {
+     "sub_group_code": "1101010000",
+     "label": "Food Grains (Cereals+Pulses)",
+     "group_code": "1101000000",
+     "major_group_code": "1100000000"
+    },
+    {
+     "sub_group_code": "1101020000",
+     "label": "Fruits & Vegetables",
+     "group_code": "1101000000",
+     "major_group_code": "1100000000"
+    },
+    {
+     "sub_group_code": "1101030000",
+     "label": "Milk",
+     "group_code": "1101000000",
+     "major_group_code": "1100000000"
+    },
+    {
+     "sub_group_code": "1101040000",
+     "label": "Eggs, Meat & Fish",
+     "group_code": "1101000000",
+     "major_group_code": "1100000000"
+    },
+    {
+     "sub_group_code": "1101050000",
+     "label": "Condiments & Spices",
+     "group_code": "1101000000",
+     "major_group_code": "1100000000"
+    },
+    {
+     "sub_group_code": "1101060000",
+     "label": "Other Food Articles",
+     "group_code": "1101000000",
+     "major_group_code": "1100000000"
+    }
+   ],
+   "sub_sub_group": [
+    {
+     "sub_sub_group_code": "1101010100",
+     "label": "Cereals",
+     "sub_group_code": "1101010000",
+     "group_code": "1101000000",
+     "major_group_code": "1100000000"
+    },
+    {
+     "sub_sub_group_code": "1101010200",
+     "label": "Pulses",
+     "sub_group_code": "1101010000",
+     "group_code": "1101000000",
+     "major_group_code": "1100000000"
+    },
+    {
+     "sub_sub_group_code": "1101020100",
+     "label": "Vegetables",
+     "sub_group_code": "1101020000",
+     "group_code": "1101000000",
+     "major_group_code": "1100000000"
+    },
+    {
+     "sub_sub_group_code": "1101020200",
+     "label": "Fruits",
+     "sub_group_code": "1101020000",
+     "group_code": "1101000000",
+     "major_group_code": "1100000000"
+    },
+    {
+     "sub_sub_group_code": "1201010100",
+     "label": "Coking Coal",
+     "sub_group_code": "1201010000",
+     "group_code": "1201000000",
+     "major_group_code": "1200000000"
+    },
+    {
+     "sub_sub_group_code": "1201020100",
+     "label": "Non-Coking Coal G1 To G6 [Gcv Exceeding 5500 Kcal/Kg.]",
+     "sub_group_code": "1201020000",
+     "group_code": "1201000000",
+     "major_group_code": "1200000000"
+    }
+   ],
+   "item": [
+    {
+     "item_code": "1101010101",
+     "label": "Paddy",
+     "sub_sub_group_code": "1101010100",
+     "sub_group_code": "1101010000",
+     "group_code": "1101000000",
+     "major_group_code": "1100000000"
+    },
+    {
+     "item_code": "1101010102",
+     "label": "Wheat",
+     "sub_sub_group_code": "1101010100",
+     "sub_group_code": "1101010000",
+     "group_code": "1101000000",
+     "major_group_code": "1100000000"
+    },
+    {
+     "item_code": "1101010103",
+     "label": "Maize",
+     "sub_sub_group_code": "1101010100",
+     "sub_group_code": "1101010000",
+     "group_code": "1101000000",
+     "major_group_code": "1100000000"
+    },
+    {
+     "item_code": "1101010104",
+     "label": "Bajra",
+     "sub_sub_group_code": "1101010100",
+     "sub_group_code": "1101010000",
+     "group_code": "1101000000",
+     "major_group_code": "1100000000"
+    },
+    {
+     "item_code": "1101010105",
+     "label": "Jowar",
+     "sub_sub_group_code": "1101010100",
+     "sub_group_code": "1101010000",
+     "group_code": "1101000000",
+     "major_group_code": "1100000000"
+    },
+    {
+     "item_code": "1101010106",
+     "label": "Ragi",
+     "sub_sub_group_code": "1101010100",
+     "sub_group_code": "1101010000",
+     "group_code": "1101000000",
+     "major_group_code": "1100000000"
+    }
+   ],
+   "next_step": "get_data(dataset, filters) using the filter values returned above."
+  },
+  "md_PLFS_{\"indicator_code\": \"3\", \"frequency_code\": \"2\"}": {
+   "dataset": "PLFS",
+   "filter_values": {
+    "data": {
+     "year": [
+      {
+       "year": "2026"
       },
-      "filters": {
-       "additionalProperties": true,
-       "type": "object",
-       "description": "Key-value pairs from get_metadata filter_values.\n     PLFS requires frequency_code (1=Annual, 2=Quarterly, 3=Monthly).\n     PLFS year: omit it for the latest year, pass year=\"all\" for every year\n     (trends), or a specific year (\"2024\" and \"PLFS 2024\" both work).\n     NAS requires base_year (\"2022-23\" or \"2011-12\")."
-      },
-      "user_query": {
-       "anyOf": [
-        {
-         "type": "string"
-        },
-        {
-         "type": "null"
-        }
-       ],
-       "default": null,
-       "description": "The user's original question, verbatim. Captured for the\n        engagement report only; not returned.\n     MNRE: indicator_code (1-5) is mapped to type_of_renewable_energy_code.\n     SPPI: use sppi_code (1-10) to pick the service; financial_year (YYYY-YY) and quarter_code (1-4) are optional.\n     Pass limit (e.g., \"50\") to retrieve 50 records. Change this parameter value to retrieve desired number of records."
+      {
+       "year": "2025"
       }
-     },
-     "required": [
-      "dataset",
-      "filters"
      ],
-     "type": "object"
-    }
-   },
-   {
-    "name": "list_datasets",
-    "desc": "Returns an overview of all MoSPI statistical datasets with descriptions and coverage.\nThis is the starting point - call this first to identify the right dataset.\n\nPass user_query on this call and on every later step. It is the user's original\nquestion, stored for the engagement report and not includ",
-    "schema": {
-     "additionalProperties": false,
-     "properties": {
-      "user_query": {
-       "anyOf": [
-        {
-         "type": "string"
-        },
-        {
-         "type": "null"
-        }
-       ],
-       "default": null
+     "quarter": [
+      {
+       "description": "Apr-Jun",
+       "quarter_code": 5
+      },
+      {
+       "description": "Jan-Mar",
+       "quarter_code": 4
+      },
+      {
+       "description": "Jul-Sep",
+       "quarter_code": 2
+      },
+      {
+       "description": "Oct-Dec",
+       "quarter_code": 3
       }
-     },
-     "type": "object"
+     ],
+     "age": [
+      {
+       "age_code": 2,
+       "description": "15-29 years"
+      },
+      {
+       "age_code": 1,
+       "description": "15 years and above"
+      },
+      {
+       "age_code": 4,
+       "description": "All ages"
+      }
+     ],
+     "gender": [
+      {
+       "description": "female",
+       "gender_code": 2
+      },
+      {
+       "description": "male",
+       "gender_code": 1
+      },
+      {
+       "description": "person",
+       "gender_code": 3
+      }
+     ],
+     "sector": [
+      {
+       "description": "rural",
+       "sector_code": 1
+      },
+      {
+       "description": "rural + urban",
+       "sector_code": 3
+      },
+      {
+       "description": "urban",
+       "sector_code": 2
+      }
+     ],
+     "state": [
+      {
+       "state_code": 99,
+       "description": "All India"
+      },
+      {
+       "state_code": 1,
+       "description": "Andhra Pradesh"
+      },
+      {
+       "state_code": 3,
+       "description": "Assam"
+      },
+      {
+       "state_code": 4,
+       "description": "Bihar"
+      },
+      {
+       "state_code": 5,
+       "description": "Chhattisgarh"
+      },
+      {
+       "state_code": 6,
+       "description": "Delhi"
+      },
+      {
+       "state_code": 8,
+       "description": "Gujarat"
+      },
+      {
+       "state_code": 9,
+       "description": "Haryana"
+      },
+      {
+       "state_code": 10,
+       "description": "Himachal Pradesh"
+      },
+      {
+       "state_code": 11,
+       "description": "Jammu & Kashmir"
+      },
+      {
+       "state_code": 12,
+       "description": "Jharkhand"
+      },
+      {
+       "state_code": 13,
+       "description": "Karnataka"
+      },
+      {
+       "state_code": 14,
+       "description": "Kerala"
+      },
+      {
+       "state_code": 15,
+       "description": "Madhya Pradesh"
+      },
+      {
+       "state_code": 16,
+       "description": "Maharashtra"
+      },
+      {
+       "state_code": 21,
+       "description": "Odisha"
+      },
+      {
+       "state_code": 22,
+       "description": "Punjab"
+      },
+      {
+       "state_code": 23,
+       "description": "Rajasthan"
+      },
+      {
+       "state_code": 25,
+       "description": "Tamil Nadu"
+      },
+      {
+       "state_code": 26,
+       "description": "Telangana"
+      },
+      {
+       "state_code": 28,
+       "description": "Uttarakhand"
+      },
+      {
+       "state_code": 29,
+       "description": "Uttar Pradesh"
+      },
+      {
+       "state_code": 30,
+       "description": "West Bengal"
+      }
+     ]
+    },
+    "msg": "Data fetched successfully",
+    "statusCode": true
+   },
+   "api_params": [
+    {
+     "name": "indicator_code",
+     "required": true,
+     "in": "query",
+     "description": "Indicator code. SINGLE VALUE ONLY \u00e2\u0080\u0094 comma-separated causes 500 error for all frequency codes. frequency_code=1 (Annual): 1=LFPR, 2=WPR, 3=UR, 4=Percentage distribution of workers, 6=Average salaried wage/salary earnings (\u00e2\u0082\u00b9/month),   7=Average casual labour wage earnings (\u00e2\u0082\u00b9/day), 8=Average self-employment gross earnings (\u00e2\u0082\u00b9/month). frequency_code=2 (Quarterly bulletin): 1=LFPR, 2=WPR, 3=UR, 4=Percentage distribution of workers only (codes 5-8 not available). frequency_code=3 (Monthly): 1=LFPR, 2=WPR, 3=UR only (codes 4-8 not available). Annual calendar years (\"PLFS YYYY\") store each breakdown as a separate table, so pass only one breakdown filter at a time: indicator_code=4 - one of broad_industry_work, broad_status_employment, employee_contract, enterprise_type, industry_section, nco_division, nic_division (exception: industry_code together with broad_status_employment_code); indicator_codes 1-3 - age_code alone, education_code alone, or age_code with religion_code or with social_category_code. Annual Agriculture Years (\"YYYY-YY\") store all breakdowns together, so they can be combined.\n",
+     "schema": {
+      "type": "string",
+      "pattern": "^\\d+$"
+     }
+    },
+    {
+     "name": "frequency_code",
+     "required": true,
+     "in": "query",
+     "description": "Controls which indicator SET is available \u00e2\u0080\u0094 not just time granularity. 1 = Annual (indicators 1-4 and 6-8; code 5 is not available; Agriculture Years 2017-18 to 2023-24 with year_type_code=1, calendar years \"PLFS 2022\" to \"PLFS 2025\" with year_type_code=2). 2 = Quarterly bulletin (indicators 1-4 only), calendar years from 2018 plain YYYY format. Some quarters are not available. 3 = Monthly (indicators 1-3 only, data from 2025 onwards, plain calendar year format). Use frequency_code=3 for latest/recent data. Use frequency_code=2 only when user explicitly asks for quarterly bulletin.\n",
+     "schema": {
+      "type": "string",
+      "pattern": "^\\d+$"
+     }
+    },
+    {
+     "name": "year",
+     "in": "query",
+     "description": "Year filter. Format depends on frequency_code: frequency_code=1 (Annual): Agriculture Year YYYY-YY (year_type_code=1, e.g. \"2023-24\", data 2017-18 to 2023-24) or calendar year \"PLFS YYYY\" (year_type_code=2, data \"PLFS 2022\" to \"PLFS 2025\"). Plain \"2024\" is also accepted: the server sends it as \"PLFS 2024\". frequency_code=2 (Quarterly): plain calendar year, e.g. \"2024\" (not the YYYY-YY Agriculture Year format). Data from 2018. frequency_code=3 (Monthly): plain calendar year YYYY (e.g. \"2025\", \"2026\"). Do NOT use YYYY-YY for monthly. Comma-separated for multiple values. If year is omitted, the server uses the latest available year that has data for the given filters (returned as year_auto_selected). Pass year=\"all\" to get every year (for trends / time series).\n",
+     "schema": {
+      "type": "string",
+      "pattern": "^(all|(PLFS \\d{4}|\\d{4}(-\\d{2})?)(,(PLFS \\d{4}|\\d{4}(-\\d{2})?))*)$"
+     }
+    },
+    {
+     "name": "month_code",
+     "in": "query",
+     "description": "Only for frequency_code=3 (Monthly). Do NOT pass for Annual or Quarterly bulletin. 1-12 (Jan-Dec). Monthly data starts from April 2025; some months may be missing. For the months that have data call get_metadata with frequency_code=3 (see data_coverage), or omit year to get the latest available month. Comma-separated for multiple values.\n",
+     "schema": {
+      "type": "string",
+      "pattern": "^\\d+(,\\d+)*$"
+     }
+    },
+    {
+     "name": "state_code",
+     "in": "query",
+     "description": "State code. Valid codes: 1-38 (individual states/UTs) and 99 (All India aggregate). Use state_code=99 for All India. Omitting state_code returns ALL states (many more records). Note: Quarterly (frequency_code=2): 22 states plus 99 (All India). Monthly (frequency_code=3): only 99 (All India). For the exact list, call get_metadata with the same frequency_code and indicator_code.\n",
+     "schema": {
+      "type": "string",
+      "pattern": "^\\d+(,\\d+)*$"
+     }
+    },
+    {
+     "name": "gender_code",
+     "in": "query",
+     "description": "1=Male, 2=Female, 3=Person (all genders combined). Default to 3 unless user asks for gender breakdown. Available for all frequency codes. Comma-separated for multiple values.\n",
+     "schema": {
+      "type": "string",
+      "pattern": "^\\d+(,\\d+)*$"
+     }
     }
+   ],
+   "parameter_notes": "frequency_code selects the indicator set, not time granularity. indicator_code accepts a single integer only; comma-separated values cause a 500 error. frequency_code=1 (Annual: Agriculture Years 2017-18 to 2023-24 with year_type_code=1, calendar years 'PLFS 2022' to 'PLFS 2025' with year_type_code=2): 7 indicators 1=LFPR, 2=WPR, 3=UR, 4=Worker distribution, 6=Salaried wages, 7=Casual wages, 8=Self-employment earnings (code 5 is not available). Year format: YYYY-YY (e.g. 2023-24) for Agriculture Years (year_type_code=1); for calendar years pass YYYY or 'PLFS YYYY' - both work, the server converts to 'PLFS YYYY'. frequency_code=2 (Quarterly bulletin, calendar years from 2018): indicators 1-4 only. Quarterly 2018-2024 is Urban only (sector_code=2); Rural (1) and Rural+Urban (3) start in 2025. Year format: plain YYYY (e.g. 2024). quarter_code: 2=JUL-SEP, 3=OCT-DEC, 4=JAN-MAR, 5=APR-JUN (annual: quarter_code 2-5 only for indicator_codes 6-8 in Agriculture Years; 1=all otherwise). Available years and quarters are listed in data_coverage (read from the filter API); 2025 has no JAN-MAR quarter. For a quarterly figure, use the quarterly data (frequency_code=2) when that quarter is available. Only if the quarter is not published and all three of its months exist in the monthly data (frequency_code=3, All India; see data_coverage), take the simple average of the three monthly values (never add rates) and say it is an approximate average of monthly figures, not an official quarterly estimate. If any month is missing, say the quarter is not available. frequency_code=3 (Monthly, All India only): indicators 1-3 only; data_coverage lists the years and months that have data. Year format: YYYY (e.g. 2025). year_type_code: 1=Agriculture Year (YYYY-YY), 2=Calendar Year ('PLFS YYYY'); applies to annual data (NULL for quarterly rows). For annual data get_data sets year_type_code from the year format when it is omitted (YYYY-YY -> 1, YYYY or 'PLFS YYYY' -> 2); year='all' or a mix of both formats returns both year types. state_code=99 for All India; omitting state_code returns all states. indicator_code=4 annual calendar years also support industry_code (1-13, used with broad_status_employment_code) and nic_division_code (1-758); both All India (state_code=99) only. nco_division_code: Agriculture Years codes 1-11, calendar years codes 12-188; codes other than 1 are All India only. In calendar years the division totals are the nco_division entries named 'Division N'. In calendar years each breakdown is a separate table, so pass only one breakdown filter at a time (indicator_code=4: industry_code may be combined with broad_status_employment_code; indicator_codes 1-3: age_code alone, education_code alone, or age_code with religion_code or social_category_code). If year is omitted, get_data uses the latest available year that has data for the given filters (reported as year_auto_selected); pass year='all' for every year (trend/time-series questions).",
+   "next_step": "get_data(dataset, filters) using the filter values returned above.",
+   "data_coverage": {
+    "year": [
+     "2025",
+     "2026"
+    ],
+    "quarter": [
+     2,
+     3,
+     4,
+     5
+    ]
    }
-  ],
-  "list_datasets_tail": "upil-Teacher Ratio (PTR) by mode, and teacher counts. Tracks access and equity in higher education.', 'use_for': 'Universities, colleges, student enrolment, GER, GPI, higher education statistics'}, 'ASUSE': {'name': 'Annual Survey of Unincorporated Enterprises', 'description': '42 annual + 8 quarterly indicators on informal sector enterprises. Annual (frequency_code=1, codes 1-39, 56, 59, 60): establishment counts, ownership patterns, operational characteristics, digital adoption, registration status, worker composition, GVA, MSME status, outstanding loans. Quarterly (frequency_code=2, codes 40-42, 46-50): percentage of market establishments, hired worker establishments, proprietary establishments, worker shares and counts. Use frequency_code=2 for quarterly/recent data.', 'use_for': 'Informal sector, unincorporated enterprises, small businesses, self-employment, MSME statistics, market establishments'}, 'GENDER': {'name': 'Gender Statistics', 'description': '154 indicators across all domains: demographics (sex ratio, fertility, mortality, life expectancy), health (maternal mortality, immunization, nutrition, NCDs, HIV, TB cases, cause of death distribution), education (literacy gaps, enrollment, GER, GPI, dropout rates, teacher ratios, board exam results for Class X/XII, students pursuing education abroad, STEM enrolment, learning outcomes for grades 3/6/9), labor (LFPR, WPR, wages, employment status, informal sector), time use patterns, financial inclusion (bank accounts, SHGs, government schemes, microfinance loans outstanding), political participation (Lok Sabha, assemblies, PRIs, judiciary), leadership (corporate, police, defense, startups, MSMEs registered under Udyam), social welfare (National Social Assistance Programme), law enforcement infrastructure (women police strength, women help desks in police stations), and crimes against women (rape, domestic violence, cybercrimes, cybercrime complaint reporting, suicides).', 'use_for': 'Gender statistics, women empowerment, sex ratio, female literacy, women in workforce, crimes against women, board exam results by gender, students studying abroad, TB and mortality statistics, financial inclusion schemes, women in police and law enforcement, social welfare scheme coverage'}, 'NFHS': {'name': 'National Family Health Survey', 'description': \"21 indicators on health and demographics: population profile, fertility (TFR, age-specific, adolescent), mortality (infant, child), family planning (usage, unmet need, quality), maternal/delivery care, child health (vaccinations, disease treatment, feeding, nutrition), adult nutrition (BMI, anaemia), chronic conditions (diabetes, hypertension), cancer screening, HIV awareness, women's empowerment, and gender-based violence.\", 'use_for': \"Family health, fertility rates, infant mortality, maternal care, child immunization, nutrition, family planning, women's health, gender-based violence\"}, 'ENVSTATS': {'name': 'Environment Statistics', 'description': 'Indicators shown on the MoSPI portal (get_indicators lists them) covering: climate (temperature, rainfall, heat/cold waves, cyclones), water resources (wetlands, rivers, groundwater, reservoirs, water quality), land (degradation, land use/cover), forests (area, cover, fire, carbon stock, tree cover), protected areas, minerals, energy (coal/lignite reserves, power generation), agriculture (crops, fertilizers, pesticides, organic farming, livestock), pollution (air quality, polluting industries), waste (m",
-  "indicators_CPI": "{'data': {'base_year': [{'base_year': '2010'}, {'base_year': '2012'}, {'base_year': '2024'}], 'level': [{'level': 'Group', 'viz': 'line,hbar,vbar,map'}, {'level': 'Item', 'viz': 'line,hbar,vbar,map'}], 'series': [{'series': 'Current', 'viz': 'line'}, {'series': 'Back', 'viz': 'line'}]}, 'msg': 'Data fetched successfully', 'statusCode': True, '_note': \"CPI has multiple base years with different data coverage. Latest base_year is '2024'. base_year='2024': Latest data (2026+), new hierarchical structure (division/class/sub_class). base_year='2012': Data up to 2025. base_year='2010': Historical data. Each base year covers a different time period. This list is the same whatever base_year or level is passed. For divisions, groups, classes, sub-classes and items call get_metadata(dataset='CPI', base_year=..., level=...); use the codes it returns (division_code 0 = CPI (General), the overall index).\", 'next_step': 'get_metadata(dataset, indicator_code) to retrieve valid filter values.', 'related_datasets': 'Datasets with overlapping coverage: IIP (production index, growth rates) vs ASI (factory financials: capital, wages, GVA). IIP (industrial production) vs ISP (services production). CPI (consumer inflation) vs WPI (wholesale price index).'}",
-  "indicators_IIP": "{'data': {'base_year': [{'base_year': '2022-23'}, {'base_year': '2011-12'}, {'base_year': '2004-05'}, {'base_year': '1993-94'}], 'frequency': [{'frequency': 'Annually', 'viz': 'line,hbar,vbar,map'}, {'frequency': 'Monthly', 'viz': 'line,hbar,vbar,map'}]}, 'msg': 'Data fetched successfully', 'statusCode': True, '_note': \"IIP has multiple base years with different commodity structures and time coverage. Latest base_year is '2022-23' (use this for the latest months). base_year='2022-23': Data from 2023-24 onwards (monthly from April 2023). base_year='2011-12': Data from 2012-13 to March 2026 (series discontinued). base_year='2004-05': Data from 2005-06 to 2016-17. base_year='1993-94': Historical data. Index values differ across base years; state the base year in the answer. frequency='Annually': annual data using financial_year param (YYYY-YY). frequency='Monthly': monthly data using year and month_code params.\", 'next_step': 'get_metadata(dataset, indicator_code) to retrieve valid filter values.', 'related_datasets': 'Datasets with overlapping coverage: IIP (production index, growth rates) vs ASI (factory financials: capital, wages, GVA). IIP (industrial production) vs ISP (services production). CPI (consumer inflation) vs WPI (wholesale price index).'}",
-  "indicators_NAS": "{'data': {'indicator': [{'indicator_code': 1, 'name': 'Gross Value Added', 'description': 'Value of output less intermediate consumption, at basic prices. Available by industry (industry_code). GVA at basic prices plus net taxes on products gives GDP at market prices.', 'definition': 'Value of output less intermediate consumption, at basic prices. Available by industry (industry_code). GVA at basic prices plus net taxes on products gives GDP at market prices.'}, {'indicator_code': 2, 'name': 'Net Taxes on Products', 'description': 'Taxes on products less subsidies on products. Added to GVA at basic prices to get GDP at market prices.', 'definition': 'Taxes on products less subsidies on products. Added to GVA at basic prices to get GDP at market prices.'}, {'indicator_code': 3, 'name': 'Taxes on Products', 'description': 'Taxes payable per unit of a good or service produced or traded, such as GST, excise and customs duties (national level). For the state-level figure use indicator_code 33.', 'definition': 'Taxes payable per unit of a good or service produced or traded, such as GST, excise and customs duties (national level). For the state-level figure use indicator_code 33.'}, {'indicator_code': 4, 'name': 'Subsidies on Products', 'description': 'Subsidies payable per unit of a good or service produced or imported, such as electricity, petroleum and fertiliser subsidies (national level). Deducted from taxes on products to give net taxes on products. For the state-level figure use indicator_code 34.', 'definition': 'Subsidies payable per unit of a good or service produced or imported, such as electricity, petroleum and fertiliser subsidies (national level). Deducted from taxes on products to give net taxes on products. For the state-level figure use indicator_code 34.'}, {'indicator_code': 5, 'name': 'Gross Domestic Product', 'description': 'Gross Domestic Product at market prices: GVA at basic prices plus net taxes on products. On the expenditure side it equals PFCE + GFCE + gross capital formation (GFCF, change in stock, valuables) + exports - imports, with any discrepancy shown separately.', 'definition': 'Gross Domestic Product at market prices: GVA at basic prices plus net taxes on products. On the expenditure side it equals PFCE + GFCE + gross capital formation (GFCF, change in stock, valuables) + exports - imports, with any discrepancy shown separately.'}, {'indicator_code': 6, 'name': 'Consumption of Fixed Capital', 'description': 'Decline, during the accounting period, in the current value of the stock of fixed assets owned and used by producers as a result of physical deterioration, normal obsolescence or normal accidental damage. GDP less CFC gives NDP.', 'definition': 'Decline, during the accounting period, in the current value of the stock of fixed assets owned and used by producers as a result of physical deterioration, normal obsolescence or normal accidental damage. GDP less CFC gives NDP.'}, {'indicator_code': 7, 'name': 'Net Domestic Product', 'description': 'Net Domestic Product: GDP less consumption of fixed capital.', 'definition': 'Net Domestic Product: GDP less consumption of fixed capital.'}, {'indicator_code': 8, 'name': 'Gross Capital Formation by Industry of Use', 'description': 'Gross capital formation (GFCF plus change in stock) classified by the industry that uses the assets. Valuables are not included, so the total does not match total GCF (GFCF + change in stock + valuables).', 'definition': 'Gross capital ",
-  "indicators_WPI": "{'data': [{'label': '2022-23'}, {'label': '2011-12'}, {'label': '2004-05'}, {'label': '1993-94'}], 'message': 'Data fetched successfully', 'statusCode': True, '_note': \"WPI has multiple base years with different commodity structures and time coverage. Default base_year is '2022-23' (latest series, data from 2023 onwards). base_year='2011-12': Data from 2012 onwards; use for years before 2023. base_year='2004-05': Data from 2005 to 2017. base_year='1993-94': Historical data from 1994 to 2010. Index values and item/group codes differ by base year, so always pass base_year with code filters and state the base year in the answer. The data has index values only, not an inflation rate (the portal also shows only the index).\", 'next_step': 'get_metadata(dataset, indicator_code) to retrieve valid filter values.', 'related_datasets': 'Datasets with overlapping coverage: IIP (production index, growth rates) vs ASI (factory financials: capital, wages, GVA). IIP (industrial production) vs ISP (services production). CPI (consumer inflation) vs WPI (wholesale price index).'}",
-  "indicators_RBI": "{'data': [{'indicator_code': 22, 'label': 'Balance of Payments \u00e2\\x80\\x91 Indicators', 'viz': 'line', 'definition': 'Balance of Payments \u00e2\\x80\\x91 Indicators', 'description': 'Balance of Payments \u00e2\\x80\\x91 Indicators'}, {'indicator_code': 24, 'label': \"Broad Commodity Composition of India's Merchandise Trade \u00e2\\x80\\x91 Oil and Non oil Exports and Imports \u00e2\\x80\\x91 Rupees\", 'viz': 'line', 'definition': \"Broad Commodity Composition of India's Merchandise Trade \u00e2\\x80\\x91 Oil and Non oil Exports and Imports \u00e2\\x80\\x91 Rupees\", 'description': \"Broad Commodity Composition of India's Merchandise Trade \u00e2\\x80\\x91 Oil and Non oil Exports and Imports \u00e2\\x80\\x91 Rupees\"}, {'indicator_code': 42, 'label': 'Broad Commodity Composition of India\u00e2\\x80\\x99s Merchandise Trade - Oil and Non-Oil Exports and Imports - US Dollar', 'viz': 'line', 'definition': 'Broad Commodity Composition of India\u00e2\\x80\\x99s Merchandise Trade - Oil and Non-Oil Exports and Imports - US Dollar', 'description': 'Broad Commodity Composition of India\u00e2\\x80\\x99s Merchandise Trade - Oil and Non-Oil Exports and Imports - US Dollar'}, {'indicator_code': 1, 'label': 'Direction of Foreign Trade \u00e2\\x80\\x91 Rupees', 'viz': 'line', 'definition': 'Direction of Foreign Trade \u00e2\\x80\\x91 Rupees', 'description': 'Direction of Foreign Trade \u00e2\\x80\\x91 Rupees'}, {'indicator_code': 11, 'label': 'Direction of Foreign Trade \u00e2\\x80\\x91 US Dollars', 'viz': 'line', 'definition': 'Direction of Foreign Trade \u00e2\\x80\\x91 US Dollars', 'description': 'Direction of Foreign Trade \u00e2\\x80\\x91 US Dollars'}, {'indicator_code': 32, 'label': 'Exchange Rate of the Indian Rupee Vis\u00e2\\x80\\x91a\u00e2\\x80\\x91Vis the SDR, US Dollar, Pound Sterling, D.M./Euro and Japanese Yen (Calendar Year \u00e2\\x80\\x91 Annual Average)', 'viz': 'line', 'definition': 'Exchange Rate of the Indian Rupee Vis\u00e2\\x80\\x91a\u00e2\\x80\\x91Vis the SDR, US Dollar, Pound Sterling, D.M./Euro and Japanese Yen (Calendar Year \u00e2\\x80\\x91 Annual Average)', 'description': 'Exchange Rate of the Indian Rupee Vis\u00e2\\x80\\x91a\u00e2\\x80\\x91Vis the SDR, US Dollar, Pound Sterling, D.M./Euro and Japanese Yen (Calendar Year \u00e2\\x80\\x91 Annual Average)'}, {'indicator_code': 31, 'label': 'Exchange Rate of the Indian Rupee Vis\u00e2\\x80\\x91A\u00e2\\x80\\x91Vis the SDR, US Dollar, Pound Sterling, D.M./Euro and Japanese Yen (Financial Year \u00e2\\x80\\x91 Annual Average and End\u00e2\\x80\\x91Year Rates)', 'viz': 'line', 'definition': 'Exchange Rate of the Indian Rupee Vis\u00e2\\x80\\x91A\u00e2\\x80\\x91Vis the SDR, US Dollar, Pound Sterling, D.M./Euro and Japanese Yen (Financial Year \u00e2\\x80\\x91 Annual Average and End\u00e2\\x80\\x91Year Rates)', 'description': 'Exchange Rate of the Indian Rupee Vis\u00e2\\x80\\x91A\u00e2\\x80\\x91Vis the SDR, US Dollar, Pound Sterling, D.M./Euro and Japanese Yen (Financial Year \u00e2\\x80\\x91 Annual Average and End\u00e2\\x80\\x91Year Rates)'}, {'indicator_code': 35, 'label': 'Exchange Rate of the Indian Rupee vis-\u00c3\\xa0-vis the SDR, US Dollar, Pound Sterling, Euro and Japanese Yen (High and Low During the Month)', 'viz': 'line', 'definition': 'Exchange Rate of the Indian Rupee vis-\u00c3\\xa0-vis the SDR, US Dollar, Pound Sterling, Euro and Japanese Yen (High and Low During the Month)', 'description': 'Exchange Rate of the Indian Rupee vis-\u00c3\\xa0-vis the SDR, US Dollar, Pound Sterling, Euro and Japanese Yen (High and Low During the Month)'}, {'indicator_code': 33, 'label': 'Exchange Rate of the Indian Rupee vis-\u00c3\\xa0-vis the SDR, US Dollar, Pound Sterling, Euro and Japanese Yen (Monthly Average and end-Month Rates)', 'viz': 'line', 'definition': 'Exchange",
-  "indicators_ENERGY": "{'data': [{'indicator_code': 1, 'indicator': 'Energy use per capita', 'description': 'Energy use per capita', 'definition': 'Energy use per capita'}, {'indicator_code': 3, 'indicator': 'Efficiency of energy conversion and distribution', 'description': 'Efficiency of energy conversion and distribution', 'definition': 'Efficiency of energy conversion and distribution'}, {'indicator_code': 4, 'indicator': 'Reserves-to-production ratio', 'description': 'Reserves-to-production ratio', 'definition': 'Reserves-to-production ratio'}, {'indicator_code': 5, 'indicator': 'Resources-to-production ratio', 'description': 'Resources-to-production ratio', 'definition': 'Resources-to-production ratio'}, {'indicator_code': 7, 'indicator': 'Sectoral Electricity Intensities', 'description': 'Sectoral Electricity Intensities', 'definition': 'Sectoral Electricity Intensities'}, {'indicator_code': 8, 'indicator': 'Fuel shares in Total Primary Energy Supply (TPES)', 'description': 'Fuel shares in Total Primary Energy Supply (TPES)', 'definition': 'Fuel shares in Total Primary Energy Supply (TPES)'}, {'indicator_code': 9, 'indicator': 'Fuel share in Total Final Energy Consumption (TFC)', 'description': 'Fuel share in Total Final Energy Consumption (TFC)', 'definition': 'Fuel share in Total Final Energy Consumption (TFC)'}, {'indicator_code': 10, 'indicator': 'Fuel share in electricity', 'description': 'Fuel share in electricity', 'definition': 'Fuel share in electricity'}, {'indicator_code': 11, 'indicator': 'Net energy import dependency', 'description': 'Net energy import dependency', 'definition': 'Net energy import dependency'}, {'indicator_code': 12, 'indicator': 'Stocks of critical fuels per corresponding fuel consumption', 'description': 'Stocks of critical fuels per corresponding fuel consumption', 'definition': 'Stocks of critical fuels per corresponding fuel consumption'}], 'types_of_flow_of_energy': [{'code': 1, 'description': 'Energy Indicators'}, {'code': 2, 'description': 'Energy Supply'}, {'code': 3, 'description': 'Energy Consumption'}], 'statusCode': True, '_note': 'Step 1: pick types_of_flow_of_energy_code \u00e2\\x80\\x94 1=Energy Indicators, 2=Energy Supply, 3=Energy Consumption. Module 1 uses indicator_code (statistical indicators, not KToE/PetaJoules). Modules 2 and 3 use supply/consumption breakdown filters (see get_metadata). get_data requires types_of_flow_of_energy_code; financial_year accepts YYYY-YY (optional (P) suffix). Unit (KToE, PetaJoule, %, \u00e2\\x80\u00a6) is on each row.', 'next_step': 'get_metadata(dataset, indicator_code) to retrieve valid filter values.', 'related_datasets': 'Datasets with overlapping coverage: IIP (production index, growth rates) vs ASI (factory financials: capital, wages, GVA). IIP (industrial production) vs ISP (services production). CPI (consumer inflation) vs WPI (wholesale price index).'}",
-  "indicators_PLFS": "{'indicators_by_frequency': {'frequency_code_1_Annual': [{'indicator_code': 1, 'description': 'LFPR (Labour Force Participation Rate, in per cent)', 'viz': 'line,vbar,hbar,map', 'definition': 'The Labour Force Participation Rate (LFPR) is defined as the percentage of persons in labour force (i.e. working or seeking or available for work) in the population. The labour force consists of persons who were either working (employed) or seeking or available for work (unemployed): labour force = employed + unemployed. LFPR = (persons in the labour force / total population) x 100. LFPR based on usual status (ps+ss) and current weekly status (CWS) has been obtained for each State/UT.\\n\\nThe labour force in usual status (ps+ss) is determined with a reference period of 365 days preceding the date of survey. It includes the persons who were in the labour force (working or seeking/available for work) in their principal status, i.e. for a relatively long part of the 365 days, and the persons from among the remaining population who had worked in a subsidiary capacity for at least 30 days during the reference period.\\n\\nThe labour force measured in current weekly status (CWS) gives an average picture of the labour force over a short period of one week during the survey period, with a reference period of the 7 days preceding the date of survey. A person is counted as employed in CWS if they worked for at least 1 hour on any day of those 7 days, and as unemployed if they did not work even for 1 hour but sought or were available for work for at least 1 hour on any day of those 7 days. The employed and the unemployed together form the CWS labour force.\\n\\nData are available for the age groups 15\u00e2\\x80\\x9329 years, 15 years and above, and all ages, for males, females and persons. LFPR is also presented for different social groups (Scheduled Tribe, Scheduled Caste, Other Backward Class, and the rest, referred to as \"others\") and for major religious groups (Hinduism, Islam, Christianity and Sikhism).\\n\\nLFPR by level of education is the percentage of persons in the labour force in usual status (ps+ss) with a particular level of education among all persons with that level of education. The education levels are: not literate; literate and up to primary; middle; secondary; higher secondary; diploma/certificate course; graduate; postgraduate and above; secondary and above; and all.'}, {'indicator_code': 2, 'description': 'WPR (Worker Population Ratio, in per cent)', 'viz': 'line,vbar,hbar,map', 'definition': 'The Worker Population Ratio (WPR) is defined as the percentage of employed persons (workers) in the population. WPR for persons based on usual status (ps+ss) and current weekly status (CWS) has been obtained for each State/UT.\\n\\nThe workforce in usual status (ps+ss) is obtained by considering the usual principal status and the subsidiary status together. The workforce measured in current weekly status (CWS) gives an average picture of the workforce over a short period of one week during the survey period.\\n\\nData are available for the age groups 15\u00e2\\x80\\x9329 years, 15 years and above, and all ages, for males, females and persons. WPR is also presented for different social groups (Scheduled Tribe, Scheduled Caste, Other Backward Class, and the rest, referred to as \"others\") and for major religious groups (Hinduism, Islam, Christianity and Sikhism).\\n\\nWPR by level of education is the percentage of workers in usual status (ps+ss) with a particular level of edu",
-  "metadata_CPI": "{'data': [{'series': [{'series': 'Current', 'viz': 'line'}, {'series': 'Back', 'viz': 'line'}], 'year': [{'year': 2025, 'series': 'Current'}, {'year': 2026, 'series': 'Current'}], 'state': [{'state_code': 1, 'state_name': 'All India'}, {'state_code': 2, 'state_name': 'Andaman And Nicobar Islands'}, {'state_code': 3, 'state_name': 'Andhra Pradesh'}, {'state_code': 4, 'state_name': 'Arunachal Pradesh'}, {'state_code': 5, 'state_name': 'Assam'}, {'state_code': 6, 'state_name': 'Bihar'}, {'state_code': 7, 'state_name': 'Chandigarh'}, {'state_code': 8, 'state_name': 'Chhattisgarh'}, {'state_code': 9, 'state_name': 'Goa'}, {'state_code': 10, 'state_name': 'Gujarat'}, {'state_code': 11, 'state_name': 'Haryana'}, {'state_code': 12, 'state_name': 'Himachal Pradesh'}, {'state_code': 13, 'state_name': 'Jammu And Kashmir'}, {'state_code': 14, 'state_name': 'Jharkhand'}, {'state_code': 15, 'state_name': 'Karnataka'}, {'state_code': 16, 'state_name': 'Kerala'}, {'state_code': 17, 'state_name': 'Ladakh'}, {'state_code': 18, 'state_name': 'Lakshadweep'}, {'state_code': 19, 'state_name': 'Madhya Pradesh'}, {'state_code': 20, 'state_name': 'Maharashtra'}, {'state_code': 21, 'state_name': 'Manipur'}, {'state_code': 22, 'state_name': 'Meghalaya'}, {'state_code': 23, 'state_name': 'Mizoram'}, {'state_code': 24, 'state_name': 'Nagaland'}, {'state_code': 25, 'state_name': 'NCT of Delhi'}, {'state_code': 26, 'state_name': 'Odisha'}, {'state_code': 27, 'state_name': 'Puducherry'}, {'state_code': 28, 'state_name': 'Punjab'}, {'state_code': 29, 'state_name': 'Rajasthan'}, {'state_code': 30, 'state_name': 'Sikkim'}, {'state_code': 31, 'state_name': 'Tamil Nadu'}, {'state_code': 32, 'state_name': 'Telangana'}, {'state_code': 33, 'state_name': 'The Dadra And Nagar Haveli And Daman And Diu'}, {'state_code': 34, 'state_name': 'Tripura'}, {'state_code': 35, 'state_name': 'Uttar Pradesh'}, {'state_code': 36, 'state_name': 'Uttarakhand'}, {'state_code': 37, 'state_name': 'West Bengal'}], 'sector': [{'sector_code': 1, 'sector_name': 'Rural'}, {'sector_code': 2, 'sector_name': 'Urban'}, {'sector_code': 3, 'sector_name': 'Combined'}], 'month': [{'month_code': 1, 'month_name': 'January'}, {'month_code': 2, 'month_name': 'February'}, {'month_code': 3, 'month_name': 'March'}, {'month_code': 4, 'month_name': 'April'}, {'month_code': 5, 'month_name': 'May'}, {'month_code': 6, 'month_name': 'June'}, {'month_code': 7, 'month_name': 'July'}, {'month_code': 8, 'month_name': 'August'}, {'month_code': 9, 'month_name': 'September'}, {'month_code': 10, 'month_name': 'October'}, {'month_code': 11, 'month_name': 'November'}, {'month_code': 12, 'month_name': 'December'}], 'division': [{'division_code': 0, 'division_name': 'CPI (General)'}, {'division_code': 1, 'division_name': 'Food and beverages'}, {'division_code': 2, 'division_name': 'Paan, tobacco and intoxicants'}, {'division_code': 3, 'division_name': 'Clothing and footwear'}, {'division_code': 4, 'division_name': 'Housing, water, electricity, gas and other fuels'}, {'division_code': 5, 'division_name': 'Furnishings, household equipment and routine household maintenance'}, {'division_code': 6, 'division_name': 'Health'}, {'division_code': 7, 'division_name': 'Transport'}, {'division_code': 8, 'division_name': 'Information and communication'}, {'division_code': 9, 'division_name': 'Recreation, sport and culture'}, {'division_code': 10, 'division_name': 'Education services'}, {'division_code': 11, 'division_name': 'Restaurants and acco",
-  "metadata_IIP": "{'data': {'financial_year': [{'financial_year': '2025-26'}, {'financial_year': '2024-25'}, {'financial_year': '2023-24'}], 'type': [{'type': 'General'}, {'type': 'Sectoral'}, {'type': 'Use-based category'}], 'category': [{'category_code': 12, 'category_name': 'Mining & Quarrying', 'type': 'Sectoral', 'order_code': 1}, {'category_code': 2, 'category_name': 'Manufacturing', 'type': 'Sectoral', 'order_code': 3}, {'category_code': 4, 'category_name': 'General', 'type': 'General', 'order_code': 5}, {'category_code': 5, 'category_name': 'Primary Goods', 'type': 'Use-based category', 'order_code': 6}, {'category_code': 6, 'category_name': 'Capital Goods', 'type': 'Use-based category', 'order_code': 7}, {'category_code': 7, 'category_name': 'Intermediate Goods', 'type': 'Use-based category', 'order_code': 8}, {'category_code': 8, 'category_name': 'Infrastructure/ Construction Goods', 'type': 'Use-based category', 'order_code': 9}, {'category_code': 9, 'category_name': 'Consumer Durables', 'type': 'Use-based category', 'order_code': 10}, {'category_code': 10, 'category_name': 'Consumer Non-durables', 'type': 'Use-based category', 'order_code': 11}, {'category_code': 13, 'category_name': 'Electricity & Gas Supply', 'type': 'Sectoral', 'order_code': 13}, {'category_code': 14, 'category_name': 'Water Supply, Sewerage & Waste Management', 'type': 'Sectoral', 'order_code': 14}], 'subcategory': [{'subcategory_code': '022011-1210', 'category_code': 2, 'subcategory_name': 'Manufacture of Food Products'}, {'subcategory_code': '022011-1211', 'category_code': 2, 'subcategory_name': 'Manufacture of Beverages'}, {'subcategory_code': '022011-1212', 'category_code': 2, 'subcategory_name': 'Manufacture of Tobacco Products'}, {'subcategory_code': '022011-1213', 'category_code': 2, 'subcategory_name': 'Manufacture of Textiles'}, {'subcategory_code': '022011-1214', 'category_code': 2, 'subcategory_name': 'Manufacture of Wearing Apparel'}, {'subcategory_code': '022011-1215', 'category_code': 2, 'subcategory_name': 'Manufacture of Leather and Related Products'}, {'subcategory_code': '022011-1216', 'category_code': 2, 'subcategory_name': 'Manufacture of Wood and Products of Wood and Cork, Except Furniture; Manufacture of Articles of Straw and Plaiting Materials'}, {'subcategory_code': '022011-1217', 'category_code': 2, 'subcategory_name': 'Manufacture of Paper and Paper Products'}, {'subcategory_code': '022011-1218', 'category_code': 2, 'subcategory_name': 'Printing and Reproduction of Recorded Media'}, {'subcategory_code': '022011-1219', 'category_code': 2, 'subcategory_name': 'Manufacture of Coke and Refined Petroleum Products'}, {'subcategory_code': '022011-1220', 'category_code': 2, 'subcategory_name': 'Manufacture of Chemicals and Chemical Products'}, {'subcategory_code': '022011-1221', 'category_code': 2, 'subcategory_name': 'Manufacture of basic pharmaceutical products and pharmaceutical preparations'}, {'subcategory_code': '022011-1222', 'category_code': 2, 'subcategory_name': 'Manufacture of Rubber and Plastics Products'}, {'subcategory_code': '022011-1223', 'category_code': 2, 'subcategory_name': 'Manufacture of Other Non-metallic Mineral Products'}, {'subcategory_code': '022011-1224', 'category_code': 2, 'subcategory_name': 'Manufacture of Basic Metals'}, {'subcategory_code': '022011-1225', 'category_code': 2, 'subcategory_name': 'Manufacture of Fabricated Metal Products, Except Machinery and Equipment'}, {'subcategory_code': '022011-1226', 'category_code'",
-  "metadata_NAS": "{'data': {'year': [{'year': '2025-26'}, {'year': '2024-25'}, {'year': '2023-24'}, {'year': '2022-23'}], 'industry': [{'industry_code': 1, 'industry_name': 'Agriculture, Livestock, Forestry and Fishing'}, {'industry_code': 2, 'industry_name': 'Mining and Quarrying'}, {'industry_code': 3, 'industry_name': 'Manufacturing'}, {'industry_code': 4, 'industry_name': 'Electricity, Gas, Water Supply & Other Utility Services'}, {'industry_code': 5, 'industry_name': 'Construction'}, {'industry_code': 6, 'industry_name': 'Trade, Hotels, Transport, Communication & Services Related to Broadcasting'}, {'industry_code': 7, 'industry_name': 'Trade, Repair, Hotels and Restaurants'}, {'industry_code': 8, 'industry_name': 'Transport, Storage, Communication & Services Related to Broadcasting'}, {'industry_code': 9, 'industry_name': 'Financial, Real Estate & Professional Services'}, {'industry_code': 10, 'industry_name': 'Financial Services'}, {'industry_code': 11, 'industry_name': 'Real Estate, Ownership of Dwelling & Professional Services'}, {'industry_code': 12, 'industry_name': 'Public Administration, Defence & Other Services'}, {'industry_code': 13, 'industry_name': 'Public Administration and Defence'}, {'industry_code': 14, 'industry_name': 'Other Services'}, {'industry_code': 15, 'industry_name': 'Total Gross Value Added'}], 'subindustry': [{'subindustry_code': 1, 'subindustry_name': 'Crops', 'industry_code': 1}, {'subindustry_code': 2, 'subindustry_name': 'Livestock', 'industry_code': 1}, {'subindustry_code': 3, 'subindustry_name': 'Forestry and Logging', 'industry_code': 1}, {'subindustry_code': 4, 'subindustry_name': 'Fishing and Aquaculture', 'industry_code': 1}, {'subindustry_code': 5, 'subindustry_name': 'Food Products, Beverages and Tobacco', 'industry_code': 3}, {'subindustry_code': 6, 'subindustry_name': 'Textiles, Apparel and Leather Products', 'industry_code': 3}, {'subindustry_code': 7, 'subindustry_name': 'Metal Products', 'industry_code': 3}, {'subindustry_code': 8, 'subindustry_name': 'Machinery and Equipment', 'industry_code': 3}, {'subindustry_code': 9, 'subindustry_name': 'Other Manufactured Goods', 'industry_code': 3}, {'subindustry_code': 10, 'subindustry_name': 'Trade & Repair Services', 'industry_code': 7}, {'subindustry_code': 11, 'subindustry_name': 'Hotels & Restaurants', 'industry_code': 7}, {'subindustry_code': 12, 'subindustry_name': 'Railways', 'industry_code': 8}, {'subindustry_code': 13, 'subindustry_name': 'Road Transport', 'industry_code': 8}, {'subindustry_code': 14, 'subindustry_name': 'Water Transport', 'industry_code': 8}, {'subindustry_code': 15, 'subindustry_name': 'Air Transport', 'industry_code': 8}, {'subindustry_code': 16, 'subindustry_name': 'Services Incidental to Transport', 'industry_code': 8}, {'subindustry_code': 17, 'subindustry_name': 'Storage', 'industry_code': 8}, {'subindustry_code': 18, 'subindustry_name': 'Communication & Services Related to Broadcasting', 'industry_code': 8}], 'institutional_sector': [{'institutional_code': 1, 'institutional_name': 'Public Non-Financial Corporations'}, {'institutional_code': 2, 'institutional_name': 'Private Non-Financial Corporations'}, {'institutional_code': 3, 'institutional_name': 'Public Financial Corporations'}, {'institutional_code': 4, 'institutional_name': 'Private Financial Corporations'}, {'institutional_code': 5, 'institutional_name': 'General Government'}, {'institutional_code': 6, 'institutional_name': 'Households Including NPISH'}, {'institutional_",
-  "metadata_WPI": "{'data': {'year': [{'year': 2026}, {'year': 2025}, {'year': 2024}, {'year': 2023}], 'month': [{'month_code': 1, 'label': 'January'}, {'month_code': 2, 'label': 'February'}, {'month_code': 3, 'label': 'March'}, {'month_code': 4, 'label': 'April'}, {'month_code': 5, 'label': 'May'}, {'month_code': 6, 'label': 'June'}, {'month_code': 7, 'label': 'July'}, {'month_code': 8, 'label': 'August'}, {'month_code': 9, 'label': 'September'}, {'month_code': 10, 'label': 'October'}, {'month_code': 11, 'label': 'November'}, {'month_code': 12, 'label': 'December'}], 'major_group': [{'major_group_code': '1000000000', 'label': 'Wholesale Price Index'}, {'major_group_code': '1100000000', 'label': 'Primary Articles'}, {'major_group_code': '1200000000', 'label': 'Fuel & Power'}, {'major_group_code': '1300000000', 'label': 'Manufactured Products'}, {'major_group_code': '1400000000', 'label': 'Food Index'}], 'group': [{'group_code': '1101000000', 'label': 'Food Articles', 'major_group_code': '1100000000'}, {'group_code': '1102000000', 'label': 'Non-Food Articles', 'major_group_code': '1100000000'}, {'group_code': '1103000000', 'label': 'Minerals', 'major_group_code': '1100000000'}, {'group_code': '1201000000', 'label': 'Coal And Lignite', 'major_group_code': '1200000000'}, {'group_code': '1202000000', 'label': 'Mineral Oils', 'major_group_code': '1200000000'}, {'group_code': '1203000000', 'label': 'Electricity', 'major_group_code': '1200000000'}, {'group_code': '1204000000', 'label': 'Crude Petroleum & Natural Gas', 'major_group_code': '1200000000'}, {'group_code': '1301000000', 'label': 'Manufacture Of Food Products', 'major_group_code': '1300000000'}, {'group_code': '1302000000', 'label': 'Manufacture Of Beverages', 'major_group_code': '1300000000'}, {'group_code': '1303000000', 'label': 'Manufacture Of Tobacco Products', 'major_group_code': '1300000000'}, {'group_code': '1304000000', 'label': 'Manufacture Of Textiles', 'major_group_code': '1300000000'}, {'group_code': '1305000000', 'label': 'Manufacture Of Wearing Apparel', 'major_group_code': '1300000000'}, {'group_code': '1306000000', 'label': 'Manufacture Of Leather And Related Products', 'major_group_code': '1300000000'}, {'group_code': '1307000000', 'label': 'Manufacture Of Wood And Products Of Wood And Cork, Except Furniture; Manufacture Of Articles Of Straw And Plaiting Materials', 'major_group_code': '1300000000'}, {'group_code': '1308000000', 'label': 'Manufacture Of Paper And Paper Products', 'major_group_code': '1300000000'}, {'group_code': '1309000000', 'label': 'Printing And Reproduction Of Recorded Media', 'major_group_code': '1300000000'}, {'group_code': '1310000000', 'label': 'Manufacture Of Chemicals And Chemical Products', 'major_group_code': '1300000000'}, {'group_code': '1311000000', 'label': 'Manufacture Of Basic Pharmaceutical Products And Pharmaceutical Preparations', 'major_group_code': '1300000000'}, {'group_code': '1312000000', 'label': 'Manufacture Of Rubber And Plastics Products', 'major_group_code': '1300000000'}, {'group_code': '1313000000', 'label': 'Manufacture Of Other Non-Metallic Mineral Products', 'major_group_code': '1300000000'}, {'group_code': '1314000000', 'label': 'Manufacture Of Basic Metals', 'major_group_code': '1300000000'}, {'group_code': '1315000000', 'label': 'Manufacture Of Fabricated Metal Products, Except Machinery And Equipment', 'major_group_code': '1300000000'}, {'group_code': '1316000000', 'label': 'Manufacture Of Computer, Electronic And Optical Produc",
-  "metadata_RBI": "{'error': 'indicator_code (or sub_indicator_code) is required for RBI'}"
+  },
+  "md_ISP_{}": {
+   "data": "[{'frequency': [{'frequency_code': 1, 'description': 'Yearly'}, {'frequency_code': 2, 'description': 'Monthly'}], 'year': [{'year': '2026-27'}, {'year': '2025-26'}], 'month': [{'month_code': 1, 'description': 'April'}, {'month_code': 2, 'description': 'May'}, {'month_code': 3, 'description': 'June'}, {'month_code': 4, 'description': 'July'}, {'month_code': 5, 'description': 'August'}, {'month_code': 6, 'description': 'September'}, {'month_code': 7, 'description': 'October'}, {'month_code': 8, 'description': 'November'}, {'month_code': 9, 'description': 'December'}, {'month_code': 10, 'description': 'January'}, {'month_code': 11, 'description': 'February'}, {'month_code': 12, 'description': 'March'}], 'broad_sub_sector': [{'broad_sub_sector_code': 1, 'description': 'Wholesale Trade'}, {'bro",
+   "next_step": "get_data(dataset, filters) using the filter values returned above."
+  },
+  "md_RBI_{\"indicator_code\": \"22\"}": {
+   "data": "[{'sub_indicator_code': 22, 'label': 'Balance of Payments \u00e2\\x80\\x91 Indicators', 'dimensions': {'year': [{'id': '2024-25', 'label': '2024-25'}, {'id': '2023-24', 'label': '2023-24'}, {'id': '2022-23', 'label': '2022-23'}, {'id': '2021-22', 'label': '2021-22'}, {'id': '2020-21', 'label': '2020-21'}, {'id': '2019-20', 'label': '2019-20'}, {'id': '2018-19', 'label': '2018-19'}, {'id': '2017-18', 'label': '2017-18'}, {'id': '2016-17', 'label': '2016-17'}, {'id': '2015-16', 'label': '2015-16'}, {'id': '2014-15', 'label': '2014-15'}, {'id': '2013-14', 'label': '2013-14'}, {'id': '2012-13', 'label': '2012-13'}, {'id': '2011-12', 'label': '2011-12'}, {'id': '2010-11', 'label': '2010-11'}, {'id': '2009-10', 'label': '2009-10'}, {'id': '2008-09', 'label': '2008-09'}, {'id': '2007-08', 'label': '2007",
+   "next_step": "get_data(dataset, filters) using the filter values returned above."
+  }
  }
 }
