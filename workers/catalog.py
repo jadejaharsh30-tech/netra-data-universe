@@ -80,6 +80,18 @@ OVERRIDE = {
     "DSP Capex Tracker — Central govt capex": ("central_capex_ytd_yoy_pct", None, "india_highfreq_monthly"),
     "Centre gross fiscal deficit": ("fiscal_deficit_ytd_pct_of_be", None, "india_highfreq_monthly"),
     "Gross tax revenue growth": ("gross_tax_revenue_ytd_yoy_pct", None, "india_highfreq_monthly"),
+    # Rates & Credit agent
+    "Yield curve: 10Y G-sec - repo": ("term_spread_10y_repo_pp", None, "rates_liquidity_monthly"),
+    "Banking system liquidity (LAF net)": ("liquidity_surplus_lakh_cr", None, "rates_liquidity_daily"),
+    "RBI OMO purchases / VRR auctions": ("var_repo_outstanding_lakh_cr", None, "rates_liquidity_daily"),
+    "Broad money M3 growth": ("m3_yoy_pct", None, "money_supply_fortnightly"),
+    "Market cap to M2": ("mcap_to_m3_pct", None, "money_supply_fortnightly"),
+    "Bank credit growth (SCBs, YoY)": ("credit_yoy_xm_pct", None, "bank_credit_fortnightly"),
+    "Credit-deposit ratio and incremental": ("cd_ratio_pct", None, "bank_credit_fortnightly"),
+    "Credit growth by segment vs real demand": ("personal_loans_yoy_pct", None, "credit_by_sector_monthly"),
+    "DSP Capex Tracker — Industrial credit": ("industry_yoy_pct", None, "credit_by_sector_monthly"),
+    "DSP Capex Tracker — Housing loans": ("housing_yoy_pct", None, "credit_by_sector_monthly"),
+    "India credit impulse": ("credit_impulse_pp", None, "credit_cycle_quarterly"),
 }
 
 
@@ -127,6 +139,8 @@ def fmt(v, col):
         return "—"
     if "usd_bn" in col and "pct" not in col:
         return (("-" if v < 0 else "+") + f"${abs(v):,.1f}bn") if "roll" in col or "change" in col else f"${v:,.1f}bn"
+    if "lakh_cr" in col:
+        return (f"₹{v:+,.2f} lakh cr" if "surplus" in col else f"₹{v:,.2f} lakh cr")
     if col.endswith("_cr") or "_cr_" in col:
         return f"₹{v:,.0f} cr"
     if col.startswith("pct_"):

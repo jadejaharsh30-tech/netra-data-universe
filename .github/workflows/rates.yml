@@ -1,0 +1,43 @@
+name: "Agent · Rates & Credit"
+on:
+  schedule:
+    - cron: "43 14 * * 1-5"
+  push:
+    branches: [main]
+    paths: ["workers/rates.py", "workers/common.py", "requirements.txt"]
+  workflow_dispatch:
+    inputs:
+      reason:
+        description: "Why are you running it? (shows in the Control Room)"
+        required: false
+        default: "manual run"
+permissions:
+  contents: write
+concurrency:
+  group: agent-rates
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    env:
+      PYTHONUNBUFFERED: "1"
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -q -r requirements.txt xlrd
+      - name: Mark running
+        run: |
+          python -m workers.status start rates "Starting (${{ github.event_name }}: ${{ inputs.reason || 'schedule' }})"
+          python -m workers.catalog
+          bash scripts/commit.sh "rates: running"
+      - name: Run agent
+        run: python -m workers.rates
+      - name: Publish
+        if: always()
+        run: |
+          python -m workers.catalog
+          bash scripts/commit.sh "rates: run ${{ github.run_id }}"

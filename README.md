@@ -16,10 +16,11 @@ A live, public map of the macro, earnings and flow numbers behind DSP's **Netra*
 | Ownership & Supply | GitHub Actions | Weekdays 20:37 | Promoter selling, estimated promoter supply, SMID promoter sales, insider buy/sell ratio, promoter share of market cap, concentration |
 | Market Regime | GitHub Actions | Weekdays 19:47 | Size/style/sector relatives, 200-DMA and red-streak base rates, drawdowns, India VIX, breadth, FII futures, forward-return and sector base-rate tables, factor odds, SIP outcomes |
 | India Macro | GitHub Actions | Weekdays 18:41 | GDP and components, CPI, IIP, WPI index, unemployment, services (MOSPI MCP); World Bank peers; GST/CGA/PPAC monthly via Supervisor |
+| Rates & Credit | GitHub Actions | Weekdays 20:13 | Repo, call rate, system liquidity, VRR; bank credit/deposits (ex-merger), C/D; credit by sector; M3; 10Y–repo, real rates; BIS credit impulse, gap, DSR |
 | Netra Scout | Claude (needs PC + Chrome) | 5th–9th monthly 11:47 | New Netra editions → archive, catalog, cross-checks |
 | Supervisor | Claude | Daily 19:59 + on call | Health checks, failure fixes, anomaly checks |
 
-Planned agents (Rates & Credit) show their starter data as *snapshot* until they go live.
+Metrics without a live agent show their starter data as *snapshot*.
 
 **On call**
 - **GitHub agents:** Actions tab → pick the agent → *Run workflow*. Any push that changes `workers/<agent>.py` also re-runs that agent.

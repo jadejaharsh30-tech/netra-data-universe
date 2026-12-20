@@ -70,6 +70,12 @@ Goal: keep every agent healthy and the numbers sane.
    - World Bank prices more than 75 days old.
    From the India Macro datasets: CPI YoY outside −3–15%, IIP YoY outside −25–30% (outside 2020), real GDP growth outside −10–15% (outside 2020–21),
    or CPI more than 45 days behind (MOSPI releases on the 12th). A sudden jump at a base-year switch (Jan-2026 CPI, Apr-2024 IIP) means the join needs checking. The Pink Sheet is published in the first week of each month, and its file link changes every January; the worker finds it on the commodity-markets page.
+   From the Rates & Credit datasets (`rates_liquidity_daily.json`, `bank_credit_fortnightly.json`, `credit_by_sector_monthly.json`, `money_supply_fortnightly.json`):
+   - Call rate more than 1.5 pp away from repo on a normal day, or repo not one of RBI's announced rates.
+   - Liquidity surplus/deficit beyond ±₹6 lakh cr, or a figure 100x off its neighbours (a ₹ billion vs ₹ crore unit slip in an old release).
+   - Bank credit or deposit YoY outside −5–30% (the HDFC merger year Jul-2023 to Jun-2024 uses the `_xm` columns), or C/D ratio outside 60–100%.
+   - Sector YoY for bank credit more than 3 pp away from the fortnightly statement's credit growth for the same month.
+   - The latest bank statement more than 25 days old, or liquidity more than 5 working days old. RBI's archive URL or table layout changing shows up as `noparse` releases in the agent's warnings.
 5. Monthly releases (only between the 2nd and 10th of a month, and only for a month not yet in `store/macro_manual.csv`). Use WebSearch/WebFetch on official pages only (pib.gov.in, gst.gov.in, cga.nic.in, ppac.gov.in):
    - GST: the month's gross GST collections in ₹ crore and the YoY % stated in the release.
    - CGA "Monthly Accounts" for the latest month: fiscal deficit year-to-date as % of Budget Estimates; gross tax revenue YTD YoY %; central capital expenditure YTD YoY % (compute YoY from the two YTD figures CGA gives, and say so in `note`).
