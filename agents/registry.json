@@ -176,15 +176,28 @@
    "id": "ownership",
    "name": "Ownership & Supply",
    "runner": "github-actions",
-   "phase": "planned",
+   "phase": "live",
    "sections": [
     "06"
    ],
-   "schedule": "Weekly + quarterly",
+   "schedule": "Weekdays 20:37 IST",
    "sources": [
-    "NSE shareholding patterns, bulk/block deals, SAST/PIT disclosures"
+    "NSE insider-trading disclosures (JSON to Apr-2026, XBRL from May-2026)",
+    "NSE shareholding patterns",
+    "NSE MCAP file (from mid-2024)"
    ],
-   "role": "Promoter/FPI/DII/retail ownership, promoter selling, insider trades, IPO/QIP/OFS supply."
+   "role": "Promoter selling (market and block sales), estimated promoter supply (DSP method), SMID promoter sales, insider buy/sell ratio, promoters’ share of market cap, top-10/100 concentration.",
+   "workflow": "ownership.yml",
+   "cron": [
+    "7 15 * * 1-5"
+   ],
+   "max_age_hours": 80,
+   "datasets": [
+    "promoter_selling_monthly",
+    "promoter_supply_quarterly",
+    "market_cap_concentration_monthly"
+   ],
+   "task_default": "Reading NSE insider-trading filings"
   },
   {
    "id": "india_macro",

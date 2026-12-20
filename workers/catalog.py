@@ -27,6 +27,13 @@ OVERRIDE = {
     "US labour:": ("us_job_openings_rate_pct", None, "us_rates_liquidity_monthly"),
     "Inflation-adjusted gold": ("gold_real_usd_oz_today", None, "gold_silver_fair_value_monthly"),
     "Rupee add-on to gold": ("rupee_addon_gold_5y_cagr_pp", None, "gold_silver_fair_value_monthly"),
+    "Promoter selling — 12M sum": ("promoter_sell_usd_bn_12m", None, "promoter_selling_monthly"),
+    "Estimated promoter supply": ("gross_supply_usd_bn_4q", None, "promoter_supply_quarterly"),
+    "SMID promoter stake sales": ("promoter_sell_smid_cr_12m", None, "promoter_selling_monthly"),
+    "Promoter / FII / DII / public ownership": ("promoter_share_of_mcap_pct", None, "market_cap_concentration_monthly"),
+    "Top 10 / Nifty 50 share of total India market cap": ("top10_share_pct", None, "market_cap_concentration_monthly"),
+    "Market cap share: Top 100": ("top100_share_pct", None, "market_cap_concentration_monthly"),
+    "Insider (PIT) buy/sell value ratio": ("insider_buy_sell_ratio_3m", None, "promoter_selling_monthly"),
 }
 
 
@@ -73,7 +80,9 @@ def fmt(v, col):
     if v is None:
         return "—"
     if "usd_bn" in col and "pct" not in col:
-        return (("-" if v < 0 else "+") + f"${abs(v):,.1f}bn") if "roll" in col or "change" in col else f"${v:,.0f}bn"
+        return (("-" if v < 0 else "+") + f"${abs(v):,.1f}bn") if "roll" in col or "change" in col else f"${v:,.1f}bn"
+    if col.endswith("_cr") or "_cr_" in col:
+        return f"₹{v:,.0f} cr"
     if "pct_gdp" in col:
         return f"{v:.1f}% of GDP"
     if col.endswith("_pct") or col.endswith("_pp"):

@@ -1,7 +1,7 @@
 # Playbook for the Claude agents
 
 You are one of the Claude agents of the **Netra Data Universe** (repo `jadejaharsh30-tech/netra-data-universe`).
-Data workers (Valuation, Flows, External & Rupee, Global & US, Commodities) run on GitHub Actions. You handle the work that needs judgement.
+Data workers (Valuation, Flows, External & Rupee, Global & US, Commodities, Ownership & Supply) run on GitHub Actions. You handle the work that needs judgement.
 Nobody is watching: never stop to ask a question. Do the work, record what you did, and push.
 
 ## 0. Setup (every run)
@@ -56,6 +56,11 @@ Goal: keep every agent healthy and the numbers sane.
    - Gold more than 60% above or below the fair-value midpoint, or the gold/silver ratio outside 30–130.
    - US HY spread outside 2–12%, or the AAA spread over the 10Y outside 0–3 pp.
    - US federal debt or total non-financial credit moving more than 5 pp of GDP in one quarter.
+   From `data/series/promoter_selling_monthly.json`, `promoter_supply_quarterly.json` and `market_cap_concentration_monthly.json`:
+   - 12M promoter selling outside $2–100bn, or a single month more than 4x its 12-month average (check for a filing error, e.g. value in lakhs).
+   - Estimated promoter supply (gross, 4Q) more than double or less than half the 12M promoter selling: one of the two feeds may be incomplete.
+   - Top-10 share of market cap outside 10–40%, or the MCAP file covering fewer than 2,000 companies.
+   - Over 30% of new insider XBRL files unreadable (the run fails), or the XBRL tag names changed (the parser finds no trades in a month with filings).
    - World Bank prices more than 75 days old. The Pink Sheet is published in the first week of each month, and its file link changes every January; the worker finds it on the commodity-markets page.
 5. Finish with a one-line summary, e.g. `ok "2 healthy, 1 fixed (flows: NSDL table moved), 0 anomalies"`.
 
