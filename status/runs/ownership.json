@@ -1,0 +1,12 @@
+[
+ {
+  "started": "2026-12-20T10:37:09+00:00",
+  "trigger": "code change",
+  "url": "https://github.com/jadejaharsh30-tech/netra-data-universe/actions/runs/50614246256",
+  "outcome": "failed",
+  "finished": "2026-12-20T10:39:57+00:00",
+  "duration_s": 168.2,
+  "rows": 0,
+  "message": "RuntimeError: Could not read 4218/4361 insider XBRL files from NSE"
+ }
+]

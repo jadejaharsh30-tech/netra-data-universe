@@ -1,0 +1,8 @@
+[
+ {
+  "t": "2026-12-20T10:39:57+00:00",
+  "agent": "ownership",
+  "kind": "failure",
+  "text": "RuntimeError: Could not read 4218/4361 insider XBRL files from NSE"
+ }
+]
