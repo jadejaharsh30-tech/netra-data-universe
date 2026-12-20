@@ -136,3 +136,40 @@ def run_agent(agent, fn):
         add_events(agent, [{"kind": "failure", "text": err}])
         print(f"[{agent}] FAILED: {err}", file=sys.stderr)
         return 1
+
+
+# ---- partitioned stores: big tables live as one CSV per year/month so git history only grows by the part that changed ----
+PARTS = {"valuation_daily": ("date", 4), "own_pit_old": ("month", 4), "own_pit_new": ("month", 4),
+         "own_shp": ("quarter", 4), "own_mcap": ("month", 4)}
+
+
+def load_table(name, default=None, **read_kw):
+    """Read a store table: its partition folder if present, else the legacy single CSV, else `default`."""
+    import pandas as pd
+    folder, legacy = STORE / name, STORE / f"{name}.csv"
+    files = sorted(folder.glob("*.csv")) if folder.is_dir() else []
+    if files:
+        return pd.concat([pd.read_csv(f, **read_kw) for f in files], ignore_index=True)
+    if legacy.exists():
+        return pd.read_csv(legacy, **read_kw)
+    return default.copy() if default is not None else pd.DataFrame()
+
+
+def save_table(name, df):
+    """Write a store table. Partitioned tables write only the parts whose content changed and retire the legacy CSV."""
+    if name not in PARTS:
+        df.to_csv(STORE / f"{name}.csv", index=False); return
+    col, n = PARTS[name]
+    folder = STORE / name; folder.mkdir(exist_ok=True)
+    keys = df[col].astype(str).str[:n]
+    keep = set()
+    for k, g in df.groupby(keys, sort=True):
+        f = folder / f"{k}.csv"; keep.add(f.name); txt = g.to_csv(index=False)
+        if not f.exists() or f.read_text() != txt:
+            f.write_text(txt)
+    for f in folder.glob("*.csv"):
+        if f.name not in keep:
+            f.unlink()
+    legacy = STORE / f"{name}.csv"
+    if legacy.exists():
+        legacy.unlink()

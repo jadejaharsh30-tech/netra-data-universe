@@ -19,7 +19,8 @@ for f in sorted(src.glob("*.csv")):
     sid = f.stem
     freq = "Q" if "quarterly" in sid else "M" if "monthly" in sid else "A"
     print(sid, write_series(sid, df, own.get(sid, "unassigned"), titles.get(sid, sid), freq, "Starter snapshot (25-Nov-2026)"))
-st = pd.read_csv(valuation.STORE / "valuation_daily.csv")
+from workers.common import load_table
+st = load_table("valuation_daily")
 g = pd.read_csv(valuation.STORE / "fred" / "INDIRLTLT01STM.csv", parse_dates=["observation_date"]).set_index("observation_date").iloc[:, 0]
 g.index = g.index.to_period("M")
 val, ye, snap, splice, lastd = valuation.compute(st, g.groupby(level=0).last())

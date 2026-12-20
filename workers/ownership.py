@@ -10,7 +10,7 @@ import io, re, sys, time, zipfile
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta
 import pandas as pd
-from .common import STORE, IST, run_agent, session, write_series, set_status
+from .common import STORE, IST, run_agent, session, write_series, set_status, load_table, save_table
 from .fredlib import load, monthly as m
 
 AGENT = "ownership"
@@ -24,7 +24,7 @@ BUDGET_S = 30 * 60                   # time allowed per run for reading XBRL fil
 MAX_TRADE_RS = 5e11                  # ₹50,000 cr: no single promoter trade is larger; bigger values are unit errors in filings
 MAX_PRICE_RS = 3e5                   # ₹3 lakh a share: implied prices above this are unit errors
 STORE_VERSION = 2                    # bump to force a re-read of the old feed when filters change
-P = {k: STORE / f"own_{k}.csv" for k in ("pit_old", "pit_new", "shp", "mcap")}
+T = {k: f"own_{k}" for k in ("pit_old", "pit_new", "shp", "mcap")}   # store tables (partitioned by year)
 SALE_MODES = {"market sale": "market", "market": "market", "off market": "off_market", "block deal": "off_market",
               "invocation of pledge": "pledge_invoked", "pledge invoke": "pledge_invoked"}
 
@@ -72,7 +72,7 @@ def get_rows(s, url):
 
 # ---------------- insider trades, old feed (static after Apr-2026) ----------------
 def pit_old(s):
-    have = pd.read_csv(P["pit_old"]) if P["pit_old"].exists() else pd.DataFrame(columns=["month"])
+    have = load_table(T["pit_old"], pd.DataFrame(columns=["month"]))
     if "v" not in have or (have["v"] < STORE_VERSION).any():
         have = pd.DataFrame(columns=["month"])   # filters changed: read the old feed again
     done = set(have["month"].astype(str))
@@ -100,7 +100,7 @@ def pit_old(s):
         new = pd.DataFrame(rows).groupby(["month", "symbol", "promoter", "side", "mode"], as_index=False).agg(value_rs=("value_rs", "sum"), n=("value_rs", "size"))
         new["v"] = STORE_VERSION
         have = pd.concat([have, new], ignore_index=True)
-        have.to_csv(P["pit_old"], index=False)
+        save_table(T["pit_old"], have)
     return len(rows), dropped
 
 
@@ -130,8 +130,8 @@ def parse_pit_xml(text):
 
 
 def pit_new(s):
-    have = pd.read_csv(P["pit_new"], dtype={"appId": str, "prevAppId": str}) if P["pit_new"].exists() else pd.DataFrame(
-        columns=["appId", "prevAppId", "month", "symbol", "promoter", "side", "mode", "value_rs", "n"])
+    have = load_table(T["pit_new"], pd.DataFrame(columns=["appId", "prevAppId", "month", "symbol", "promoter", "side", "mode", "value_rs", "n"]),
+                      dtype={"appId": str, "prevAppId": str})
     seen = set(have["appId"].astype(str))
     today = datetime.now(IST).date()
     filings, d = [], NEW_START   # list every filing since the switch each run (cheap); only unseen ones are downloaded
@@ -187,7 +187,7 @@ def pit_new(s):
         new = pd.DataFrame(rows)
         revised = set(new["prevAppId"]) - {"", "nan", "None"}
         have = pd.concat([have[~have["appId"].astype(str).isin(revised)], new], ignore_index=True)   # a revision replaces its original
-        have.to_csv(P["pit_new"], index=False)
+        save_table(T["pit_new"], have.sort_values(["month", "appId"], kind="stable"))
     read = len(todo) - len(pending) - failed
     if len(todo) >= 10 and read == 0:
         raise RuntimeError(f"Could not read any of {len(todo)} insider XBRL files from NSE; responses: {codes}")
@@ -196,7 +196,7 @@ def pit_new(s):
 
 # ---------------- shareholding patterns ----------------
 def shareholding(s):
-    have = pd.read_csv(P["shp"]) if P["shp"].exists() else pd.DataFrame(columns=["symbol", "quarter", "promoter_pct", "broadcast"])
+    have = load_table(T["shp"], pd.DataFrame(columns=["symbol", "quarter", "promoter_pct", "broadcast"]))
     today = datetime.now(IST).date()
     start = HIST_START if have.empty else today - timedelta(days=150)
     rows, d = [], start
@@ -219,13 +219,13 @@ def shareholding(s):
         have = pd.concat([have, pd.DataFrame(rows)], ignore_index=True)
         have["_t"] = pd.to_datetime(have["broadcast"], format="%d-%b-%Y %H:%M:%S", errors="coerce")
         have = have.sort_values("_t").drop_duplicates(["symbol", "quarter"], keep="last").drop(columns="_t")   # latest revision wins
-        have.to_csv(P["shp"], index=False)
+        save_table(T["shp"], have.sort_values(["quarter", "symbol"], kind="stable"))
     return len(rows)
 
 
 # ---------------- market cap (month-end MCAP file) ----------------
 def mcap(s):
-    have = pd.read_csv(P["mcap"]) if P["mcap"].exists() else pd.DataFrame(columns=["month", "symbol", "mcap_cr"])
+    have = load_table(T["mcap"], pd.DataFrame(columns=["month", "symbol", "mcap_cr"]))
     done = set(have["month"].astype(str))
     today = datetime.now(IST).date()
     rows = []
@@ -254,7 +254,7 @@ def mcap(s):
         new = pd.concat(rows)
         have = pd.concat([have[~have["month"].astype(str).isin(new["month"].unique())], new], ignore_index=True)
         have = have.sort_values("mcap_cr", ascending=False).drop_duplicates(["month", "symbol"]).sort_values(["month", "mcap_cr"], ascending=[True, False])
-        have.to_csv(P["mcap"], index=False)
+        save_table(T["mcap"], have)
     return len(rows)
 
 
@@ -268,13 +268,13 @@ def usdinr():
 
 def compute():
     fx = usdinr()
-    old = pd.read_csv(P["pit_old"]) if P["pit_old"].exists() else pd.DataFrame()
-    new = pd.read_csv(P["pit_new"]) if P["pit_new"].exists() else pd.DataFrame()
+    old = load_table(T["pit_old"], pd.DataFrame())
+    new = load_table(T["pit_new"], pd.DataFrame())
     if len(new):   # the same trade filed again under a new id (no revision link): keep one
         new = new.drop_duplicates(["month", "symbol", "promoter", "side", "mode", "value_rs", "n"])
     pit = pd.concat([old.drop(columns=["v"], errors="ignore"), new.drop(columns=["appId", "prevAppId"], errors="ignore")], ignore_index=True)
     pit = pit[pit["side"].isin(["Buy", "Sell"]) & (pit["value_rs"] <= MAX_TRADE_RS)]
-    mc = pd.read_csv(P["mcap"]) if P["mcap"].exists() else pd.DataFrame(columns=["month", "symbol", "mcap_cr"])
+    mc = load_table(T["mcap"], pd.DataFrame(columns=["month", "symbol", "mcap_cr"]))
     mc["rank"] = mc.groupby("month")["mcap_cr"].rank(ascending=False, method="first")
     top100 = {(r.month, r.symbol) for r in mc[mc["rank"] <= 100].itertuples()}
     cap = mc.set_index(["month", "symbol"])["mcap_cr"]   # a month's sales above 80% of the company's market cap are filing errors (control sales can reach ~50%)
@@ -320,7 +320,7 @@ def compute():
     ps.loc[ps["partial_month"] == 1, roll_cols] = None   # a part-month would understate rolling sums
 
     # Estimated promoter supply (DSP method): -(Δ promoter %) × prior quarter-end market cap, summed over companies
-    shp = pd.read_csv(P["shp"]) if P["shp"].exists() else pd.DataFrame(columns=["symbol", "quarter", "promoter_pct"])
+    shp = load_table(T["shp"], pd.DataFrame(columns=["symbol", "quarter", "promoter_pct"]))
     shp = shp.sort_values(["symbol", "quarter"])
     shp["prev_pct"] = shp.groupby("symbol")["promoter_pct"].shift()
     shp["prev_q"] = shp.groupby("symbol")["quarter"].shift()
@@ -340,7 +340,7 @@ def compute():
 
     # Market-cap concentration and promoter share of market cap
     conc = []
-    allp = pd.read_csv(P["shp"]) if P["shp"].exists() else pd.DataFrame(columns=["symbol", "quarter", "promoter_pct"])
+    allp = load_table(T["shp"], pd.DataFrame(columns=["symbol", "quarter", "promoter_pct"]))
     for k, g in mc.groupby("month"):
         tot = g["mcap_cr"].sum()
         rec = {"month": k, "total_mcap_cr": tot, "companies": len(g),

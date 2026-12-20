@@ -9,7 +9,7 @@ import io, json, sys, time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta
 import numpy as np, pandas as pd
-from .common import STORE, DATA, IST, run_agent, session, write_series, set_status
+from .common import STORE, DATA, IST, run_agent, session, write_series, set_status, load_table
 from .fredlib import refresh, load, monthly as fm
 
 AGENT = "regime"
@@ -218,7 +218,7 @@ def series_json(name):
 def compute():
     tri = load_store("tri").assign(date=lambda x: pd.to_datetime(x["date"])).pivot(index="date", columns="index", values="tri").sort_index()
     tm = tri.resample("ME").last(); tm.index = tm.index.to_period("M")
-    val = pd.read_csv(STORE / "valuation_daily.csv", parse_dates=["date"])
+    val = load_table("valuation_daily").assign(date=lambda x: pd.to_datetime(x["date"]))
     n50 = val[val["index"] == "NIFTY 50"].set_index("date")["close"].sort_index()
     vm = series_json("india_co_valuations_monthly")
     vpe = vm.pivot(index="month", columns="index", values="pe"); vpb = vm.pivot(index="month", columns="index", values="pb")
@@ -327,7 +327,7 @@ def compute():
         print("flows input missing:", e)
     # PSU share of market cap (current Nifty PSE constituents x Ownership agent's MCAP file)
     try:
-        mc = pd.read_csv(STORE / "own_mcap.csv"); pse = set(pd.read_csv(STORE / "regime_pse_list.csv")["symbol"])
+        mc = load_table("own_mcap"); pse = set(pd.read_csv(STORE / "regime_pse_list.csv")["symbol"])
         g = mc.groupby("month").apply(lambda x: x[x["symbol"].isin(pse)]["mcap_cr"].sum() / x["mcap_cr"].sum() * 100, include_groups=False)
         g.index = pd.PeriodIndex(g.index, freq="M"); mr["psu_pse_share_of_mcap_pct"] = g.reindex(mr.index)
     except Exception as e:

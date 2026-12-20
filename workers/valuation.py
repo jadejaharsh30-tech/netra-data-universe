@@ -3,7 +3,7 @@ Source: NSE daily 'all indices close' file (nsearchives.nseindia.com/content/ind
 import io, sys, time
 from datetime import date, datetime, timedelta
 import numpy as np, pandas as pd
-from .common import STORE, IST, run_agent, session, write_series, set_status
+from .common import STORE, IST, run_agent, session, write_series, set_status, load_table, save_table
 
 AGENT = "valuation"
 URL = "https://nsearchives.nseindia.com/content/indices/ind_close_all_{d}.csv"
@@ -111,14 +111,13 @@ def compute(store, gsec):
 
 
 def main():
-    p = STORE / "valuation_daily.csv"
-    store = pd.read_csv(p)
+    store = load_table("valuation_daily")
     prev = pd.to_datetime(store["date"]).max()
     new, got, probe_warn = fetch_new(store)
     warnings = [probe_warn] if probe_warn else []
     if len(new):
         store = pd.concat([store, new]).drop_duplicates(["date", "index"], keep="last").sort_values(["date", "index"])
-        store.to_csv(p, index=False)
+        save_table("valuation_daily", store)
         n_idx = new["index"].nunique()
         if n_idx < 24:
             warnings.append(f"Only {n_idx}/24 indices found in the latest NSE file — check index name changes")
