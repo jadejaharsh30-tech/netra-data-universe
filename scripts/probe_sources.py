@@ -315,6 +315,62 @@ def regime_probe2():
     return out
 
 
+class MCP:
+    """Minimal MCP client over streamable HTTP (JSON-RPC; replies may come as SSE)."""
+    def __init__(self, url):
+        self.url, self.sid, self.n = url, None, 0
+        self.call_raw("initialize", {"protocolVersion": "2025-03-26", "capabilities": {}, "clientInfo": {"name": "ndu", "version": "1"}})
+        self.notify("notifications/initialized")
+
+    def _post(self, body):
+        h = {"Content-Type": "application/json", "Accept": "application/json, text/event-stream"}
+        if self.sid:
+            h["Mcp-Session-Id"] = self.sid
+        r = s.post(self.url, json=body, headers=h, timeout=90)
+        self.sid = r.headers.get("Mcp-Session-Id", self.sid)
+        return r
+
+    def notify(self, method):
+        self._post({"jsonrpc": "2.0", "method": method})
+
+    def call_raw(self, method, params=None):
+        self.n += 1
+        r = self._post({"jsonrpc": "2.0", "id": self.n, "method": method, "params": params or {}})
+        txt = r.text
+        if "text/event-stream" in r.headers.get("content-type", ""):
+            datas = [l[5:].strip() for l in txt.splitlines() if l.startswith("data:")]
+            txt = datas[-1] if datas else "{}"
+        return json.loads(txt)
+
+    def tool(self, name, args):
+        res = self.call_raw("tools/call", {"name": name, "arguments": args})
+        if "error" in res:
+            return {"error": res["error"]}
+        parts = res.get("result", {}).get("content", [])
+        txt = "".join(p.get("text", "") for p in parts if p.get("type") == "text")
+        try:
+            return json.loads(txt)
+        except Exception:
+            return txt
+
+
+def mcp_probe():
+    out = {}
+    m = MCP("https://mcp.mospi.gov.in/")
+    tl = m.call_raw("tools/list")
+    out["tools"] = [{"name": t["name"], "desc": t.get("description", "")[:300], "schema": t.get("inputSchema", {})} for t in tl.get("result", {}).get("tools", [])]
+    ds = m.tool("list_datasets", {})
+    out["list_datasets"] = ds if isinstance(ds, (dict, list)) and len(json.dumps(ds)) < 20000 else str(ds)[:6000]
+    return out
+
+
+try:
+    _mcp = mcp_probe()
+except Exception as e:
+    _mcp = {"error": f"{type(e).__name__}: {str(e)[:300]}"}
+json.dump({"probed": datetime.now(timezone.utc).replace(microsecond=0).isoformat(), "mcp": _mcp},
+          open("status/source_probe_ownership.json", "w"), indent=1)
+raise SystemExit(0)
 def macro_probe():
     out = []
 
