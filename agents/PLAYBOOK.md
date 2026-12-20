@@ -58,7 +58,8 @@ Goal: keep every agent healthy and the numbers sane.
    - US federal debt or total non-financial credit moving more than 5 pp of GDP in one quarter.
    From `data/series/promoter_selling_monthly.json`, `promoter_supply_quarterly.json` and `market_cap_concentration_monthly.json`:
    - 12M promoter selling outside $2–100bn, or a single month more than 4x its 12-month average (check for a filing error, e.g. value in lakhs).
-   - Estimated promoter supply (gross, 4Q) more than double or less than half the 12M promoter selling: one of the two feeds may be incomplete.
+   - Estimated promoter supply (gross, 4Q) below 1x or above 4x the 12M promoter selling (normal is about 2x: supply also counts dilution by new issues): one of the two feeds may be incomplete.
+   - Known gap: before mid-2024 there is no market-cap check, so a mis-keyed old filing can still slip through (2020 holds one suspect ₹47,690 cr Sumitomo Chemical India sale). Don't re-flag it daily.
    - Top-10 share of market cap outside 10–40%, or the MCAP file covering fewer than 2,000 companies.
    - Over 30% of new insider XBRL files unreadable (the run fails), or the XBRL tag names changed (the parser finds no trades in a month with filings).
    - World Bank prices more than 75 days old. The Pink Sheet is published in the first week of each month, and its file link changes every January; the worker finds it on the commodity-markets page.
