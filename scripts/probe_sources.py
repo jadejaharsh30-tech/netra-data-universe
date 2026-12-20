@@ -54,59 +54,72 @@ json.dump({"probed": datetime.now(timezone.utc).replace(microsecond=0).isoformat
 # ---- Rates & Credit: which RBI / FBIL / CCIL / BIS / FRED feeds give data (shape only) ----
 def rates_probe():
     res = {}
-    def g(name, url, method="GET", find=None, **kw):
-        t0 = time.time()
-        try:
-            r = s.request(method, url, timeout=30, **kw)
-            ct = r.headers.get("content-type", "")
-            rec = {"status": r.status_code, "bytes": len(r.content), "ct": ct[:40], "secs": round(time.time() - t0, 1)}
-            txt = r.text if ("text" in ct or "json" in ct or "xml" in ct or "csv" in ct) else ""
-            if find and txt:
-                rec["hits"] = sorted(set(re.findall(find, txt, re.I)))[:40]
-            elif txt:
-                rec["snippet"] = re.sub(r"\s+", " ", txt[:300]).replace(KEY or "\0", "***")
-            res[name] = rec
-            return r
-        except Exception as e:
-            res[name] = f"{type(e).__name__}: {str(e)[:150]}".replace(KEY or "\0", "***")
-    # RBI website pages: list data links
-    g("rbi_wss_page", "https://www.rbi.org.in/Scripts/BS_ViewWssExtractdetails.aspx", find=r'href="([^"]+\.(?:xlsx?|pdf|zip|aspx\?[^"]*))"')
-    g("rbi_wss_index", "https://www.rbi.org.in/Scripts/WSSView.aspx", find=r'href="([^"]+)"')
-    g("rbi_press_list", "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx", find=r'>([^<]*(?:Money Market Operations|Sectoral Deployment|Scheduled Banks|Money Supply|Reserve Money|Auction|Statement of Position)[^<]*)<')
-    g("rbi_sectoral_listing", "https://www.rbi.org.in/Scripts/Data_Sectoral_Deployment.aspx", find=r'href="([^"]+\.(?:xlsx?|XLSX?|pdf|PDF))"')
-    g("rbi_mmo_listing", "https://www.rbi.org.in/Scripts/BS_ViewMMO.aspx", find=r'href="([^"]+)"')
-    g("rbi_handbook", "https://www.rbi.org.in/Scripts/AnnualPublications.aspx?head=Handbook%20of%20Statistics%20on%20Indian%20Economy", find=r'href="([^"]+\.(?:xlsx?|XLSX?))"')
-    # DBIE SPA: find its API host and paths in the JS bundles
-    r = g("dbie_home", "https://data.rbi.org.in/DBIE/", find=r'src="([^"]+\.js)"')
-    hits = set()
-    if r is not None and r.status_code == 200:
-        for js in re.findall(r'src="([^"]+\.js)"', r.text)[:8]:
-            u = js if js.startswith("http") else "https://data.rbi.org.in/DBIE/" + js.lstrip("/")
-            try:
-                t = s.get(u, timeout=30).text
-                hits |= set(re.findall(r'https?://[a-zA-Z0-9.\-]+(?:/[A-Za-z0-9_\-./]*)?', t))
-                hits |= set(re.findall(r'["\'](/?(?:api|DBIE|dbie|CIMS|cims)[A-Za-z0-9_/\-.]{3,60})["\']', t))
-            except Exception as e:
-                hits.add("ERR " + str(e)[:60])
-    res["dbie_js_urls"] = sorted(h for h in hits if "w3.org" not in h)[:120]
-    # FBIL, CCIL
-    g("fbil_home", "https://www.fbil.org.in/", find=r'(?:href|src)="([^"]+)"')
-    g("fbil_gsec_page", "https://www.fbil.org.in/#/home", find=r'src="([^"]+\.js)"')
-    g("ccil_home", "https://www.ccilindia.com/", find=r'href="([^"]+(?:yield|curve|zcyc|tenor|rate)[^"]*)"')
-    # BIS statistics API (policy rate, credit to private sector, credit gap, DSR)
-    for nm, key in (("bis_policy_rate", "WS_CBPOL/1.0/M.IN"), ("bis_total_credit", "WS_TC/2.0/Q.IN.P.A.M.770.A"),
-                    ("bis_credit_gap", "WS_CREDIT_GAP/1.0/Q.IN.P.A.C"), ("bis_dsr", "WS_DSR/1.0/Q.IN.P"),
-                    ("bis_eer_check", "WS_EER/1.0/M.N.B.IN")):
-        g(nm, f"https://stats.bis.org/api/v2/data/dataflow/BIS/{key}?lastNObservations=3&format=csv")
-    # FRED India series (API)
+    def ctx(text, pats, w=220, n=6):
+        out = {}
+        for p in pats:
+            hs = []
+            for mm in re.finditer(p, text):
+                hs.append(re.sub(r"\s+", " ", text[max(0, mm.start() - w): mm.end() + w]))
+                if len(hs) >= n:
+                    break
+            out[p] = hs
+        return out
+    # DBIE main bundle: how the gateway is called, and what the WSS reports are
+    try:
+        home = s.get("https://data.rbi.org.in/DBIE/", timeout=30).text
+        js = [j for j in re.findall(r'src="([^"]+\.js)"', home) if j.startswith("main")][0]
+        t = s.get("https://data.rbi.org.in/DBIE/" + js, timeout=60).text
+        res["dbie_main_len"] = len(t)
+        res["dbie_ctx"] = ctx(t, [r"CIMS_Gateway_DBIE", r"queryInterface", r"wssreport2\b", r"getWss|WSS_|wssReport", r"serviceName|SERVICE_NAME", r"ReportDetails|reportData|getReport"], n=4)
+        res["dbie_service_names"] = sorted(set(re.findall(r'["\'](dbie[A-Za-z_]{4,50}|DBIE[A-Za-z_]{4,50}|get[A-Z][A-Za-z]{4,40}(?:Report|Data|List|Details))["\']', t)))[:150]
+    except Exception as e:
+        res["dbie_err"] = str(e)[:200]
+    # RBI press releases: one Money Market Operations release and one SCB statement
+    try:
+        pl = s.get("https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx", timeout=30).text
+        links = re.findall(r'href="([^"]*prid=\d+)"[^>]*>([^<]+)<', pl)
+        res["press_titles"] = [t2.strip()[:90] for _, t2 in links][:60]
+        for key in ("Money Market Operations", "Scheduled Banks", "Money Supply", "Sectoral Deployment"):
+            hit = [(u, t2) for u, t2 in links if key.lower() in t2.lower()]
+            if hit:
+                u = hit[0][0]; u = u if u.startswith("http") else "https://www.rbi.org.in/Scripts/" + u.split("/")[-1]
+                r = s.get(u, timeout=30)
+                txt = re.sub(r"<[^>]+>", " ", r.text); txt = re.sub(r"\s+", " ", txt)
+                i = txt.find(key)
+                res["release_" + key] = {"url": u, "status": r.status_code, "text": txt[i: i + 1500],
+                                          "files": re.findall(r'href="([^"]+\.(?:xlsx?|XLSX?|pdf|PDF))"', r.text)[:6]}
+    except Exception as e:
+        res["press_err"] = str(e)[:200]
+    # Press release archive by month (for history)
+    try:
+        r = s.post("https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx", data={"hdnYear": "2019", "hdnMonth": "6"}, timeout=30)
+        res["press_archive_2019_06"] = {"status": r.status_code, "mmo_count": r.text.count("Money Market Operations"), "titles": re.findall(r'prid=\d+"[^>]*>([^<]+)<', r.text)[:5]}
+    except Exception as e:
+        res["press_archive_err"] = str(e)[:150]
+    # FBIL bundle: API endpoints
+    try:
+        home = s.get("https://www.fbil.org.in/", timeout=30).text
+        js = [j for j in re.findall(r'src="([^"]+\.js)"', home) if j.startswith("main")][0]
+        t = s.get("https://www.fbil.org.in/" + js, timeout=60).text
+        res["fbil_urls"] = sorted(set(re.findall(r'["\'](/?(?:wasdm|api|fbil|getData|Get)[A-Za-z0-9_/\-.?=]{3,80})["\']', t)))[:120]
+        res["fbil_hosts"] = sorted(set(re.findall(r'https?://[a-zA-Z0-9.\-]+', t)))[:40]
+    except Exception as e:
+        res["fbil_err"] = str(e)[:200]
+    # FRED: last observation dates
     if KEY:
-        for sid in ("INDIRLTLT01STM", "IR3TIB01INM156N", "INTDSRINM193N", "MABMM301INM189S", "QINPAM770A", "CRDQINAPABIS", "INDLOCOSTORSTM", "MYAGM3INM189N"):
-            g("fred_" + sid, f"https://api.stlouisfed.org/fred/series/observations?series_id={sid}&api_key={KEY}&file_type=json&sort_order=desc&limit=2")
-    # niftyindices bond indices (yield column?)
-    H = {"Referer": "https://www.niftyindices.com/", "Content-Type": "application/json; charset=UTF-8", "X-Requested-With": "XMLHttpRequest"}
-    for nm in ("NIFTY 10 YR BENCHMARK G-SEC", "NIFTY 5 YR BENCHMARK G-SEC", "NIFTY AAA CORPORATE BOND", "NIFTY 1D RATE INDEX", "NIFTY 91 DAY T-BILL"):
-        g("ni_" + nm, "https://www.niftyindices.com/BackPage/getHistoricaldatatabletoString", method="POST", headers=H,
-          json={"cinfo": "{'name':'%s','startDate':'01-Dec-2026','endDate':'18-Dec-2026','indexName':'%s'}" % (nm, nm)})
+        for sid in ("INDIRLTLT01STM", "INTDSRINM193N", "MABMM301INM189S", "MYAGM3INM189N", "QINPAM770A", "INDLOCOSTORSTM", "IRSTCI01INM156N", "IR3TIB01INM156N"):
+            try:
+                j = s.get(f"https://api.stlouisfed.org/fred/series/observations?series_id={sid}&api_key={KEY}&file_type=json&sort_order=desc&limit=1", timeout=30).json()
+                o = (j.get("observations") or [{}])[0]
+                res["fred_" + sid] = {"count": j.get("count"), "last": o.get("date"), "value": o.get("value"), "err": j.get("error_message")}
+            except Exception as e:
+                res["fred_" + sid] = str(e)[:100]
+    # BIS policy rate history length
+    try:
+        r = s.get("https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CBPOL/1.0/M.IN?format=csv", timeout=30)
+        res["bis_policy_rows"] = r.text.count("\n")
+    except Exception as e:
+        res["bis_err"] = str(e)[:100]
     return res
 
 
