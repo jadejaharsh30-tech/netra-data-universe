@@ -372,38 +372,46 @@ def summarize(md):
 
 
 def mcp_probe():
+    import sys as _s; _s.path.insert(0, ".")
+    from workers.mospi import Mospi
     out = {}
-    m = MCP("https://mcp.mospi.gov.in/")
-    tl = m.call_raw("tools/list")
-    for t in tl.get("result", {}).get("tools", []):
-        if t["name"] in ("get_data", "get_metadata"):
-            out["schema_" + t["name"]] = t.get("inputSchema", {})
-            out["desc_" + t["name"]] = t.get("description", "")[:2500]
-    q = "netra-data-universe India Macro agent: monthly macro series"
-    samples = [("NAS", {"base_year": "2022-23", "indicator_code": "5", "limit": "60"}),
-               ("NAS", {"base_year": "2022-23", "indicator_code": "5", "frequency_code": "2", "limit": "60"}),
-               ("NAS", {"base_year": "2011-12", "indicator_code": "5", "frequency_code": "2", "series": "Current", "limit": "60"}),
-               ("NAS", {"base_year": "2011-12", "indicator_code": "5", "series": "Back", "limit": "60"}),
-               ("CPI", {"base_year": "2024", "year": "2026", "sector_code": "3", "limit": "60"}),
-               ("CPI", {"base_year": "2012", "series": "Current", "year": "2025", "state_code": "99", "sector_code": "3", "group_code": "0", "limit": "30"}),
-               ("CPI", {"base_year": "2012", "series": "Back", "state_code": "99", "sector_code": "3", "group_code": "0", "limit": "30"}),
-               ("IIP", {"base_year": "2022-23", "frequency": "Monthly", "year": "2026", "category_code": "4", "limit": "30"}),
-               ("IIP", {"base_year": "2011-12", "frequency": "Monthly", "year": "2025", "category_code": "4", "limit": "30"}),
-               ("WPI", {"base_year": "2022-23", "year": "2026", "major_group_code": "1000000000", "limit": "30"}),
-               ("PLFS", {"indicator_code": "3", "frequency_code": "3", "limit": "30"}),
-               ("ISP", {"frequency_code": "2", "year": "2025-26", "broad_sub_sector_code": "23", "limit": "30"})]
-    for d, f in samples:
+    m = Mospi(s)
+    def t(label, ds, f):
         try:
-            r = m.tool("get_data", {"dataset": d, "filters": f, "user_query": q})
-            rows = r.get("data") if isinstance(r, dict) else None
-            if isinstance(rows, dict):
-                rows = next((v for v in rows.values() if isinstance(v, list)), rows)
-            out[f"data_{d}_{json.dumps(f)}"] = {"n": len(rows) if isinstance(rows, list) else None,
-                                                 "keys": list(rows[0]) if isinstance(rows, list) and rows and isinstance(rows[0], dict) else None,
-                                                 "rows": rows[:3] if isinstance(rows, list) else str(r)[:900],
-                                                 "other": {k: str(v)[:300] for k, v in r.items() if k != "data"} if isinstance(r, dict) else None}
+            r = m.tool("get_data", {"dataset": ds, "filters": f})
+            d = r.get("data") if isinstance(r, dict) else None
+            out[label] = {"error": r.get("error") if isinstance(r, dict) else None, "hint": str(r.get("hint", ""))[:200] if isinstance(r, dict) else "",
+                          "n": len(d) if isinstance(d, list) else None, "meta": str(r.get("meta_data", ""))[:150] if isinstance(r, dict) else "",
+                          "first": d[0] if isinstance(d, list) and d else str(r)[:300]}
         except Exception as e:
-            out[f"data_{d}_{json.dumps(f)}"] = f"error {e}"[:300]
+            out[label] = f"exception {e}"[:300]
+    base = {"base_year": "2012", "series": "Back", "state_code": "99", "sector_code": "3", "group_code": "0"}
+    t("cpi_limit30", "CPI", {**base, "limit": "30"})
+    t("cpi_limit100", "CPI", {**base, "limit": "100"})
+    t("cpi_limit1000", "CPI", {**base, "limit": "1000"})
+    t("cpi_limit100_page1", "CPI", {**base, "limit": "100", "page": "1"})
+    t("cpi_current_limit100", "CPI", {"base_year": "2012", "series": "Current", "state_code": "99", "sector_code": "3", "group_code": "0", "limit": "100"})
+    t("cpi_current_year2025", "CPI", {"base_year": "2012", "series": "Current", "year": "2025", "state_code": "99", "sector_code": "3", "group_code": "0"})
+    t("cpi2024", "CPI", {"base_year": "2024", "series": "Current", "state_code": "1", "sector_code": "3", "division_code": "0", "limit": "50"})
+    md24 = m.metadata("CPI", base_year="2024", level="Group")
+    out["cpi2024_md"] = str(md24)[:2500]
+    p0 = {"indicator_code": "3", "frequency_code": "3", "state_code": "99", "age_code": "1", "gender_code": "3", "sector_code": "3"}
+    t("plfs_all_limit100", "PLFS", {**p0, "year": "all", "limit": "100"})
+    t("plfs_2026", "PLFS", {**p0, "year": "2026", "limit": "50"})
+    t("plfs_all_page2", "PLFS", {**p0, "year": "all", "limit": "100", "page": "2"})
+    ind = m.tool("get_indicators", {"dataset": "NAS"})
+    out["nas_ind_type"] = str(type(ind)) + " keys " + str(list(ind)[:5] if isinstance(ind, dict) else "")
+    items = ind.get("data", {}).get("indicator", []) if isinstance(ind, dict) and isinstance(ind.get("data"), dict) else []
+    out["nas_names"] = [(i.get("indicator_code"), i.get("name")) for i in items]
+    t("nas_2223_q", "NAS", {"base_year": "2022-23", "indicator_code": "5", "series": "Current", "frequency_code": "2", "limit": "100"})
+    t("nas_2223_a", "NAS", {"base_year": "2022-23", "indicator_code": "5", "series": "Current", "frequency_code": "1", "limit": "100"})
+    t("nas_1112_back_a", "NAS", {"base_year": "2011-12", "indicator_code": "5", "series": "Back", "frequency_code": "1", "limit": "100"})
+    for ind_ in ["NE.GFI.TOTL.CD", "NE.GFI.TOTL.ZS", "NE.GDI.FTOT.ZS", "NE.GDI.FTOT.CD", "NY.GDP.PCAP.CD"]:
+        try:
+            r = s.get(f"https://api.worldbank.org/v2/country/IND;CHN/indicator/{ind_}?format=json&per_page=50&mrv=2", timeout=40)
+            out["wb_" + ind_] = r.text[:220]
+        except Exception as e:
+            out["wb_" + ind_] = str(e)[:150]
     return out
 
 
