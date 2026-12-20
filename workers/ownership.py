@@ -51,11 +51,13 @@ def month_end(d):
     return date(d.year + (d.month == 12), d.month % 12 + 1, 1) - timedelta(days=1)
 
 
-def get_json(s, url):
+def get_rows(s, url):
+    """NSE answers either {"data": [...]} or a bare list."""
     time.sleep(0.6)   # be polite to NSE
     r = s.get(url, headers=REF, timeout=60)
     r.raise_for_status()
-    return r.json()
+    j = r.json()
+    return j if isinstance(j, list) else (j.get("data") or [])
 
 
 # ---------------- insider trades, old feed (static after Apr-2026) ----------------
@@ -68,7 +70,7 @@ def pit_old(s):
         if k in done:
             continue
         set_status(AGENT, task=f"Back-filling insider trades {k} (old feed)")
-        data = get_json(s, API + f"corporates-pit?index=equities&from_date={d:%d-%m-%Y}&to_date={month_end(d):%d-%m-%Y}").get("data", [])
+        data = get_rows(s, API + f"corporates-pit?index=equities&from_date={d:%d-%m-%Y}&to_date={month_end(d):%d-%m-%Y}")
         for x in data:
             side = x.get("tdpTransactionType")
             if side not in ("Buy", "Sell") or str(x.get("secType", "")).lower() not in ("equity shares", "equity"):
@@ -116,12 +118,11 @@ def pit_new(s):
         columns=["appId", "prevAppId", "month", "symbol", "promoter", "side", "mode", "value_rs", "n"])
     seen = set(have["appId"].astype(str))
     today = datetime.now(IST).date()
-    start = NEW_START if have.empty else max(NEW_START, today - timedelta(days=21))
-    filings, d = [], start
+    filings, d = [], NEW_START   # list every filing since the switch each run (cheap); only unseen ones are downloaded
     while d <= today:   # 15-day windows keep each list response small
         e = min(today, d + timedelta(days=14))
         set_status(AGENT, task=f"Listing insider filings {d:%d-%b} to {e:%d-%b-%Y} (XBRL feed)")
-        filings += get_json(s, API + f"corporates-pit-gg?index=equities&from_date={d:%d-%m-%Y}&to_date={e:%d-%m-%Y}").get("data", [])
+        filings += get_rows(s, API + f"corporates-pit-gg?index=equities&from_date={d:%d-%m-%Y}&to_date={e:%d-%m-%Y}")
         d = e + timedelta(days=1)
     todo = {str(f["appId"]): f for f in filings if str(f.get("appId")) not in seen and f.get("xmlFileName")}
     set_status(AGENT, task=f"Reading {len(todo)} new insider XBRL filings")
@@ -182,7 +183,7 @@ def shareholding(s):
     while d <= today:
         e = min(today, d + timedelta(days=60))
         set_status(AGENT, task=f"Reading shareholding filings {d:%b-%Y} to {e:%b-%Y}")
-        for x in get_json(s, API + f"corporate-share-holdings-master?index=equities&from_date={d:%d-%m-%Y}&to_date={e:%d-%m-%Y}").get("data", []):
+        for x in get_rows(s, API + f"corporate-share-holdings-master?index=equities&from_date={d:%d-%m-%Y}&to_date={e:%d-%m-%Y}"):
             pp = pd.to_numeric(x.get("pr_and_prgrp"), errors="coerce")
             try:
                 asof = datetime.strptime(str(x.get("date")).title(), "%d-%b-%Y").date()
