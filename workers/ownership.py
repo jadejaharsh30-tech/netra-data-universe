@@ -21,6 +21,9 @@ NEW_START = date(2026, 5, 1)         # XBRL PIT feed starts
 HIST_START = date(2018, 1, 1)
 MCAP_START = date(2024, 6, 1)        # first month NSE's PR zip carries an MCAP file
 BUDGET_S = 30 * 60                   # time allowed per run for reading XBRL filings
+MAX_TRADE_RS = 5e11                  # ₹50,000 cr: no single promoter trade is larger; bigger values are unit errors in filings
+MAX_PRICE_RS = 3e5                   # ₹3 lakh a share: implied prices above this are unit errors
+STORE_VERSION = 2                    # bump to force a re-read of the old feed when filters change
 P = {k: STORE / f"own_{k}.csv" for k in ("pit_old", "pit_new", "shp", "mcap")}
 SALE_MODES = {"market sale": "market", "market": "market", "off market": "off_market", "block deal": "off_market",
               "invocation of pledge": "pledge_invoked", "pledge invoke": "pledge_invoked"}
@@ -38,6 +41,13 @@ def mode_group(mode, side):
         if m_.startswith(k):
             return v
     return "other"   # gifts, inter-se transfers, ESOP etc. are not supply
+
+
+def plausible(value, qty):
+    if value > MAX_TRADE_RS:
+        return False
+    q = pd.to_numeric(qty, errors="coerce")
+    return not (pd.notna(q) and q > 0 and value / q > MAX_PRICE_RS)
 
 
 def months(a, b):
@@ -63,8 +73,10 @@ def get_rows(s, url):
 # ---------------- insider trades, old feed (static after Apr-2026) ----------------
 def pit_old(s):
     have = pd.read_csv(P["pit_old"]) if P["pit_old"].exists() else pd.DataFrame(columns=["month"])
+    if "v" not in have or (have["v"] < STORE_VERSION).any():
+        have = pd.DataFrame(columns=["month"])   # filters changed: read the old feed again
     done = set(have["month"].astype(str))
-    rows = []
+    rows, dropped = [], 0
     for d in months(HIST_START, OLD_END):
         k = d.strftime("%Y-%m")
         if k in done:
@@ -78,15 +90,18 @@ def pit_old(s):
             v = pd.to_numeric(x.get("secVal"), errors="coerce")
             if pd.isna(v):
                 continue
+            if not plausible(float(v), x.get("secAcq")):
+                dropped += 1; continue
             rows.append({"month": k, "symbol": x.get("symbol"), "promoter": int(is_promoter(x.get("personCategory"))),
                          "side": side, "mode": mode_group(x.get("acqMode"), side), "value_rs": float(v)})
         if not data:
             rows.append({"month": k, "symbol": "", "promoter": 0, "side": "none", "mode": "none", "value_rs": 0.0})
     if rows:
         new = pd.DataFrame(rows).groupby(["month", "symbol", "promoter", "side", "mode"], as_index=False).agg(value_rs=("value_rs", "sum"), n=("value_rs", "size"))
+        new["v"] = STORE_VERSION
         have = pd.concat([have, new], ignore_index=True)
         have.to_csv(P["pit_old"], index=False)
-    return len(rows)
+    return len(rows), dropped
 
 
 # ---------------- insider trades, XBRL feed (May-2026 onwards) ----------------
@@ -94,7 +109,8 @@ def parse_pit_xml(text):
     """One filing may hold several transactions, each in its own XBRL context. Pair facts by contextRef."""
     by_ctx = {}
     for name, rx in (("cat", "CategoryOfPerson"), ("side", "SecuritiesAcquiredOrDisposedTransactionType"),
-                     ("mode", "ModeOfAcquisitionOrDisposal"), ("val", "SecuritiesAcquiredOrDisposedValueOfSecurity"), ("type", "TypeOfInstrument")):
+                     ("mode", "ModeOfAcquisitionOrDisposal"), ("val", "SecuritiesAcquiredOrDisposedValueOfSecurity"), ("type", "TypeOfInstrument"),
+                     ("qty", "SecuritiesAcquiredOrDisposedNumberOfSecurity")):
         for ctx, val in re.findall(r"<in-bse-co:" + rx + r"\b[^>]*contextRef=\"([^\"]+)\"[^>]*>([^<]*)<", text):
             by_ctx.setdefault(ctx, {})[name] = val.strip()
     # facts reported once for the whole filing fill in contexts that lack them
@@ -108,7 +124,7 @@ def parse_pit_xml(text):
         if side not in ("Buy", "Sell") or f.get("type", "Equity").lower() not in ("equity", "equity shares"):
             continue
         v = pd.to_numeric(f.get("val"), errors="coerce")
-        if pd.notna(v):
+        if pd.notna(v) and plausible(float(v), f.get("qty")):
             out.append((int(is_promoter(f.get("cat"))), side, mode_group(f.get("mode"), side), float(v)))
     return out
 
@@ -250,11 +266,17 @@ def compute():
     fx = usdinr()
     old = pd.read_csv(P["pit_old"]) if P["pit_old"].exists() else pd.DataFrame()
     new = pd.read_csv(P["pit_new"]) if P["pit_new"].exists() else pd.DataFrame()
-    pit = pd.concat([old, new.drop(columns=["appId", "prevAppId"], errors="ignore")], ignore_index=True)
-    pit = pit[pit["side"].isin(["Buy", "Sell"])]
+    if len(new):   # the same trade filed again under a new id (no revision link): keep one
+        new = new.drop_duplicates(["month", "symbol", "promoter", "side", "mode", "value_rs", "n"])
+    pit = pd.concat([old.drop(columns=["v"], errors="ignore"), new.drop(columns=["appId", "prevAppId"], errors="ignore")], ignore_index=True)
+    pit = pit[pit["side"].isin(["Buy", "Sell"]) & (pit["value_rs"] <= MAX_TRADE_RS)]
     mc = pd.read_csv(P["mcap"]) if P["mcap"].exists() else pd.DataFrame(columns=["month", "symbol", "mcap_cr"])
     mc["rank"] = mc.groupby("month")["mcap_cr"].rank(ascending=False, method="first")
     top100 = {(r.month, r.symbol) for r in mc[mc["rank"] <= 100].itertuples()}
+    cap = mc.set_index(["month", "symbol"])["mcap_cr"]   # a month's sales above 80% of the company's market cap are filing errors (control sales can reach ~50%)
+    key = list(zip(pit["month"], pit["symbol"]))
+    lim = pd.Series([cap.get(k_) for k_ in key], index=pit.index, dtype=float) * 0.8 * 1e7
+    pit = pit[~(lim.notna() & (pit["value_rs"] > lim))]
     first_rank_month = mc["month"].min() if len(mc) else None
 
     def cr(df):
@@ -336,7 +358,7 @@ def compute():
 def main():
     s = session(retries=2)
     s.headers.update({"Accept-Language": "en-US,en;q=0.9"})
-    n_old = pit_old(s)
+    n_old, n_dropped = pit_old(s)
     n_new, failed, backlog, codes = pit_new(s)
     n_shp = shareholding(s)
     n_mc = mcap(s)
@@ -360,7 +382,7 @@ def main():
             "message": f"{n_new} new insider filings read" + (f" ({failed} unreadable)" if failed else "") + (f", {backlog} left for the next run" if backlog else "")
                        + f", {n_shp} shareholding rows, {n_mc} market-cap months",
             "data_through": ps["month"].iloc[-1], "events": ev,
-            "warnings": ([f"{failed} insider XBRL files unreadable; NSE responses {codes}"] if failed else []) + ([f"{backlog} insider filings queued for the next run"] if backlog else [])}
+            "warnings": ([f"{n_dropped} old-feed insider trades dropped as unit errors"] if n_dropped else []) + ([f"{failed} insider XBRL files unreadable; NSE responses {codes}"] if failed else []) + ([f"{backlog} insider filings queued for the next run"] if backlog else [])}
 
 
 if __name__ == "__main__":
