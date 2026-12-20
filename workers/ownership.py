@@ -20,6 +20,7 @@ OLD_END = date(2026, 4, 30)          # last month the old PIT feed covers
 NEW_START = date(2026, 5, 1)         # XBRL PIT feed starts
 HIST_START = date(2018, 1, 1)
 MCAP_START = date(2024, 6, 1)        # first month NSE's PR zip carries an MCAP file
+BUDGET_S = 30 * 60                   # time allowed per run for reading XBRL filings
 P = {k: STORE / f"own_{k}.csv" for k in ("pit_old", "pit_new", "shp", "mcap")}
 SALE_MODES = {"market sale": "market", "market": "market", "off market": "off_market", "block deal": "off_market",
               "invocation of pledge": "pledge_invoked", "pledge invoke": "pledge_invoked"}
@@ -127,35 +128,49 @@ def pit_new(s):
 
     def fetch(f):
         url = f["xmlFileName"] if f["xmlFileName"].startswith("http") else "https://nsearchives.nseindia.com/" + f["xmlFileName"].lstrip("/")
-        try:
-            r = s.get(url, timeout=40)
-            return f, (parse_pit_xml(r.text) if r.status_code == 200 else None)
-        except Exception:
-            return f, None
+        code = None
+        for wait in (0, 3, 10):
+            time.sleep(wait + 0.25)
+            try:
+                r = s.get(url, timeout=40, headers={"Referer": "https://www.nseindia.com/"})
+                code = r.status_code
+                if code == 200:
+                    return f, parse_pit_xml(r.text), code
+                if code not in (403, 429, 500, 502, 503, 504):
+                    break
+            except Exception as e:
+                code = type(e).__name__
+        return f, None, code
 
-    rows, failed = [], 0
-    with ThreadPoolExecutor(6) as ex:
-        for f, tx in ex.map(fetch, todo.values()):
-            if tx is None:
-                failed += 1; continue
-            k = datetime.strptime(f["broadcastDateTime"][:11], "%d-%b-%Y").strftime("%Y-%m")
-            agg = {}
-            for prom, side, mode, v in tx:
-                agg.setdefault((prom, side, mode), [0.0, 0]); agg[(prom, side, mode)][0] += v; agg[(prom, side, mode)][1] += 1
-            for (prom, side, mode), (v, n) in agg.items():
-                rows.append({"appId": str(f["appId"]), "prevAppId": str(f.get("prevAppId") or ""), "month": k, "symbol": f.get("symbol"),
-                             "promoter": prom, "side": side, "mode": mode, "value_rs": v, "n": n})
-            if not agg:   # remember filings with no countable trade so they are not fetched again
-                rows.append({"appId": str(f["appId"]), "prevAppId": str(f.get("prevAppId") or ""), "month": k, "symbol": f.get("symbol"),
-                             "promoter": 0, "side": "none", "mode": "none", "value_rs": 0.0, "n": 0})
+    rows, failed, codes, t0 = [], 0, {}, time.time()
+    pending = list(todo.values())
+    with ThreadPoolExecutor(3) as ex:
+        while pending and time.time() - t0 < BUDGET_S:   # backlog beyond the time budget waits for the next run
+            batch, pending = pending[:60], pending[60:]
+            for f, tx, code in ex.map(fetch, batch):
+                codes[str(code)] = codes.get(str(code), 0) + 1
+                if tx is None:
+                    failed += 1; continue
+                k = datetime.strptime(f["broadcastDateTime"][:11], "%d-%b-%Y").strftime("%Y-%m")
+                agg = {}
+                for prom, side, mode, v in tx:
+                    agg.setdefault((prom, side, mode), [0.0, 0]); agg[(prom, side, mode)][0] += v; agg[(prom, side, mode)][1] += 1
+                for (prom, side, mode), (v, n) in agg.items():
+                    rows.append({"appId": str(f["appId"]), "prevAppId": str(f.get("prevAppId") or ""), "month": k, "symbol": f.get("symbol"),
+                                 "promoter": prom, "side": side, "mode": mode, "value_rs": v, "n": n})
+                if not agg:   # remember filings with no countable trade so they are not fetched again
+                    rows.append({"appId": str(f["appId"]), "prevAppId": str(f.get("prevAppId") or ""), "month": k, "symbol": f.get("symbol"),
+                                 "promoter": 0, "side": "none", "mode": "none", "value_rs": 0.0, "n": 0})
+            set_status(AGENT, task=f"Read {len(todo) - len(pending) - failed}/{len(todo)} insider XBRL filings ({failed} unreadable so far)")
     if rows:
         new = pd.DataFrame(rows)
         revised = set(new["prevAppId"]) - {"", "nan", "None"}
         have = pd.concat([have[~have["appId"].astype(str).isin(revised)], new], ignore_index=True)   # a revision replaces its original
         have.to_csv(P["pit_new"], index=False)
-    if todo and failed > len(todo) * 0.3:
-        raise RuntimeError(f"Could not read {failed}/{len(todo)} insider XBRL files from NSE")
-    return len(todo) - failed, failed
+    read = len(todo) - len(pending) - failed
+    if todo and read == 0:
+        raise RuntimeError(f"Could not read any of {len(todo)} insider XBRL files from NSE; responses: {codes}")
+    return read, failed, len(pending), codes
 
 
 # ---------------- shareholding patterns ----------------
@@ -321,7 +336,7 @@ def main():
     s = session(retries=2)
     s.headers.update({"Accept-Language": "en-US,en;q=0.9"})
     n_old = pit_old(s)
-    n_new, failed = pit_new(s)
+    n_new, failed, backlog, codes = pit_new(s)
     n_shp = shareholding(s)
     n_mc = mcap(s)
     set_status(AGENT, task="Computing promoter selling, supply and concentration")
@@ -341,8 +356,10 @@ def main():
         ev.append({"kind": "data", "text": f"Promoter selling {full['month']}: ₹{full['promoter_sell_cr']:,.0f} cr; 12M ${full['promoter_sell_usd_bn_12m']:.1f}bn. "
                                            + (f"Estimated supply 4Q to {q.iloc[-1]['quarter']}: ${q.iloc[-1]['gross_supply_usd_bn_4q']:.1f}bn gross." if len(q) and pd.notna(q.iloc[-1]['gross_supply_usd_bn_4q']) else "")})
     return {"rows": int(n_old + n_new + n_shp + n_mc),
-            "message": f"{n_new} new insider filings read" + (f" ({failed} unreadable)" if failed else "") + f", {n_shp} shareholding rows, {n_mc} market-cap months",
-            "data_through": ps["month"].iloc[-1], "events": ev, "warnings": [f"{failed} insider XBRL files unreadable"] if failed else []}
+            "message": f"{n_new} new insider filings read" + (f" ({failed} unreadable)" if failed else "") + (f", {backlog} left for the next run" if backlog else "")
+                       + f", {n_shp} shareholding rows, {n_mc} market-cap months",
+            "data_through": ps["month"].iloc[-1], "events": ev,
+            "warnings": ([f"{failed} insider XBRL files unreadable; NSE responses {codes}"] if failed else []) + ([f"{backlog} insider filings queued for the next run"] if backlog else [])}
 
 
 if __name__ == "__main__":
