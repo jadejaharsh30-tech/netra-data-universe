@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T11:07:17+00:00",
+ "updated": "2026-12-20T11:12:09+00:00",
  "repo": "jadejaharsh30-tech/netra-data-universe",
  "agents": [
   {
@@ -1354,11 +1354,11 @@
    "task_default": "Reading NSE insider-trading filings",
    "status": {
     "id": "ownership",
-    "state": "failed",
-    "task": "Failed — waiting for Duty Analyst or a manual re-run",
-    "started": "2026-12-20T11:04:54+00:00",
-    "error": "RuntimeError: Could not read any of 1 insider XBRL files from NSE; responses: {'404': 1}",
-    "updated": "2026-12-20T11:07:17+00:00",
+    "state": "running",
+    "task": "Starting (push: schedule)",
+    "started": "2026-12-20T11:12:09+00:00",
+    "error": null,
+    "updated": "2026-12-20T11:12:09+00:00",
     "finished": "2026-12-20T11:07:17+00:00",
     "duration_s": 142.3,
     "trace": "Traceback (most recent call last):\n  File \"/home/runner/work/netra-data-universe/netra-data-universe/workers/common.py\", line 119, in run_agent\n    res = fn() or {}\n          ^^^^\n  File \"/home/runner/work/netra-data-universe/netra-data-universe/workers/ownership.py\", line 362, in main\n    n_new, failed, backlog, codes = pit_new(s)\n                                    ^^^^^^^^^^\n  File \"/home/runner/work/netra-data-universe/netra-data-universe/workers/ownership.py\", line 189, in pit_new\n    raise RuntimeError(f\"Could not read any of {len(todo)} insider XBRL files from NSE; responses: {codes}\")\nRuntimeError: Could not read any of 1 insider XBRL files from NSE; responses: {'404': 1}\n",
