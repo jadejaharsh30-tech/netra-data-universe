@@ -62,12 +62,21 @@ def month_end(d):
 
 
 def get_rows(s, url):
-    """NSE answers either {"data": [...]} or a bare list."""
-    time.sleep(0.6)   # be polite to NSE
-    r = s.get(url, headers=REF, timeout=60)
-    r.raise_for_status()
-    j = r.json()
-    return j if isinstance(j, list) else (j.get("data") or [])
+    """NSE answers either {"data": [...]} or a bare list. A web page instead of data means a refusal: retry twice, then raise."""
+    last = None
+    for wait in (0.6, 6, 20):
+        time.sleep(wait)   # be polite to NSE
+        try:
+            r = s.get(url, headers=REF, timeout=60)
+            last = r.status_code
+            if r.status_code == 200:
+                j = r.json()
+                return j if isinstance(j, list) else (j.get("data") or [])
+        except ValueError:
+            last = "non-JSON reply (NSE refused)"
+        except Exception as e:
+            last = type(e).__name__
+    raise RuntimeError(f"NSE gave no data for {url.split('/api/')[-1][:60]} ({last})")
 
 
 # ---------------- insider trades, old feed (static after Apr-2026) ----------------
@@ -134,12 +143,19 @@ def pit_new(s):
                       dtype={"appId": str, "prevAppId": str})
     seen = set(have["appId"].astype(str))
     today = datetime.now(IST).date()
-    filings, d = [], NEW_START   # list every filing since the switch each run (cheap); only unseen ones are downloaded
+    filings, d, skipped, windows = [], NEW_START, [], 0   # list every filing since the switch each run (cheap); only unseen ones are downloaded
     while d <= today:   # 15-day windows keep each list response small
         e = min(today, d + timedelta(days=14))
         set_status(AGENT, task=f"Listing insider filings {d:%d-%b} to {e:%d-%b-%Y} (XBRL feed)")
-        filings += get_rows(s, API + f"corporates-pit-gg?index=equities&from_date={d:%d-%m-%Y}&to_date={e:%d-%m-%Y}")
+        try:
+            filings += get_rows(s, API + f"corporates-pit-gg?index=equities&from_date={d:%d-%m-%Y}&to_date={e:%d-%m-%Y}")
+        except RuntimeError as ex:
+            skipped.append(f"{d:%d-%b}..{e:%d-%b}")   # caught up on the next run
+            print(ex)
+        windows += 1
         d = e + timedelta(days=1)
+    if skipped and len(skipped) == windows:
+        raise RuntimeError(f"NSE refused every insider-filing list request ({windows} windows)")
     todo = {str(f["appId"]): f for f in filings if str(f.get("appId")) not in seen and f.get("xmlFileName")}
     set_status(AGENT, task=f"Reading {len(todo)} new insider XBRL filings")
 
@@ -191,7 +207,7 @@ def pit_new(s):
     read = len(todo) - len(pending) - failed
     if len(todo) >= 10 and read == 0:
         raise RuntimeError(f"Could not read any of {len(todo)} insider XBRL files from NSE; responses: {codes}")
-    return read, failed, len(pending), codes
+    return read, failed, len(pending), codes, skipped
 
 
 # ---------------- shareholding patterns ----------------
@@ -363,7 +379,7 @@ def main():
     s = session(retries=2)
     s.headers.update({"Accept-Language": "en-US,en;q=0.9"})
     n_old, n_dropped = pit_old(s)
-    n_new, failed, backlog, codes = pit_new(s)
+    n_new, failed, backlog, codes, skipped = pit_new(s)
     n_shp = shareholding(s)
     n_mc = mcap(s)
     set_status(AGENT, task="Computing promoter selling, supply and concentration")
@@ -386,7 +402,8 @@ def main():
             "message": f"{n_new} new insider filings read" + (f" ({failed} unreadable)" if failed else "") + (f", {backlog} left for the next run" if backlog else "")
                        + f", {n_shp} shareholding rows, {n_mc} market-cap months",
             "data_through": ps["month"].iloc[-1], "events": ev,
-            "warnings": ([f"{n_dropped} old-feed insider trades dropped as unit errors"] if n_dropped else []) + ([f"{failed} insider XBRL files unreadable; NSE responses {codes}"] if failed else []) + ([f"{backlog} insider filings queued for the next run"] if backlog else [])}
+            "warnings": ([f"NSE refused {len(skipped)} insider-list window(s) ({', '.join(skipped)}); retried next run"] if skipped else [])
+                        + ([f"{n_dropped} old-feed insider trades dropped as unit errors"] if n_dropped else []) + ([f"{failed} insider XBRL files unreadable; NSE responses {codes}"] if failed else []) + ([f"{backlog} insider filings queued for the next run"] if backlog else [])}
 
 
 if __name__ == "__main__":
