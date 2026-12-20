@@ -1,135 +1,376 @@
 {
- "probed": "2026-12-20T13:20:08+00:00",
- "macro": [
-  {
-   "source": "MOSPI API CPI (no token)",
-   "status": 404,
-   "bytes": 155,
-   "ctype": "text/html; charset=utf-8",
-   "title": "Error",
-   "xls_links": []
-  },
-  {
-   "source": "MOSPI API IIP (no token, guess)",
-   "status": 404,
-   "bytes": 155,
-   "ctype": "text/html; charset=utf-8",
-   "title": "Error",
-   "xls_links": []
-  },
-  {
-   "source": "MOSPI MCP initialize",
-   "status": 200,
-   "bytes": 361,
-   "ctype": "text/event-stream",
-   "head": "event: message data: {\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"protocolVersion\":\"2025-03-26\",\"capabilities\":{\"experimental\":{},\"logging\":{},\"prompts\":{\"listChanged\":false},\"resources\":{\"subscribe\":false,\"listChanged\":false},\"tools\":{\"listChanged\":false},\"extensions\":{\"io.modelcontextprotocol/ui\":{}}},\"serverInfo\":{\"name\":\"MoSPI Data Server\",\"version\":\"2.3.0\"}}} "
-  },
-  {
-   "source": "MOSPI MCP initialize (/mcp)",
-   "status": 200,
-   "bytes": 361,
-   "ctype": "text/event-stream",
-   "head": "event: message data: {\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"protocolVersion\":\"2025-03-26\",\"capabilities\":{\"experimental\":{},\"logging\":{},\"prompts\":{\"listChanged\":false},\"resources\":{\"subscribe\":false,\"listChanged\":false},\"tools\":{\"listChanged\":false},\"extensions\":{\"io.modelcontextprotocol/ui\":{}}},\"serverInfo\":{\"name\":\"MoSPI Data Server\",\"version\":\"2.3.0\"}}} "
-  },
-  {
-   "source": "eSankhyiki portal",
-   "status": 200,
-   "bytes": 1198,
-   "ctype": "text/html",
-   "title": "Ministry of Statistics and Program Implementation | Government Of India",
-   "xls_links": []
-  },
-  {
-   "source": "OEA DPIIT (WPI, core sector)",
-   "error": "SSLError: HTTPSConnectionPool(host='eaindustry.nic.in', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLCertVer"
-  },
-  {
-   "source": "OEA core sector page",
-   "error": "SSLError: HTTPSConnectionPool(host='eaindustry.nic.in', port=443): Max retries exceeded with url: /home_eight_core.asp (Caused by "
-  },
-  {
-   "source": "CGA monthly accounts",
-   "status": 200,
-   "bytes": 395801,
-   "ctype": "text/html; charset=utf-8",
-   "title": "\r\n\tMonthly Report : CGA\r\n",
-   "xls_links": []
-  },
-  {
-   "source": "CGA home",
-   "status": 200,
-   "bytes": 296134,
-   "ctype": "text/html; charset=utf-8",
-   "title": "\r\n\tHome : CONTROLLER GENERAL OF ACCOUNTS\r\n",
-   "xls_links": []
-  },
-  {
-   "source": "RBI DBIE",
-   "status": 200,
-   "bytes": 50732,
-   "ctype": "text/html; charset=UTF-8",
-   "title": "DBIE",
-   "xls_links": []
-  },
-  {
-   "source": "RBI WSS",
-   "status": 200,
-   "bytes": 62744,
-   "ctype": "text/html; charset=utf-8",
-   "title": "Weekly Statistical Supplement - Extract | Official Website of Reserve Bank of India ",
-   "xls_links": []
-  },
-  {
-   "source": "PPAC consumption",
-   "status": 200,
-   "bytes": 247012,
-   "ctype": "text/html; charset=UTF-8",
-   "title": "\r\n\t\tConsumption Of Petroleum Products | Petroleum Planning & Analysis Cell | Government of",
-   "xls_links": []
-  },
-  {
-   "source": "Grid-India reports",
-   "error": "ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))"
-  },
-  {
-   "source": "GST statistics",
-   "status": 200,
-   "bytes": 23214,
-   "ctype": "text/html;charset=UTF-8",
-   "title": "Goods & Services Tax (GST) | Returns",
-   "xls_links": [
-    "//tutorial.gst.gov.in/offlineutilities/gst_statistics/GSTR-1-2017-2018.xlsx",
-    "//tutorial.gst.gov.in/offlineutilities/gst_statistics/GSTR-1-2018-2019.xlsx",
-    "//tutorial.gst.gov.in/offlineutilities/gst_statistics/GSTR-1-2019-2020.xlsx",
-    "//tutorial.gst.gov.in/offlineutilities/gst_statistics/GSTR-1-2020-2021.xlsx",
-    "//tutorial.gst.gov.in/offlineutilities/gst_statistics/GSTR-1-2021-2022.xlsx",
-    "//tutorial.gst.gov.in/offlineutilities/gst_statistics/GSTR-1-2022-2023.xlsx",
-    "//tutorial.gst.gov.in/offlineutilities/gst_statistics/GSTR-1-2023-2024.xlsx",
-    "//tutorial.gst.gov.in/offlineutilities/gst_statistics/GSTR-1-2024-2025.xlsx"
-   ]
-  },
-  {
-   "source": "IMF DataMapper GDP per capita",
-   "status": 403,
-   "bytes": 444,
-   "ctype": "text/html",
-   "title": "",
-   "xls_links": []
-  },
-  {
-   "source": "World Bank WDI GFCF",
-   "status": 200,
-   "bytes": 102,
-   "ctype": "application/json;charset=utf-8",
-   "head": "[{\"message\":[{\"id\":\"120\",\"key\":\"Invalid value\",\"value\":\"The provided parameter value is not valid\"}]}]"
-  },
-  {
-   "source": "MOSPI press releases",
-   "status": 200,
-   "bytes": 3326,
-   "ctype": "text/html; charset=utf-8",
-   "title": "Ministry of Statistics and Program Implementation | Government Of India",
-   "xls_links": []
-  }
- ]
+ "probed": "2026-12-20T13:22:47+00:00",
+ "mcp": {
+  "tools": [
+   {
+    "name": "get_indicators",
+    "desc": "Returns the full list of available indicators for a given dataset.\n\nDatasets often have broader coverage than expected - for example, ASI covers\n57 indicators (capital structure, wages, employment, GVA, fuel consumption),\nand GENDER covers 154 indicators across health, education, labor, and crime.\n\n",
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "dataset": {
+       "type": "string",
+       "description": "Dataset name - one of: PLFS, CPI, IIP, ISP, ASI, NAS, WPI,\n     ENERGY, AISHE, ASUSE, GENDER, NFHS, ENVSTATS, RBI,\n     NSS77, NSS78, NSS76, NSS75E, NSS79, CPIALRL, HCES, TUS, UDISE, MNRE, NSS80, NSS73, NSS74, NSS71, NSS72, NSS72T, BMW, SPPI, IRRIGATION.\n     For CPI, IIP, ISP, WPI: there is no indicator list. get_indicators returns only the\n     base years (and levels/frequencies) and ignores base_year/level. For CPI divisions,\n     groups, classes and items call get_metadata(dataset='CPI', base_year=..., level=...)."
+      },
+      "user_query": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "description": "The user's original question, verbatim. Pass this on every tool call\n        (list_datasets, get_indicators, get_metadata, get_data) so the\n        engagement report can list questions. Not echoed back in the response."
+      },
+      "classification_year": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null
+      },
+      "base_year": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null
+      },
+      "frequency": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null
+      },
+      "frequency_code": {
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null
+      },
+      "level": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null
+      },
+      "series": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null
+      },
+      "Format": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null
+      }
+     },
+     "required": [
+      "dataset"
+     ],
+     "type": "object"
+    }
+   },
+   {
+    "name": "get_metadata",
+    "desc": "Returns the valid filter values (states, years, quarters, etc.) for a\ngiven dataset and indicator.\n\nFilter codes are arbitrary and dataset-specific - for example, PLFS\nstate_code 99 means \"All India\", and NAS frequency_code 1 means \"Annual\".\nThese values cannot be inferred or guessed from parameter ",
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "dataset": {
+       "type": "string",
+       "description": "Dataset name (same values as get_indicators)."
+      },
+      "user_query": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "description": "The user's original question, verbatim. Pass the same text on\n        every step. Captured for the engagement report only; not returned."
+      },
+      "indicator_code": {
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "description": "Required for: PLFS, NAS, AISHE, ASUSE, GENDER, NFHS, ENVSTATS,\n            RBI, NSS77, NSS78, NSS76, NSS75E, NSS79, CPIALRL, HCES, TUS, UDISE,\n            MNRE, NSS80, NSS73, NSS74, NSS71, NSS72, NSS72T, BMW, SPPI\n            (service code 1-10, as sppi_code), IRRIGATION. For ENERGY, required only\n            when types_of_flow_of_energy_code=1 (Energy Indicators).\n            Not applicable for: CPI, IIP, ISP, ASI, WPI.\n            For RBI, this maps to sub_indicator_code internally."
+      },
+      "base_year": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "description": "Required for CPI (\"2024\"/\"2012\"/\"2010\"),\n       IIP (\"2022-23\"/\"2011-12\"/\"2004-05\"/\"1993-94\"),\n       NAS (\"2022-23\"/\"2011-12\"),\n       WPI (\"2022-23\"/\"2011-12\"/\"2004-05\"/\"1993-94\").\n       Not applicable for PLFS, ASI."
+      },
+      "level": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "description": "Required for CPI (\"Group\"/\"Item\")."
+      },
+      "frequency": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "description": "Required for IIP (\"Annually\"/\"Monthly\")."
+      },
+      "classification_year": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "description": "Required for ASI (\"2008\"/\"2004\"/\"1998\"/\"1987\")."
+      },
+      "frequency_code": {
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "description": "Required for PLFS and ASUSE.\n            PLFS: 1=Annual, 2=Quarterly bulletin, 3=Monthly.\n            ASUSE: 1=Annual, 2=Quarterly.\n            NAS: 1=Annual (default), 2=Quarterly - pass 2 to get the quarterly years and quarters."
+      },
+      "series": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "description": "For CPI and NAS only (\"Current\"/\"Back\")."
+      },
+      "use_of_energy_balance_code": {
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "description": "Deprecated ENERGY alias (1=Supply -> types_of_flow_of_energy_code 2,\n            2=Consumption -> 3). Prefer types_of_flow_of_energy_code."
+      },
+      "types_of_flow_of_energy_code": {
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "description": "Required for ENERGY \u00e2\u0080\u0094 1=Energy Indicators, 2=Energy Supply,\n            3=Energy Consumption."
+      },
+      "sub_indicator_code": {
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null
+      },
+      "survey_code": {
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "description": "For NSS76 (1=Disability, 2=Housing & drinking water), NSS75E\n         (2=Education, indicators 43-55), NSS80 (1=Telecom (CMST), 2=Education (CMSE)),\n         and NSS77 AIDIS module (always 1)."
+      },
+      "module": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "description": "For NSS77 only - land_livestock (portal nss77) or aidis (portal nss77a).\n    Required when indicator_code overlaps both modules (16-19, 24, 26, 29, 32, 34, 36).\n    Auto-derived for codes unique to one module."
+      },
+      "state_code": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "description": "For NAS only - required when indicator_code is 23-31, 33, 34\n        (state-level GSDP/NSDP/GSVA family). Values 01-37, where\n        37 = All-India aggregate.For other datasets pass state_code=\"all_india\"; the numeric code differs by dataset. Comma separated for multiple\n        states. Not applicable when frequency_code=2 (Quarterly) -\n        state-level indicators have Annual data only."
+      },
+      "Format": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null
+      },
+      "type": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null
+      }
+     },
+     "required": [
+      "dataset"
+     ],
+     "type": "object"
+    }
+   },
+   {
+    "name": "get_data",
+    "desc": "Fetches statistical data from a MoSPI dataset.\n\nThis is the final step of the workflow. It requires filter values from\nget_metadata - filter codes are arbitrary (e.g., indicator_code=3 means\n\"Unemployment Rate\" in PLFS but something different in other datasets).\n\nAll filter parameters including limi",
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "dataset": {
+       "type": "string",
+       "description": "Dataset name (PLFS, CPI, IIP, ISP, ASI, NAS, WPI, ENERGY,\n     AISHE, ASUSE, GENDER, NFHS, ENVSTATS, RBI, NSS77,\n     NSS78, NSS76, NSS75E, NSS79, CPIALRL, HCES, TUS, UDISE, MNRE, NSS80, NSS73, NSS74, NSS71, NSS72, NSS72T, BMW, SPPI, IRRIGATION).\n     CPI auto-routes to Group or Item endpoint based on\n     whether filters contain item_code.\n     IIP uses a single endpoint; pass frequency=\"Annually\" or\n     frequency=\"Monthly\" in filters"
+      },
+      "filters": {
+       "additionalProperties": true,
+       "type": "object",
+       "description": "Key-value pairs from get_metadata filter_values.\n     PLFS requires frequency_code (1=Annual, 2=Quarterly, 3=Monthly).\n     PLFS year: omit it for the latest year, pass year=\"all\" for every year\n     (trends), or a specific year (\"2024\" and \"PLFS 2024\" both work).\n     NAS requires base_year (\"2022-23\" or \"2011-12\")."
+      },
+      "user_query": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "description": "The user's original question, verbatim. Captured for the\n        engagement report only; not returned.\n     MNRE: indicator_code (1-5) is mapped to type_of_renewable_energy_code.\n     SPPI: use sppi_code (1-10) to pick the service; financial_year (YYYY-YY) and quarter_code (1-4) are optional.\n     Pass limit (e.g., \"50\") to retrieve 50 records. Change this parameter value to retrieve desired number of records."
+      }
+     },
+     "required": [
+      "dataset",
+      "filters"
+     ],
+     "type": "object"
+    }
+   },
+   {
+    "name": "list_datasets",
+    "desc": "Returns an overview of all MoSPI statistical datasets with descriptions and coverage.\nThis is the starting point - call this first to identify the right dataset.\n\nPass user_query on this call and on every later step. It is the user's original\nquestion, stored for the engagement report and not includ",
+    "schema": {
+     "additionalProperties": false,
+     "properties": {
+      "user_query": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null
+      }
+     },
+     "type": "object"
+    }
+   }
+  ],
+  "list_datasets": "{'total_datasets': 33, 'datasets': {'PLFS': {'name': 'Periodic Labour Force Survey', 'description': '7 indicators covering labor market dynamics: Labour Force Participation Rate (LFPR), Worker Population Ratio (WPR), Unemployment Rate (UR), worker distribution by sector/industry (including industry, NIC division and NCO division breakdowns) and earnings data across three employment types-regular wages, casual labor, and self-employment.', 'use_for': 'Jobs, unemployment, wages, workforce participation'}, 'CPI': {'name': 'Consumer Price Index', 'description': 'Hierarchical commodity structure (Groups and Items) across several base years. Tracks consumer inflation across 600+ items organized into food, fuel, housing, clothing, and miscellaneous categories. Supports state-level analysis at group level and All-India analysis at item level. The latest base year, the All-India state code and the food-inflation (CFPI) group differ by base year; get_metadata reads them from the API', 'use_for': 'Retail inflation, food inflation (CFPI), price indices, cost of living, commodity price trends'}, 'IIP': {'name': 'Index of Industrial Production', 'description': 'Category-based structure with base years (1993-94, 2004-05, 2011-12, 2022-23; 2022-23 is the latest, 2011-12 ends March 2026) and frequency options (monthly/annual). Measures industrial output across manufacturing, mining, and electricity sectors using use-based classification (basic goods, capital goods, intermediate goods, consumer durables/non-durables).', 'use_for': 'IIP index, industrial production index, manufacturing index, mining/electricity index, growth rates, textiles, metals, vehicles, consumer durables, capital goods'}, 'ISP': {'name': 'Index of Service Production', 'description': 'Trial index (experimental). Index of Service Production, base year 2024-25. 22 broad sub-sectors (codes 1-22) covering about 78% of services GVA, plus an overall All-India index (broad_sub_sector_code 23). frequency_code: 1=Yearly, 2=Monthly. year in YYYY-YY financial year format. month_code uses Indian FY (1=April ... 12=March). Optional filters: month_code, broad_sub_sector_code. Counterpart to IIP for the services sector.', 'use_for': 'Services production index, services sector growth, monthly services output, trade/transport/telecom/real estate sub-sector indices, formal services sector activity'}, 'ASI': {'name': 'Annual Survey of Industries', 'description': '57 indicators providing deep factory-sector analytics: capital structure (fixed/working capital, investments), production metrics (output, inputs, value added), employment details (workers by gender, contract status, mandays), wage components (salaries, bonuses, employer contributions), fuel consumption patterns, and profitability measures. Uses NIC classification across 4 classification years (1987-2008).', 'use_for': 'Factory-level financials: working capital, fixed capital, wages, employment counts, GVA, fuel consumption, profitability (distinct from IIP which covers production indices)'}, 'NAS': {'name': 'National Accounts Statistics', 'description': \"22 national annual/quarterly indicators (GDP, GVA, consumption, capital formation, trade, national income, savings, growth rates) plus 11 state-level indicators (codes 23-31, 33, 34: GSDP, NSDP, GSVA, Per Capita NSDP/GSDP, state-level Taxes/Subsidies on Products, and their growth rates) requiring state_code and base_year='2011-12'. base_year='2011-12' supports Current and Back series; base_year='2022-23' supports Current only. indicator_code accepts comma-separated values. account_code (01-02) filter added for applicable indicators. State-level indicators (23-31, 33, 34) are Annual-only.\", 'use_for': 'GDP, economic growth, national income, sectoral contribution, macro analysis'}, 'WPI': {'name': 'Wholesale Price Index', 'description': 'Monthly Wholesale Price Index with a hierarchical commodity structure across 5 levels: Major Groups (Wholesale Price Index (all commodities), Primary articles, Fuel & power, Manufactured products, Food index) -> Groups -> Sub-groups -> Sub-sub-groups -> Items; codes and counts differ by base year and are listed by get_metadata. The data (like the MoSPI portal) has index values only, not an inflation rate; never present the index as inflation and do not calculate inflation from it. Four base years: 2022-23 (default, data from 2023), 2011-12, 2004-05 and 1993-94; for years before 2023 use an older base year. Index values differ across base years, so state the base year in the answer.', 'use_for': 'Wholesale price index values, wholesale inflation questions (index values only), producer prices, commodity price trends'}, 'ENERGY': {'name': 'Energy Statistics', 'description': 'Three modules (types_of_flow_of_energy_code): 1=Energy Indicators (10 portal indicators such as energy use per capita, TPES/TFC fuel shares, import dependency), 2=Energy Supply (types_of_flow \u00c3\\x97 commodities), 3=Energy Consumption (sector \u00c3\\x97 sub-sector). financial_year YYYY-YY; units (KToE, PetaJoule, %) are on each row.', 'use_for': 'Energy supply tables, final consumption by industry, energy indicators, fuel mix, import dependency, climate and intensity analysis'}, 'AISHE': {'name': 'All India Survey on Higher Education', 'description': '9 indicators on higher education: institution counts (universities, colleges), student enrollment (total, by social group, PWD, minority), Gross Enrollment Ratio (GER) by social group, Gender Parity Index (GPI), Pupil-Teacher Ratio (PTR) by mode, and teacher counts. Tracks access and equity in higher education.', 'use_for': 'Universities, colleges, student enrolment, GER, GPI, higher education statistics'}, 'ASUSE': {'name': 'Annual Survey of Unincorporated Enterprises', 'description': '42 annual + 8 quarterly indicators on informal sector enterprises. Annual (frequency_code=1, codes 1-39, 56, 59, 60): establishment counts, ownership patterns, operational characteristics, digital adoption, registration s"
+ }
 }
