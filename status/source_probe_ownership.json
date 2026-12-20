@@ -1,271 +1,389 @@
 {
- "probed": "2026-12-20T10:31:46+00:00",
- "pit_xbrl": {
-  "filings": 167,
-  "regulation_values": [
-   "Regulation 7 (2)",
-   "Regulation 7 (3)"
-  ],
-  "submission_types": [
-   "Original",
-   "Revision"
-  ],
-  "files": [
+ "probed": "2026-12-20T11:24:39+00:00",
+ "regime": {
+  "tri": [
    {
-    "xmlFileName_pattern": "https://nsearchives.nseindia.in/corporate/xbrl/IT_N_WebXMLFile_N_N.xml",
-    "ixbrl_pattern": "https://nsearchives.nseindia.in/corporate/ixbrl/IT_N_N_N_WEB.html",
+    "endpoint": "getTotalReturnIndexString",
+    "index": "NIFTY 200",
+    "range": "01-Dec-2026..18-Dec-2026",
     "status": 200,
-    "bytes": 16571,
-    "tags": [
-     "in-bse-co:CategoryOfPerson",
-     "in-bse-co:ChangeInHoldingOfSecuritiesOfPromotersDomain",
-     "in-bse-co:DateOfAllotmentAdviceOrAcquisitionOfSharesOrSaleOfSharesSpecifyFromDate",
-     "in-bse-co:DateOfAllotmentAdviceOrAcquisitionOfSharesOrSaleOfSharesSpecifyToDate",
-     "in-bse-co:DateOfFiling",
-     "in-bse-co:DateOfIntimationToCompany",
-     "in-bse-co:DesignationOfSignatory",
-     "in-bse-co:DisclosureUnderRegulation",
-     "in-bse-co:ExchangeOnWhichTheTradeWasExecuted",
-     "in-bse-co:ISINCode",
-     "in-bse-co:MSEISymbol",
-     "in-bse-co:ModeOfAcquisitionOrDisposal",
-     "in-bse-co:NameOfTheCompany",
-     "in-bse-co:NameOfThePerson",
-     "in-bse-co:NameOfTheSignatory",
-     "in-bse-co:Place",
-     "in-bse-co:RevisedFilling",
-     "in-bse-co:ScripCode",
-     "in-bse-co:SecuritiesAcquiredOrDisposedNumberOfSecurity",
-     "in-bse-co:SecuritiesAcquiredOrDisposedTransactionType",
-     "in-bse-co:SecuritiesAcquiredOrDisposedValueOfSecurity",
-     "in-bse-co:SecuritiesHeldPostAcquistionOrDisposalNumberOfSecurity",
-     "in-bse-co:SecuritiesHeldPostAcquistionOrDisposalPercentageOfShareholding",
-     "in-bse-co:SecuritiesHeldPriorToAcquisitionOrDisposalNumberOfSecurity",
-     "in-bse-co:SecuritiesHeldPriorToAcquisitionOrDisposalPercentageOfShareholding",
-     "in-bse-co:Symbol",
-     "in-bse-co:TypeOfInstrument",
-     "link:schemaRef",
-     "xbrldi:typedMember",
-     "xbrli:context",
-     "xbrli:entity",
-     "xbrli:identifier",
-     "xbrli:instant",
-     "xbrli:measure",
-     "xbrli:period",
-     "xbrli:scenario",
-     "xbrli:unit",
-     "xbrli:xbrl"
+    "n": 14,
+    "keys": [
+     "RequestNumber",
+     "Index Name",
+     "Date",
+     "TotalReturnsIndex",
+     "NTR_Value"
     ],
-    "category_values": {
-     "in-bse-co:SecuritiesHeldPriorToAcquisitionOrDisposalNumberOfSecurity": [
-      "14000",
-      "19490",
-      "75282",
-      "77150",
-      "9000"
-     ],
-     "in-bse-co:ExchangeOnWhichTheTradeWasExecuted": [
-      "NSE"
-     ],
-     "in-bse-co:SecuritiesAcquiredOrDisposedValueOfSecurity": [
-      "1046349",
-      "1182444",
-      "3184750",
-      "3514094",
-      "5105000"
-     ],
-     "in-bse-co:TypeOfInstrument": [
-      "Equity"
-     ],
-     "in-bse-co:SecuritiesAcquiredOrDisposedTransactionType": [
-      "Buy"
-     ],
-     "in-bse-co:SecuritiesHeldPostAcquistionOrDisposalNumberOfSecurity": [
-      "14000",
-      "19490",
-      "21143",
-      "77150",
-      "85150"
-     ],
-     "in-bse-co:CategoryOfPerson": [
-      "Promoter Immediate Relative"
-     ],
-     "in-bse-co:SecuritiesAcquiredOrDisposedNumberOfSecurity": [
-      "1653",
-      "1868",
-      "5000",
-      "5490",
-      "8000"
-     ],
-     "in-bse-co:ModeOfAcquisitionOrDisposal": [
-      "Market Purchase"
-     ]
+    "first": {
+     "Index Name": "Nifty 200",
+     "Date": "18 Dec 2026",
+     "TotalReturnsIndex": "19633.05",
+     "NTR_Value": "-"
     },
-    "has_value_tags": [
-     "in-bse-co:SecuritiesAcquiredOrDisposedValueOfSecurity"
-    ]
+    "last_date": "01 Dec 2026"
    },
    {
-    "xmlFileName_pattern": "https://nsearchives.nseindia.in/corporate/xbrl/IT_N_WebXMLFile_N_N.xml",
-    "ixbrl_pattern": "https://nsearchives.nseindia.in/corporate/ixbrl/IT_N_N_N_WEB.html",
+    "endpoint": "getTotalReturnIndexString",
+    "index": "NIFTY200 MOMENTUM 30",
+    "range": "01-Dec-2026..18-Dec-2026",
     "status": 200,
-    "bytes": 5304,
-    "tags": [
-     "in-bse-co:CategoryOfPerson",
-     "in-bse-co:ChangeInHoldingOfSecuritiesOfPromotersDomain",
-     "in-bse-co:DateOfAllotmentAdviceOrAcquisitionOfSharesOrSaleOfSharesSpecifyFromDate",
-     "in-bse-co:DateOfAllotmentAdviceOrAcquisitionOfSharesOrSaleOfSharesSpecifyToDate",
-     "in-bse-co:DateOfFiling",
-     "in-bse-co:DateOfIntimationToCompany",
-     "in-bse-co:DesignationOfSignatory",
-     "in-bse-co:DisclosureUnderRegulation",
-     "in-bse-co:ExchangeOnWhichTheTradeWasExecuted",
-     "in-bse-co:ISINCode",
-     "in-bse-co:IdentificationNumberOfDirectorOrCompany",
-     "in-bse-co:MSEISymbol",
-     "in-bse-co:ModeOfAcquisitionOrDisposal",
-     "in-bse-co:NameOfTheCompany",
-     "in-bse-co:NameOfThePerson",
-     "in-bse-co:NameOfTheSignatory",
-     "in-bse-co:Place",
-     "in-bse-co:RevisedFilling",
-     "in-bse-co:ScripCode",
-     "in-bse-co:SecuritiesAcquiredOrDisposedNumberOfSecurity",
-     "in-bse-co:SecuritiesAcquiredOrDisposedTransactionType",
-     "in-bse-co:SecuritiesAcquiredOrDisposedValueOfSecurity",
-     "in-bse-co:SecuritiesHeldPostAcquistionOrDisposalNumberOfSecurity",
-     "in-bse-co:SecuritiesHeldPostAcquistionOrDisposalPercentageOfShareholding",
-     "in-bse-co:SecuritiesHeldPriorToAcquisitionOrDisposalNumberOfSecurity",
-     "in-bse-co:SecuritiesHeldPriorToAcquisitionOrDisposalPercentageOfShareholding",
-     "in-bse-co:Symbol",
-     "in-bse-co:TypeOfInstrument",
-     "link:schemaRef",
-     "xbrldi:typedMember",
-     "xbrli:context",
-     "xbrli:entity",
-     "xbrli:identifier",
-     "xbrli:instant",
-     "xbrli:measure",
-     "xbrli:period",
-     "xbrli:scenario",
-     "xbrli:unit",
-     "xbrli:xbrl"
+    "n": 14,
+    "keys": [
+     "RequestNumber",
+     "Index Name",
+     "Date",
+     "TotalReturnsIndex",
+     "NTR_Value"
     ],
-    "category_values": {
-     "in-bse-co:SecuritiesHeldPriorToAcquisitionOrDisposalNumberOfSecurity": [
-      "204920"
-     ],
-     "in-bse-co:ExchangeOnWhichTheTradeWasExecuted": [
-      "NSE"
-     ],
-     "in-bse-co:SecuritiesAcquiredOrDisposedValueOfSecurity": [
-      "7937000"
-     ],
-     "in-bse-co:TypeOfInstrument": [
-      "Equity"
-     ],
-     "in-bse-co:SecuritiesAcquiredOrDisposedTransactionType": [
-      "Buy"
-     ],
-     "in-bse-co:SecuritiesHeldPostAcquistionOrDisposalNumberOfSecurity": [
-      "304920"
-     ],
-     "in-bse-co:CategoryOfPerson": [
-      "Promoter and Director"
-     ],
-     "in-bse-co:SecuritiesAcquiredOrDisposedNumberOfSecurity": [
-      "100000"
-     ],
-     "in-bse-co:ModeOfAcquisitionOrDisposal": [
-      "Market Purchase"
-     ]
+    "first": {
+     "Index Name": "Nifty200 Momentum 30",
+     "Date": "18 Dec 2026",
+     "TotalReturnsIndex": "38578.94",
+     "NTR_Value": "-"
     },
-    "has_value_tags": [
-     "in-bse-co:SecuritiesAcquiredOrDisposedValueOfSecurity"
-    ]
+    "last_date": "01 Dec 2026"
    },
    {
-    "xmlFileName_pattern": "https://nsearchives.nseindia.in/corporate/xbrl/IT_N_WebXMLFile_N_N.xml",
-    "ixbrl_pattern": "https://nsearchives.nseindia.in/corporate/ixbrl/IT_N_N_N_WEB.html",
+    "endpoint": "getTotalReturnIndexString",
+    "index": "NIFTY200 QUALITY 30",
+    "range": "01-Dec-2026..18-Dec-2026",
     "status": 200,
-    "bytes": 9458,
-    "tags": [
-     "in-bse-co:CategoryOfPerson",
-     "in-bse-co:ChangeInHoldingOfSecuritiesOfPromotersDomain",
-     "in-bse-co:DateOfAllotmentAdviceOrAcquisitionOfSharesOrSaleOfSharesSpecifyFromDate",
-     "in-bse-co:DateOfAllotmentAdviceOrAcquisitionOfSharesOrSaleOfSharesSpecifyToDate",
-     "in-bse-co:DateOfFiling",
-     "in-bse-co:DateOfIntimationToCompany",
-     "in-bse-co:DesignationOfSignatory",
-     "in-bse-co:DetailsOfChangeInHoldingOfSecuritiesOfPromotersEmployeeOrDirectorOfAListedCompanyAndOtherSuchPersonsTextBlock",
-     "in-bse-co:DisclosureUnderRegulation",
-     "in-bse-co:ExchangeOnWhichTheTradeWasExecuted",
-     "in-bse-co:ISINCode",
-     "in-bse-co:MSEISymbol",
-     "in-bse-co:ModeOfAcquisitionOrDisposal",
-     "in-bse-co:NameOfTheCompany",
-     "in-bse-co:NameOfThePerson",
-     "in-bse-co:NameOfTheSignatory",
-     "in-bse-co:Place",
-     "in-bse-co:RevisedFilling",
-     "in-bse-co:ScripCode",
-     "in-bse-co:SecuritiesAcquiredOrDisposedNumberOfSecurity",
-     "in-bse-co:SecuritiesAcquiredOrDisposedTransactionType",
-     "in-bse-co:SecuritiesAcquiredOrDisposedValueOfSecurity",
-     "in-bse-co:SecuritiesHeldPostAcquistionOrDisposalNumberOfSecurity",
-     "in-bse-co:SecuritiesHeldPostAcquistionOrDisposalPercentageOfShareholding",
-     "in-bse-co:SecuritiesHeldPriorToAcquisitionOrDisposalNumberOfSecurity",
-     "in-bse-co:SecuritiesHeldPriorToAcquisitionOrDisposalPercentageOfShareholding",
-     "in-bse-co:Symbol",
-     "in-bse-co:TypeOfInstrument",
-     "link:schemaRef",
-     "xbrldi:typedMember",
-     "xbrli:context",
-     "xbrli:entity",
-     "xbrli:identifier",
-     "xbrli:instant",
-     "xbrli:measure",
-     "xbrli:period",
-     "xbrli:scenario",
-     "xbrli:unit",
-     "xbrli:xbrl"
+    "n": 14,
+    "keys": [
+     "RequestNumber",
+     "Index Name",
+     "Date",
+     "TotalReturnsIndex",
+     "NTR_Value"
     ],
-    "category_values": {
-     "in-bse-co:SecuritiesHeldPriorToAcquisitionOrDisposalNumberOfSecurity": [
-      "2543739",
-      "2686184"
-     ],
-     "in-bse-co:ExchangeOnWhichTheTradeWasExecuted": [
-      "NA"
-     ],
-     "in-bse-co:SecuritiesAcquiredOrDisposedValueOfSecurity": [
-      "298554656",
-      "337400000"
-     ],
-     "in-bse-co:TypeOfInstrument": [
-      "Equity"
-     ],
-     "in-bse-co:SecuritiesAcquiredOrDisposedTransactionType": [
-      "Buy"
-     ],
-     "in-bse-co:SecuritiesHeldPostAcquistionOrDisposalNumberOfSecurity": [
-      "3925000",
-      "3943739"
-     ],
-     "in-bse-co:CategoryOfPerson": [
-      "Promoter Group"
-     ],
-     "in-bse-co:SecuritiesAcquiredOrDisposedNumberOfSecurity": [
-      "1238816",
-      "1400000"
-     ],
-     "in-bse-co:ModeOfAcquisitionOrDisposal": [
-      "Others"
-     ]
+    "first": {
+     "Index Name": "NIFTY200 Quality 30",
+     "Date": "18 Dec 2026",
+     "TotalReturnsIndex": "29206.65",
+     "NTR_Value": "-"
     },
-    "has_value_tags": [
-     "in-bse-co:SecuritiesAcquiredOrDisposedValueOfSecurity"
-    ]
+    "last_date": "01 Dec 2026"
+   },
+   {
+    "endpoint": "getTotalReturnIndexString",
+    "index": "NIFTY100 LOW VOLATILITY 30",
+    "range": "01-Dec-2026..18-Dec-2026",
+    "status": 200,
+    "n": 14,
+    "keys": [
+     "RequestNumber",
+     "Index Name",
+     "Date",
+     "TotalReturnsIndex",
+     "NTR_Value"
+    ],
+    "first": {
+     "Index Name": "Nifty100 Low Volatility 30",
+     "Date": "18 Dec 2026",
+     "TotalReturnsIndex": "29451.89",
+     "NTR_Value": "-"
+    },
+    "last_date": "01 Dec 2026"
+   },
+   {
+    "endpoint": "getTotalReturnIndexString",
+    "index": "NIFTY ALPHA 50",
+    "range": "01-Dec-2026..18-Dec-2026",
+    "status": 200,
+    "n": 14,
+    "keys": [
+     "RequestNumber",
+     "Index Name",
+     "Date",
+     "TotalReturnsIndex",
+     "NTR_Value"
+    ],
+    "first": {
+     "Index Name": "Nifty Alpha 50",
+     "Date": "18 Dec 2026",
+     "TotalReturnsIndex": "67949.37",
+     "NTR_Value": "-"
+    },
+    "last_date": "01 Dec 2026"
+   },
+   {
+    "endpoint": "getTotalReturnIndexString",
+    "index": "NIFTY HEALTHCARE INDEX",
+    "range": "01-Dec-2026..18-Dec-2026",
+    "status": 200,
+    "n": 0
+   },
+   {
+    "endpoint": "getTotalReturnIndexString",
+    "index": "NIFTY CONSUMER DURABLES",
+    "range": "01-Dec-2026..18-Dec-2026",
+    "status": 200,
+    "n": 14,
+    "keys": [
+     "RequestNumber",
+     "Index Name",
+     "Date",
+     "TotalReturnsIndex",
+     "NTR_Value"
+    ],
+    "first": {
+     "Index Name": "Nifty Consumer Durables",
+     "Date": "18 Dec 2026",
+     "TotalReturnsIndex": "44623.22",
+     "NTR_Value": "-"
+    },
+    "last_date": "01 Dec 2026"
+   },
+   {
+    "endpoint": "getTotalReturnIndexString",
+    "index": "NIFTY OIL & GAS",
+    "range": "01-Dec-2026..18-Dec-2026",
+    "status": 200,
+    "n": 14,
+    "keys": [
+     "RequestNumber",
+     "Index Name",
+     "Date",
+     "TotalReturnsIndex",
+     "NTR_Value"
+    ],
+    "first": {
+     "Index Name": "Nifty Oil & Gas",
+     "Date": "18 Dec 2026",
+     "TotalReturnsIndex": "16995.23",
+     "NTR_Value": "-"
+    },
+    "last_date": "01 Dec 2026"
+   },
+   {
+    "endpoint": "getTotalReturnIndexString",
+    "index": "NIFTY PSE",
+    "range": "01-Dec-2026..18-Dec-2026",
+    "status": 200,
+    "n": 14,
+    "keys": [
+     "RequestNumber",
+     "Index Name",
+     "Date",
+     "TotalReturnsIndex",
+     "NTR_Value"
+    ],
+    "first": {
+     "Index Name": "Nifty PSE",
+     "Date": "18 Dec 2026",
+     "TotalReturnsIndex": "17414.92",
+     "NTR_Value": "-"
+    },
+    "last_date": "01 Dec 2026"
+   },
+   {
+    "endpoint": "getTotalReturnIndexString",
+    "index": "NIFTY MEDIA",
+    "range": "01-Dec-2026..18-Dec-2026",
+    "status": 200,
+    "n": 14,
+    "keys": [
+     "RequestNumber",
+     "Index Name",
+     "Date",
+     "TotalReturnsIndex",
+     "NTR_Value"
+    ],
+    "first": {
+     "Index Name": "Nifty Media",
+     "Date": "18 Dec 2026",
+     "TotalReturnsIndex": "2002.39",
+     "NTR_Value": "-"
+    },
+    "last_date": "01 Dec 2026"
+   },
+   {
+    "endpoint": "getTotalReturnIndexString",
+    "index": "NIFTY 10 YR BENCHMARK G-SEC",
+    "range": "01-Dec-2026..18-Dec-2026",
+    "status": 200,
+    "n": 0
+   },
+   {
+    "endpoint": "getTotalReturnIndexString",
+    "index": "NIFTY 50",
+    "range": "01-Dec-2026..18-Dec-2026",
+    "status": 200,
+    "n": 14,
+    "keys": [
+     "RequestNumber",
+     "Index Name",
+     "Date",
+     "TotalReturnsIndex",
+     "NTR_Value"
+    ],
+    "first": {
+     "Index Name": "Nifty 50",
+     "Date": "18 Dec 2026",
+     "TotalReturnsIndex": "39126.47",
+     "NTR_Value": "33917.27"
+    },
+    "last_date": "01 Dec 2026"
+   },
+   {
+    "endpoint": "getTotalReturnIndexString",
+    "index": "NIFTY200 MOMENTUM 30",
+    "range": "01-Jan-2005..18-Dec-2026",
+    "status": 200,
+    "n": 5387,
+    "keys": [
+     "RequestNumber",
+     "Index Name",
+     "Date",
+     "TotalReturnsIndex",
+     "NTR_Value"
+    ],
+    "first": {
+     "Index Name": "Nifty200 Momentum 30",
+     "Date": "18 Dec 2026",
+     "TotalReturnsIndex": "38578.94",
+     "NTR_Value": "-"
+    },
+    "last_date": "01 Apr 2005"
+   },
+   {
+    "endpoint": "getHistoricaldatatabletoString",
+    "index": "NIFTY 10 YR BENCHMARK G-SEC",
+    "range": "01-Dec-2026..18-Dec-2026",
+    "status": 200,
+    "n": 14,
+    "keys": [
+     "RequestNumber",
+     "Index Name",
+     "INDEX_NAME",
+     "HistoricalDate",
+     "OPEN",
+     "HIGH",
+     "LOW",
+     "CLOSE"
+    ],
+    "first": {
+     "Index Name": "",
+     "INDEX_NAME": "Nifty 10 yr Benchmark G-Sec",
+     "HistoricalDate": "18 Dec 2026",
+     "OPEN": "2666.03",
+     "HIGH": "2667.84"
+    },
+    "last_date": "01 Dec 2026"
+   }
+  ],
+  "other": [
+   {
+    "endpoint": "getVixHistoricaldata",
+    "index": "INDIA VIX",
+    "range": "01-Dec-2026..18-Dec-2026",
+    "status": 200,
+    "error": "JSONDecodeError: Expecting value: line 1 column 2 (char 1)"
+   },
+   {
+    "endpoint": "getVixHistoricaldatatabletoString",
+    "index": "INDIA VIX",
+    "range": "01-Dec-2026..18-Dec-2026",
+    "status": 200,
+    "error": "JSONDecodeError: Expecting value: line 1 column 2 (char 1)"
+   },
+   {
+    "endpoint": "getIndiaVIXHistoricaldata",
+    "index": "INDIA VIX",
+    "range": "01-Dec-2026..18-Dec-2026",
+    "status": 200,
+    "error": "JSONDecodeError: Expecting value: line 1 column 2 (char 1)"
+   },
+   {
+    "source": "NSE VIX history API",
+    "status": 200,
+    "bytes": 22082,
+    "ctype": "text/html",
+    "header": "",
+    "rows": 102
+   },
+   {
+    "source": "NSE VIX history API (old dates)",
+    "status": 200,
+    "bytes": 22082,
+    "ctype": "text/html",
+    "header": "",
+    "rows": 102
+   },
+   {
+    "source": "Nifty 500 list (nsearchives)",
+    "status": 200,
+    "bytes": 32711,
+    "ctype": "text/csv",
+    "header": "Company Name,Industry,Symbol,Series,ISIN Code",
+    "rows": 500
+   },
+   {
+    "source": "Nifty 500 list (niftyindices)",
+    "status": 200,
+    "bytes": 32711,
+    "ctype": "application/octet-stream",
+    "header": "Company Name,Industry,Symbol,Series,ISIN Code",
+    "rows": 500
+   },
+   {
+    "source": "Nifty PSE list (niftyindices)",
+    "status": 200,
+    "bytes": 1354,
+    "ctype": "application/octet-stream",
+    "header": "Company Name,Industry,Symbol,Series,ISIN Code",
+    "rows": 20
+   },
+   {
+    "source": "Bhavcopy full 18-Dec-2026",
+    "status": 200,
+    "bytes": 405026,
+    "ctype": "text/csv",
+    "header": "SYMBOL, SERIES, DATE1, PREV_CLOSE, OPEN_PRICE, HIGH_PRICE, LOW_PRICE, LAST_PRICE, CLOSE_PRICE, AVG_PRICE, TTL_TRD_QNTY, TURNOVER_LACS, NO_OF_TRADES, DELIV_QTY, DELIV_PER",
+    "rows": 3582
+   },
+   {
+    "source": "Bhavcopy full 02-Jan-2024",
+    "status": 200,
+    "bytes": 296657,
+    "ctype": "text/csv",
+    "header": "SYMBOL, SERIES, DATE1, PREV_CLOSE, OPEN_PRICE, HIGH_PRICE, LOW_PRICE, LAST_PRICE, CLOSE_PRICE, AVG_PRICE, TTL_TRD_QNTY, TURNOVER_LACS, NO_OF_TRADES, DELIV_QTY, DELIV_PER",
+    "rows": 2589
+   },
+   {
+    "source": "Participant OI 18-Dec-2026",
+    "status": 200,
+    "bytes": 982,
+    "ctype": "text/csv",
+    "header": "\"\"Participant wise Open Interest (no. of contracts) in Equity Derivatives as on Dec 18, 2026\"\",,,,,,,,,,,,,,",
+    "rows": 6
+   },
+   {
+    "source": "Participant OI 01-Jan-2019",
+    "status": 200,
+    "bytes": 904,
+    "ctype": "text/csv",
+    "header": "\"Participant wise Open Interest (no. of contracts) in Equity Derivatives as on January 01, 2019\",,,,,,,,,,,,,,",
+    "rows": 6
+   },
+   {
+    "source": "MTF zip 18-Dec-2026",
+    "status": 404,
+    "bytes": 3815,
+    "ctype": "text/html;charset=UTF-8"
+   },
+   {
+    "source": "MTF csv 18-Dec-2026",
+    "status": 404,
+    "bytes": 3926,
+    "ctype": "text/html;charset=UTF-8"
+   },
+   {
+    "source": "FINRA margin statistics page",
+    "status": 403,
+    "bytes": 5495,
+    "ctype": "text/html; charset=UTF-8"
    }
   ]
  }
