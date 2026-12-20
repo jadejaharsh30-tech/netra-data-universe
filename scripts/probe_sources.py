@@ -281,7 +281,41 @@ def regime_probe():
     return out
 
 
-json.dump({"probed": datetime.now(timezone.utc).replace(microsecond=0).isoformat(), "regime": regime_probe()},
+def regime_probe2():
+    out = {"ni": [ni("getHistoricaldatatabletoString", n) for n in ["INDIA VIX", "India VIX"]]
+                 + [ni("getTotalReturnIndexString", n) for n in ["NIFTY HEALTHCARE", "NIFTY HEALTHCARE INDEX"]]
+                 + [ni("getHistoricaldatatabletoString", "INDIA VIX", "01-Mar-2008", "31-Mar-2008")]}
+    # where NSE's pages reference the MTF and VIX files
+    hits = {}
+    for page in ["all-reports", "reports/vix-historical-data", "market-data/india-vix", "all-reports-derivatives"]:
+        try:
+            r = s.get("https://www.nseindia.com/" + page, timeout=30)
+            srcs = sorted(set(re.findall(r'src="([^"]+\.js[^"]*)"', r.text)))
+            txt = r.text
+            for src in srcs[:40]:
+                u = src if src.startswith("http") else "https://www.nseindia.com" + (src if src.startswith("/") else "/" + src)
+                try:
+                    txt += s.get(u, timeout=30).text
+                except Exception:
+                    pass
+            for w in ["mrg_trad", "MRG_TRAD", "margin-trading", "MarginTrading", "vixhistory", "vix-history", "hist_india_vix", "VIX"]:
+                for m_ in re.finditer(re.escape(w), txt):
+                    snip = re.sub(r"\s+", " ", txt[max(0, m_.start() - 140): m_.end() + 160])
+                    hits.setdefault(page + " :: " + w, [])
+                    if len(hits[page + " :: " + w]) < 2 and snip not in hits[page + " :: " + w]:
+                        hits[page + " :: " + w].append(snip)
+        except Exception as e:
+            hits[page] = [str(e)[:100]]
+    out["hits"] = hits
+    # India VIX row in the daily all-indices close file (already used by Valuation)
+    r = s.get("https://nsearchives.nseindia.com/content/indices/ind_close_all_18122026.csv", timeout=30)
+    out["vix_in_ind_close_all"] = [l[:160] for l in r.text.splitlines() if "vix" in l.lower()][:3]
+    r = s.get("https://nsearchives.nseindia.com/content/indices/ind_close_all_03032008.csv", timeout=30)
+    out["ind_close_all_2008"] = {"status": r.status_code, "vix": [l[:160] for l in r.text.splitlines() if "vix" in l.lower()][:2]}
+    return out
+
+
+json.dump({"probed": datetime.now(timezone.utc).replace(microsecond=0).isoformat(), "regime2": regime_probe2()},
           open("status/source_probe_ownership.json", "w"), indent=1)
 raise SystemExit(0)
 pit_shape = pit_xbrl_shape()
