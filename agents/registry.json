@@ -200,6 +200,49 @@
    "task_default": "Reading NSE insider-trading filings"
   },
   {
+   "id": "regime",
+   "name": "Market Regime",
+   "runner": "github-actions",
+   "phase": "live",
+   "sections": [
+    "05",
+    "08",
+    "09"
+   ],
+   "schedule": "Weekdays 19:47 IST",
+   "datasets": [
+    "market_structure_signals_monthly",
+    "nifty_regime_monthly",
+    "nifty_regime_daily",
+    "nifty_below_200dma_streaks",
+    "nifty_negative_month_streaks",
+    "nifty_negative_week_streaks",
+    "india_vix_spikes",
+    "nifty_drawdown_recoveries",
+    "fwd_returns_by_pe_quintile",
+    "fwd_returns_by_past_5y_decile",
+    "pe_change_by_sigma_band",
+    "sector_base_rates",
+    "factor_profiles",
+    "sip_10y_outcomes",
+    "nifty_best_worst_days",
+    "india_multi_asset_cagr",
+    "market_calm"
+   ],
+   "sources": [
+    "niftyindices (34 total-return indices, India VIX, 10Y G-sec index)",
+    "NSE archive (daily prices, participant OI, Nifty 500/PSE lists)",
+    "FRED API (S&P 500, VIX)"
+   ],
+   "role": "Size, style and sector relatives; 200-DMA and red-streak base rates; drawdowns and recoveries; India VIX spikes; breadth; FII futures positioning; forward returns by P/E and by past returns; sector base rates; factor odds; SIP outcomes; multi-asset CAGRs.",
+   "workflow": "regime.yml",
+   "cron": [
+    "17 14 * * 1-5"
+   ],
+   "max_age_hours": 80,
+   "task_default": "Reading total-return indices"
+  },
+  {
    "id": "india_macro",
    "name": "India Macro",
    "runner": "github-actions",
@@ -228,28 +271,6 @@
     "RBI WSS/DBIE, CCIL, FBIL"
    ],
    "role": "G-sec curve, liquidity, bank credit and deposits, M3, CP/CD rates."
-  },
-  {
-   "id": "regime",
-   "name": "Market Regime",
-   "runner": "github-actions",
-   "phase": "planned",
-   "sections": [
-    "05",
-    "08",
-    "09"
-   ],
-   "schedule": "Daily",
-   "datasets": [
-    "market_structure_signals_monthly",
-    "nifty_below_200dma_streaks",
-    "nifty_negative_month_streaks",
-    "nifty_negative_week_streaks"
-   ],
-   "sources": [
-    "NSE/niftyindices TRI, India VIX"
-   ],
-   "role": "Breadth, size ratios, 200-DMA and negative-streak base rates, VIX, leverage and sentiment."
   }
  ]
 }

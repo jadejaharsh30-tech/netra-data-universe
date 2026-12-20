@@ -10,9 +10,9 @@ WORD = re.compile(r"[a-z0-9]+")
 OVERRIDE = {
     "India Co. EPS — long-run": (None, None), "Midcap 150 / Smallcap 250": ("pe", "NIFTY MIDCAP 150"),
     "Nifty P/B relative to midcaps": ("nifty_pb_rel_midcap150_pct", None), "Nifty Top 10 EW: P/E": ("pe_pctile_full_hist", "NIFTY TOP 10 EQUAL WEIGHT"),
-    "Banks: Bank Nifty P/B": ("pb", "NIFTY BANK"), "Private bank P/B premium": (None, None), "FPI net equity flows": ("eq_usd_bn_roll12m", None),
-    "Nifty consecutive trading days below": (None, None), "Starting 5Y-return decile": (None, None),
-    "Top 10 EW TRI / Nifty 500": ("top10ew_vs_nifty500_ratio_pctile", None), "Sector base-rate score": (None, None),
+    "Banks: Bank Nifty P/B": ("pb", "NIFTY BANK"), "FPI net equity flows": ("eq_usd_bn_roll12m", None),
+    
+    "Top 10 EW TRI / Nifty 500": ("top10ew_vs_nifty500_ratio_pctile", None), 
     "Gold returns vs local equity": (None, None), "India–US CPI inflation differential": ("india_us_inflation_diff_pp", None),
     "USD/INR YoY": ("usdinr_yoy_pct", None), "IT: Nifty IT P/E": ("pe", "NIFTY IT"), "Pharma:": ("pe", "NIFTY PHARMA"),
     "US total credit to non-financial": ("total_nonfin_credit_pct_gdp_bis", None), "US federal interest payments": ("federal_interest_pct_gdp", None),
@@ -34,6 +34,33 @@ OVERRIDE = {
     "Top 10 / Nifty 50 share of total India market cap": ("top10_share_pct", None, "market_cap_concentration_monthly"),
     "Market cap share: Top 100": ("top100_share_pct", None, "market_cap_concentration_monthly"),
     "Insider (PIT) buy/sell value ratio": ("insider_buy_sell_ratio_3m", None, "promoter_selling_monthly"),
+    # Market Regime agent
+    "Nifty consecutive trading days below": ("dma200_streak_days", None, "nifty_regime_daily"),
+    "Consecutive negative monthly": ("neg_month_streak", None, "nifty_regime_monthly"),
+    "Starting 5Y-return decile": ("next_5y_cagr_pct", None, "fwd_returns_by_past_5y_decile"),
+    "Forward returns by starting valuation band": ("next_5y_cagr_pct", None, "fwd_returns_by_pe_quintile"),
+    "Avg change in P/E over next 3Y by sigma band": ("avg_pe_change_next_3y_pct", None, "pe_change_by_sigma_band"),
+    "Sector base-rate score": ("base_rate_score_0_10", "NIFTY IT", "sector_base_rates"),
+    "Sector 3Y CAGR vs own long-term mean": ("cagr_3y_pct", "NIFTY FMCG", "sector_base_rates"),
+    "Private bank P/B premium": ("pvtbank_pb_premium_to_psubank_pct", None, "market_structure_signals_monthly"),
+    "Market breadth:": ("pct_n500_above_200dma", None, "nifty_regime_monthly"),
+    "India VIX level": ("india_vix_month_avg", None, "nifty_regime_monthly"),
+    "Low-volatility calm": ("months_since_5pct_monthly_fall", None, "market_calm"),
+    "FII index-futures short": ("fii_idx_fut_long_pct", None, "nifty_regime_monthly"),
+    "DSP VMF volatility": ("vol_composite_z", None, "nifty_regime_monthly"),
+    "US 6M realized volatility": ("us_realized_vol_6m_pct", None, "nifty_regime_monthly"),
+    "Drawdown from all-time high": ("n50_drawdown_from_ath_pct", None, "nifty_regime_monthly"),
+    "Wealth multiple missing 10 best": ("wealth_multiple_ex_10_best", None, "nifty_best_worst_days"),
+    "Asset-class 20Y CAGRs": ("nifty50_tri_20y_cagr_pct", None, "india_multi_asset_cagr"),
+    "Nifty price-to-peak earnings": ("price_to_peak_eps", None, "nifty_regime_monthly"),
+    "FIIs follow returns": ("fpi_vs_past_return_corr_36m", None, "nifty_regime_monthly"),
+    "Low vs high volatility stock returns": ("odds_beat_nifty200_3y_pct", "NIFTY100 LOW VOLATILITY 30", "factor_profiles"),
+    "Quality index return profile": ("odds_beat_nifty200_3y_pct", "NIFTY200 QUALITY 30", "factor_profiles"),
+    "Momentum correlation with SMID": ("corr_1y_rel_with_smid_rel", "NIFTY200 MOMENTUM 30", "factor_profiles"),
+    "10Y SIP XIRR distribution": ("median_10y_sip_xirr_pct", None, "sip_10y_outcomes"),
+    "PSU share of total market cap": ("psu_pse_share_of_mcap_pct", None, "nifty_regime_monthly"),
+    "Metals: Bank/Metal ratio": ("bank_vs_metal_tri_ratio", None, "market_structure_signals_monthly"),
+    "SMID vs large-cap relative price": ("smallcap250_vs_nifty100_ratio_pctile", None, "market_structure_signals_monthly"),
 }
 
 
@@ -83,6 +110,22 @@ def fmt(v, col):
         return (("-" if v < 0 else "+") + f"${abs(v):,.1f}bn") if "roll" in col or "change" in col else f"${v:,.1f}bn"
     if col.endswith("_cr") or "_cr_" in col:
         return f"₹{v:,.0f} cr"
+    if col.startswith("pct_"):
+        return f"{v:.0f}%"
+    if "streak" in col:
+        return f"{v:+.0f} days" if "days" in col else f"{v:.0f}"
+    if col.startswith(("months_since", "days_since")) or col.endswith(("_highs", "_lows", "_windows")):
+        return f"{v:,.0f}"
+    if "corr" in col:
+        return f"{v:+.2f}"
+    if col.endswith("_z"):
+        return f"{v:+.2f}σ"
+    if "wealth_multiple" in col or col.startswith("price_to_peak"):
+        return f"{v:,.1f}x"
+    if "contracts" in col:
+        return f"{v:+,.0f}"
+    if col.endswith("_0_10"):
+        return f"{v:.1f}/10"
     if "pct_gdp" in col:
         return f"{v:.1f}% of GDP"
     if col.endswith("_pct") or col.endswith("_pp"):
@@ -150,7 +193,7 @@ def build():
         ds = m.group(1) if m else ("india_co_valuations_monthly" if (e.get("built") or "").split(":")[0].strip() in
                                     ("pb", "div_yield_pct", "erp_ey_minus_10y_pct", "beer_10y_over_ey") or (e.get("built") or "").startswith("pe_pctile") else None)
         ov0 = override(e["metric"])
-        if not ds and ov0 and len(ov0) == 3:
+        if ov0 and len(ov0) == 3:   # an explicit dataset beats the one named in the seed's 'built' note
             ds = ov0[2]
         if ds and ds not in cache:
             cache[ds] = rj(DATA / "series" / f"{ds}.json")
@@ -174,7 +217,7 @@ def build():
                 if v is not None:
                     pre = (idx + " ") if "index" in ser["columns"] and idx != VAL_IDX else ""
                     rec.update(value=v, as_of=per, column=col, index=idx if "index" in ser["columns"] else None,
-                               latest_text=f"{pre}{fmt(v, col)} ({per})")
+                               latest_text=f"{pre}{fmt(v, col)}" + ("" if per == idx else f" ({per})"))
             rec["series_updated"] = ser.get("updated")
         has = rec["column"] is not None
         live = has and owner and reg[owner]["phase"] == "live" and statuses[owner].get("last_success")

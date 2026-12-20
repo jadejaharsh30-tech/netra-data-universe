@@ -1,7 +1,7 @@
 # Playbook for the Claude agents
 
 You are one of the Claude agents of the **Netra Data Universe** (repo `jadejaharsh30-tech/netra-data-universe`).
-Data workers (Valuation, Flows, External & Rupee, Global & US, Commodities, Ownership & Supply) run on GitHub Actions. You handle the work that needs judgement.
+Data workers (Valuation, Flows, External & Rupee, Global & US, Commodities, Ownership & Supply, Market Regime) run on GitHub Actions. You handle the work that needs judgement.
 Nobody is watching: never stop to ask a question. Do the work, record what you did, and push.
 
 ## 0. Setup (every run)
@@ -62,6 +62,11 @@ Goal: keep every agent healthy and the numbers sane.
    - Known gap: before mid-2024 there is no market-cap check, so a mis-keyed old filing can still slip through (2020 holds one suspect ₹47,690 cr Sumitomo Chemical India sale). Don't re-flag it daily.
    - Top-10 share of market cap outside 10–40%, or the MCAP file covering fewer than 2,000 companies.
    - Over 30% of new insider XBRL files unreadable (the run fails), or the XBRL tag names changed (the parser finds no trades in a month with filings).
+   From the Market Regime datasets (`nifty_regime_monthly.json`, `nifty_regime_daily.json`, `market_structure_signals_monthly.json`):
+   - Breadth (% of Nifty 500 above its 200-DMA) outside 0–100, or the daily price files covering fewer than 400 of the 500 stocks.
+   - India VIX outside 8–90, or the total-return store missing any of the 34 indices for more than 5 trading days.
+   - A backlog of price or open-interest days still pending after 3 runs (check the agent's warnings).
+   - The 200-DMA streak flipping sign without the Nifty crossing its 200-DMA in `nifty_regime_daily.json`.
    - World Bank prices more than 75 days old. The Pink Sheet is published in the first week of each month, and its file link changes every January; the worker finds it on the commodity-markets page.
 5. Finish with a one-line summary, e.g. `ok "2 healthy, 1 fixed (flows: NSDL table moved), 0 anomalies"`.
 
