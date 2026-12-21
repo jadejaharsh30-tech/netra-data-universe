@@ -1,4 +1,394 @@
 prid,kind,title,listed,status,tries
+25355,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2011-11,done,0
+25390,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2011-11,done,0
+25414,svc,Monthly Data on India’s International Trade in Services for the Month of September 2011,2011-11,done,0
+25441,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2011-11,done,0
+25482,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2011-11,done,0
+25526,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2011-12,done,0
+25563,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2011-12,done,0
+25597,svc,Monthly Data on India’s International Trade in Services for the Month of October 2011,2011-12,done,0
+25607,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2011-12,done,0
+25650,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2011-12,done,0
+25693,bopq,Developments in India's Balance of Payments during the Second Quarter (July-September 2011) and Partially Revised data for First Quarter (April-June 2011) of 2011-12,2011-12,noparse,1
+25694,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2011-12,done,0
+25695,var,Sources of Variation in Foreign Exchange Reserves in India during April-September 2011,2011-12,done,0
+25696,iip,India’s Quarterly International Investment Position (IIP) for September 2011,2011-12,done,0
+25739,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2012-01,done,0
+25787,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2012-01,done,0
+25792,svc,Monthly Data on India’s International Trade in Services for the Month of November 2011,2012-01,done,0
+25823,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2012-01,done,0
+25860,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2012-01,done,0
+25901,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2012-02,done,0
+25941,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2012-02,done,0
+25965,svc,Monthly Data on India’s International Trade in Services for the Month of December 2011,2012-02,done,0
+25978,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2012-02,done,0
+26022,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2012-02,noparse,1
+26061,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2012-03,noparse,1
+26095,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2012-03,done,0
+26126,svc,Monthly Data on India’s International Trade in Services for the Month of January 2012,2012-03,done,0
+26134,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2012-03,done,0
+26173,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2012-03,done,0
+26220,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2012-03,done,0
+26222,bopq,Developments in India's Balance of Payments during the Third Quarter (October - December 2011) of 2011-12,2012-03,noparse,1
+26224,var,Sources of Variation in Foreign Exchange Reserves in India during April-December 2011,2012-03,done,0
+26225,iip,India’s Quarterly International Investment Position (IIP) for December 2011,2012-03,done,0
+26259,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2012-04,done,0
+26299,svc,Monthly Data on India’s International Trade in Services for the Month of February 2012,2012-04,done,0
+26301,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2012-04,done,0
+26339,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2012-04,done,0
+26376,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2012-04,done,0
+26410,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2012-05,noparse,1
+26450,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2012-05,done,0
+26466,svc,Monthly Data on India’s International Trade in Services for the Month of March 2012,2012-05,done,0
+26491,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2012-05,done,0
+26535,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2012-05,done,0
+26576,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2012-06,done,0
+26620,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2012-06,done,0
+26658,svc,Monthly Data on India’s International Trade in Services for the Month of April 2012,2012-06,done,0
+26659,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2012-06,done,0
+26704,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2012-06,done,0
+26757,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2012-06,done,0
+26758,bopq,Developments in India's Balance of Payments during the Fourth Quarter (January-March) of 2011-12,2012-06,noparse,1
+26759,var,Sources of Variation in Foreign Exchange Reserves in India during 2011-12,2012-06,done,0
+26760,debt,India’s External Debt as at the end of March 2012,2012-06,done,0
+26761,iip,India’s Quarterly International Investment Position (IIP) for March 2012:,2012-06,done,0
+26803,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2012-07,done,0
+26838,svc,Monthly Data on India’s International Trade in Services for the Month of May 2012,2012-07,done,0
+26839,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2012-07,done,0
+26881,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2012-07,done,0
+26920,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2012-07,done,0
+26963,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2012-08,done,0
+27013,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2012-08,done,0
+27037,svc,Monthly Data on India’s International Trade in Services for the Month of June 2012,2012-08,done,0
+27055,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2012-08,done,0
+27096,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2012-08,done,0
+27132,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2012-08,done,0
+27178,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2012-09,done,0
+27214,svc,Monthly Data on India’s International Trade in Services for the Month of July 2012,2012-09,done,0
+27215,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2012-09,done,0
+27262,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2012-09,done,0
+27304,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2012-09,done,0
+27305,bopq,Developments in India's Balance of Payments during the First Quarter (April-June) of 2012-13,2012-09,noparse,1
+27308,debt,India’s External Debt as at the end of June 2012,2012-09,done,0
+27309,var,Sources of Variation in Foreign Exchange Reserves in India during April-June 2012,2012-09,done,0
+27310,iip,"India’s International Investment Position (IIP), June 2012",2012-09,done,0
+27350,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2012-10,done,0
+27394,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2012-10,done,0
+27404,svc,Monthly Data on India’s International Trade in Services for the Month of August 2012,2012-10,done,0
+27442,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2012-10,noparse,1
+27473,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2012-10,noparse,1
+27515,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2012-11,noparse,1
+27564,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2012-11,done,0
+27586,svc,Monthly Data on India’s International Trade in Services for the Month of September 2012,2012-11,done,0
+27595,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2012-11,done,0
+27640,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2012-11,done,0
+27679,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2012-11,done,0
+27729,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2012-12,done,0
+27769,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2012-12,done,0
+27771,svc,Monthly Data on India’s International Trade in Services for the Month of October 2012,2012-12,done,0
+27813,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2012-12,done,0
+27853,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2012-12,done,0
+27867,bopq,Developments in India's Balance of Payments during the Second Quarter (July-September 2012) and Partially Revised data for the First Quarter (April-June 2012) of 2012-13,2012-12,done,0
+27868,var,Sources of Variation in Foreign Exchange Reserves in India during April-September 2012,2012-12,done,0
+27869,iip,"India’s International Investment Position (IIP), September 2012",2012-12,done,0
+27902,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2013-01,done,0
+27944,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2013-01,done,0
+27961,svc,Monthly Data on India’s International Trade in Services for the Month of November 2012,2013-01,done,0
+27987,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2013-01,done,0
+28028,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2013-01,done,0
+28066,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2013-02,done,0
+28110,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2013-02,done,0
+28153,svc,Monthly Data on India’s International Trade in Services for the Month of December 2012,2013-02,done,0
+28155,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2013-02,done,0
+28190,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2013-02,done,0
+28234,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2013-03,done,0
+28279,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2013-03,done,0
+28318,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2013-03,done,0
+28319,svc,Monthly Data on India’s International Trade in Services for the Month of January 2013,2013-03,done,0
+28369,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2013-03,done,0
+28401,bopq,Developments in India’s Balance of Payments during the Third Quarter (October-December 2012),2013-03,done,0
+28402,var,Sources of Variation in Foreign Exchange Reserves in India during April-December 2012,2013-03,done,0
+28403,iip,"India’s International Investment Position (IIP), December 2012",2013-03,done,0
+28409,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2013-03,done,0
+28446,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2013-04,done,0
+28485,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2013-04,done,0
+28495,svc,Monthly Data on India’s International Trade in Services for the Month of February 2013,2013-04,done,0
+28527,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2013-04,done,0
+28557,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2013-04,done,0
+28598,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2013-05,done,0
+28647,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2013-05,done,0
+28676,svc,Monthly Data on India’s International Trade in Services for the Month of March 2013,2013-05,done,0
+28688,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2013-05,done,0
+28736,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2013-05,done,0
+28778,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2013-05,done,0
+28830,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2013-06,done,0
+28871,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2013-06,done,0
+28872,svc,Monthly Data on India’s International Trade in Services for the Month of April 2013,2013-06,done,0
+28919,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2013-06,done,0
+28955,bopq,Developments in India’s Balance of Payments during the Fourth Quarter (January-March 2013) of 2012-13,2013-06,done,0
+28956,var,Sources of Variation in Foreign Exchange Reserves in India during 2012-13,2013-06,done,0
+28959,iip,"India’s International Investment Position (IIP), March 2013",2013-06,done,0
+28974,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2013-06,done,0
+29030,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2013-07,done,0
+29069,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2013-07,done,0
+29102,svc,Monthly Data on India’s International Trade in Services for the Month of May 2013,2013-07,done,0
+29122,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2013-07,done,0
+29172,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2013-07,done,0
+29225,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2013-08,done,0
+29280,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2013-08,done,0
+29317,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2013-08,done,0
+29329,svc,Monthly Data on India’s International Trade in Services for the Month of June 2013,2013-08,done,0
+29374,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2013-08,done,0
+29437,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2013-08,done,0
+29501,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2013-09,done,0
+29542,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2013-09,done,0
+29543,svc,Monthly Data on India’s International Trade in Services for the Month of July 2013,2013-09,done,0
+29597,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2013-09,done,0
+29653,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2013-09,done,0
+29662,bopq,Developments in India’s Balance of Payments during the First Quarter (April-June) of 2013-14,2013-09,done,0
+29663,var,Sources of Variation in Foreign Exchange Reserves in India during April-June 2013,2013-09,done,0
+29665,iip,"India’s International Investment Position (IIP), Quarter ended June 2013",2013-09,done,0
+29699,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2013-10,done,0
+29755,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2013-10,done,0
+29780,svc,Monthly Data on India’s International Trade in Services for the Month of August 2013,2013-10,done,0
+29798,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2013-10,done,0
+29844,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2013-10,done,0
+29894,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2013-11,done,0
+29940,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2013-11,done,0
+29982,svc,Monthly Data on India’s International Trade in Services for the Month of September 2013,2013-11,done,0
+29988,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2013-11,done,0
+30031,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2013-11,done,0
+30083,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2013-11,done,0
+30098,bopq,Developments in India’s Balance of Payments during the Second Quarter (July-September) of 2013-14,2013-12,done,0
+30099,var,Sources of Variation in Foreign Exchange Reserves in India during April-September 2013,2013-12,done,0
+30134,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2013-12,done,0
+30181,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2013-12,done,0
+30182,svc,Monthly Data on India’s International Trade in Services for the Month of October 2013,2013-12,done,0
+30234,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2013-12,done,0
+30274,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2013-12,done,0
+30293,iip,"India’s International Investment Position (IIP), Quarter ended September 2013",2013-12,done,0
+30329,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2014-01,done,0
+30384,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2014-01,done,0
+30408,svc,Monthly Data on India’s International Trade in Services for the Month of November 2013,2014-01,done,0
+30424,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2014-01,done,0
+30479,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2014-01,done,0
+30527,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2014-01,done,0
+30575,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2014-02,done,0
+30624,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2014-02,done,0
+30628,svc,Monthly Data on India’s International Trade in Services for the Month of December 2013,2014-02,done,0
+30671,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2014-02,done,0
+30708,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2014-02,done,0
+30738,bopq,Developments in India’s Balance of Payments during the Third Quarter (October-December) of 2013-14,2014-03,done,0
+30739,var,Sources of Variation in Foreign Exchange Reserves in India during April-December 2013,2014-03,done,0
+30760,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2014-03,done,0
+30807,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2014-03,done,0
+30812,svc,Monthly Data on India’s International Trade in Services for the Month of January 2014,2014-03,done,0
+30848,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2014-03,done,0
+30899,iip,India’s International Investment Position (IIP) - Quarter ended December 2013,2014-03,done,0
+30901,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2014-03,done,0
+30952,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2014-04,done,0
+30994,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2014-04,done,0
+31007,svc,Monthly Data on India’s International Trade in Services for the Month of February 2014,2014-04,done,0
+31033,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2014-04,done,0
+31074,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2014-04,done,0
+31112,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2014-05,done,0
+31166,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2014-05,done,0
+31204,svc,Monthly Data on India’s International Trade in Services for the Month of March 2014,2014-05,done,0
+31213,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2014-05,done,0
+31262,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2014-05,done,0
+31274,bopq,Developments in India’s Balance of Payments during the Fourth Quarter (January-March) of 2013-14,2014-05,done,0
+31275,var,Sources of Variation in Foreign Exchange Reserves in India during 2013-14,2014-05,done,0
+31312,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2014-05,done,0
+31362,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2014-06,done,0
+31404,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2014-06,done,0
+31410,svc,RBI releases Data on India’s International Trade in Services: April 2014,2014-06,done,0
+31436,wss,RBI releases a Handbook on RBI’s Weekly Statistical Supplement,2014-06,noparse,1
+31458,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2014-06,done,0
+31508,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2014-06,done,0
+31521,debt,India’s External Debt as at the end of March 2014,2014-06,done,0
+31522,iip,"India’s International Investment Position (IIP), March 2014",2014-06,done,0
+31558,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2014-07,done,0
+31607,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2014-07,done,0
+31627,svc,RBI releases Data on India’s International Trade in Services: May 2014,2014-07,done,0
+31657,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2014-07,done,0
+31714,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2014-07,done,0
+31760,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2014-08,done,0
+31812,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2014-08,done,0
+31861,svc,RBI releases Data on India’s International Trade in Services: June 2014,2014-08,done,0
+31872,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2014-08,done,0
+31912,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2014-08,done,0
+31960,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2014-08,done,0
+31968,bopq,Developments in India’s Balance of Payments during the First Quarter (April-June) of 2014-15,2014-09,done,0
+31969,var,Sources of Variation in Foreign Exchange Reserves in India during April-June 2014,2014-09,done,0
+32020,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2014-09,done,0
+32068,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2014-09,done,0
+32080,svc,RBI releases Data on India’s International Trade in Services: July 2014,2014-09,done,0
+32118,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2014-09,done,0
+32176,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2014-09,done,0
+32203,debt,India’s External Debt as at the end of June 2014,2014-09,done,0
+32208,iip,"India’s International Investment Position (IIP), June 2014",2014-09,done,0
+32227,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2014-10,done,0
+32270,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2014-10,done,0
+32298,svc,RBI releases Data on India’s International Trade in Services: August 2014,2014-10,done,0
+32326,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2014-10,done,0
+32370,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2014-10,done,0
+32421,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2014-10,done,0
+32461,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2014-11,done,0
+32514,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2014-11,done,0
+32517,svc,RBI releases Data on India’s International Trade in Services: September 2014,2014-11,done,0
+32568,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2014-11,done,0
+32628,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2014-11,done,0
+32690,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2014-12,done,0
+32702,bopq,Developments in India’s Balance of Payments during the Second Quarter (July-September) of 2014-15,2014-12,done,0
+32703,var,Sources of Variation in Foreign Exchange Reserves in India during April-September 2014,2014-12,done,0
+32750,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2014-12,done,0
+32762,svc,RBI releases Data on India’s International Trade in Services: October 2014,2014-12,done,0
+32804,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2014-12,done,0
+32863,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2014-12,done,0
+32898,iip,"India’s International Investment Position (IIP), September 2014",2014-12,done,0
+32921,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2015-01,done,0
+32972,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2015-01,done,0
+33019,svc,RBI releases Data on India’s International Trade in Services: November 2014,2015-01,done,0
+33032,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2015-01,done,0
+33086,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2015-01,done,0
+33129,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2015-01,done,0
+33185,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2015-02,done,0
+33242,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2015-02,done,0
+33245,svc,Monthly Data on India’s International Trade in Services for the Month of December 2014,2015-02,done,0
+33287,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2015-02,done,0
+33346,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2015-02,done,0
+33402,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2015-03,done,0
+33420,bopq,Developments in India’s Balance of Payments during the Third Quarter (October-December) of 2014-15,2015-03,done,0
+33421,var,Sources of Variation in Foreign Exchange Reserves in India during April-December 2014,2015-03,done,0
+33451,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2015-03,done,0
+33454,svc,RBI releases Data on India’s International Trade in Services: January 2015,2015-03,done,0
+33506,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2015-03,done,0
+33565,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2015-03,done,0
+33593,iip,"India’s International Investment Position (IIP), December 2014",2015-03,done,0
+33608,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2015-04,done,0
+33667,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2015-04,done,0
+33703,svc,RBI releases Data on India’s International Trade in Services: February 2015,2015-04,done,0
+33723,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2015-04,done,0
+33776,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2015-04,done,0
+33839,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2015-05,done,0
+33885,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2015-05,done,0
+33946,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2015-05,done,0
+33949,svc,RBI releases Data on India’s International Trade in Services: March 2015,2015-05,done,0
+34000,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2015-05,done,0
+34057,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2015-05,done,0
+34109,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2015-06,done,0
+34142,bopq,Developments in India’s Balance of Payments during the Fourth Quarter (January-March) of 2014-15,2015-06,done,0
+34143,var,Sources of Variation in Foreign Exchange Reserves in India during 2014-15,2015-06,done,0
+34169,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2015-06,done,0
+34184,svc,RBI releases Data on India’s International Trade in Services: April 2015,2015-06,done,0
+34224,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2015-06,done,0
+34285,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2015-06,done,0
+34314,debt,India’s External Debt as at the end of March 2015,2015-06,done,0
+34315,iip,"India’s International Investment Position (IIP), March 2015",2015-06,done,0
+34356,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2015-07,done,0
+34416,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2015-07,done,0
+34461,svc,RBI releases Data on India’s International Trade in Services: May 2015,2015-07,done,0
+34484,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2015-07,done,0
+34534,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2015-07,done,0
+34596,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2015-07,done,0
+34665,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2015-08,done,0
+34724,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2015-08,done,0
+34725,svc,RBI releases Data on India’s International Trade in Services: June 2015,2015-08,done,0
+34782,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2015-08,done,0
+34843,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2015-08,done,0
+34907,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2015-09,done,0
+34968,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2015-09,done,0
+34973,bopq,Developments in India’s Balance of Payments during the First Quarter (April-June) of 2015-16,2015-09,done,0
+34974,var,Sources of Variation in Foreign Exchange Reserves in India during April-June 2015,2015-09,done,0
+34993,svc,RBI releases Data on India’s International Trade in Services: July 2015,2015-09,done,0
+35019,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2015-09,done,0
+35072,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2015-09,done,0
+35110,debt,India’s External Debt as at the end of June 2015,2015-09,done,0
+35111,iip,"India’s International Investment Position (IIP), June 2015",2015-09,done,0
+35131,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2015-10,done,0
+35185,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2015-10,done,0
+35239,svc,RBI releases Data on India’s International Trade in Services: August 2015,2015-10,done,0
+35251,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2015-10,done,0
+35299,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2015-10,done,0
+35359,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2015-10,done,0
+35419,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2015-11,done,0
+35463,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2015-11,done,0
+35476,svc,RBI releases Data on India’s International Trade in Services: September 2015,2015-11,done,0
+35519,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2015-11,done,0
+35578,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2015-11,done,0
+35643,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2015-12,done,0
+35704,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2015-12,done,0
+35728,svc,RBI releases Data on India’s International Trade in Services: October 2015,2015-12,done,0
+35760,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2015-12,done,0
+35795,bopq,Developments in India’s Balance of Payments during the Second Quarter (July-September) of 2015-16,2015-12,done,0
+35796,var,Sources of Variation in Foreign Exchange Reserves in India during April-September 2015,2015-12,done,0
+35820,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2015-12,done,0
+35855,iip,"India’s International Investment Position (IIP), September 2015",2015-12,done,0
+35869,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2016-01,done,0
+35928,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2016-01,done,0
+35992,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2016-01,done,0
+35996,svc,RBI releases Data on India’s International Trade in Services: November 2015,2016-01,done,0
+36051,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2016-01,done,0
+36103,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2016-01,done,0
+36169,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2016-02,done,0
+36236,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2016-02,done,0
+36247,svc,RBI releases Data on India’s International Trade in Services: December 2015,2016-02,done,0
+36286,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2016-02,done,0
+36344,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2016-02,done,0
+36404,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2016-03,done,0
+36462,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2016-03,done,0
+36483,svc,RBI releases Data on India’s International Trade in Services: January 2016,2016-03,done,0
+36516,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2016-03,done,0
+36533,bopq,Developments in India’s Balance of Payments during the Third Quarter (October-December) of 2015-16,2016-03,done,0
+36534,var,Sources of Variation in Foreign Exchange Reserves in India during April-December 2015,2016-03,done,0
+36569,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2016-03,done,0
+36631,iip,"India’s International Investment Position (IIP), December 2015",2016-03,done,0
+36638,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2016-04,done,0
+36693,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2016-04,done,0
+36740,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2016-04,done,0
+36756,svc,RBI releases Data on India’s International Trade in Services: February 2016,2016-04,done,0
+36797,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2016-04,done,0
+36854,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2016-04,done,0
+36911,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2016-05,done,0
+36977,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2016-05,done,0
+36980,svc,RBI releases Data on India’s International Trade in Services: March 2016,2016-05,done,0
+37026,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2016-05,done,0
+37085,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2016-05,done,0
+37133,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2016-06,done,0
+37195,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2016-06,done,0
+37232,svc,RBI releases Data on India’s International Trade in Services: April 2016,2016-06,done,0
+37242,bopq,Developments in India’s Balance of Payments during the Fourth Quarter (January-March) of 2015-16,2016-06,done,0
+37243,var,Sources of Variation in Foreign Exchange Reserves in India during 2015-16,2016-06,done,0
+37254,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2016-06,done,0
+37318,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2016-06,done,0
+37368,debt,India’s External Debt as at the end of March 2016,2016-06,done,0
+37369,iip,"India’s International Investment Position (IIP), March 2016",2016-06,done,0
+37382,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2016-07,done,0
+37448,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2016-07,done,0
+37511,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2016-07,done,0
+37517,svc,RBI releases Data on India’s International Trade in Services: May 2016,2016-07,done,0
+37577,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2016-07,done,0
+37640,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2016-07,done,0
+37715,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2016-08,done,0
+37776,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2016-08,done,0
+37780,svc,RBI releases Data on India’s International Trade in Services: June 2016,2016-08,done,0
+37825,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2016-08,done,0
+37891,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2016-08,done,0
+37960,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2016-09,done,0
+38020,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2016-09,done,0
+38057,svc,RBI releases Data on India’s International Trade in Services: July 2016,2016-09,done,0
+38070,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2016-09,done,0
+38105,bopq,Developments in India’s Balance of Payments during the First Quarter (April-June) of 2016-17,2016-09,done,0
+38106,var,Sources of Variation in Foreign Exchange Reserves in India during April-June 2016,2016-09,done,0
+38129,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2016-09,done,0
+38195,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2016-09,done,0
+38199,iip,"India’s International Investment Position (IIP), June 2016",2016-09,done,0
+38200,debt,India’s External Debt as at the end of June 2016,2016-09,done,0
+38265,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2016-10,done,0
+38302,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2016-10,done,0
+38309,svc,RBI releases Data on India’s International Trade in Services: August 2016,2016-10,done,0
+38372,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2016-10,done,0
+38438,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2016-10,done,0
 38493,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2016-11,done,0
 38564,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2016-11,done,0
 38591,svc,RBI releases Data on India’s International Trade in Services: September 2016,2016-11,done,0
@@ -65,7 +455,7 @@ prid,kind,title,listed,status,tries
 41544,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2017-09,done,0
 41610,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2017-09,done,0
 41679,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2017-09,done,0
-41683,svc,RBI releases Data on India’s International Trade in Services: July 2017,2017-09,noparse,1
+41683,svc,RBI releases Data on India’s International Trade in Services: July 2017,2017-09,noparse,2
 41684,bopq,Developments in India’s Balance of Payments during the First Quarter (April-June) of 2017-18,2017-09,done,0
 41685,var,Sources of Variation in Foreign Exchange Reserves in India during April-June 2017,2017-09,done,0
 41742,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2017-09,done,0
@@ -73,12 +463,12 @@ prid,kind,title,listed,status,tries
 41823,debt,India’s External Debt as at the end of June 2017,2017-09,done,0
 41882,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2017-10,done,0
 41963,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2017-10,done,0
-41968,svc,RBI releases Data on India’s International Trade in Services: August 2017,2017-10,noparse,1
+41968,svc,RBI releases Data on India’s International Trade in Services: August 2017,2017-10,noparse,2
 42019,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2017-10,done,0
 42097,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2017-10,done,0
 42163,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2017-11,done,0
 42235,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2017-11,done,0
-42251,svc,RBI releases Data on India’s International Trade in Services: September 2017,2017-11,noparse,1
+42251,svc,RBI releases Data on India’s International Trade in Services: September 2017,2017-11,noparse,2
 42305,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2017-11,done,0
 42369,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2017-11,done,0
 42436,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2017-12,done,0
@@ -86,22 +476,22 @@ prid,kind,title,listed,status,tries
 42550,bopq,Developments in India’s Balance of Payments during the Second Quarter (July-September) of 2017-18,2017-12,done,0
 42551,var,Sources of Variation in Foreign Exchange Reserves in India during April-September 2017,2017-12,done,0
 42573,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2017-12,done,0
-42579,svc,RBI releases Data on India’s International Trade in Services: October 2017,2017-12,noparse,1
+42579,svc,RBI releases Data on India’s International Trade in Services: October 2017,2017-12,noparse,2
 42655,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2017-12,done,0
 42706,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2017-12,done,0
 42784,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2018-01,done,0
 42849,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2018-01,done,0
-42867,svc,RBI releases Monthly Data on India’s International Trade in Services: November 2017,2018-01,noparse,1
+42867,svc,RBI releases Monthly Data on India’s International Trade in Services: November 2017,2018-01,noparse,2
 42915,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2018-01,done,0
 42979,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2018-01,done,0
 43041,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2018-02,done,0
 43107,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2018-02,done,0
-43152,svc,RBI releases Monthly Data on India’s International Trade in Services: December 2017,2018-02,noparse,1
+43152,svc,RBI releases Monthly Data on India’s International Trade in Services: December 2017,2018-02,noparse,2
 43161,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2018-02,done,0
 43214,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2018-02,done,0
 43273,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2018-03,done,0
 43336,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2018-03,done,0
-43395,svc,RBI releases Monthly Data on India’s International Trade in Services: January 2018,2018-03,noparse,1
+43395,svc,RBI releases Monthly Data on India’s International Trade in Services: January 2018,2018-03,noparse,2
 43401,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2018-03,done,0
 43403,bopq,Developments in India’s Balance of Payments during the Third Quarter (October-December) of 2017-18,2018-03,done,0
 43405,var,Sources of Variation in Foreign Exchange Reserves in India during April-December 2017,2018-03,done,0
@@ -109,12 +499,12 @@ prid,kind,title,listed,status,tries
 43526,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2018-03,done,0
 43588,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2018-04,done,0
 43661,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2018-04,done,0
-43662,svc,RBI releases Monthly Data on India’s International Trade in Services: February 2018,2018-04,noparse,1
+43662,svc,RBI releases Monthly Data on India’s International Trade in Services: February 2018,2018-04,noparse,2
 43722,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2018-04,done,0
 43789,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2018-04,done,0
 43835,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2018-05,done,0
 43904,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2018-05,done,0
-43928,svc,RBI releases Data on India’s International Trade in Services: March 2018,2018-05,noparse,1
+43928,svc,RBI releases Data on India’s International Trade in Services: March 2018,2018-05,noparse,2
 43969,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2018-05,done,0
 44028,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2018-05,done,0
 44085,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2018-06,done,0
@@ -122,18 +512,18 @@ prid,kind,title,listed,status,tries
 44196,bopq,Developments in India’s Balance of Payments during the Fourth Quarter (January-March) of 2017-18,2018-06,done,0
 44197,var,Sources of Variation in Foreign Exchange Reserves in India during 2017-18,2018-06,done,0
 44215,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2018-06,done,0
-44221,svc,RBI releases Monthly Data on India’s International Trade in Services: April 2018,2018-06,noparse,1
+44221,svc,RBI releases Monthly Data on India’s International Trade in Services: April 2018,2018-06,noparse,2
 44276,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2018-06,done,0
 44348,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2018-06,done,0
 44350,debt,India’s External Debt as at the end of March 2018,2018-06,done,0
 44420,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2018-07,done,0
 44486,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2018-07,done,0
-44487,svc,RBI releases Data on India’s International Trade in Services: May 2018,2018-07,noparse,1
+44487,svc,RBI releases Data on India’s International Trade in Services: May 2018,2018-07,noparse,2
 44547,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2018-07,done,0
 44602,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2018-07,done,0
 44671,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2018-08,done,0
 44732,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2018-08,done,0
-44754,svc,RBI releases Data on India’s International Trade in Services: June 2018,2018-08,noparse,1
+44754,svc,RBI releases Data on India’s International Trade in Services: June 2018,2018-08,noparse,2
 44776,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2018-08,done,0
 44817,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2018-08,done,0
 44876,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2018-08,done,0
@@ -141,14 +531,14 @@ prid,kind,title,listed,status,tries
 44938,var,Sources of Variation in Foreign Exchange Reserves in India during April-June 2018,2018-09,done,0
 44939,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2018-09,done,0
 44978,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2018-09,done,0
-44980,svc,RBI releases Monthly Data on India’s International Trade in Services: July 2018,2018-09,noparse,1
+44980,svc,RBI releases Monthly Data on India’s International Trade in Services: July 2018,2018-09,noparse,2
 45029,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2018-09,done,0
 45090,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2018-09,done,0
 45092,debt,India’s External Debt as at the end of June 2018,2018-09,done,0
 45093,iip,"India’s International Investment Position (IIP), June 2018",2018-09,done,0
 45157,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2018-10,done,0
 45227,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2018-10,done,0
-45239,svc,RBI releases Monthly Data on India’s International Trade in Services: August 2018,2018-10,noparse,1
+45239,svc,RBI releases Monthly Data on India’s International Trade in Services: August 2018,2018-10,noparse,2
 45281,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2018-10,done,0
 45337,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2018-10,done,0
 45398,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2018-11,done,0
@@ -431,7 +821,7 @@ prid,kind,title,listed,status,tries
 53851,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2022-06,done,0
 53883,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2022-06,done,0
 53906,bopq,Developments in India’s Balance of Payments during the Fourth Quarter (January-March) of 2021-22,2022-06,done,0
-53907,var,Sources of Variation in Foreign Exchange Reserves in India during 2021-22,2022-06,noparse,2
+53907,var,Sources of Variation in Foreign Exchange Reserves in India during 2021-22,2022-06,noparse,3
 53917,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2022-06,done,0
 53948,debt,India’s External Debt as at the end of March 2022,2022-06,done,0
 53949,iip,"India’s International Investment Position (IIP), March 2022",2022-06,done,0
@@ -707,7 +1097,7 @@ prid,kind,title,listed,status,tries
 61807,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2025-12,done,0
 61855,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2025-12,done,0
 61896,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2025-12,done,0
-61926,iip,"India’s International Investment Position (IIP), September 2025",2025-12,noparse,2
+61926,iip,"India’s International Investment Position (IIP), September 2025",2025-12,noparse,3
 61930,svc,Monthly Data on India’s International Trade in Services for the Month of November 2025,2025-12,done,0
 61950,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2026-01,done,0
 62009,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2026-01,done,0
@@ -726,7 +1116,7 @@ prid,kind,title,listed,status,tries
 62378,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2026-03,done,0
 62409,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2026-03,done,0
 62449,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2026-03,done,0
-62469,iip,"India’s International Investment Position (IIP), December 2025",2026-03,noparse,2
+62469,iip,"India’s International Investment Position (IIP), December 2025",2026-03,noparse,3
 62470,svc,Monthly Data on India’s International Trade in Services for the Month of February 2026,2026-03,done,0
 62498,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2026-04,done,0
 62544,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2026-04,done,0
