@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T11:16:27+00:00",
+ "updated": "2026-12-21T14:30:53+00:00",
  "repo": "jadejaharsh30-tech/netra-data-universe",
  "agents": [
   {
@@ -1106,16 +1106,25 @@
     "id": "supervisor",
     "state": "ok",
     "task": "Idle — waiting for next schedule",
-    "started": "2026-12-20T14:29:31+00:00",
+    "started": "2026-12-21T14:29:47+00:00",
     "error": null,
-    "updated": "2026-12-20T14:32:35+00:00",
-    "finished": "2026-12-20T14:32:35+00:00",
-    "message": "9 healthy, 0 fixed, 0 anomalies",
+    "updated": "2026-12-21T14:30:53+00:00",
+    "finished": "2026-12-21T14:30:53+00:00",
+    "message": "11 healthy, 0 fixed, 0 anomalies",
     "rows_updated": 0,
-    "next_run": "2026-12-21T14:29:00+00:00",
-    "last_success": "2026-12-20T14:32:35+00:00"
+    "next_run": "2026-12-22T14:29:00+00:00",
+    "last_success": "2026-12-21T14:30:53+00:00"
    },
    "runs": [
+    {
+     "started": "2026-12-21T14:29:47+00:00",
+     "finished": "2026-12-21T14:30:53+00:00",
+     "outcome": "ok",
+     "rows": 0,
+     "message": "11 healthy, 0 fixed, 0 anomalies",
+     "trigger": "local",
+     "url": null
+    },
     {
      "started": "2026-12-20T14:29:31+00:00",
      "finished": "2026-12-20T14:32:35+00:00",
@@ -1934,6 +1943,18 @@
  ],
  "events": [
   {
+   "t": "2026-12-21T14:30:53+00:00",
+   "agent": "supervisor",
+   "kind": "data",
+   "text": "Known gaps in the new RBI feeds (agents healthy): sectoral credit has no March month in any year (4 March releases unparsed; 2025 and 2026 have used all 3 retries); services-trade releases Jul-2017 to Aug-2018 are unparsed after 2 tries; external debt has only March and June quarters because no Sep/Dec debt releases are in the RBI list. No code changed."
+  },
+  {
+   "t": "2026-12-21T14:30:53+00:00",
+   "agent": "supervisor",
+   "kind": "check",
+   "text": "All checks pass: P/E 20.96, EPS 1228 (0.0% m/m), FPI 12M -$17.2bn (Nov), REER 93.76, gold +6.1% vs fair midpoint (Oct), GSR 80.6, US HY 3.68%, CPI 6.17% (Nov), bank credit +20.3% (30-Nov), reserves $702bn (11-Dec). First check of Rates & Credit and External Sector: BoP adds up in every quarter. The Aug–Sep 2026 spikes are genuine FCNR(B) inflows, not unit slips: reserves +$44.9bn in the week to 4-Sep and liquidity surplus up to about ₹11 lakh cr both match press reports of RBI data."
+  },
+  {
    "t": "2026-12-21T11:10:17+00:00",
    "agent": "flows",
    "kind": "data",
@@ -2280,18 +2301,6 @@
    "agent": "supervisor",
    "kind": "stale",
    "text": "valuation: last_success 12-Dec 22:29 IST (~45h, over 40h max_age) after the weekend; today's 19:07 IST scheduled run had not fired. Dispatched it manually (run 49309598975): ok, 24 rows, data through 14-Dec, Nifty 50 P/E 21.12x, EPS 1228."
-  },
-  {
-   "t": "2026-12-14T14:30:27+00:00",
-   "agent": "valuation",
-   "kind": "data",
-   "text": "1 new trading day(s) to 14-Dec. Nifty 50 P/E 21.12x (pctile 53), EPS 1228, ROE 15.1%"
-  },
-  {
-   "t": "2026-12-13T14:30:08+00:00",
-   "agent": "supervisor",
-   "kind": "anomaly",
-   "text": "REER (91.28) and USD/INR (95.52) last point Oct-26, refreshed 25-Nov 23:17 IST (~429h ago): older than external max_age 80h + 3 days. Other checks pass: P/E 21.11, EPS 1228 (0.0% m/m, no >8% move in 12M), FPI 12M -$17.2bn (Nov)."
   }
  ],
  "totals": {

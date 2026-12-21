@@ -1,5 +1,14 @@
 [
  {
+  "started": "2026-12-21T14:29:47+00:00",
+  "finished": "2026-12-21T14:30:53+00:00",
+  "outcome": "ok",
+  "rows": 0,
+  "message": "11 healthy, 0 fixed, 0 anomalies",
+  "trigger": "local",
+  "url": null
+ },
+ {
   "started": "2026-12-20T14:29:31+00:00",
   "finished": "2026-12-20T14:32:35+00:00",
   "outcome": "ok",
