@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T08:19:34+00:00",
+ "updated": "2026-12-21T11:10:11+00:00",
  "repo": "jadejaharsh30-tech/netra-data-universe",
  "agents": [
   {
@@ -381,11 +381,11 @@
    "role": "FPI net equity and total flows by month in USD and INR; 3/12/24-month rolling sums with z-scores and percentiles.",
    "status": {
     "id": "flows",
-    "state": "ok",
-    "task": "Idle — waiting for next schedule",
-    "started": "2026-12-20T13:03:22+00:00",
+    "state": "running",
+    "task": "Starting (schedule: schedule)",
+    "started": "2026-12-21T11:10:10+00:00",
     "error": null,
-    "updated": "2026-12-20T13:03:27+00:00",
+    "updated": "2026-12-21T11:10:10+00:00",
     "finished": "2026-12-20T13:03:27+00:00",
     "last_success": "2026-12-20T13:03:27+00:00",
     "duration_s": 4.7,
