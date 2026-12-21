@@ -53,7 +53,7 @@ json.dump({"probed": datetime.now(timezone.utc).replace(microsecond=0).isoformat
 
 # ---- Rates & Credit: which RBI / FBIL / CCIL / BIS / FRED feeds give data (shape only) ----
 def rates_probe():
-    """External sector: which RBI releases exist and how they look; other trade sources. Samples go to tmp_samples/ (deleted after the build)."""
+    """External sector: older-format samples of RBI releases (HTML only) + Comtrade checks. Samples go to tmp_samples/ (deleted after the build)."""
     res = {}
     base = "https://www.rbi.org.in/Scripts/"
     os.makedirs("tmp_samples", exist_ok=True)
@@ -62,49 +62,33 @@ def rates_probe():
     def month(y, m):
         r = s.post(base + "BS_PressReleaseDisplay.aspx", data={**hidden, "hdnYear": str(y), "hdnMonth": str(m), "UsrFontCntr$txtSearch": "", "UsrFontCntr$btn": ""}, timeout=40)
         return re.findall(r"prid=(\d+)['\"]?>([^<]+)</a>", r.text)
-    KEYS = {"fxr": "foreign exchange reserves", "bop": "balance of payments", "debt": "external debt", "iip": "international investment position",
-            "svc": "international trade in services", "rem": "remittance", "fdi": "direct investment", "ecb": "external commercial borrowing",
-            "bull": "bulletin", "ref": "reference rate"}
-    seen = {}
-    for y, m in ((2026, 12), (2026, 11), (2026, 9), (2026, 6), (2022, 6), (2016, 6), (2012, 6)):
+    want = {"bopq": r"balance of payments during", "wss": r"weekly statistical supplement", "debt": r"external debt as at", "svc": r"trade in services",
+            "iip": r"international investment position", "var": r"sources of variation"}
+    for y, m in ((2026, 12), (2026, 9), (2022, 12), (2019, 9), (2016, 12), (2013, 12), (2010, 12), (2009, 6)):
         try:
             L = month(y, m)
-            tt = {}
-            for k, kw in KEYS.items():
-                h = [(pid, t.strip()) for pid, t in L if kw in t.lower()]
-                tt[k] = [t for _, t in h][:3]
-                if h and seen.get(k, 0) < 2:
+            for k, pat in want.items():
+                h = [(pid, t) for pid, t in L if re.search(pat, t.lower())]
+                if k == "wss" and (y, m) not in ((2022, 12), (2016, 12), (2013, 12), (2010, 12)):
+                    continue
+                if h:
                     pg = s.get(base + "BS_PressReleaseDisplay.aspx?prid=" + h[0][0], timeout=30).text
                     open(f"tmp_samples/{k}_{y}_{m:02d}.html", "w").write(pg)
-                    seen[k] = seen.get(k, 0) + 1
-                    for d in re.findall(r"href=['\"]?(https?://rbidocs[^'\" >]+\.(?:xlsx?|XLSX?|pdf|PDF))", pg)[:2]:
-                        r = s.get(d.replace("http://", "https://"), timeout=60)
-                        fn = f"tmp_samples/{k}_{y}_{m:02d}_{d.split('/')[-1][-20:]}"
-                        if len(r.content) < 3_000_000:
-                            open(fn, "wb").write(r.content)
-                        res.setdefault("files", []).append([fn, d, r.status_code, len(r.content)])
-            res[f"titles_{y}_{m:02d}"] = tt
+                    res[f"{k}_{y}_{m:02d}"] = h[0][1][:90]
+                time.sleep(0.4)
         except Exception as e:
-            res[f"err_{y}_{m}"] = str(e)[:150]
-    def g(name, url, **kw):
+            res[f"err_{y}"] = str(e)[:150]
+    def g(name, url):
         try:
-            r = s.get(url, timeout=40, **kw)
-            res[name] = {"status": r.status_code, "bytes": len(r.content), "ct": r.headers.get("content-type", "")[:40], "snip": re.sub(r"\s+", " ", r.text[:250])}
+            r = s.get(url, timeout=40)
+            j = r.json()
+            res[name] = {"status": r.status_code, "count": j.get("count"), "first": (j.get("data") or [{}])[:2], "error": j.get("error")}
         except Exception as e:
-            res[name] = f"{type(e).__name__}: {str(e)[:120]}"
-    g("commerce_home", "https://www.commerce.gov.in/trade-statistics/latest-trade-figures/")
-    g("commerce_pr", "https://www.commerce.gov.in/press-releases/")
-    g("pib", "https://pib.gov.in/PressReleasePage.aspx?PRID=2100000")
-    g("tradestat", "https://tradestat.commerce.gov.in/eidb/default.asp")
-    g("comtrade_preview", "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=699&period=2024&partnerCode=0&flowCode=X&cmdCode=84,85")
-    g("wb_bop_goods_imports", "https://api.worldbank.org/v2/country/IND;CHN/indicator/BM.GSR.MRCH.CD?format=json&mrv=2")
-    g("wb_remit", "https://api.worldbank.org/v2/country/IND/indicator/BX.TRF.PWKR.CD.DT?format=json&mrv=2")
-    g("dpiit_fdi", "https://dpiit.gov.in/publications/fdi-statistics")
-    g("fred_india_reserves", f"https://api.stlouisfed.org/fred/series/observations?series_id=TRESEGINM052N&api_key={KEY}&file_type=json&sort_order=desc&limit=1")
-    g("bis_lbs_check", "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_DEBT_SEC2_PUB/1.0/Q.IN?lastNObservations=1&format=csv")
-    for k in list(res):
-        if isinstance(res[k], dict) and "snip" in res[k] and KEY:
-            res[k]["snip"] = res[k]["snip"].replace(KEY, "***")
+            res[name] = f"{type(e).__name__}: {str(e)[:150]}"
+        time.sleep(1.5)
+    g("ct_ind_m_84_imports", "https://comtradeapi.un.org/public/v1/preview/C/M/HS?reporterCode=699&period=202606,202607,202608,202609&partnerCode=0&flowCode=M&cmdCode=84,85")
+    g("ct_multi_a_export", "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=699,410,490,704,156,484,458,764&period=2023,2024&partnerCode=0&flowCode=X&cmdCode=84,85")
+    g("ct_ind_latest_m", "https://comtradeapi.un.org/public/v1/preview/C/M/HS?reporterCode=699&period=202610,202611&partnerCode=0&flowCode=M&cmdCode=TOTAL")
     return res
 
 
