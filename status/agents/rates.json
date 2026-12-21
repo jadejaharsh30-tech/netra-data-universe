@@ -1,19 +1,19 @@
 {
  "id": "rates",
- "state": "running",
- "task": "Starting (schedule: schedule)",
- "started": "2026-12-21T22:13:24+00:00",
+ "state": "ok",
+ "task": "Idle — waiting for next schedule",
+ "started": "2026-12-21T22:13:26+00:00",
  "error": null,
- "updated": "2026-12-21T22:13:24+00:00",
- "finished": "2026-12-20T21:38:01+00:00",
- "last_success": "2026-12-20T21:38:01+00:00",
- "duration_s": 1382.8,
- "rows_updated": 826,
- "message": "826 RBI releases read, 1648 queued; 36 archive months listed",
- "data_through": "2026-12-17",
+ "updated": "2026-12-21T22:36:27+00:00",
+ "finished": "2026-12-21T22:36:27+00:00",
+ "last_success": "2026-12-21T22:36:27+00:00",
+ "duration_s": 1381.3,
+ "rows_updated": 808,
+ "message": "808 RBI releases read, 1884 queued; 36 archive months listed",
+ "data_through": "2026-12-20",
  "warnings": [
   "4 RBI release(s) could not be parsed this run; retried up to 3 times",
-  "Backfill in progress: 1648 RBI releases queued for the next runs"
+  "Backfill in progress: 1884 RBI releases queued for the next runs"
  ],
- "next_run": "2026-12-21T14:43:00+00:00"
+ "next_run": "2026-12-22T14:43:00+00:00"
 }

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T22:33:54+00:00",
+ "updated": "2026-12-21T22:36:32+00:00",
  "repo": "jadejaharsh30-tech/netra-data-universe",
  "agents": [
   {
@@ -1915,24 +1915,34 @@
    "task_default": "Reading RBI releases",
    "status": {
     "id": "rates",
-    "state": "running",
-    "task": "Starting (schedule: schedule)",
-    "started": "2026-12-21T22:13:24+00:00",
+    "state": "ok",
+    "task": "Idle — waiting for next schedule",
+    "started": "2026-12-21T22:13:26+00:00",
     "error": null,
-    "updated": "2026-12-21T22:13:24+00:00",
-    "finished": "2026-12-20T21:38:01+00:00",
-    "last_success": "2026-12-20T21:38:01+00:00",
-    "duration_s": 1382.8,
-    "rows_updated": 826,
-    "message": "826 RBI releases read, 1648 queued; 36 archive months listed",
-    "data_through": "2026-12-17",
+    "updated": "2026-12-21T22:36:27+00:00",
+    "finished": "2026-12-21T22:36:27+00:00",
+    "last_success": "2026-12-21T22:36:27+00:00",
+    "duration_s": 1381.3,
+    "rows_updated": 808,
+    "message": "808 RBI releases read, 1884 queued; 36 archive months listed",
+    "data_through": "2026-12-20",
     "warnings": [
      "4 RBI release(s) could not be parsed this run; retried up to 3 times",
-     "Backfill in progress: 1648 RBI releases queued for the next runs"
+     "Backfill in progress: 1884 RBI releases queued for the next runs"
     ],
-    "next_run": "2026-12-21T14:43:00+00:00"
+    "next_run": "2026-12-22T14:43:00+00:00"
    },
    "runs": [
+    {
+     "started": "2026-12-21T22:13:26+00:00",
+     "trigger": "schedule",
+     "url": "https://github.com/jadejaharsh30-tech/netra-data-universe/actions/runs/50911753308",
+     "outcome": "ok",
+     "finished": "2026-12-21T22:36:27+00:00",
+     "duration_s": 1381.3,
+     "rows": 808,
+     "message": "808 RBI releases read, 1884 queued; 36 archive months listed"
+    },
     {
      "started": "2026-12-20T21:14:58+00:00",
      "trigger": "manual",
@@ -1972,6 +1982,12 @@
   }
  ],
  "events": [
+  {
+   "t": "2026-12-21T22:36:27+00:00",
+   "agent": "rates",
+   "kind": "data",
+   "text": "Bank credit +20.3% YoY, deposits +16.8% (as on 30-Nov-2026); C/D 82.9%."
+  },
   {
    "t": "2026-12-21T22:33:54+00:00",
    "agent": "ownership",
@@ -2325,12 +2341,6 @@
    "agent": "supervisor",
    "kind": "blocked",
    "text": "external: FRED (fred.stlouisfed.org) still not answering GitHub runners (last run 14-Dec 21:56 IST failed, connection error on DEXINUS; today's 07:23 IST scheduled run has not fired). The same CSV opens through a web fetch (cached copy of 8-Dec, data to 23-Nov), so the URL and layout look unchanged and only the runner route fails. Worker already supports the official API, but its last run had no FRED_API_KEY. Day 21; data last updated 25-Nov. No code change."
-  },
-  {
-   "t": "2026-12-14T19:59:16+00:00",
-   "agent": "flows",
-   "kind": "data",
-   "text": "FPI equity 2026-12 so far $+2.08bn; 12M rolling $-17.2bn (pctile 7)"
   }
  ],
  "totals": {
