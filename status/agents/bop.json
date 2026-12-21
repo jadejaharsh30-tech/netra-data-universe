@@ -1,8 +1,19 @@
 {
  "id": "bop",
- "state": "running",
- "task": "Starting (push: schedule)",
- "started": "2026-12-21T07:18:55+00:00",
+ "state": "ok",
+ "task": "Idle — waiting for next schedule",
+ "started": "2026-12-21T07:19:02+00:00",
  "error": null,
- "updated": "2026-12-21T07:18:55+00:00"
+ "updated": "2026-12-21T07:37:09+00:00",
+ "finished": "2026-12-21T07:37:08+00:00",
+ "last_success": "2026-12-21T07:37:08+00:00",
+ "duration_s": 1086.6,
+ "rows_updated": 401,
+ "message": "401 RBI releases read, 3 queued; 35 Comtrade calls",
+ "data_through": "2026-12-11",
+ "warnings": [
+  "3 RBI release(s) could not be parsed this run; retried up to 3 times",
+  "Backfill in progress: 3 RBI releases queued for the next runs"
+ ],
+ "next_run": "2026-12-21T15:37:00+00:00"
 }
