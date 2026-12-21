@@ -53,7 +53,7 @@ json.dump({"probed": datetime.now(timezone.utc).replace(microsecond=0).isoformat
 
 # ---- Rates & Credit: which RBI / FBIL / CCIL / BIS / FRED feeds give data (shape only) ----
 def rates_probe():
-    """Save a handful of raw RBI releases to tmp_samples/ so the parser can be written offline (deleted after the build)."""
+    """External sector: which RBI releases exist and how they look; other trade sources. Samples go to tmp_samples/ (deleted after the build)."""
     res = {}
     base = "https://www.rbi.org.in/Scripts/"
     os.makedirs("tmp_samples", exist_ok=True)
@@ -61,29 +61,50 @@ def rates_probe():
     hidden = dict(re.findall(r'<input type="hidden" name="([^"]+)" id="[^"]*" value="([^"]*)"', pl))
     def month(y, m):
         r = s.post(base + "BS_PressReleaseDisplay.aspx", data={**hidden, "hdnYear": str(y), "hdnMonth": str(m), "UsrFontCntr$txtSearch": "", "UsrFontCntr$btn": ""}, timeout=40)
-        return r.text
-    for y, m in ((2008, 6), (2010, 6), (2013, 6), (2016, 6), (2018, 6), (2019, 11), (2022, 6), (2023, 8), (2026, 11)):
+        return re.findall(r"prid=(\d+)['\"]?>([^<]+)</a>", r.text)
+    KEYS = {"fxr": "foreign exchange reserves", "bop": "balance of payments", "debt": "external debt", "iip": "international investment position",
+            "svc": "international trade in services", "rem": "remittance", "fdi": "direct investment", "ecb": "external commercial borrowing",
+            "bull": "bulletin", "ref": "reference rate"}
+    seen = {}
+    for y, m in ((2026, 12), (2026, 11), (2026, 9), (2026, 6), (2022, 6), (2016, 6), (2012, 6)):
         try:
-            h = month(y, m)
-            if (y, m) == (2026, 11):
-                open("tmp_samples/list_2026_11.html", "w").write(h)
-            L = re.findall(r"prid=(\d+)['\"]?>([^<]+)</a>", h)
-            for key, tag in (("money market operations", "mmo"), ("statement of position", "scb"), ("money supply", "ms"), ("sectoral deployment of bank credit", "sect")):
-                hit = [pid for pid, t in L if key in t.lower()]
-                if not hit:
-                    continue
-                pg = s.get(base + "BS_PressReleaseDisplay.aspx?prid=" + hit[0], timeout=30).text
-                open(f"tmp_samples/{tag}_{y}_{m:02d}.html", "w").write(pg)
-                res[f"{tag}_{y}_{m:02d}"] = len(pg)
-                if tag in ("ms", "sect"):
-                    for d in re.findall(r"href=['\"]?(https?://rbidocs[^'\" >]+\.(?:xlsx?|XLSX?))", pg)[:2]:
-                        if tag == "ms" and "MS" not in d.split("/")[-1].upper()[:8]:
-                            continue
+            L = month(y, m)
+            tt = {}
+            for k, kw in KEYS.items():
+                h = [(pid, t.strip()) for pid, t in L if kw in t.lower()]
+                tt[k] = [t for _, t in h][:3]
+                if h and seen.get(k, 0) < 2:
+                    pg = s.get(base + "BS_PressReleaseDisplay.aspx?prid=" + h[0][0], timeout=30).text
+                    open(f"tmp_samples/{k}_{y}_{m:02d}.html", "w").write(pg)
+                    seen[k] = seen.get(k, 0) + 1
+                    for d in re.findall(r"href=['\"]?(https?://rbidocs[^'\" >]+\.(?:xlsx?|XLSX?|pdf|PDF))", pg)[:2]:
                         r = s.get(d.replace("http://", "https://"), timeout=60)
-                        fn = f"tmp_samples/{tag}_{y}_{m:02d}." + d.rsplit(".", 1)[-1].lower()
-                        open(fn, "wb").write(r.content); res[fn] = [d, r.status_code, len(r.content)]
+                        fn = f"tmp_samples/{k}_{y}_{m:02d}_{d.split('/')[-1][-20:]}"
+                        if len(r.content) < 3_000_000:
+                            open(fn, "wb").write(r.content)
+                        res.setdefault("files", []).append([fn, d, r.status_code, len(r.content)])
+            res[f"titles_{y}_{m:02d}"] = tt
         except Exception as e:
-            res[f"err_{y}"] = str(e)[:150]
+            res[f"err_{y}_{m}"] = str(e)[:150]
+    def g(name, url, **kw):
+        try:
+            r = s.get(url, timeout=40, **kw)
+            res[name] = {"status": r.status_code, "bytes": len(r.content), "ct": r.headers.get("content-type", "")[:40], "snip": re.sub(r"\s+", " ", r.text[:250])}
+        except Exception as e:
+            res[name] = f"{type(e).__name__}: {str(e)[:120]}"
+    g("commerce_home", "https://www.commerce.gov.in/trade-statistics/latest-trade-figures/")
+    g("commerce_pr", "https://www.commerce.gov.in/press-releases/")
+    g("pib", "https://pib.gov.in/PressReleasePage.aspx?PRID=2100000")
+    g("tradestat", "https://tradestat.commerce.gov.in/eidb/default.asp")
+    g("comtrade_preview", "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=699&period=2024&partnerCode=0&flowCode=X&cmdCode=84,85")
+    g("wb_bop_goods_imports", "https://api.worldbank.org/v2/country/IND;CHN/indicator/BM.GSR.MRCH.CD?format=json&mrv=2")
+    g("wb_remit", "https://api.worldbank.org/v2/country/IND/indicator/BX.TRF.PWKR.CD.DT?format=json&mrv=2")
+    g("dpiit_fdi", "https://dpiit.gov.in/publications/fdi-statistics")
+    g("fred_india_reserves", f"https://api.stlouisfed.org/fred/series/observations?series_id=TRESEGINM052N&api_key={KEY}&file_type=json&sort_order=desc&limit=1")
+    g("bis_lbs_check", "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_DEBT_SEC2_PUB/1.0/Q.IN?lastNObservations=1&format=csv")
+    for k in list(res):
+        if isinstance(res[k], dict) and "snip" in res[k] and KEY:
+            res[k]["snip"] = res[k]["snip"].replace(KEY, "***")
     return res
 
 
