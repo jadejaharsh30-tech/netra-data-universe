@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T21:38:01+00:00",
+ "updated": "2026-12-21T07:18:49+00:00",
  "repo": "jadejaharsh30-tech/netra-data-universe",
  "agents": [
   {
@@ -918,9 +918,49 @@
     }
    ],
    "metrics": {
-    "live": 8,
+    "live": 7,
     "snapshot": 0,
-    "recipe": 19
+    "recipe": 10
+   }
+  },
+  {
+   "id": "bop",
+   "name": "External Sector",
+   "runner": "github-actions",
+   "phase": "live",
+   "sections": [
+    "15",
+    "11"
+   ],
+   "schedule": "Weekdays 21:07 IST",
+   "sources": [
+    "RBI press releases: Weekly Statistical Supplement (FX reserves), quarterly and monthly BoP, services trade, external debt, IIP, sources of variation in reserves",
+    "UN Comtrade public API (HS 84+85 trade)",
+    "World Bank (GDP, US$)"
+   ],
+   "role": "FX reserves and import cover; balance of payments (current account, goods incl. oil, services, remittances, FDI, FPI, NRI, ECB, basic BoP); services trade; external debt and net IIP; machinery & electronics imports (capex tracker) and exports vs peers.",
+   "workflow": "bop.yml",
+   "cron": [
+    "37 15 * * 1-5"
+   ],
+   "max_age_hours": 80,
+   "datasets": [
+    "fx_reserves_weekly",
+    "bop_quarterly",
+    "external_trade_monthly",
+    "external_debt_quarterly",
+    "machinery_exports_annual"
+   ],
+   "task_default": "Reading RBI releases",
+   "status": {
+    "id": "bop",
+    "state": "pending"
+   },
+   "runs": [],
+   "metrics": {
+    "live": 0,
+    "snapshot": 0,
+    "recipe": 20
    }
   },
   {
@@ -1646,11 +1686,11 @@
    "task_default": "Reading MOSPI datasets",
    "status": {
     "id": "india_macro",
-    "state": "ok",
-    "task": "Idle — waiting for next schedule",
-    "started": "2026-12-20T14:21:33+00:00",
+    "state": "running",
+    "task": "Starting (push: schedule)",
+    "started": "2026-12-21T07:18:49+00:00",
     "error": null,
-    "updated": "2026-12-20T14:29:59+00:00",
+    "updated": "2026-12-21T07:18:49+00:00",
     "finished": "2026-12-20T14:29:59+00:00",
     "last_success": "2026-12-20T14:29:59+00:00",
     "duration_s": 505.8,
@@ -1715,7 +1755,7 @@
    "metrics": {
     "live": 14,
     "snapshot": 0,
-    "recipe": 26
+    "recipe": 16
    }
   },
   {
@@ -2169,8 +2209,8 @@
   }
  ],
  "totals": {
-  "live": 113,
+  "live": 112,
   "snapshot": 0,
-  "recipe": 196
+  "recipe": 197
  }
 }
