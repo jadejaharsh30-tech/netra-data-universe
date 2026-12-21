@@ -1,465 +1,62 @@
 {
- "probed": "2026-12-21T06:52:28+00:00",
+ "probed": "2026-12-21T06:56:57+00:00",
  "rates": {
-  "files": [
-   [
-    "tmp_samples/fxr_2026_12_B2C68A7A2E3F467A.PDF",
-    "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR16174AECCDC5599A4B38B2C68A7A2E3F467A.PDF",
-    200,
-    6070
+  "bopq_2026_12": "Developments in India\u2019s Balance of Payments during the Second Quarter (July-September) of ",
+  "var_2026_12": "Sources of Variation in India\u2019s Foreign Exchange Reserves  during April-September 2026",
+  "bopq_2026_09": "Developments in India\u2019s Balance of Payments during the First Quarter (April-June) of 2026-",
+  "debt_2026_09": "India\u2019s External Debt as at the end of June 2026",
+  "svc_2026_09": "Monthly Data on India\u2019s International Trade in Services  for the Month of August 2026",
+  "iip_2026_09": "India\u2019s International Investment Position (IIP), June 2026",
+  "var_2026_09": "Sources of Variation in India\u2019s Foreign Exchange Reserves during April-June 2026",
+  "bopq_2022_12": "Developments in India\u2019s Balance of Payments during the Second Quarter (July-September) of ",
+  "wss_2022_12": "Reserve Bank of India \u2013 Bulletin Weekly Statistical Supplement \u2013 Extract",
+  "svc_2022_12": "Monthly Data on India\u2019s International Trade in Services for the Month of October 2022",
+  "iip_2022_12": "India\u2019s International Investment Position (IIP), September 2022",
+  "var_2022_12": "Sources of Variation in Foreign Exchange Reserves in India during April-September 2022",
+  "bopq_2019_09": "Developments in India\u2019s Balance of Payments during the First Quarter (April-June) of 2019-",
+  "debt_2019_09": "India\u2019s External Debt as at the end of June 2019",
+  "svc_2019_09": "Monthly Data on India\u2019s International Trade in Services for the Month of July 2019",
+  "iip_2019_09": "India\u2019s International Investment Position (IIP), June 2019",
+  "var_2019_09": "Sources of Variation in Foreign Exchange Reserves in India  during April-June 2019",
+  "bopq_2016_12": "Developments in India\u2019s Balance of Payments during the Second Quarter  (July-September) of",
+  "wss_2016_12": "Reserve Bank of India \u2013 Bulletin Weekly Statistical Supplement \u2013 Extract",
+  "svc_2016_12": "RBI releases Data on India\u2019s International Trade in Services: October 2016",
+  "iip_2016_12": "India\u2019s International Investment Position (IIP), September 2016",
+  "var_2016_12": "Sources of Variation in Foreign Exchange Reserves in India during April-September 2016",
+  "bopq_2013_12": "Developments in India\u2019s Balance of Payments during the Second Quarter (July-September) of ",
+  "wss_2013_12": "Reserve Bank of India \u2013 Bulletin Weekly Statistical Supplement \u2013 Extract",
+  "svc_2013_12": "Monthly Data on India\u2019s International Trade in Services for the Month of October 2013",
+  "iip_2013_12": "India\u2019s International Investment Position (IIP), Quarter ended September 2013",
+  "var_2013_12": "Sources of Variation in Foreign Exchange Reserves in India during April-September 2013",
+  "bopq_2010_12": "Developments in India's Balance of Payments during the Second Quarter (July-September 2010",
+  "wss_2010_12": "Reserve Bank of India \u2013 Bulletin Weekly Statistical Supplement \u2013 Extract",
+  "iip_2010_12": "International Investment Position (IIP) of India as at the quarter ended September 2010",
+  "var_2010_12": "Sources of Variation in Foreign Exchange Reserves in India during April-September 2010",
+  "debt_2009_06": "India\u2019s External Debt as at the end of March 2009",
+  "var_2009_06": "Sources of Variation in Foreign Exchange Reserves in India: 2008-09",
+  "ct_ind_m_84_imports": {
+   "status": 400,
+   "count": null,
+   "first": [
+    {}
    ],
-   [
-    "tmp_samples/fxr_2026_12_arsh202910042026.pdf",
-    "https://rbidocs.rbi.org.in/rdocs/content/pdfs/Utkarsh202910042026.pdf",
-    200,
-    6070
-   ],
-   [
-    "tmp_samples/bop_2026_12_9744C420536A7E39.PDF",
-    "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR169417A03A1A2EC44B899744C420536A7E39.PDF",
-    200,
-    6070
-   ],
-   [
-    "tmp_samples/bop_2026_12_arsh202910042026.pdf",
-    "https://rbidocs.rbi.org.in/rdocs/content/pdfs/Utkarsh202910042026.pdf",
-    200,
-    6070
-   ],
-   [
-    "tmp_samples/bull_2026_12_9205511EE30C33A5.PDF",
-    "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR1742WSS15A2C98D8EDF4B7F9205511EE30C33A5.PDF",
-    200,
-    6070
-   ],
-   [
-    "tmp_samples/bull_2026_12_arsh202910042026.pdf",
-    "https://rbidocs.rbi.org.in/rdocs/content/pdfs/Utkarsh202910042026.pdf",
-    200,
-    6070
-   ],
-   [
-    "tmp_samples/fxr_2026_11_857FE7D45CD60B14.PDF",
-    "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR1564C2FF47CA57464E4C857FE7D45CD60B14.PDF",
-    200,
-    6070
-   ],
-   [
-    "tmp_samples/fxr_2026_11_arsh202910042026.pdf",
-    "https://rbidocs.rbi.org.in/rdocs/content/pdfs/Utkarsh202910042026.pdf",
-    200,
-    6070
-   ],
-   [
-    "tmp_samples/bop_2026_11_8C9495502539A9E2.PDF",
-    "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR149594AD8748ACEA48AE8C9495502539A9E2.PDF",
-    200,
-    6070
-   ],
-   [
-    "tmp_samples/bop_2026_11_arsh202910042026.pdf",
-    "https://rbidocs.rbi.org.in/rdocs/content/pdfs/Utkarsh202910042026.pdf",
-    200,
-    6070
-   ],
-   [
-    "tmp_samples/svc_2026_11_BC2F06D221D783FD.PDF",
-    "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR1605BE1832FFD4C441FFBC2F06D221D783FD.PDF",
-    200,
-    6070
-   ],
-   [
-    "tmp_samples/svc_2026_11_arsh202910042026.pdf",
-    "https://rbidocs.rbi.org.in/rdocs/content/pdfs/Utkarsh202910042026.pdf",
-    200,
-    6070
-   ],
-   [
-    "tmp_samples/fdi_2026_11_99AE4E0C116C6825.PDF",
-    "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR1523BADAD99EE95D468499AE4E0C116C6825.PDF",
-    200,
-    6070
-   ],
-   [
-    "tmp_samples/fdi_2026_11_OFDI19112026.xlsx",
-    "https://rbidocs.rbi.org.in/rdocs/content/docs/OFDI19112026.xlsx",
-    200,
-    6070
-   ],
-   [
-    "tmp_samples/bull_2026_11_A07112A933DA2815.PDF",
-    "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR1579WSSC52BA5CE3F774F2BA07112A933DA2815.PDF",
-    200,
-    6070
-   ],
-   [
-    "tmp_samples/bull_2026_11_arsh202910042026.pdf",
-    "https://rbidocs.rbi.org.in/rdocs/content/pdfs/Utkarsh202910042026.pdf",
-    200,
-    6070
-   ],
-   [
-    "tmp_samples/debt_2026_09_B61BA426AB63AF46.PDF",
-    "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR1220AEDB1039BF7640B2B61BA426AB63AF46.PDF",
-    200,
-    6070
-   ],
-   [
-    "tmp_samples/debt_2026_09_LDEBT300926_ST1.xlsx",
-    "https://rbidocs.rbi.org.in/rdocs/content/docs/EXTERNALDEBT300926_ST1.xlsx",
-    200,
-    6070
-   ],
-   [
-    "tmp_samples/iip_2026_09_AFB78EC5F17982C1.PDF",
-    "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/IIPPR12236157B07784BC40F4AFB78EC5F17982C1.PDF",
-    200,
-    6070
-   ],
-   [
-    "tmp_samples/iip_2026_09_IIP30092026.xlsx",
-    "https://rbidocs.rbi.org.in/rdocs/content/docs/IIP30092026.xlsx",
-    200,
-    6070
-   ],
-   [
-    "tmp_samples/svc_2026_09_84735EF91506C36C.PDF",
-    "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR122161B9705DB5E04D3784735EF91506C36C.PDF",
-    200,
-    6070
-   ],
-   [
-    "tmp_samples/svc_2026_09_arsh202910042026.pdf",
-    "https://rbidocs.rbi.org.in/rdocs/content/pdfs/Utkarsh202910042026.pdf",
-    200,
-    6070
-   ],
-   [
-    "tmp_samples/fdi_2026_09_A068B7FD5FB0C57E.PDF",
-    "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR11457F030C0769954D1BA068B7FD5FB0C57E.PDF",
-    200,
-    6070
-   ],
-   [
-    "tmp_samples/fdi_2026_09_OFDI18092026.xlsx",
-    "https://rbidocs.rbi.org.in/rdocs/content/docs/OFDI18092026.xlsx",
-    200,
-    6070
-   ],
-   [
-    "tmp_samples/ecb_2026_09_95B6D785C7794CE8.PDF",
-    "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR11603D52BAAC45CA4FA595B6D785C7794CE8.PDF",
-    200,
-    6070
-   ],
-   [
-    "tmp_samples/ecb_2026_09_arsh202910042026.pdf",
-    "https://rbidocs.rbi.org.in/rdocs/content/pdfs/Utkarsh202910042026.pdf",
-    200,
-    6070
-   ],
-   [
-    "tmp_samples/debt_2026_06_BA284AFAE0A7F4BF.PDF",
-    "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR563E39149DA01F44968BA284AFAE0A7F4BF.PDF",
-    200,
-    6070
-   ],
-   [
-    "tmp_samples/debt_2026_06_EBT29062026_ST1.xlsx",
-    "https://rbidocs.rbi.org.in/rdocs/content/docs/EXTERNALDEBT29062026_ST1.xlsx",
-    200,
-    6070
-   ],
-   [
-    "tmp_samples/iip_2026_06_B16317B0D0F3F315.PDF",
-    "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR569IIP8057023D96254E7BB16317B0D0F3F315.PDF",
-    200,
-    6070
-   ],
-   [
-    "tmp_samples/iip_2026_06_IIP30062026.xlsx",
-    "https://rbidocs.rbi.org.in/rdocs/content/docs/IIP30062026.xlsx",
-    200,
-    6070
-   ],
-   [
-    "tmp_samples/ref_2016_06_A942355C1EF3093A.PDF",
-    "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR3044231EDE6CFC804A6CA942355C1EF3093A.PDF",
-    200,
-    6070
-   ],
-   [
-    "tmp_samples/ref_2016_06_arsh202910042026.pdf",
-    "https://rbidocs.rbi.org.in/rdocs/content/pdfs/Utkarsh202910042026.pdf",
-    200,
-    6070
-   ],
-   [
-    "tmp_samples/ref_2012_06_IEPR2097RR0612.pdf",
-    "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/IEPR2097RR0612.pdf",
-    200,
-    6070
-   ],
-   [
-    "tmp_samples/ref_2012_06_arsh202910042026.pdf",
-    "https://rbidocs.rbi.org.in/rdocs/content/pdfs/Utkarsh202910042026.pdf",
-    200,
-    6070
-   ]
-  ],
-  "titles_2026_12": {
-   "fxr": [
-    "Sources of Variation in India\u2019s Foreign Exchange Reserves  during April-September 2026"
-   ],
-   "bop": [
-    "Developments in India\u2019s Balance of Payments for the Month of October 2026",
-    "Developments in India\u2019s Balance of Payments during the Second Quarter (July-September) of 2026-27"
-   ],
-   "debt": [],
-   "iip": [],
-   "svc": [],
-   "rem": [],
-   "fdi": [],
-   "ecb": [],
-   "bull": [
-    "Reserve Bank of India \u2013 Bulletin Weekly Statistical Supplement \u2013 Extract",
-    "Reserve Bank of India \u2013 Bulletin Weekly Statistical Supplement \u2013 Extract",
-    "Reserve Bank of India \u2013 Bulletin Weekly Statistical Supplement \u2013 Extract"
-   ],
-   "ref": []
+   "error": "Maximum number of periods for preview is 1"
   },
-  "titles_2026_11": {
-   "fxr": [
-    "47th Half-Yearly Report on Management of Foreign Exchange Reserves: April \u2013 September 2026"
+  "ct_multi_a_export": {
+   "status": 429,
+   "count": null,
+   "first": [
+    {}
    ],
-   "bop": [
-    "Developments in India\u2019s Balance of Payments for the Month of September 2026"
-   ],
-   "debt": [],
-   "iip": [],
-   "svc": [
-    "Monthly Data on India\u2019s International Trade in Services  for the Month of October 2026"
-   ],
-   "rem": [],
-   "fdi": [
-    "Overseas Direct Investment for October 2026",
-    "Census on Foreign Liabilities and Assets of Indian Direct Investment Entities for 2025-26"
-   ],
-   "ecb": [],
-   "bull": [
-    "Reserve Bank of India \u2013 Bulletin Weekly Statistical Supplement \u2013 Extract",
-    "RBI Bulletin \u2013 November 2026",
-    "Reserve Bank of India \u2013 Bulletin Weekly Statistical Supplement \u2013 Extract"
-   ],
-   "ref": []
+   "error": null
   },
-  "titles_2026_09": {
-   "fxr": [
-    "Sources of Variation in India\u2019s Foreign Exchange Reserves during April-June 2026"
+  "ct_ind_latest_m": {
+   "status": 400,
+   "count": null,
+   "first": [
+    {}
    ],
-   "bop": [
-    "Developments in India\u2019s Balance of Payments for the Month of July 2026",
-    "Developments in India\u2019s Balance of Payments during the First Quarter (April-June) of 2026-27"
-   ],
-   "debt": [
-    "India\u2019s External Debt as at the end of June 2026"
-   ],
-   "iip": [
-    "India\u2019s International Investment Position (IIP), June 2026"
-   ],
-   "svc": [
-    "Monthly Data on India\u2019s International Trade in Services  for the Month of August 2026"
-   ],
-   "rem": [],
-   "fdi": [
-    "Overseas Direct Investment for August 2026"
-   ],
-   "ecb": [
-    "Data on Forex inflows via FCNR(B) Deposits, External Commercial Borrowings (ECBs) and Overseas Foreign Currency Borrowings (OFCBs) under Reserve Bank\u2019s Swap facility",
-    "Data on Forex inflows via FCNR(B) Deposits, External Commercial Borrowings (ECBs) and Overseas Foreign Currency Borrowings (OFCBs) under Reserve Bank\u2019s Swap facility"
-   ],
-   "bull": [
-    "RBI Bulletin \u2013 September 2026",
-    "Reserve Bank of India \u2013 Bulletin Weekly Statistical Supplement \u2013 Extract",
-    "Reserve Bank of India \u2013 Bulletin Weekly Statistical Supplement \u2013 Extract"
-   ],
-   "ref": []
-  },
-  "titles_2026_06": {
-   "fxr": [
-    "Sources of Variation in India\u2019s Foreign Exchange Reserves during April-March 2025-26"
-   ],
-   "bop": [
-    "Developments in India\u2019s Balance of Payments for the Month of April 2026",
-    "Developments in India\u2019s Balance of Payments during the  Fourth Quarter (January-March) of 2025-26"
-   ],
-   "debt": [
-    "India\u2019s External Debt as at the end of March 2026"
-   ],
-   "iip": [
-    "India\u2019s International Investment Position (IIP), March 2026"
-   ],
-   "svc": [
-    "Monthly Data on India\u2019s International Trade in Services  for the Month of May 2026"
-   ],
-   "rem": [],
-   "fdi": [
-    "Overseas Direct Investment for May 2026"
-   ],
-   "ecb": [],
-   "bull": [
-    "Reserve Bank of India \u2013 Bulletin Weekly Statistical Supplement \u2013 Extract",
-    "RBI Bulletin \u2013 June 2026",
-    "Reserve Bank of India \u2013 Bulletin Weekly Statistical Supplement \u2013 Extract"
-   ],
-   "ref": []
-  },
-  "titles_2022_06": {
-   "fxr": [
-    "Sources of Variation in Foreign Exchange Reserves in India during 2021-22"
-   ],
-   "bop": [
-    "Developments in India\u2019s Balance of Payments during the Fourth Quarter (January-March) of 2021-22"
-   ],
-   "debt": [
-    "India\u2019s External Debt as at the end of March 2022"
-   ],
-   "iip": [
-    "India\u2019s International Investment Position (IIP), March 2022"
-   ],
-   "svc": [
-    "Monthly Data on India\u2019s International Trade in Services for the month of April 2022"
-   ],
-   "rem": [],
-   "fdi": [
-    "Overseas Direct Investment for May 2022"
-   ],
-   "ecb": [],
-   "bull": [
-    "Reserve Bank of India \u2013 Bulletin Weekly Statistical Supplement \u2013 Extract",
-    "Reserve Bank of India \u2013 Bulletin Weekly Statistical Supplement \u2013 Extract",
-    "RBI Bulletin \u2013 June 2022"
-   ],
-   "ref": []
-  },
-  "titles_2016_06": {
-   "fxr": [
-    "Sources of Variation in Foreign Exchange Reserves in India  during 2015-16"
-   ],
-   "bop": [
-    "Developments in India\u2019s Balance of Payments during the Fourth Quarter  (January-March) of 2015-16"
-   ],
-   "debt": [
-    "India\u2019s External Debt as at the end of March 2016"
-   ],
-   "iip": [
-    "India\u2019s International Investment Position (IIP), March 2016"
-   ],
-   "svc": [
-    "RBI releases Data on India\u2019s International Trade in Services: April 2016"
-   ],
-   "rem": [],
-   "fdi": [
-    "Overseas Direct Investment for May 2016"
-   ],
-   "ecb": [],
-   "bull": [
-    "Reserve Bank of India \u2013 Bulletin Weekly Statistical Supplement \u2013 Extract",
-    "Reserve Bank of India \u2013 Bulletin Weekly Statistical Supplement \u2013 Extract",
-    "RBI releases the Monthly Bulletin for June 2016"
-   ],
-   "ref": [
-    "RBI Reference Rate for US $",
-    "RBI Reference Rate for US $",
-    "RBI Reference Rate for US $"
-   ]
-  },
-  "titles_2012_06": {
-   "fxr": [
-    "Sources of Variation in Foreign Exchange Reserves in India during 2011-12"
-   ],
-   "bop": [
-    "Developments in India's Balance of Payments during the Fourth Quarter (January-March) of 2011-12"
-   ],
-   "debt": [
-    "India\u2019s External Debt as at the end of March 2012"
-   ],
-   "iip": [
-    "India\u2019s Quarterly International Investment Position (IIP) for March 2012:"
-   ],
-   "svc": [
-    "Monthly Data on India\u2019s International Trade in Services for the Month of April 2012"
-   ],
-   "rem": [],
-   "fdi": [
-    "Overseas Direct Investment for May 2012"
-   ],
-   "ecb": [],
-   "bull": [
-    "Reserve Bank of India \u2013 Bulletin Weekly Statistical Supplement \u2013 Extract",
-    "Reserve Bank of India \u2013 Bulletin Weekly Statistical Supplement \u2013 Extract",
-    "Reserve Bank of India \u2013 Bulletin Weekly Statistical Supplement \u2013 Extract"
-   ],
-   "ref": [
-    "RBI Reference Rate for US $ and Euro",
-    "RBI Reference Rate for US $ and Euro",
-    "RBI Reference Rate for US $ and Euro"
-   ]
-  },
-  "commerce_home": {
-   "status": 404,
-   "bytes": 196,
-   "ct": "text/html; charset=iso-8859-1",
-   "snip": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\"> <html><head> <title>404 Not Found</title> </head><body> <h1>Not Found</h1> <p>The requested URL was not found on this server.</p> </body></html> "
-  },
-  "commerce_pr": {
-   "status": 404,
-   "bytes": 196,
-   "ct": "text/html; charset=iso-8859-1",
-   "snip": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\"> <html><head> <title>404 Not Found</title> </head><body> <h1>Not Found</h1> <p>The requested URL was not found on this server.</p> </body></html> "
-  },
-  "pib": {
-   "status": 200,
-   "bytes": 91516,
-   "ct": "text/html; charset=utf-8",
-   "snip": " <!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\"> <html xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"hi\"> <head id=\"Head1\"><title> Press Release Page | Press Information Bure"
-  },
-  "tradestat": {
-   "status": 404,
-   "bytes": 11140,
-   "ct": "text/html; charset=utf-8",
-   "snip": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"> <title>Not Found</title> <script type=\"text/javascript\"> function noBack() { window.history.for"
-  },
-  "comtrade_preview": {
-   "status": 200,
-   "bytes": 1851,
-   "ct": "application/json; charset=utf-8",
-   "snip": "{\"elapsedTime\":\"0.25 secs\",\"count\":2,\"data\":[{\"typeCode\":\"C\",\"freqCode\":\"A\",\"refPeriodId\":20240101,\"refYear\":2024,\"refMonth\":52,\"period\":\"2024\",\"reporterCode\":699,\"reporterISO\":null,\"reporterDesc\":null,\"flowCode\":\"X\",\"flowDesc\":null,\"partnerCode\":0,\""
-  },
-  "wb_bop_goods_imports": "ReadTimeout: HTTPSConnectionPool(host='api.worldbank.org', port=443): Read timed out. (read timeout=40)",
-  "wb_remit": {
-   "status": 200,
-   "bytes": 560,
-   "ct": "application/json;charset=utf-8",
-   "snip": "[{\"page\":1,\"pages\":1,\"per_page\":50,\"total\":2,\"sourceid\":\"2\",\"lastupdated\":\"2026-12-16\"},[{\"indicator\":{\"id\":\"BX.TRF.PWKR.CD.DT\",\"value\":\"Personal remittances, received (current US$)\"},\"country\":{\"id\":\"IN\",\"value\":\"India\"},\"countryiso3code\":\"IND\",\"dat"
-  },
-  "dpiit_fdi": {
-   "status": 200,
-   "bytes": 8920,
-   "ct": "text/html; charset=utf-8",
-   "snip": "<!DOCTYPE html><html class=\"default-theme\" lang=\"en\"><head><meta charSet=\"utf-8\" data-next-head=\"\"/><meta name=\"viewport\" content=\"width=device-width\" data-next-head=\"\"/><link rel=\"icon\" href=\"/favicon.svg\"/><link data-next-font=\"size-adjust\" rel=\"pr"
-  },
-  "fred_india_reserves": {
-   "status": 200,
-   "bytes": 379,
-   "ct": "application/json; charset=UTF-8",
-   "snip": "{\"realtime_start\":\"2026-12-16\",\"realtime_end\":\"2026-12-16\",\"observation_start\":\"1600-01-01\",\"observation_end\":\"9999-12-31\",\"units\":\"lin\",\"output_type\":1,\"file_type\":\"json\",\"order_by\":\"observation_date\",\"sort_order\":\"desc\",\"count\":911,\"offset\":0,\"limi"
-  },
-  "bis_lbs_check": {
-   "status": 200,
-   "bytes": 58284,
-   "ct": "text/csv;charset=UTF-8",
-   "snip": "FREQ,ISSUER_RES,ISSUER_NAT,ISSUER_BUS_IMM,ISSUER_BUS_ULT,MARKET,ISSUE_TYPE,ISSUE_CUR_GROUP,ISSUE_CUR,ISSUE_OR_MAT,ISSUE_RE_MAT,ISSUE_RATE,ISSUE_RISK,ISSUE_COL,MEASURE,DECIMALS,UNIT_MEASURE,UNIT_MULT,COLLECTION,TIME_FORMAT,TIME_PERIOD,OBS_VALUE,OBS_ST"
+   "error": "Maximum number of periods for preview is 1"
   }
  }
 }
