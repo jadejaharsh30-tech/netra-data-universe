@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T11:16:16+00:00",
+ "updated": "2026-12-21T11:16:27+00:00",
  "repo": "jadejaharsh30-tech/netra-data-universe",
  "agents": [
   {
@@ -1449,21 +1449,31 @@
    "task_default": "Reading World Bank commodity prices",
    "status": {
     "id": "commodities",
-    "state": "running",
-    "task": "Starting (schedule: schedule)",
-    "started": "2026-12-21T11:16:15+00:00",
+    "state": "ok",
+    "task": "Idle — waiting for next schedule",
+    "started": "2026-12-21T11:16:17+00:00",
     "error": null,
-    "updated": "2026-12-21T11:16:15+00:00",
-    "finished": "2026-12-20T13:03:21+00:00",
-    "last_success": "2026-12-20T13:03:21+00:00",
-    "duration_s": 11.4,
+    "updated": "2026-12-21T11:16:27+00:00",
+    "finished": "2026-12-21T11:16:27+00:00",
+    "last_success": "2026-12-21T11:16:27+00:00",
+    "duration_s": 9.7,
     "rows_updated": 0,
     "message": "No new World Bank month yet; prices through 2026-11",
     "data_through": "2026-11",
     "warnings": [],
-    "next_run": "2026-12-21T03:53:00+00:00"
+    "next_run": "2026-12-22T03:53:00+00:00"
    },
    "runs": [
+    {
+     "started": "2026-12-21T11:16:17+00:00",
+     "trigger": "schedule",
+     "url": "https://github.com/jadejaharsh30-tech/netra-data-universe/actions/runs/50788437871",
+     "outcome": "ok",
+     "finished": "2026-12-21T11:16:27+00:00",
+     "duration_s": 9.7,
+     "rows": 0,
+     "message": "No new World Bank month yet; prices through 2026-11"
+    },
     {
      "started": "2026-12-20T13:03:09+00:00",
      "trigger": "code change",
