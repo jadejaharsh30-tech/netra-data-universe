@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T08:00:14+00:00",
+ "updated": "2026-12-21T08:01:13+00:00",
  "repo": "jadejaharsh30-tech/netra-data-universe",
  "agents": [
   {
@@ -964,11 +964,11 @@
    "task_default": "Reading RBI releases",
    "status": {
     "id": "bop",
-    "state": "ok",
-    "task": "Idle — waiting for next schedule",
-    "started": "2026-12-21T07:38:58+00:00",
+    "state": "running",
+    "task": "Starting (push: schedule)",
+    "started": "2026-12-21T08:01:13+00:00",
     "error": null,
-    "updated": "2026-12-21T08:00:09+00:00",
+    "updated": "2026-12-21T08:01:13+00:00",
     "finished": "2026-12-21T08:00:09+00:00",
     "last_success": "2026-12-21T08:00:09+00:00",
     "duration_s": 1270.3,
@@ -1004,9 +1004,9 @@
     }
    ],
    "metrics": {
-    "live": 11,
+    "live": 10,
     "snapshot": 0,
-    "recipe": 9
+    "recipe": 10
    }
   },
   {
@@ -2265,8 +2265,8 @@
   }
  ],
  "totals": {
-  "live": 123,
+  "live": 122,
   "snapshot": 0,
-  "recipe": 186
+  "recipe": 187
  }
 }
