@@ -1,5 +1,15 @@
 [
  {
+  "started": "2026-12-21T22:43:55+00:00",
+  "trigger": "schedule",
+  "url": "https://github.com/jadejaharsh30-tech/netra-data-universe/actions/runs/50917372764",
+  "outcome": "ok",
+  "finished": "2026-12-21T22:56:05+00:00",
+  "duration_s": 730.0,
+  "rows": 230,
+  "message": "230 RBI releases read, 28 queued; 38 Comtrade calls"
+ },
+ {
   "started": "2026-12-21T08:01:15+00:00",
   "trigger": "code change",
   "url": "https://github.com/jadejaharsh30-tech/netra-data-universe/actions/runs/50756100822",
