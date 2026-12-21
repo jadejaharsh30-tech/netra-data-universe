@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T21:49:05+00:00",
+ "updated": "2026-12-21T21:49:08+00:00",
  "repo": "jadejaharsh30-tech/netra-data-universe",
  "agents": [
   {
@@ -33,22 +33,32 @@
    "role": "P/E, P/B, dividend yield, EPS, ROE and percentiles for 24 Nifty indices; India Co. EPS by CY/FY with the 2021 consolidation splice.",
    "status": {
     "id": "valuation",
-    "state": "running",
-    "task": "Starting (schedule: schedule)",
-    "started": "2026-12-21T21:49:05+00:00",
+    "state": "ok",
+    "task": "Idle — waiting for next schedule",
+    "started": "2026-12-21T21:49:07+00:00",
     "error": null,
-    "updated": "2026-12-21T21:49:05+00:00",
-    "finished": "2026-12-20T13:03:40+00:00",
-    "last_success": "2026-12-20T13:03:40+00:00",
-    "duration_s": 0.9,
-    "rows_updated": 0,
-    "message": "No new NSE file yet; data through 18-Dec-2026",
-    "data_through": "2026-12-18",
+    "updated": "2026-12-21T21:49:08+00:00",
+    "finished": "2026-12-21T21:49:08+00:00",
+    "last_success": "2026-12-21T21:49:08+00:00",
+    "duration_s": 1.2,
+    "rows_updated": 24,
+    "message": "1 new day(s); data through 21-Dec-2026",
+    "data_through": "2026-12-21",
     "warnings": [],
-    "next_run": "2026-12-21T13:37:00+00:00",
+    "next_run": "2026-12-22T02:23:00+00:00",
     "trace": "Traceback (most recent call last):\n  File \"/home/runner/work/netra-data-universe/netra-data-universe/workers/common.py\", line 119, in run_agent\n    res = fn() or {}\n          ^^^^\n  File \"/home/runner/work/netra-data-universe/netra-data-universe/workers/valuation.py\", line 112, in main\n    new, got = fetch_new(store)\n               ^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/netra-data-universe/netra-data-universe/workers/valuation.py\", line 46, in fetch_new\n    raise RuntimeError(\"NSE archive refused the request (HTTP 403) — runner IP likely blocked\")\nRuntimeError: NSE archive refused the request (HTTP 403) — runner IP likely blocked\n"
    },
    "runs": [
+    {
+     "started": "2026-12-21T21:49:07+00:00",
+     "trigger": "schedule",
+     "url": "https://github.com/jadejaharsh30-tech/netra-data-universe/actions/runs/50907201447",
+     "outcome": "ok",
+     "finished": "2026-12-21T21:49:08+00:00",
+     "duration_s": 1.2,
+     "rows": 24,
+     "message": "1 new day(s); data through 21-Dec-2026"
+    },
     {
      "started": "2026-12-20T13:03:39+00:00",
      "trigger": "code change",
@@ -338,16 +348,6 @@
      "duration_s": 1.0,
      "rows": 0,
      "message": "No new NSE file yet; data through 02-Dec-2026"
-    },
-    {
-     "started": "2026-12-02T11:57:58+00:00",
-     "trigger": "schedule",
-     "url": "https://github.com/jadejaharsh30-tech/netra-data-universe/actions/runs/46876333910",
-     "outcome": "ok",
-     "finished": "2026-12-02T11:57:59+00:00",
-     "duration_s": 1.2,
-     "rows": 24,
-     "message": "1 new day(s); data through 02-Dec-2026"
     }
    ],
    "metrics": {
@@ -1953,6 +1953,12 @@
  ],
  "events": [
   {
+   "t": "2026-12-21T21:49:08+00:00",
+   "agent": "valuation",
+   "kind": "data",
+   "text": "1 new trading day(s) to 21-Dec. Nifty 50 P/E 20.82x (pctile 49), EPS 1228, ROE 15.1%"
+  },
+  {
    "t": "2026-12-21T21:46:15+00:00",
    "agent": "india_macro",
    "kind": "data",
@@ -2305,12 +2311,6 @@
    "agent": "supervisor",
    "kind": "anomaly",
    "text": "REER (91.28) and USD/INR (95.52) last point Oct-26, refreshed 25-Nov 23:17 IST (~453h ago): older than external max_age 80h + 3 days. Other checks pass: P/E 21.12, EPS 1228 (0.0% m/m, no >8% move in 12M), FPI 12M -$17.2bn (Nov)."
-  },
-  {
-   "t": "2026-12-14T14:30:54+00:00",
-   "agent": "supervisor",
-   "kind": "blocked",
-   "text": "external: FRED (fred.stlouisfed.org) still refuses GitHub runners (last run 11-Dec 22:43 IST failed, ConnectionError on DEXINUS; today's 07:23 IST scheduled run has not fired). Worker already supports the official API; FRED_API_KEY repo secret still not set. Day 20; data last updated 25-Nov. No code change."
   }
  ],
  "totals": {
