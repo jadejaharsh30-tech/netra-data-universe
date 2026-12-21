@@ -1,5 +1,11 @@
 [
  {
+  "t": "2026-12-21T21:46:15+00:00",
+  "agent": "india_macro",
+  "kind": "data",
+  "text": "CPI 2026-11: 6.17% YoY; IIP 2026-10: +13.2%; real GDP 2026Q3: 7.9%"
+ },
+ {
   "t": "2026-12-21T07:26:53+00:00",
   "agent": "india_macro",
   "kind": "data",
