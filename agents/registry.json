@@ -82,6 +82,36 @@
    "role": "USD/INR, BIS REER/NEER for India and EM peers, India–US 10Y spread, real rates, inflation differential, EM FX volatility."
   },
   {
+   "id": "bop",
+   "name": "External Sector",
+   "runner": "github-actions",
+   "phase": "live",
+   "sections": [
+    "15",
+    "11"
+   ],
+   "schedule": "Weekdays 21:07 IST",
+   "sources": [
+    "RBI press releases: Weekly Statistical Supplement (FX reserves), quarterly and monthly BoP, services trade, external debt, IIP, sources of variation in reserves",
+    "UN Comtrade public API (HS 84+85 trade)",
+    "World Bank (GDP, US$)"
+   ],
+   "role": "FX reserves and import cover; balance of payments (current account, goods incl. oil, services, remittances, FDI, FPI, NRI, ECB, basic BoP); services trade; external debt and net IIP; machinery & electronics imports (capex tracker) and exports vs peers.",
+   "workflow": "bop.yml",
+   "cron": [
+    "37 15 * * 1-5"
+   ],
+   "max_age_hours": 80,
+   "datasets": [
+    "fx_reserves_weekly",
+    "bop_quarterly",
+    "external_trade_monthly",
+    "external_debt_quarterly",
+    "machinery_exports_annual"
+   ],
+   "task_default": "Reading RBI releases"
+  },
+  {
    "id": "netra_scout",
    "name": "Netra Scout",
    "runner": "claude",

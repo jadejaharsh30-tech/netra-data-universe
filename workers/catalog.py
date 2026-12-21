@@ -92,6 +92,18 @@ OVERRIDE = {
     "DSP Capex Tracker — Industrial credit": ("industry_yoy_pct", None, "credit_by_sector_monthly"),
     "DSP Capex Tracker — Housing loans": ("housing_yoy_pct", None, "credit_by_sector_monthly"),
     "India credit impulse": ("credit_impulse_pp", None, "credit_cycle_quarterly"),
+    # External Sector agent
+    "Balance of payments components": ("goods_balance_usd_bn", None, "bop_quarterly"),
+    "Current account balance (% GDP": ("ca_pct_gdp", None, "bop_quarterly"),
+    "Basic BoP": ("basic_bop_4q_pct_gdp", None, "bop_quarterly"),
+    "Trade balance (monthly)": ("goods_balance_usd_bn", None, "external_trade_monthly"),
+    "Services exports growth": ("services_exports_yoy_pct", None, "external_trade_monthly"),
+    "External earnings per $100": ("external_earnings_per_100_imports", None, "bop_quarterly"),
+    "Machinery & electronics exports per $100 GDP": ("hs84_85_exports_per_100_gdp", "India", "machinery_exports_annual"),
+    "FX reserves (level": ("reserves_usd_bn", None, "fx_reserves_weekly"),
+    "FDI: India vs China": ("fdi_net_4q_usd_bn", None, "bop_quarterly"),
+    "India external vulnerability": ("debt_to_gdp_pct", None, "external_debt_quarterly"),
+    "DSP Capex Tracker — Imports of engineering goods": ("hs84_85_imports_yoy_pct", None, "external_trade_monthly"),
 }
 
 
@@ -138,7 +150,9 @@ def fmt(v, col):
     if v is None:
         return "—"
     if "usd_bn" in col and "pct" not in col:
-        return (("-" if v < 0 else "+") + f"${abs(v):,.1f}bn") if "roll" in col or "change" in col else f"${v:,.1f}bn"
+        return (("-" if v < 0 else "+") + f"${abs(v):,.1f}bn") if any(w in col for w in ("roll", "change", "balance", "current_account", "_net", "basic_bop")) else f"{'-' if v < 0 else ''}${abs(v):,.1f}bn"
+    if "per_100" in col:
+        return f"${v:,.1f} per $100"
     if "lakh_cr" in col:
         return (f"{'+' if v >= 0 else '−'}₹{abs(v):,.2f} lakh cr {'surplus' if v >= 0 else 'deficit'}" if "surplus" in col else f"₹{v:,.2f} lakh cr")
     if col.endswith("_cr") or "_cr_" in col:

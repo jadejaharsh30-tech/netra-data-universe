@@ -272,6 +272,7 @@ def gdp(m):
         f = pd.DataFrame(index=g.index)
         f["real_gdp_yoy_pct"] = (g["real"] / g["real"].shift(4) - 1) * 100
         f["nominal_gdp_yoy_pct"] = (g["nom"] / g["nom"].shift(4) - 1) * 100
+        f["nominal_gdp_cr"] = g["nom"]                      # quarterly level, used for % of GDP ratios (External Sector agent)
         for comp in ("pfce", "gfce", "gfcf"):
             c = q_series.get(comp, {}).get(base)
             if c is not None:

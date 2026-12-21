@@ -76,6 +76,11 @@ Goal: keep every agent healthy and the numbers sane.
    - Bank credit or deposit YoY outside −5–30% (the HDFC merger year Jul-2023 to Jun-2024 uses the `_xm` columns), or C/D ratio outside 60–100%.
    - Sector YoY for bank credit more than 3 pp away from the fortnightly statement's credit growth for the same month.
    - The latest bank statement more than 25 days old, or liquidity more than 5 working days old. RBI's archive URL or table layout changing shows up as `noparse` releases in the agent's warnings.
+   From the External Sector datasets (`fx_reserves_weekly.json`, `bop_quarterly.json`, `external_trade_monthly.json`, `external_debt_quarterly.json`):
+   - FX reserves outside US$250–1,000 bn, or a week-on-week move above US$25 bn (check for a ₹ crore vs US$ million column slip in an old WSS page).
+   - Current account outside −6% to +4% of GDP, or goods + services + primary + secondary income not adding up to the current account within US$1.5 bn.
+   - Services exports YoY outside −25% to +45%, or external debt/GDP outside 15–30%.
+   - Latest reserves more than 10 days old, or the latest quarterly BoP more than 100 days past quarter-end. Comtrade months that stay empty for over 6 months after the month ends.
 5. Monthly releases (only between the 2nd and 10th of a month, and only for a month not yet in `store/macro_manual.csv`). Use WebSearch/WebFetch on official pages only (pib.gov.in, gst.gov.in, cga.nic.in, ppac.gov.in):
    - GST: the month's gross GST collections in ₹ crore and the YoY % stated in the release.
    - CGA "Monthly Accounts" for the latest month: fiscal deficit year-to-date as % of Budget Estimates; gross tax revenue YTD YoY %; central capital expenditure YTD YoY % (compute YoY from the two YTD figures CGA gives, and say so in `note`).
