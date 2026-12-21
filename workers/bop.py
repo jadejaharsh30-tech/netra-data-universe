@@ -619,6 +619,8 @@ def build(tabs, ct_m, ct_a, gdp_a):
         if need <= set(b.columns):
             b["external_earnings_per_100_imports"] = (r4(b["goods_exports_usd_bn"]) + r4(b["services_exports_usd_bn"])
                                                       + r4(b["secondary_income_receipts_usd_bn"])) / r4(b["goods_imports_usd_bn"]) * 100
+            # Netra's "buffer": services exports + remittances (secondary-income receipts) per $100 of goods imports
+            b["services_remittances_per_100_imports"] = (r4(b["services_exports_usd_bn"]) + r4(b["secondary_income_receipts_usd_bn"])) / r4(b["goods_imports_usd_bn"]) * 100
         o["bopq"] = b.dropna(how="all")
     # ---- monthly BoP + services
     m = wide(tabs["bopm"], "month")

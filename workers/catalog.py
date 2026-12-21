@@ -98,7 +98,7 @@ OVERRIDE = {
     "Basic BoP": ("basic_bop_4q_pct_gdp", None, "bop_quarterly"),
     "Trade balance (monthly)": ("goods_balance_usd_bn", None, "external_trade_monthly"),
     "Services exports growth": ("services_exports_yoy_pct", None, "external_trade_monthly"),
-    "External earnings per $100": ("external_earnings_per_100_imports", None, "bop_quarterly"),
+    "External earnings per $100": ("services_remittances_per_100_imports", None, "bop_quarterly"),
     "Machinery & electronics exports per $100 GDP": ("hs84_85_exports_per_100_gdp", "India", "machinery_exports_annual"),
     "FX reserves (level": ("reserves_usd_bn", None, "fx_reserves_weekly"),
     "FDI: India vs China": ("fdi_net_4q_usd_bn", None, "bop_quarterly"),
