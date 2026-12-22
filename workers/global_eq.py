@@ -270,7 +270,7 @@ def build(ms, sh, ff, gs, cli, warnings):
                 n = (j.index[-1] - j.index[0]).n / 12
                 gc = ((j["gold"].iloc[-1] / j["gold"].iloc[0]) ** (1 / n) - 1) * 100
                 ec = ((j["eq"].iloc[-1] / j["eq"].iloc[0]) ** (1 / n) - 1) * 100
-                rows.append({"index": c, "since": str(j.index[0]), "through": str(j.index[-1]), "gold_local_cagr_pct": gc,
+                rows.append({"through": str(j.index[-1]), "index": c, "since": str(j.index[0]), "gold_local_cagr_pct": gc,
                              "equity_local_cagr_pct": ec, "equity_minus_gold_pp": ec - gc})
             if rows:
                 o["gold_eq"] = pd.DataFrame(rows)
