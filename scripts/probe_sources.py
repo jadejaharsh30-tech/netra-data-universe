@@ -53,24 +53,64 @@ json.dump({"probed": datetime.now(timezone.utc).replace(microsecond=0).isoformat
 
 # ---- Rates & Credit: which RBI / FBIL / CCIL / BIS / FRED feeds give data (shape only) ----
 def rates_probe():
-    """Find the current Shiller data file on shillerdata.com; OECD CLI latest periods."""
+    """India Co. fundamentals: NSE results feeds (list depth, XBRL links, fields). Samples to tmp_samples/ (deleted after the build)."""
     res = {}
     os.makedirs("tmp_samples", exist_ok=True)
-    h = s.get("https://shillerdata.com/", timeout=40).text
-    links = sorted(set(re.findall(r'href="([^"]+\.(?:xls|xlsx|csv)[^"]*)"', h)))
-    res["links"] = links[:20]
-    for u in links[:3]:
-        try:
-            r = s.get(("https:" + u) if u.startswith("//") else u, timeout=60)
-            fn = "tmp_samples/shiller_new." + ("xlsx" if r.content[:2] == b"PK" else "xls")
-            open(fn, "wb").write(r.content); res["got_" + u[-40:]] = [r.status_code, len(r.content), fn]
-            break
-        except Exception as e:
-            res["err_" + u[-30:]] = str(e)[:100]
-    r = s.get("https://sdmx.oecd.org/public/rest/data/OECD.SDD.STES,DSD_STES@DF_CLI,4.1/.M.LI...AA...H?startPeriod=2026-01&format=csvfilewithlabels", timeout=60)
-    res["cli_all"] = [r.status_code, len(r.content)]
-    if r.status_code == 200:
-        open("tmp_samples/cli_all.csv", "wb").write(r.content)
+    A = "https://www.nseindia.com/api/"
+    H = {"Referer": "https://www.nseindia.com/companies-listing/corporate-filings-financial-results", "Accept": "application/json, text/plain, */*"}
+    def api(name, path, keep=True):
+        for attempt in range(2):
+            try:
+                r = s.get(A + path, timeout=60, headers=H)
+                try:
+                    j = r.json()
+                except Exception:
+                    res[name] = [r.status_code, "non-json", len(r.content)]; time.sleep(3); continue
+                rows = j if isinstance(j, list) else (j.get("data") or j.get("rows") or [])
+                res[name] = {"status": r.status_code, "n": len(rows) if isinstance(rows, list) else None,
+                             "top": list(j)[:12] if isinstance(j, dict) else "list",
+                             "first": rows[0] if isinstance(rows, list) and rows and keep else None}
+                return rows if isinstance(rows, list) else []
+            except Exception as e:
+                res[name] = f"{type(e).__name__}: {str(e)[:120]}"
+            time.sleep(2)
+        return []
+    got = {}
+    for lab, f, t in (("2026_11", "01-11-2026", "15-11-2026"), ("2025_05", "15-05-2025", "31-05-2025"), ("2024_11", "01-11-2024", "15-11-2024"),
+                      ("2021_05", "15-05-2021", "31-05-2021"), ("2018_05", "15-05-2018", "31-05-2018"), ("2015_05", "15-05-2015", "31-05-2015"), ("2012_05", "01-05-2012", "31-05-2012")):
+        got[lab] = api("fr_q_" + lab, f"corporates-financial-results?index=equities&period=Quarterly&from_date={f}&to_date={t}", keep=lab in ("2026_11", "2024_11", "2018_05"))
+        time.sleep(1)
+    api("fr_annual", "corporates-financial-results?index=equities&period=Annual&from_date=15-05-2024&to_date=31-05-2024")
+    api("fr_sym", "corporates-financial-results?index=equities&symbol=RELIANCE&issuer=Reliance%20Industries%20Limited&period=Quarterly", keep=False)
+    for nm, q in (("plain", "integrated-filing-results?index=equities"), ("fin", "integrated-filing-results?index=equities&type=Integrated%20Filing-%20Financials&page=1&size=20"),
+                  ("dates", "integrated-filing-results?index=equities&type=Integrated%20Filing-%20Financials&from_date=01-11-2026&to_date=15-11-2026&page=1&size=20"),
+                  ("period", "integrated-filing-results?index=equities&period_ended=30-Sep-2026&type=Integrated%20Filing-%20Financials&page=1&size=20"),
+                  ("sym", "integrated-filing-results?index=equities&symbol=TCS&page=1&size=50")):
+        got["int_" + nm] = api("int_" + nm, q); time.sleep(1)
+    api("cmp_reliance", "results-comparision?symbol=RELIANCE")
+    # XBRL samples: one industrial, one bank, one NBFC in the old and the new feed
+    def links(rows):
+        out = []
+        for r in rows:
+            u = next((str(v) for k, v in r.items() if isinstance(v, str) and v.lower().startswith("http") and v.lower().endswith(".xml")), None)
+            if u:
+                out.append((r.get("symbol"), r.get("consolidated") or r.get("consolidated_status"), r.get("bank") or r.get("industry"), u))
+        return out
+    n = 0
+    for lab in ("2018_05", "2021_05", "2024_11", "2025_05", "2026_11", "int_dates", "int_period", "int_sym", "int_plain"):
+        L = links(got.get(lab, []))
+        res["xbrl_links_" + lab] = [len(L), [list(x) for x in L[:3]]]
+        pick = ([x for x in L if str(x[1]).lower().startswith("consol")] or L)[:2]
+        for sym, c, bk, u in pick:
+            try:
+                r = s.get(u, timeout=60, headers={"Referer": "https://www.nseindia.com/"})
+                fn = f"tmp_samples/{lab}_{re.sub('[^A-Z0-9]', '', str(sym))}.xml"
+                if r.status_code == 200:
+                    open(fn, "wb").write(r.content); n += 1
+                res["xml_" + lab + "_" + str(sym)] = [r.status_code, len(r.content), str(c), str(bk), u]
+            except Exception as e:
+                res["xml_" + lab + "_" + str(sym)] = str(e)[:120]
+            time.sleep(0.5)
     return res
 
 
