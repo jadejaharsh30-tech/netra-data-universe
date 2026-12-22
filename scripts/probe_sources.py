@@ -53,7 +53,9 @@ json.dump({"probed": datetime.now(timezone.utc).replace(microsecond=0).isoformat
 
 # ---- Rates & Credit: which RBI / FBIL / CCIL / BIS / FRED feeds give data (shape only) ----
 def rates_probe():
-    """India Co. round 2: filing counts by quarter, page size of the integrated feed, Nifty 500 coverage, bank/insurer samples, download speed."""
+    """India Co. round 3: tag names by filing family and year; which years carry balance sheets; 3-thread download speed; industry lists."""
+    import csv, io as _io, collections
+    from concurrent.futures import ThreadPoolExecutor
     res = {}
     os.makedirs("tmp_samples", exist_ok=True)
     A = "https://www.nseindia.com/api/"
@@ -61,65 +63,50 @@ def rates_probe():
     def api(path):
         for attempt in range(3):
             try:
-                r = s.get(A + path, timeout=90, headers=H)
-                j = r.json()
-                return j
-            except Exception as e:
-                err = f"{type(e).__name__}: {str(e)[:100]}"; time.sleep(4)
-        return {"err": err}
-    import csv, io as _io
-    n5 = list(csv.DictReader(_io.StringIO(s.get("https://nsearchives.nseindia.com/content/indices/ind_nifty500list.csv", timeout=40).text)))
-    syms = {r["Symbol"] for r in n5}
-    res["n500"] = [len(n5), sorted({r["Industry"] for r in n5})]
-    # old feed: results season windows; coverage of today's Nifty 500 with an XBRL link
-    WIN = {"FY18Q4": ("01-04-2018", "15-07-2018"), "FY19Q4": ("01-04-2019", "31-07-2019"), "FY20Q4": ("01-04-2020", "15-08-2020"), "FY22Q4": ("01-04-2022", "30-06-2022"),
-           "FY24Q4": ("01-04-2024", "30-06-2024"), "FY25Q3": ("01-01-2025", "31-03-2025"), "FY17Q4": ("01-04-2017", "15-07-2017")}
-    banks = {}
-    for k, (f, t) in WIN.items():
-        j = api(f"corporates-financial-results?index=equities&period=Quarterly&from_date={f}&to_date={t}")
-        rows = j if isinstance(j, list) else []
-        x = [r for r in rows if str(r.get("xbrl", "")).lower().endswith(".xml")]
-        res["old_" + k] = {"rows": len(rows), "with_xbrl": len(x), "n500_syms_xbrl": len({r["symbol"] for r in x} & syms),
-                           "n500_consol": len({r["symbol"] for r in x if r["consolidated"] == "Consolidated"} & syms),
-                           "prefixes": sorted({re.sub(r"_?\d.*", "", r["xbrl"].split("/")[-1]) for r in x})[:15], "bank_flags": sorted({str(r.get("bank")) for r in x})}
-        for r in x:
-            if r["symbol"] in ("HDFCBANK", "SBIN", "BAJFINANCE", "HDFCLIFE", "ICICIGI", "RELIANCE") and r["consolidated"] == "Consolidated":
-                banks[(k, r["symbol"])] = r["xbrl"]
-        time.sleep(1)
-    ann = api("corporates-financial-results?index=equities&period=Annual&from_date=01-04-2019&to_date=31-07-2019")
-    ann = ann if isinstance(ann, list) else []
-    res["old_annual_FY19"] = [len(ann), len({r["symbol"] for r in ann if str(r.get("xbrl", "")).endswith(".xml")} & syms)]
-    # integrated feed
-    for size in (100, 1000, 5000):
-        j = api(f"integrated-filing-results?index=equities&type=Integrated%20Filing-%20Financials&period_ended=30-Sep-2026&page=1&size={size}")
-        res[f"int_size_{size}"] = [len(j.get("data") or []), j.get("totalCount"), j.get("err")]
-        time.sleep(1)
-    for pe in ("31-Mar-2025", "30-Jun-2025", "30-Sep-2025", "31-Dec-2025", "31-Mar-2026", "30-Jun-2026", "30-Sep-2026", "31-Dec-2024"):
-        allr = []
-        for pg in range(1, 9):
-            j = api(f"integrated-filing-results?index=equities&type=Integrated%20Filing-%20Financials&period_ended={pe}&page={pg}&size=1000")
-            d = j.get("data") or []
-            allr += d
-            if len(d) == 0 or len(allr) >= int(j.get("totalCount") or 0):
-                break
-            time.sleep(0.6)
-        x = [r for r in allr if str(r.get("xbrl", "")).lower().endswith(".xml")]
-        res["int_" + pe] = {"rows": len(allr), "xbrl": len(x), "syms": len({r["symbol"] for r in x}), "n500": len({r["symbol"] for r in x} & syms),
-                            "n500_consol": len({r["symbol"] for r in x if r.get("consolidated") == "Consolidated"} & syms),
-                            "prefixes": sorted({re.sub(r"_?\d.*", "", r["xbrl"].split("/")[-1]) for r in x})[:15]}
-        for r in x:
-            if r["symbol"] in ("HDFCBANK", "SBIN", "BAJFINANCE", "HDFCLIFE", "ICICIGI", "RELIANCE", "RAJESHEXPO") and r.get("consolidated") == "Consolidated" and pe in ("31-Mar-2026", "30-Sep-2025"):
-                banks[("int" + pe, r["symbol"])] = r["xbrl"]
-    n = 0; t0 = time.time()
-    for (k, sym), u in banks.items():
+                return s.get(A + path, timeout=90, headers=H).json()
+            except Exception:
+                time.sleep(4)
+        return []
+    def get(u):
         try:
             r = s.get(u, timeout=60, headers={"Referer": "https://www.nseindia.com/"})
-            if r.status_code == 200 and k in ("FY19Q4", "FY24Q4", "int31-Mar-2026", "int30-Sep-2025", "FY18Q4"):
-                open(f"tmp_samples/B_{k.replace('-', '')}_{sym}.xml", "wb").write(r.content)
-            n += 1
+            return r.status_code, r.text
         except Exception as e:
-            res["err_" + k + sym] = str(e)[:80]
-    res["dl"] = [n, round(time.time() - t0, 1)]
+            return 0, str(e)[:80]
+    for nm in ("ind_niftytotalmarket_list.csv", "ind_nifty50list.csv"):
+        for host in ("https://nsearchives.nseindia.com/content/indices/", "https://www.niftyindices.com/IndexConstituent/"):
+            c, t = get(host + nm)
+            res[nm + "@" + host.split("/")[2]] = [c, len(t), t[:120]]
+    pools = {}
+    for k, f, t in (("2018Q2", "01-07-2018", "31-08-2018"), ("2019Q1", "01-05-2019", "31-05-2019"), ("2019Q3", "01-11-2019", "15-11-2019"), ("2020Q1", "01-06-2020", "31-07-2020"),
+                    ("2020Q3", "01-11-2020", "15-11-2020"), ("2021Q3", "01-11-2021", "15-11-2021"), ("2022Q1", "01-05-2022", "31-05-2022"), ("2023Q1", "01-05-2023", "31-05-2023"), ("2024Q1", "01-05-2024", "31-05-2024")):
+        j = api(f"corporates-financial-results?index=equities&period=Quarterly&from_date={f}&to_date={t}")
+        pools[k] = [r for r in (j if isinstance(j, list) else []) if str(r.get("xbrl", "")).endswith(".xml")]
+        time.sleep(0.7)
+    for k, pe in (("2026Q1", "31-Mar-2026"), ("2026Q3", "30-Sep-2026")):
+        j = api(f"integrated-filing-results?index=equities&type=Integrated%20Filing-%20Financials&period_ended={pe}&page=1&size=6000")
+        pools[k] = [r for r in (j.get("data") or []) if str(r.get("xbrl", "")).endswith(".xml")]
+    TAGS = ["Assets", "Equity", "EquityAttributableToOwnersOfParent", "BorrowingsNoncurrent", "BorrowingsCurrent", "Borrowings", "CashAndCashEquivalents", "CashFlowsFromUsedInOperatingActivities",
+            "PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities", "EmployeeBenefitExpense", "FinanceCosts", "ProfitBeforeExceptionalItemsAndTax", "ProfitLossForPeriod", "ProfitLossForThePeriod",
+            "ProfitOrLossAttributableToOwnersOfParent", "DateOfStartOfReportingPeriod", "RevenueFromOperations"]
+    import random
+    random.seed(7)
+    t0 = time.time(); n = 0
+    for k, rows in pools.items():
+        fam = collections.defaultdict(list)
+        for r in rows:
+            f = re.sub(r"_?\d.*", "", r["xbrl"].split("/")[-1]).replace("INTEGRATED_FILING_", "")
+            fam[f].append(r)
+        for f, rr in fam.items():
+            pick = random.sample(rr, min(len(rr), 24 if f == "INDAS" else 5))
+            with ThreadPoolExecutor(3) as ex:
+                got = list(ex.map(lambda r: get(r["xbrl"]), pick))
+            n += len(got)
+            ok = [t for c, t in got if c == 200]
+            res[f"{k}|{f}"] = {"filings": len(rr), "ok": f"{len(ok)}/{len(got)}", "tags": {g: sum(1 for t in ok if f":{g} " in t) for g in TAGS if any(f":{g} " in t for t in ok)}}
+            if f not in ("INDAS", "BANKING") and ok:
+                open(f"tmp_samples/F_{k}_{f}.xml", "w").write(ok[0])
+    res["speed"] = [n, round(time.time() - t0, 1)]
     return res
 
 
