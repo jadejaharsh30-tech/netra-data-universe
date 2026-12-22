@@ -181,7 +181,7 @@ def french(s, warnings):
 
 def gscpi(s):
     c = s.get("https://www.newyorkfed.org/medialibrary/research/interactives/gscpi/downloads/gscpi_data.xlsx", timeout=60).content
-    d = list(pd.read_excel(io.BytesIO(c), sheet_name=None, header=None).values())[0]
+    d = list(pd.read_excel(io.BytesIO(c), sheet_name=None, header=None, engine="openpyxl" if c[:2] == b"PK" else "xlrd").values())[0]   # '.xlsx' is really .xls
     d = d[pd.to_datetime(d[0], errors="coerce", format="mixed").notna()]
     return pd.Series(pd.to_numeric(d[1], errors="coerce").values, index=pd.to_datetime(d[0], format="mixed").dt.to_period("M")).dropna()
 

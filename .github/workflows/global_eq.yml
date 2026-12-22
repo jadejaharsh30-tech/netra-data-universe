@@ -29,7 +29,7 @@ jobs:
         with:
           python-version: "3.11"
           cache: pip
-      - run: pip install -q -r requirements.txt
+      - run: pip install -q -r requirements.txt xlrd
       - name: Mark running
         run: |
           python -m workers.status start global_eq "Starting (${{ github.event_name }}: ${{ inputs.reason || 'schedule' }})"
