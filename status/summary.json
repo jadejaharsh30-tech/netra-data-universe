@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T05:24:05+00:00",
+ "updated": "2026-12-22T05:35:20+00:00",
  "repo": "jadejaharsh30-tech/netra-data-universe",
  "agents": [
   {
@@ -699,17 +699,50 @@
    "task_default": "Reading AMFI, SEBI, NSDL, NSE",
    "status": {
     "id": "funds",
-    "state": "running",
-    "task": "Starting (push: schedule)",
-    "started": "2026-12-22T05:24:05+00:00",
+    "state": "ok",
+    "task": "Idle — waiting for next schedule",
+    "started": "2026-12-22T05:24:07+00:00",
     "error": null,
-    "updated": "2026-12-22T05:24:05+00:00"
+    "updated": "2026-12-22T05:35:15+00:00",
+    "finished": "2026-12-22T05:35:14+00:00",
+    "last_success": "2026-12-22T05:35:14+00:00",
+    "duration_s": 666.9,
+    "rows_updated": 4915,
+    "message": "AMFI 4188 rows, SEBI 0 rows, MTF 423 days, NSDL sector 304 fortnights",
+    "data_through": "2026-12-18",
+    "warnings": [
+     "AMFI 2019-03: report layout not recognised",
+     "AMFI 2019-02: report layout not recognised",
+     "AMFI 2019-01: report layout not recognised",
+     "AMFI 2018-12: report layout not recognised",
+     "AMFI 2018-11: report layout not recognised",
+     "AMFI 2018-10: report layout not recognised",
+     "AMFI 2018-09: report layout not recognised",
+     "AMFI 2018-08: report layout not recognised",
+     "AMFI 2018-07: report layout not recognised",
+     "AMFI 2018-06: report layout not recognised",
+     "AMFI 2018-05: report layout not recognised",
+     "AMFI 2018-04: report layout not recognised",
+     "SEBI MF data: ChunkedEncodingError: ('Connection broken: IncompleteRead(1736704 bytes read, 16400000 more expected)', IncompleteRead(1736704 bytes read, 16400000 more expected))"
+    ],
+    "next_run": "2026-12-22T16:11:00+00:00"
    },
-   "runs": [],
+   "runs": [
+    {
+     "started": "2026-12-22T05:24:07+00:00",
+     "trigger": "code change",
+     "url": "https://github.com/jadejaharsh30-tech/netra-data-universe/actions/runs/50980541931",
+     "outcome": "ok",
+     "finished": "2026-12-22T05:35:14+00:00",
+     "duration_s": 666.9,
+     "rows": 4915,
+     "message": "AMFI 4188 rows, SEBI 0 rows, MTF 423 days, NSDL sector 304 fortnights"
+    }
+   ],
    "metrics": {
-    "live": 0,
+    "live": 8,
     "snapshot": 0,
-    "recipe": 14
+    "recipe": 6
    }
   },
   {
@@ -2042,6 +2075,12 @@
  ],
  "events": [
   {
+   "t": "2026-12-22T05:35:15+00:00",
+   "agent": "funds",
+   "kind": "data",
+   "text": "AMFI 2026-11: equity funds ₹6,929 cr net inflow; small-cap AUM ₹4.77 lakh cr."
+  },
+  {
    "t": "2026-12-21T22:56:05+00:00",
    "agent": "bop",
    "kind": "data",
@@ -2394,17 +2433,11 @@
    "agent": "external",
    "kind": "failure",
    "text": "RuntimeError: FRED not answering from this runner (first 3 series failed). Add a free FRED_API_KEY repo secret to use the official API. DEXINUS: ConnectionError: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Max retries exceeded with url: /graph/fredgraph.csv?id=DEXINU"
-  },
-  {
-   "t": "2026-12-15T14:30:56+00:00",
-   "agent": "supervisor",
-   "kind": "check",
-   "text": "Nov-26 FPI equity (+$16.68bn / Rs 1.565 lakh cr, about 2x the previous record month) compared with full-month press headlines: record Rs 1.54 lakh cr. Close enough to treat as real."
   }
  ],
  "totals": {
-  "live": 123,
+  "live": 131,
   "snapshot": 0,
-  "recipe": 186
+  "recipe": 178
  }
 }
