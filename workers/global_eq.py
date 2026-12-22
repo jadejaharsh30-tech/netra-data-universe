@@ -246,7 +246,7 @@ def build(ms, sh, ff, gs, cli, warnings):
                 a, b = ranks.loc[y], ranks.loc[y + 1]
                 j = pd.concat([a, b], axis=1).dropna()
                 top = a.nsmallest(3).index
-                summ.append({"year": int(y), "countries": len(j), "rank_corr_next_year": j.iloc[:, 0].corr(j.iloc[:, 1], method="spearman"),
+                summ.append({"year": int(y), "countries": len(j), "rank_corr_next_year": j.rank().iloc[:, 0].corr(j.rank().iloc[:, 1]),   # Spearman = Pearson on ranks (no scipy on runners)
                              "top3_avg_next_rank": b.reindex(top).mean(), "top3_next_year_return_pct": yr.loc[y + 1].reindex(top).mean(),
                              "all_next_year_return_pct": yr.loc[y + 1].mean()})
         o["ranks"] = pd.DataFrame(recs)
