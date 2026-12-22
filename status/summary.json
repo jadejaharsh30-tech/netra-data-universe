@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T18:05:17+00:00",
+ "updated": "2026-12-22T18:22:09+00:00",
  "repo": "jadejaharsh30-tech/netra-data-universe",
  "agents": [
   {
@@ -1333,9 +1333,9 @@
    "runner": "claude",
    "phase": "live",
    "cron": [
-    "29 14 * * *"
+    "11 3 * * *"
    ],
-   "schedule": "Daily 19:59 IST, and on call",
+   "schedule": "Daily 08:41 IST + on call",
    "max_age_hours": 36,
    "sections": [],
    "datasets": [],
@@ -2181,11 +2181,11 @@
    "task_default": "Reading MOSPI datasets",
    "status": {
     "id": "india_macro",
-    "state": "ok",
-    "task": "Idle — waiting for next schedule",
-    "started": "2026-12-21T21:38:58+00:00",
+    "state": "running",
+    "task": "Starting (push: schedule)",
+    "started": "2026-12-22T18:22:09+00:00",
     "error": null,
-    "updated": "2026-12-21T21:46:15+00:00",
+    "updated": "2026-12-22T18:22:09+00:00",
     "finished": "2026-12-21T21:46:15+00:00",
     "last_success": "2026-12-21T21:46:15+00:00",
     "duration_s": 437.1,
