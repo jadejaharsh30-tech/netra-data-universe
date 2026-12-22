@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T08:44:17+00:00",
+ "updated": "2026-12-22T08:44:25+00:00",
  "repo": "jadejaharsh30-tech/netra-data-universe",
  "agents": [
   {
@@ -1488,21 +1488,31 @@
    "task_default": "Pulling FRED series",
    "status": {
     "id": "global_us",
-    "state": "running",
-    "task": "Starting (schedule: schedule)",
-    "started": "2026-12-22T08:44:17+00:00",
+    "state": "ok",
+    "task": "Idle — waiting for next schedule",
+    "started": "2026-12-22T08:44:19+00:00",
     "error": null,
-    "updated": "2026-12-22T08:44:17+00:00",
-    "finished": "2026-12-20T13:03:18+00:00",
-    "last_success": "2026-12-20T13:03:18+00:00",
-    "duration_s": 6.2,
-    "rows_updated": 0,
-    "message": "26/26 FRED series, 0 new observations",
-    "data_through": "2026-12-18",
+    "updated": "2026-12-22T08:44:25+00:00",
+    "finished": "2026-12-22T08:44:25+00:00",
+    "last_success": "2026-12-22T08:44:25+00:00",
+    "duration_s": 5.9,
+    "rows_updated": 8,
+    "message": "26/26 FRED series, 8 new observations",
+    "data_through": "2026-12-21",
     "warnings": [],
-    "next_run": "2026-12-22T02:07:00+00:00"
+    "next_run": "2026-12-25T02:07:00+00:00"
    },
    "runs": [
+    {
+     "started": "2026-12-22T08:44:19+00:00",
+     "trigger": "schedule",
+     "url": "https://github.com/jadejaharsh30-tech/netra-data-universe/actions/runs/51013779687",
+     "outcome": "ok",
+     "finished": "2026-12-22T08:44:25+00:00",
+     "duration_s": 5.9,
+     "rows": 8,
+     "message": "26/26 FRED series, 8 new observations"
+    },
     {
      "started": "2026-12-20T13:03:12+00:00",
      "trigger": "code change",
@@ -2081,6 +2091,12 @@
  ],
  "events": [
   {
+   "t": "2026-12-22T08:44:25+00:00",
+   "agent": "global_us",
+   "kind": "data",
+   "text": "US federal debt 121.5% of GDP (2026Q3); interest 4.0% of GDP. HY spread 3.68%, real 10Y 2.85% (2026-12)"
+  },
+  {
    "t": "2026-12-22T08:03:46+00:00",
    "agent": "external",
    "kind": "data",
@@ -2433,12 +2449,6 @@
    "agent": "flows",
    "kind": "data",
    "text": "FPI equity 2026-12 so far $+2.38bn; 12M rolling $-17.2bn (pctile 7)"
-  },
-  {
-   "t": "2026-12-15T21:49:09+00:00",
-   "agent": "valuation",
-   "kind": "data",
-   "text": "1 new trading day(s) to 15-Dec. Nifty 50 P/E 21.10x (pctile 53), EPS 1228, ROE 15.1%"
   }
  ],
  "totals": {
