@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T21:25:35+00:00",
+ "updated": "2026-12-22T21:26:59+00:00",
  "repo": "jadejaharsh30-tech/netra-data-universe",
  "agents": [
   {
@@ -893,21 +893,31 @@
    "task_default": "Reading AMFI, SEBI, NSDL, NSE",
    "status": {
     "id": "funds",
-    "state": "running",
-    "task": "Starting (schedule: schedule)",
-    "started": "2026-12-22T21:25:35+00:00",
+    "state": "ok",
+    "task": "Idle — waiting for next schedule",
+    "started": "2026-12-22T21:25:37+00:00",
     "error": null,
-    "updated": "2026-12-22T21:25:35+00:00",
-    "finished": "2026-12-22T18:26:14+00:00",
-    "last_success": "2026-12-22T18:26:14+00:00",
-    "duration_s": 216.3,
-    "rows_updated": 350,
-    "message": "AMFI 0 rows, SEBI 29 rows, MTF 321 days, NSDL sector 0 fortnights",
+    "updated": "2026-12-22T21:26:59+00:00",
+    "finished": "2026-12-22T21:26:59+00:00",
+    "last_success": "2026-12-22T21:26:59+00:00",
+    "duration_s": 81.8,
+    "rows_updated": 45,
+    "message": "AMFI 0 rows, SEBI 29 rows, MTF 16 days, NSDL sector 0 fortnights",
     "data_through": "2026-12-21",
     "warnings": [],
     "next_run": "2026-12-23T16:11:00+00:00"
    },
    "runs": [
+    {
+     "started": "2026-12-22T21:25:37+00:00",
+     "trigger": "schedule",
+     "url": "https://github.com/jadejaharsh30-tech/netra-data-universe/actions/runs/51173829119",
+     "outcome": "ok",
+     "finished": "2026-12-22T21:26:59+00:00",
+     "duration_s": 81.8,
+     "rows": 45,
+     "message": "AMFI 0 rows, SEBI 29 rows, MTF 16 days, NSDL sector 0 fortnights"
+    },
     {
      "started": "2026-12-22T18:22:38+00:00",
      "trigger": "code change",
