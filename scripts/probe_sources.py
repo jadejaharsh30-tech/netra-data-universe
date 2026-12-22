@@ -53,41 +53,35 @@ json.dump({"probed": datetime.now(timezone.utc).replace(microsecond=0).isoformat
 
 # ---- Rates & Credit: which RBI / FBIL / CCIL / BIS / FRED feeds give data (shape only) ----
 def rates_probe():
-    """Flows & Funds: save samples (AMFI monthly xls, NSDL sector/debt pages, NSE MTF, SEBI MF page) to tmp_samples/ (deleted after the build)."""
+    """Flows & Funds round 2: SEBI monthly MF page, MTF archive depth, NSDL monthly-by-year table; samples to tmp_samples/."""
     res = {}
     os.makedirs("tmp_samples", exist_ok=True)
-    def save(name, url, **kw):
+    for t in ("1", "3", "4"):
         try:
-            r = s.get(url, timeout=60, **kw)
-            open("tmp_samples/" + name, "wb").write(r.content)
-            res[name] = [r.status_code, len(r.content), r.headers.get("content-type", "")[:40]]
-            return r
+            r = s.get(f"https://www.sebi.gov.in/sebiweb/other/OtherAction.do?doMfd=yes&type={t}", timeout=40)
+            open(f"tmp_samples/sebi_mf_type{t}.html", "wb").write(r.content)
+            res["sebi_type" + t] = [r.status_code, len(r.content), re.findall(r"<title>([^<]+)", r.text)[:1]]
         except Exception as e:
-            res[name] = str(e)[:150]
-        time.sleep(0.5)
-    pg = s.get("https://www.amfiindia.com/research-information/amfi-monthly", timeout=40).text
-    links = sorted(set(re.findall(r'https://portal\.amfiindia\.com/spages/am[a-z]{3}\d{4}repo\.(?:xlsx?|pdf)', pg)))
-    res["amfi_links_n"] = len(links)
-    res["amfi_xls_years"] = sorted(set(re.findall(r"am[a-z]{3}(\d{4})repo\.xls", " ".join(links))))
-    res["amfi_pdf_years"] = sorted(set(re.findall(r"am[a-z]{3}(\d{4})repo\.pdf", " ".join(links))))
-    for f in ("amnov2026repo.xls", "amapr2023repo.xls", "amjun2019repo.xls", "amjan2016repo.xls", "ammar2014repo.xls"):
-        save(f, "https://portal.amfiindia.com/spages/" + f)
-    sel = s.get("https://www.fpi.nsdl.co.in/web/Reports/FPI_Fortnightly_Selection.aspx", timeout=40).text
-    opts = re.findall(r'(?:value|href)="(~/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/[^"]+\.html)"', sel)
-    res["nsdl_sector_n"] = len(opts); res["nsdl_sector_first_last"] = [opts[:3], opts[-3:]]
-    pick = [o for o in opts if "Nov302026" in o or "Nov302026" in o.replace("November", "Nov")][:1] + [o for o in opts if "2015" in o][:1] + [o for o in opts if "2020" in o][:1]
-    for o in pick:
-        save("nsdl_" + o.split("/")[-1], "https://www.fpi.nsdl.co.in/web/" + o[2:])
-    save("nsdl_monthly.html", "https://www.fpi.nsdl.co.in/web/Reports/Monthly.aspx")
-    save("nsdl_yearwise5.html", "https://www.fpi.nsdl.co.in/web/Reports/Yearwise.aspx?RptType=5")
-    save("mtf_181226.zip", "https://nsearchives.nseindia.com/content/equities/mrg_trading_181226.zip", headers={"Referer": "https://www.nseindia.com/"})
-    for d in ("010419", "011017", "010120"):
+            res["sebi_type" + t] = str(e)[:100]
+    for d in ("171226", "011226", "031126", "010726", "020126", "010725", "020125", "010724", "020124", "010623", "020123", "010722", "030122", "010621", "010121", "011020", "010720"):
         try:
             r = s.get(f"https://nsearchives.nseindia.com/content/equities/mrg_trading_{d}.zip", timeout=30, headers={"Referer": "https://www.nseindia.com/"})
             res["mtf_" + d] = [r.status_code, len(r.content)]
         except Exception as e:
             res["mtf_" + d] = str(e)[:80]
-    save("sebi_mf.html", "https://www.sebi.gov.in/sebiweb/other/OtherAction.do?doMfd=yes&type=2")
+        time.sleep(0.3)
+    try:
+        from bs4 import BeautifulSoup
+        URL = "https://www.fpi.nsdl.co.in/web/Reports/Yearwise.aspx?RptType=6"
+        soup = BeautifulSoup(s.get(URL, timeout=40).text, "lxml")
+        form = {i.get("name"): i.get("value", "") for i in soup.select("input[type=hidden]") if i.get("name")}
+        for yr in ("2024", "2014"):
+            form.update({"__EVENTTARGET": "ddl", "__EVENTARGUMENT": "", "ddl": yr, "hdnCurr": "USD"})
+            h = s.post(URL, data=form, timeout=60, headers={"Referer": URL}).content
+            open(f"tmp_samples/nsdl_rpt6_{yr}.html", "wb").write(h)
+            res["nsdl_rpt6_" + yr] = len(h)
+    except Exception as e:
+        res["nsdl_rpt6"] = str(e)[:150]
     return res
 
 
