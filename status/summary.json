@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T12:18:04+00:00",
+ "updated": "2026-12-22T13:26:28+00:00",
  "repo": "jadejaharsh30-tech/netra-data-universe",
  "agents": [
   {
@@ -353,7 +353,60 @@
    "metrics": {
     "live": 16,
     "snapshot": 0,
-    "recipe": 45
+    "recipe": 19
+   }
+  },
+  {
+   "id": "india_co",
+   "name": "India Co. Fundamentals",
+   "runner": "github-actions",
+   "phase": "live",
+   "workflow": "india_co.yml",
+   "cron": [
+    "23 17 * * 1-6"
+   ],
+   "schedule": "Mon–Sat 22:53 IST",
+   "max_age_hours": 60,
+   "sections": [
+    "01",
+    "02",
+    "03",
+    "05"
+   ],
+   "datasets": [
+    "india_inc_quarterly",
+    "india_inc_annual",
+    "india_earnings_multibaggers",
+    "india_inc_sectors_quarterly",
+    "india_inc_balance_halfyearly",
+    "india_inc_sector_balance_halfyearly",
+    "india_pe_bands_monthly",
+    "india_pe_band_roe",
+    "india_mcap_to_gdp_monthly",
+    "india_co_eps_quality",
+    "india_co_screened"
+   ],
+   "sources": [
+    "NSE results filings (XBRL): quarterly results feed to Dec-2024, Integrated Filing feed from Mar-2025",
+    "NSE index constituent lists (sectors)",
+    "Ownership & Supply (market cap by company)",
+    "India Macro (nominal GDP)"
+   ],
+   "task_default": "Reading company results filed with NSE",
+   "role": "Adds up results of every NSE-listed company that files quarterly: revenue and profit growth, margins, profit-to-GDP, sector contribution, concentration, loss-makers, multibaggers, wage bill, debt, interest cover, cash flow, capex, P/E and P/B bands, market cap to GDP.",
+   "status": {
+    "id": "india_co",
+    "state": "running",
+    "task": "Starting (push: schedule)",
+    "started": "2026-12-22T13:26:28+00:00",
+    "error": null,
+    "updated": "2026-12-22T13:26:28+00:00"
+   },
+   "runs": [],
+   "metrics": {
+    "live": 0,
+    "snapshot": 0,
+    "recipe": 34
    }
   },
   {
@@ -1134,7 +1187,7 @@
    "metrics": {
     "live": 11,
     "snapshot": 0,
-    "recipe": 9
+    "recipe": 8
    }
   },
   {
@@ -1663,7 +1716,7 @@
     }
    ],
    "metrics": {
-    "live": 12,
+    "live": 13,
     "snapshot": 0,
     "recipe": 0
    }
@@ -1753,7 +1806,7 @@
    "metrics": {
     "live": 7,
     "snapshot": 0,
-    "recipe": 13
+    "recipe": 12
    }
   },
   {
@@ -2001,7 +2054,7 @@
    "metrics": {
     "live": 32,
     "snapshot": 0,
-    "recipe": 7
+    "recipe": 0
    }
   },
   {
@@ -2590,8 +2643,8 @@
   }
  ],
  "totals": {
-  "live": 144,
+  "live": 145,
   "snapshot": 0,
-  "recipe": 165
+  "recipe": 164
  }
 }
