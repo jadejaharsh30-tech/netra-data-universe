@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T20:28:10+00:00",
+ "updated": "2026-12-22T20:29:35+00:00",
  "repo": "jadejaharsh30-tech/netra-data-universe",
  "agents": [
   {
@@ -2163,22 +2163,32 @@
    "task_default": "Reading total-return indices",
    "status": {
     "id": "regime",
-    "state": "running",
-    "task": "Starting (schedule: schedule)",
-    "started": "2026-12-22T20:28:10+00:00",
+    "state": "ok",
+    "task": "Idle — waiting for next schedule",
+    "started": "2026-12-22T20:28:12+00:00",
     "error": null,
-    "updated": "2026-12-22T20:28:10+00:00",
-    "finished": "2026-12-22T18:45:06+00:00",
-    "duration_s": 110.1,
+    "updated": "2026-12-22T20:29:35+00:00",
+    "finished": "2026-12-22T20:29:35+00:00",
+    "duration_s": 82.5,
     "trace": "Traceback (most recent call last):\n  File \"/home/runner/work/netra-data-universe/netra-data-universe/workers/common.py\", line 119, in run_agent\n    res = fn() or {}\n          ^^^^\n  File \"/home/runner/work/netra-data-universe/netra-data-universe/workers/regime.py\", line 475, in main\n    n_tri = update_tri(s)\n            ^^^^^^^^^^^^^\n  File \"/home/runner/work/netra-data-universe/netra-data-universe/workers/regime.py\", line 78, in update_tri\n    d = ni(s, \"getTotalReturnIndexString\", nm, start, today)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/netra-data-universe/netra-data-universe/workers/regime.py\", line 65, in ni\n    raise RuntimeError(f\"niftyindices {endpoint} did not answer for {name}\")\nRuntimeError: niftyindices getTotalReturnIndexString did not answer for NIFTY 50\n",
     "next_run": "2026-12-23T14:17:00+00:00",
-    "last_success": "2026-12-22T18:45:06+00:00",
-    "rows_updated": 256,
-    "message": "34 TRI indices, VIX, G-sec; 2 OI days and 2 price days read",
+    "last_success": "2026-12-22T20:29:35+00:00",
+    "rows_updated": 218,
+    "message": "34 TRI indices, VIX, G-sec; 1 OI days and 1 price days read",
     "data_through": "2026-12-22",
     "warnings": []
    },
    "runs": [
+    {
+     "started": "2026-12-22T20:28:12+00:00",
+     "trigger": "schedule",
+     "url": "https://github.com/jadejaharsh30-tech/netra-data-universe/actions/runs/51161810756",
+     "outcome": "ok",
+     "finished": "2026-12-22T20:29:35+00:00",
+     "duration_s": 82.5,
+     "rows": 218,
+     "message": "34 TRI indices, VIX, G-sec; 1 OI days and 1 price days read"
+    },
     {
      "started": "2026-12-22T18:43:16+00:00",
      "trigger": "code change",
@@ -2500,6 +2510,12 @@
   }
  ],
  "events": [
+  {
+   "t": "2026-12-22T20:29:35+00:00",
+   "agent": "regime",
+   "kind": "data",
+   "text": "Nifty above its 200-DMA for 33 days; drawdown -2.6%; India VIX 13.4; 43% of Nifty 500 above 200-DMA"
+  },
   {
    "t": "2026-12-22T20:01:53+00:00",
    "agent": "india_macro",
@@ -2853,12 +2869,6 @@
    "agent": "valuation",
    "kind": "failure",
    "text": "RuntimeError: NSE archive refused the request (HTTP 403) — runner IP likely blocked"
-  },
-  {
-   "t": "2026-12-19T10:03:05+00:00",
-   "agent": "global_us",
-   "kind": "data",
-   "text": "US federal debt 121.5% of GDP (2026Q3); interest 4.0% of GDP. HY spread 3.68%, real 10Y 2.85% (2026-12)"
   }
  ],
  "totals": {
