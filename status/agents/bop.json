@@ -1,19 +1,19 @@
 {
  "id": "bop",
- "state": "running",
- "task": "Starting (push: schedule)",
- "started": "2026-12-22T18:22:13+00:00",
+ "state": "ok",
+ "task": "Idle — waiting for next schedule",
+ "started": "2026-12-22T18:22:30+00:00",
  "error": null,
- "updated": "2026-12-22T18:22:13+00:00",
- "finished": "2026-12-21T22:56:05+00:00",
- "last_success": "2026-12-21T22:56:05+00:00",
- "duration_s": 730.0,
- "rows_updated": 230,
- "message": "230 RBI releases read, 28 queued; 38 Comtrade calls",
+ "updated": "2026-12-22T18:28:29+00:00",
+ "finished": "2026-12-22T18:28:29+00:00",
+ "last_success": "2026-12-22T18:28:29+00:00",
+ "duration_s": 358.7,
+ "rows_updated": 2,
+ "message": "2 RBI releases read, 17 queued; 36 Comtrade calls",
  "data_through": "2026-12-11",
  "warnings": [
-  "42 RBI release(s) could not be parsed this run; retried up to 3 times",
-  "Backfill in progress: 28 RBI releases queued for the next runs"
+  "28 RBI release(s) could not be parsed this run; retried up to 3 times",
+  "Backfill in progress: 17 RBI releases queued for the next runs"
  ],
- "next_run": "2026-12-22T15:37:00+00:00"
+ "next_run": "2026-12-23T15:37:00+00:00"
 }

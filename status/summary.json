@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T18:27:22+00:00",
+ "updated": "2026-12-22T18:28:35+00:00",
  "repo": "jadejaharsh30-tech/netra-data-universe",
  "agents": [
   {
@@ -1217,24 +1217,34 @@
    "task_default": "Reading RBI releases",
    "status": {
     "id": "bop",
-    "state": "running",
-    "task": "Starting (push: schedule)",
-    "started": "2026-12-22T18:22:13+00:00",
+    "state": "ok",
+    "task": "Idle — waiting for next schedule",
+    "started": "2026-12-22T18:22:30+00:00",
     "error": null,
-    "updated": "2026-12-22T18:22:13+00:00",
-    "finished": "2026-12-21T22:56:05+00:00",
-    "last_success": "2026-12-21T22:56:05+00:00",
-    "duration_s": 730.0,
-    "rows_updated": 230,
-    "message": "230 RBI releases read, 28 queued; 38 Comtrade calls",
+    "updated": "2026-12-22T18:28:29+00:00",
+    "finished": "2026-12-22T18:28:29+00:00",
+    "last_success": "2026-12-22T18:28:29+00:00",
+    "duration_s": 358.7,
+    "rows_updated": 2,
+    "message": "2 RBI releases read, 17 queued; 36 Comtrade calls",
     "data_through": "2026-12-11",
     "warnings": [
-     "42 RBI release(s) could not be parsed this run; retried up to 3 times",
-     "Backfill in progress: 28 RBI releases queued for the next runs"
+     "28 RBI release(s) could not be parsed this run; retried up to 3 times",
+     "Backfill in progress: 17 RBI releases queued for the next runs"
     ],
-    "next_run": "2026-12-22T15:37:00+00:00"
+    "next_run": "2026-12-23T15:37:00+00:00"
    },
    "runs": [
+    {
+     "started": "2026-12-22T18:22:30+00:00",
+     "trigger": "code change",
+     "url": "https://github.com/jadejaharsh30-tech/netra-data-universe/actions/runs/51134867607",
+     "outcome": "ok",
+     "finished": "2026-12-22T18:28:29+00:00",
+     "duration_s": 358.7,
+     "rows": 2,
+     "message": "2 RBI releases read, 17 queued; 36 Comtrade calls"
+    },
     {
      "started": "2026-12-21T22:43:55+00:00",
      "trigger": "schedule",
@@ -2393,6 +2403,18 @@
  ],
  "events": [
   {
+   "t": "2026-12-22T18:28:29+00:00",
+   "agent": "bop",
+   "kind": "data",
+   "text": "FX reserves $702.0 bn (+13.1 bn over 52 weeks) on 11-Dec-2026."
+  },
+  {
+   "t": "2026-12-22T18:28:29+00:00",
+   "agent": "bop",
+   "kind": "data",
+   "text": "Current account -19.2 US$ bn (-2.0% of GDP) in 2026Q3."
+  },
+  {
    "t": "2026-12-22T18:27:17+00:00",
    "agent": "global_eq",
    "kind": "data",
@@ -2739,18 +2761,6 @@
    "agent": "external",
    "kind": "failure",
    "text": "RuntimeError: FRED not answering from this runner (first 3 series failed). Add a free FRED_API_KEY repo secret to use the official API. DEXINUS: ConnectionError: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Max retries exceeded with url: /graph/fredgraph.csv?id=DEXINU"
-  },
-  {
-   "t": "2026-12-17T18:37:05+00:00",
-   "agent": "valuation",
-   "kind": "data",
-   "text": "1 new trading day(s) to 17-Dec. Nifty 50 P/E 20.90x (pctile 50), EPS 1228, ROE 15.1%"
-  },
-  {
-   "t": "2026-12-17T14:30:41+00:00",
-   "agent": "supervisor",
-   "kind": "anomaly",
-   "text": "REER (91.28) and USD/INR (95.52) last point Oct-26, refreshed 25-Nov 23:17 IST (~525h ago): older than external max_age 80h + 3 days. Other checks pass: P/E 20.91, EPS 1227 (-0.1% m/m), FPI 12M -$17.2bn (Nov)."
   }
  ],
  "totals": {
