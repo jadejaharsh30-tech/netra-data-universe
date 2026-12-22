@@ -53,32 +53,46 @@ json.dump({"probed": datetime.now(timezone.utc).replace(microsecond=0).isoformat
 
 # ---- Rates & Credit: which RBI / FBIL / CCIL / BIS / FRED feeds give data (shape only) ----
 def rates_probe():
-    """MSCI public index endpoints: history depth, index search, valuation fields."""
+    """Global sources: MSCI country-code pattern, Shiller, Ken French, NY Fed GSCPI, CPB, OECD CLI, multpl, Ember, ECB balance sheet, Drewry."""
     res = {}
-    B = "https://app2.msci.com/products/service/index/indexmaster/"
-    def g(name, url, n=500):
+    B = "https://app2.msci.com/products/service/index/indexmaster/getLevelDataForGraph?currency_symbol=USD&index_variant=STRD&start_date=20261201&end_date=20261203&data_frequency=DAILY&index_codes="
+    codes = {"World": 990100, "ACWI": 892400, "EM": 891800, "India": 935600, "China": 302400, "China_iso": 915600, "Taiwan": 915800, "Korea": 941000,
+             "Brazil": 907600, "SouthAfrica": 971000, "Mexico": 948400, "Indonesia": 936000, "Thailand": 976400, "Malaysia": 945800, "Philippines": 960800,
+             "Poland": 961600, "Turkey": 979200, "SaudiArabia": 968200, "USA": 984000, "Japan": 939200, "UK": 982600, "Germany": 927600, "France": 925000,
+             "EMAsia": 891600, "EMLatAm": 891700, "WorldValue": 705130, "WorldGrowth": 705132, "WorldQuality": 702787, "WorldMomentum": 703755,
+             "WorldSmall": 106230, "WorldMid": 106231, "EMSmall": 132237, "ACWIIT": 106798}
+    for k, c in codes.items():
         try:
-            r = s.get(url, timeout=40)
-            res[name] = {"status": r.status_code, "bytes": len(r.content), "snip": r.text[:n]}
+            r = s.get(B + str(c), timeout=30)
+            j = r.json()
+            lv = j.get("indexes", {}).get("INDEX_LEVELS") or []
+            res["msci_" + k] = [c, len(lv), round(lv[0]["level_eod"], 2) if lv else j.get("error_message", "")[:80]]
         except Exception as e:
-            res[name] = str(e)[:150]
-        time.sleep(0.5)
-    g("em_monthly_1988", B + "getLevelDataForGraph?currency_symbol=USD&index_variant=STRD&start_date=19871231&end_date=19900131&data_frequency=END_OF_MONTH&index_codes=891800", 300)
-    g("em_gross_daily", B + "getLevelDataForGraph?currency_symbol=USD&index_variant=GRTR&start_date=20261201&end_date=20261218&data_frequency=DAILY&index_codes=891800", 300)
-    g("multi_codes", B + "getLevelDataForGraph?currency_symbol=USD&index_variant=STRD&start_date=20261201&end_date=20261205&data_frequency=DAILY&index_codes=891800,935600,990100", 600)
-    g("local_ccy", B + "getLevelDataForGraph?currency_symbol=INR&index_variant=STRD&start_date=20261201&end_date=20261205&data_frequency=DAILY&index_codes=935600", 300)
-    g("search_india", B + "searchIndexes?index_name=INDIA&index_variant=STRD", 800)
-    g("index_list", "https://app2.msci.com/products/service/index/indexmaster/getIndexList", 500)
-    g("eod_page", "https://www.msci.com/end-of-day-data-search", 300)
-    g("index_profile", "https://www.msci.com/indexes/index/891800", 300)
-    g("fundamentals", "https://app2.msci.com/products/service/index/indexmaster/getIndexFundamentals?index_code=935600", 400)
-    for nm in ("index_codes_js", ):
+            res["msci_" + k] = [c, str(e)[:80]]
+        time.sleep(0.3)
+    def g(name, url, n=200, **kw):
         try:
-            h = s.get("https://www.msci.com/end-of-day-data-search", timeout=40).text
-            res["eod_js"] = sorted(set(re.findall(r'(?:src|href)="([^"]+\.js[^"]*)"', h)))[:15]
-            res["eod_api"] = sorted(set(re.findall(r'(/products/service/[A-Za-z/]+)', h)))[:30]
+            r = s.get(url, timeout=40, **kw)
+            res[name] = {"status": r.status_code, "bytes": len(r.content), "ct": r.headers.get("content-type", "")[:40], "snip": r.text[:n] if "text" in r.headers.get("content-type", "") or "json" in r.headers.get("content-type", "") else ""}
         except Exception as e:
-            res["eod_js"] = str(e)[:100]
+            res[name] = f"{type(e).__name__}: {str(e)[:120]}"
+        time.sleep(0.4)
+    g("shiller_xls", "http://www.econ.yale.edu/~shiller/data/ie_data.xls")
+    g("shiller_page", "https://shillerdata.com/")
+    g("french_ff5", "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_5_Factors_2x3_CSV.zip")
+    g("french_dev_mom", "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/Emerging_Markets_5_Factors_CSV.zip")
+    g("gscpi", "https://www.newyorkfed.org/medialibrary/research/interactives/gscpi/downloads/gscpi_data.xlsx")
+    g("cpb_page", "https://www.cpb.nl/en/world-trade-monitor", 300)
+    g("oecd_cli", "https://sdmx.oecd.org/public/rest/data/OECD.SDD.STES,DSD_STES@DF_CLI,4.1/USA+CHN+IND+G20.M.LI...AA...H?startPeriod=2026-01&format=csvfilewithlabels", 300)
+    g("multpl_pe", "https://www.multpl.com/s-p-500-pe-ratio/table/by-month", 200)
+    g("multpl_cape", "https://www.multpl.com/shiller-pe/table/by-month", 200)
+    g("ember_api", "https://api.ember-energy.org/v1/electricity-generation/monthly?entity_code=CHN,USA&start_date=2026-01&is_aggregate_series=false", 300)
+    g("ember_csv", "https://ember-energy.org/app/uploads/2024/05/monthly_full_release_long_format-4.csv")
+    g("ecb_bs", "https://data-api.ecb.europa.eu/service/data/ILM/W.U2.C.T000000.Z5.Z01?lastNObservations=2&format=csvdata", 300)
+    g("boj_bs", "https://www.stat-search.boj.or.jp/ssi/mtshtml/md01_m_1_en.html", 200)
+    g("drewry", "https://www.drewry.co.uk/supply-chain-advisors/supply-chain-expertise/world-container-index-assessed-by-drewry", 200)
+    g("wfe", "https://focus.world-exchanges.org/", 200)
+    g("cofer_imf", "https://data.imf.org/en/datasets/IMF.STA:COFER", 200)
     return res
 
 
