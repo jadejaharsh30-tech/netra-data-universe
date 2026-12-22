@@ -79,17 +79,7 @@ const getJSON = (p, fresh) => fetch(p + (fresh ? '?t=' + Math.floor(Date.now() /
 // Readings held back because the source data is wrong there. Each has a reason, shown in "Source and data".
 // Delete a line once the agent that owns the series has been fixed.
 const between = (t, a, b) => t >= a && t <= b;
-export const HOLD = [
-  { ds: 'external_debt_quarterly', c: /total_debt|reserves_to_debt/, drop: t => t < '2009Q1', why: 'Total external debt for early 2008 is recorded at about a seventh of its real size.' },
-  { ds: 'india_macro_monthly', c: /cpi_food/, drop: t => t < '2022-01', why: 'Food inflation before 2022 has one-month jumps (35% in June 2021) that do not match headline inflation.' },
-  { ds: 'mtf_daily', c: /mtf_(book|pct)/, drop: (t, v) => v < 1e-3, why: 'One day (19 August 2026) is recorded as almost zero.' },
-  { ds: 'msci_country_monthly', c: /return_12m_usd/, drop: t => between(t, '2000-12', '2001-11'), why: 'Returns ending December 2000 to November 2001 mix a price index with a total-return index.' },
-  { ds: 'msci_relative_monthly', c: /12m/, drop: t => between(t, '2000-12', '2001-11'), why: 'Returns that span December 2000 mix a price index with a total-return index.' },
-  { ds: 'msci_relative_monthly', c: /36m/, drop: t => between(t, '2000-12', '2003-11'), why: '' },
-  { ds: 'msci_relative_monthly', c: /60m/, drop: t => between(t, '2000-12', '2005-11'), why: '' },
-  { ds: 'msci_relative_monthly', c: /120m/, drop: t => between(t, '2000-12', '2010-11'), why: '' },
-  { ds: 'msci_relative_monthly', c: /india_vs_em_index/, drop: t => t < '2000-12', why: '' }
-];
+export const HOLD = [];
 export class Dataset {
   constructor(j) { Object.assign(this, j);
     // "2001-02" is a fiscal year here but February everywhere else, so relabel it
