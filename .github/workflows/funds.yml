@@ -1,0 +1,43 @@
+name: "Agent · Flows & Funds"
+on:
+  schedule:
+    - cron: "11 16 * * 1-5"
+  push:
+    branches: [main]
+    paths: ["workers/funds.py", "workers/common.py", "requirements.txt"]
+  workflow_dispatch:
+    inputs:
+      reason:
+        description: "Why are you running it? (shows in the Control Room)"
+        required: false
+        default: "manual run"
+permissions:
+  contents: write
+concurrency:
+  group: agent-funds
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    env:
+      PYTHONUNBUFFERED: "1"
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -q -r requirements.txt xlrd
+      - name: Mark running
+        run: |
+          python -m workers.status start funds "Starting (${{ github.event_name }}: ${{ inputs.reason || 'schedule' }})"
+          python -m workers.catalog
+          bash scripts/commit.sh "funds: running"
+      - name: Run agent
+        run: python -m workers.funds
+      - name: Publish
+        if: always()
+        run: |
+          python -m workers.catalog
+          bash scripts/commit.sh "funds: run ${{ github.run_id }}"

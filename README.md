@@ -16,6 +16,7 @@ A live, public map of the macro, earnings and flow numbers behind DSP's **Netra*
 | Ownership & Supply | GitHub Actions | Weekdays 20:37 | Promoter selling, estimated promoter supply, SMID promoter sales, insider buy/sell ratio, promoter share of market cap, concentration |
 | Market Regime | GitHub Actions | Weekdays 19:47 | Size/style/sector relatives, 200-DMA and red-streak base rates, drawdowns, India VIX, breadth, FII futures, forward-return and sector base-rate tables, factor odds, SIP outcomes |
 | India Macro | GitHub Actions | Weekdays 18:41 | GDP and components, CPI, IIP, WPI index, unemployment, services (MOSPI MCP); World Bank peers; GST/CGA/PPAC monthly via Supervisor |
+| Flows & Funds | GitHub Actions | Weekdays 21:41 | MF flows/AUM by category, small-cap AUM, flows vs returns, gold/silver ETF investor returns; MF equity buying (SEBI); FII/DII daily; FPI by sector; FPI debt incl. FAR; FPI+FDI; MTF book; SIP, demat (via Supervisor) |
 | External Sector | GitHub Actions | Weekdays 21:07 | FX reserves and import cover; BoP (current account, oil, services, remittances, FDI, FPI, basic BoP); services trade; external debt, net IIP; HS 84+85 trade (Comtrade) |
 | Rates & Credit | GitHub Actions | Weekdays 20:13 | Repo, call rate, system liquidity, VRR; bank credit/deposits (ex-merger), C/D; credit by sector; M3; 10Y–repo, real rates; BIS credit impulse, gap, DSR |
 | Netra Scout | Claude (needs PC + Chrome) | 5th–9th monthly 11:47 | New Netra editions → archive, catalog, cross-checks |

@@ -81,15 +81,24 @@ Goal: keep every agent healthy and the numbers sane.
    - Current account outside −6% to +4% of GDP, or goods + services + primary + secondary income not adding up to the current account within US$1.5 bn.
    - Services exports YoY outside −25% to +45%, or external debt/GDP outside 15–30%.
    - Latest reserves more than 10 days old, or the latest quarterly BoP more than 100 days past quarter-end. Comtrade months that stay empty for over 6 months after the month ends.
+   From the Flows & Funds datasets (`mf_flows_monthly.json`, `domestic_flows_monthly.json`, `fpi_sector_fortnightly.json`, `fpi_debt_monthly.json`, `mtf_daily.json`):
+   - Equity fund net inflow outside −₹25,000 to +₹75,000 cr in a month, or total MF AUM moving more than 12% month on month (an AMFI layout change shifting columns).
+   - SEBI MF equity buying in a month more than ₹1.5 lakh cr either way, or the latest SEBI date more than 7 days old.
+   - FPI sector weights not adding to 95–105%, or a fortnight missing for more than 25 days.
+   - MTF book outside ₹0.3–5 lakh cr, or a day-on-day move above 15%.
+   - NSE FII/DII: a weekday with no new row (NSE gives only the latest day, so missed days are lost; note them as events).
 5. Monthly releases (only between the 2nd and 10th of a month, and only for a month not yet in `store/macro_manual.csv`). Use WebSearch/WebFetch on official pages only (pib.gov.in, gst.gov.in, cga.nic.in, ppac.gov.in):
    - GST: the month's gross GST collections in ₹ crore and the YoY % stated in the release.
    - CGA "Monthly Accounts" for the latest month: fiscal deficit year-to-date as % of Budget Estimates; gross tax revenue YTD YoY %; central capital expenditure YTD YoY % (compute YoY from the two YTD figures CGA gives, and say so in `note`).
    - PPAC: total petroleum product consumption for the month and its YoY %.
+   - AMFI monthly note / press release (amfiindia.com): SIP gross contribution (₹ crore), contributing SIP accounts (million), new SIP registrations and SIPs discontinued or matured (million), SIP stoppage ratio (discontinued ÷ new registrations, %, as AMFI states it or computed from its two figures — say which in `note`), SIP AUM (₹ lakh crore).
+   - Demat accounts: total demat accounts (million) for the month, from NSE Market Pulse (nseindia.com), SEBI Bulletin (sebi.gov.in) or the depositories' own pages (nsdl.co.in, cdslindia.com) — NSDL + CDSL combined; name the page in `source`.
    Append one row per figure to `store/macro_manual.csv` (create it with the header if missing):
    `series,month,value,unit,source,recorded,note` where series is one of `gst_gross_collections_cr`, `gst_gross_collections_yoy_pct`,
-   `fiscal_deficit_ytd_pct_of_be`, `gross_tax_revenue_ytd_yoy_pct`, `central_capex_ytd_yoy_pct`, `petroleum_consumption_kt`, `petroleum_consumption_yoy_pct`;
+   `fiscal_deficit_ytd_pct_of_be`, `gross_tax_revenue_ytd_yoy_pct`, `central_capex_ytd_yoy_pct`, `petroleum_consumption_kt`, `petroleum_consumption_yoy_pct`,
+   `sip_gross_inflow_cr`, `sip_contributing_accounts_mn`, `sip_new_registrations_mn`, `sip_discontinued_mn`, `sip_stoppage_ratio_pct`, `sip_aum_lakh_cr`, `demat_accounts_mn`;
    month is `YYYY-MM` of the data; source is the exact page URL; recorded is today's date. Copy numbers exactly as published; if a figure isn't stated, leave it out.
-   You don't need to run any worker: the India Macro agent picks the file up on its next run. Record an event of kind `data` listing what you added.
+   Also add pib.gov.in, amfiindia.com, nseindia.com and sebi.gov.in to the official pages you may use for these. You don't need to run any worker: the India Macro and Flows & Funds agents pick the file up on their next runs. Record an event of kind `data` listing what you added.
 6. Finish with a one-line summary, e.g. `ok "2 healthy, 1 fixed (flows: NSDL table moved), 0 anomalies"`.
 
 ## Rules for every Claude agent

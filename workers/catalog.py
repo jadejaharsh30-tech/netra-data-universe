@@ -104,6 +104,18 @@ OVERRIDE = {
     "FDI: India vs China": ("fdi_net_4q_usd_bn", None, "bop_quarterly"),
     "India external vulnerability": ("debt_to_gdp_pct", None, "external_debt_quarterly"),
     "DSP Capex Tracker — Imports of engineering goods": ("hs84_85_imports_yoy_pct", None, "external_trade_monthly"),
+    # Flows & Funds agent
+    "FPI flows by sector": ("equity_net_12m_usd_bn", "Financial Services", "fpi_sector_fortnightly"),
+    "FPI debt flows incl. FAR": ("debt_12m_usd_bn", None, "fpi_debt_monthly"),
+    "DII / MF net equity purchases": ("mf_equity_12m_usd_bn", None, "domestic_flows_monthly"),
+    "MF equity + hybrid net inflows": ("equity_hybrid_12m_usd_bn", None, "mf_flows_monthly"),
+    "Category flows vs category returns": ("smallcap_flow_pct_aum_12m", None, "mf_flows_monthly"),
+    "Small cap AUM of active equity funds": ("smallcap_aum_lakh_cr", None, "mf_flows_monthly"),
+    "Silver / gold ETF flows vs price": ("gold_silver_etf_net_cr", None, "mf_flows_monthly"),
+    "Cumulative foreign investment flows": ("fpi_plus_fdi_4q_usd_bn", None, "foreign_flows_quarterly"),
+    "Equity bought on leverage": ("mtf_book_lakh_cr", None, "mtf_daily"),
+    "SIP gross inflows, SIP accounts": ("sip_gross_inflow_cr", None, "sip_demat_monthly"),
+    "Retail participation: demat accounts": ("demat_accounts_mn", None, "sip_demat_monthly"),
 }
 
 
