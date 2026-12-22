@@ -24,23 +24,22 @@ from .fredlib import refresh, load
 AGENT = "global_eq"
 MSCI = ("https://app2.msci.com/products/service/index/indexmaster/getLevelDataForGraph?currency_symbol={ccy}&index_variant={var}"
         "&start_date={s}&end_date={e}&data_frequency=END_OF_MONTH&index_codes={code}")
-# name: (MSCI code, FRED FX series, quote) — quote 'per_usd' = local units per USD, 'usd_per' = USD per local unit
+# name: (MSCI code, ISO currency, OECD share-price index on FRED used to verify the code)
 COUNTRIES = {
-    "India": (935600, "DEXINUS", "per_usd"), "China": (302400, "DEXCHUS", "per_usd"), "Taiwan": (915800, "DEXTAUS", "per_usd"),
-    "Korea": (941000, "DEXKOUS", "per_usd"), "Brazil": (907600, "DEXBZUS", "per_usd"), "South Africa": (971000, "DEXSFUS", "per_usd"),
-    "Mexico": (948400, "CCUSMA02MXM618N", "per_usd"), "Indonesia": (936000, "CCUSMA02IDM618N", "per_usd"),
-    "Thailand": (976400, "DEXTHUS", "per_usd"), "Malaysia": (945800, "DEXMAUS", "per_usd"), "Poland": (961600, "CCUSMA02PLM618N", "per_usd"),
-    "Turkey": (979200, "CCUSMA02TRM618N", "per_usd"), "Chile": (915200, "CCUSMA02CLM618N", "per_usd"),
-    "USA": (984000, None, "usd"), "Japan": (939200, "DEXJPUS", "per_usd"), "UK": (982600, "DEXUSUK", "usd_per"),
-    "France": (925000, "DEXUSEU", "usd_per"), "Germany": (927600, "DEXUSEU", "usd_per"), "Italy": (938000, "DEXUSEU", "usd_per"),
-    "Spain": (972400, "DEXUSEU", "usd_per"), "Netherlands": (952800, "DEXUSEU", "usd_per"), "Hong Kong": (934400, "DEXHKUS", "per_usd"),
-    "Canada": (912400, "DEXCAUS", "per_usd"), "Australia": (903600, "DEXUSAL", "usd_per"), "Switzerland": (975600, "DEXSZUS", "per_usd"),
-    "Sweden": (975200, "DEXSDUS", "per_usd"),
+    "India": (935600, "INR", "SPASTT01INM661N"), "China": (302400, "CNY", "SPASTT01CNM661N"), "Korea": (941000, "KRW", "SPASTT01KRM661N"),
+    "Brazil": (907600, "BRL", "SPASTT01BRM661N"), "South Africa": (971000, "ZAR", "SPASTT01ZAM661N"), "Mexico": (948400, "MXN", "SPASTT01MXM661N"),
+    "Indonesia": (936000, "IDR", "SPASTT01IDM661N"), "Poland": (961600, "PLN", "SPASTT01PLM661N"), "Turkey": (979200, "TRY", "SPASTT01TRM661N"),
+    "Chile": (915200, "CLP", "SPASTT01CLM661N"), "USA": (984000, "USD", "SPASTT01USM661N"), "Japan": (939200, "JPY", "SPASTT01JPM661N"),
+    "UK": (982600, "GBP", "SPASTT01GBM661N"), "France": (925000, "EUR", "SPASTT01FRM661N"), "Germany": (927600, "EUR", "SPASTT01DEM661N"),
+    "Italy": (938000, "EUR", "SPASTT01ITM661N"), "Spain": (972400, "EUR", "SPASTT01ESM661N"), "Netherlands": (952800, "EUR", "SPASTT01NLM661N"),
+    "Canada": (912400, "CAD", "SPASTT01CAM661N"), "Australia": (903600, "AUD", "SPASTT01AUM661N"), "Switzerland": (975600, "CHF", "SPASTT01CHM661N"),
+    "Sweden": (975200, "SEK", "SPASTT01SEM661N"),
 }
+# Taiwan and Hong Kong have no OECD share-price index to verify a code against, so they are left out.
 AGGREGATES = {"World": 990100, "ACWI": 892400, "EM": 891800}
-EM_SET = ["India", "China", "Taiwan", "Korea", "Brazil", "South Africa", "Mexico", "Indonesia", "Thailand", "Malaysia", "Poland", "Turkey", "Chile"]
-FX_IDS = sorted({v[1] for v in COUNTRIES.values() if v[1]})
-FRED_IDS = ["WALCL", "ECBASSETSW", "JPNASSETS", "TOTALSL", "PCEDG", "PSAVERT", "FRGSHPUSM649NCIS", "WTREGEN", "DEXUSEU", "DEXJPUS"] + FX_IDS
+EM_SET = ["India", "China", "Korea", "Brazil", "South Africa", "Mexico", "Indonesia", "Poland", "Turkey", "Chile"]
+CHECK_IDS = sorted({v[2] for v in COUNTRIES.values()})
+FRED_IDS = ["WALCL", "ECBASSETSW", "JPNASSETS", "TOTALSL", "PCEDG", "PSAVERT", "FRGSHPUSM649NCIS", "WTREGEN", "DEXUSEU", "DEXJPUS"]
 FRENCH = "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/"
 FRENCH_FILES = {"us": ("F-F_Research_Data_5_Factors_2x3_CSV.zip", "F-F_Momentum_Factor_CSV.zip"),
                 "developed": ("Developed_5_Factors_CSV.zip", "Developed_Mom_Factor_CSV.zip"),
@@ -81,24 +80,21 @@ def fx_monthly(sid):
     return x.groupby(x.index.to_period("M")).mean()
 
 
-def validate(name, usd, loc):
-    """The local/USD ratio of an MSCI index is the currency (local per USD). Its monthly moves must track FRED's rate."""
-    code, fx_id, quote = COUNTRIES[name]
-    ratio = (loc / usd).dropna()
-    if len(ratio) < 36:
-        return False, "too short"
-    lr = np.log(ratio).diff().dropna()
-    if quote == "usd":
-        ok = lr.abs().max() < 0.005
-        return ok, "USD index: local = USD" if ok else "local and USD levels differ"
-    fx = fx_monthly(fx_id)
-    if quote == "usd_per":
-        fx = 1 / fx
-    j = pd.concat([lr, np.log(fx).diff()], axis=1, keys=["msci", "fred"]).dropna()
-    if len(j) < 24:
-        return False, "no FX overlap"
-    c = j["msci"].corr(j["fred"])
-    return c >= 0.85, f"FX check corr {c:.2f} vs {fx_id}"
+def validate(name, loc):
+    """An MSCI country index in local currency must move with that country's OECD share-price index (FRED, monthly average).
+    3-month log changes, correlation >= 0.75 over the overlap; a code for another market fails."""
+    code, ccy, chk = COUNTRIES[name]
+    try:
+        o = load(chk)
+    except Exception:
+        return False, f"no OECD series {chk}"
+    o = o.groupby(o.index.to_period("M")).mean()
+    mlocal = loc.rolling(2).mean()                          # month-end levels, smoothed toward a monthly average
+    j = pd.concat([np.log(mlocal).diff(3), np.log(o).diff(3)], axis=1, keys=["msci", "oecd"]).dropna()
+    if len(j) < 36:
+        return False, f"only {len(j)} months overlap with {chk}"
+    c = j["msci"].corr(j["oecd"])
+    return c >= 0.75, f"corr {c:.2f} with {chk} over {len(j)} months"
 
 
 def msci_all(s, warnings):
@@ -112,20 +108,20 @@ def msci_all(s, warnings):
         for p in up.index:
             rows.append({"month": str(p), "index": name, "usd_price": up.get(p), "usd_gross": ug.get(p, np.nan), "local_gross": np.nan})
         checks.append({"index": name, "code": code, "status": "ok", "check": "aggregate (well-known code)"})
-    for name, (code, fx_id, quote) in COUNTRIES.items():
+    for name, (code, ccy, chk) in COUNTRIES.items():
         set_status(AGENT, task=f"MSCI {name}")
         up = msci_series(s, code, "USD", "STRD")
         if not len(up):
             checks.append({"index": name, "code": code, "status": "no data", "check": ""}); continue
         ug = msci_series(s, code, "USD", "GRTR")
-        lg = msci_series(s, code, "LOCAL", "GRTR")
-        lp = msci_series(s, code, "LOCAL", "STRD")
+        lg = msci_series(s, code, ccy, "GRTR") if ccy != "USD" else ug
+        lp = msci_series(s, code, ccy, "STRD") if ccy != "USD" else up
         if not len(lp):
             checks.append({"index": name, "code": code, "status": "no local", "check": ""}); continue
-        ok, why = validate(name, up, lp)
+        ok, why = validate(name, lp)
         checks.append({"index": name, "code": code, "status": "ok" if ok else "rejected", "check": why})
         if not ok:
-            warnings.append(f"MSCI {name} ({code}) failed the currency check ({why}); left out")
+            warnings.append(f"MSCI {name} ({code}) failed the market check ({why}); left out")
             continue
         for p in up.index:
             rows.append({"month": str(p), "index": name, "usd_price": up.get(p), "usd_gross": ug.get(p, np.nan), "local_gross": lg.get(p, np.nan)})
@@ -375,6 +371,12 @@ def main():
     n_new, fails, _ = refresh(AGENT, s, FRED_IDS)
     if fails:
         warnings += [f"FRED {f}" for f in fails[:4]]
+    try:                                    # OECD share-price series used only to verify MSCI codes; a missing one just drops that country
+        _, f2, _ = refresh(AGENT, s, CHECK_IDS)
+        if f2:
+            warnings.append(f"{len(f2)} OECD check series unavailable: " + ", ".join(x.split(":")[0] for x in f2[:6]))
+    except Exception as e:
+        warnings.append(f"OECD check series: {e}"[:160])
     ms, checks = msci_all(s, warnings)
     if len(ms):
         save_table("global_msci_monthly", ms.sort_values(["index", "month"]))
@@ -402,7 +404,8 @@ def main():
         write_series("msci_country_monthly", o["country"].assign(month=o["country"]["month"].astype(str)), AGENT,
                      "MSCI World, ACWI, EM and country indices — month-end (MSCI)", "M",
                      "USD price, USD gross (total return) and local-currency gross levels; 12M returns use gross where available. "
-                     "Country codes are checked against FRED exchange rates before publishing (see the checks table in the agent's status).")
+                     "Each country code is checked against that country's OECD share-price index (FRED) before publishing — see msci_code_checks. "
+                     "Taiwan and Hong Kong have no OECD index to check against, so they are not included.")
     if "relative" in o:
         write_series("msci_relative_monthly", per(o["relative"], "month"), AGENT, "India vs EM, EM vs ACWI — relative performance (MSCI, USD)", "M",
                      "Differences of annualised USD total returns, percentage points. india_vs_em_index = India ÷ EM, rebased to 100 at the start.")
@@ -428,10 +431,10 @@ def main():
                      "GSCPI from the NY Fed (std. dev. from average). OECD composite leading indicators (amplitude adjusted, 100 = trend).")
     if len(checks):
         write_series("msci_code_checks", checks, AGENT, "MSCI index codes used and their currency checks", "A",
-                     "Each country code must move with that country's FRED exchange rate (correlation ≥ 0.85 of monthly changes) to be published.")
+                     "A country index is published only if its local-currency 3-month changes correlate ≥ 0.75 with that country's OECD share-price index (FRED).")
     ok_c = [c for c in checks.to_dict("records") if c["status"] == "ok"] if len(checks) else []
     rej = [c["index"] for c in checks.to_dict("records") if c["status"] == "rejected"] if len(checks) else []
-    if "relative" in o and len(o["relative"]):
+    if "relative" in o and "india_minus_em_12m_pp" in o["relative"] and o["relative"]["india_minus_em_12m_pp"].notna().any():
         r = o["relative"].dropna(subset=["india_minus_em_12m_pp"]).iloc[-1]
         ev.append({"kind": "data", "text": f"India vs MSCI EM (USD): {r['india_minus_em_12m_pp']:+.1f} pp over 12M, {r.get('india_minus_em_36m_pa_pp', np.nan):+.1f} pp a year over 3Y."})
     dt = str(o["relative"].index[-1]) if "relative" in o and len(o["relative"]) else None

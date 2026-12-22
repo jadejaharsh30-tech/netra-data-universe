@@ -88,7 +88,7 @@ Goal: keep every agent healthy and the numbers sane.
    - MTF book outside ₹0.3–5 lakh cr, or a day-on-day move above 15%.
    - NSE FII/DII: a weekday with no new row (NSE gives only the latest day, so missed days are lost; note them as events).
    From the Global & EM Equities datasets (`msci_relative_monthly.json`, `msci_code_checks.json`, `us_equity_valuation_monthly.json`, `global_liquidity_cycle_monthly.json`):
-   - Any MSCI country whose status in `msci_code_checks.json` changed from ok to rejected (a code MSCI reassigned, or a currency redenomination).
+   - Any MSCI country whose status in `msci_code_checks.json` changed from ok to rejected (a code MSCI reassigned, or the OECD check series stopped).
    - A month-on-month move above 35% in any MSCI USD index, or CAPE outside 5–60.
    - G3 balance sheets YoY outside ±40%, or GSCPI outside ±5.
    - MSCI data more than 40 days old, or Shiller EPS more than 5 months behind price.
