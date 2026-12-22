@@ -1,5 +1,5 @@
 {
- "probed": "2026-12-22T12:39:01+00:00",
+ "probed": "2026-12-22T13:26:36+00:00",
  "rates": {
   "ind_niftytotalmarket_list.csv@nsearchives.nseindia.com": [
    200,
@@ -623,7 +623,7 @@
   },
   "speed": [
    421,
-   50.8
+   51.4
   ]
  }
 }
