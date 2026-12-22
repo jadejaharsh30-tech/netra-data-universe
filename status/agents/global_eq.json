@@ -1,12 +1,12 @@
 {
  "id": "global_eq",
- "state": "running",
- "task": "Starting (push: schedule)",
- "started": "2026-12-22T11:53:38+00:00",
- "error": null,
- "updated": "2026-12-22T11:53:38+00:00",
- "finished": "2026-12-22T11:50:57+00:00",
- "duration_s": 278.5,
- "trace": "Traceback (most recent call last):\n  File \"/home/runner/work/netra-data-universe/netra-data-universe/workers/common.py\", line 119, in run_agent\n    res = fn() or {}\n          ^^^^\n  File \"/home/runner/work/netra-data-universe/netra-data-universe/workers/global_eq.py\", line 435, in main\n    r = o[\"relative\"].dropna(subset=[\"india_minus_em_12m_pp\"]).iloc[-1]\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pandas/core/frame.py\", line 8727, in dropna\n    raise KeyError(np.array(subset)[check].tolist())\nKeyError: ['india_minus_em_12m_pp']\n",
+ "state": "failed",
+ "task": "Failed — waiting for Duty Analyst or a manual re-run",
+ "started": "2026-12-22T11:53:40+00:00",
+ "error": "ModuleNotFoundError: No module named 'scipy'",
+ "updated": "2026-12-22T11:58:08+00:00",
+ "finished": "2026-12-22T11:58:08+00:00",
+ "duration_s": 268.1,
+ "trace": "Traceback (most recent call last):\n  File \"/home/runner/work/netra-data-universe/netra-data-universe/workers/common.py\", line 119, in run_agent\n    res = fn() or {}\n          ^^^^\n  File \"/home/runner/work/netra-data-universe/netra-data-universe/workers/global_eq.py\", line 402, in main\n    o = build(ms, sh, ff, gs, cli, warnings)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/netra-data-universe/netra-data-universe/workers/global_eq.py\", line 249, in build\n    summ.append({\"year\": int(y), \"countries\": len(j), \"rank_corr_next_year\": j.iloc[:, 0].corr(j.iloc[:, 1], method=\"spearman\"),\n                                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pandas/core/series.py\", line 3101, in corr\n    result = nanops.nancorr(\n             ^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pandas/core/nanops.py\", line 91, in _f\n    return f(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pandas/core/nanops.py\", line 2025, in nancorr\n    f = get_corr_func(method)\n        ^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pandas/core/nanops.py\", line 2040, in get_corr_func\n    from scipy.stats import spearmanr\nModuleNotFoundError: No module named 'scipy'\n",
  "next_run": "2026-12-22T16:53:00+00:00"
 }
