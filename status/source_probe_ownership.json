@@ -1,19 +1,52 @@
 {
- "probed": "2026-12-22T05:41:44+00:00",
+ "probed": "2026-12-22T05:49:59+00:00",
  "rates": {
-  "amfi": [
-   200,
-   116736
-  ],
-  "sebi4_try0": [
-   "ok",
-   18136704,
-   68.9
-  ],
-  "sebi4&fromDate=01-01-2015&toDate=31-01-2015": [
-   200,
-   18136660
-  ],
-  "sebi4&year=2015&month=1": "('Connection broken: IncompleteRead(9928704 bytes read, 8207956 more expected)', IncompleteRead(9928"
+  "em_monthly_1988": {
+   "status": 200,
+   "bytes": 301,
+   "snip": "{\"timestamp\":\"Dec 22, 2026, 5:49:59\u202fAM\",\"user\":\"sys_x_bmapip01\",\"error_code\":\" 100 100\",\"error_message\":\" null Invalid Parameter start_date : '19871231. Calculation date cannot be earlier than 19970101' null Invalid Parameter end_date : '19900131. Calculation date cannot be earlier than 19970101'\"}"
+  },
+  "em_gross_daily": {
+   "status": 200,
+   "bytes": 857,
+   "snip": "{\"msci_index_code\":\"891800\",\"index_variant_type\":\"GRTR\",\"ISO_currency_symbol\":\"USD\",\"indexes\":{\"INDEX_LEVELS\":[{\"level_eod\":4254.575639269799,\"calc_date\":20261201},{\"level_eod\":4242.470162977825,\"calc_date\":20261202},{\"level_eod\":4282.804127980949,\"calc_date\":20261203},{\"level_eod\":4187.533774073496"
+  },
+  "multi_codes": {
+   "status": 200,
+   "bytes": 328,
+   "snip": "{\"msci_index_code\":\"891800\",\"index_variant_type\":\"STRD\",\"ISO_currency_symbol\":\"USD\",\"indexes\":{\"INDEX_LEVELS\":[{\"level_eod\":1525.4645405878866,\"calc_date\":20261201},{\"level_eod\":1520.9019941459057,\"calc_date\":20261202},{\"level_eod\":1534.944536173407,\"calc_date\":20261203},{\"level_eod\":1500.7884842913993,\"calc_date\":20261204}]}}"
+  },
+  "local_ccy": {
+   "status": 200,
+   "bytes": 327,
+   "snip": "{\"msci_index_code\":\"935600\",\"index_variant_type\":\"STRD\",\"ISO_currency_symbol\":\"INR\",\"indexes\":{\"INDEX_LEVELS\":[{\"level_eod\":3077.12446355022,\"calc_date\":20261201},{\"level_eod\":3050.8280321722978,\"calc_date\":20261202},{\"level_eod\":3049.9098550356834,\"calc_date\":20261203},{\"level_eod\":3052.37964472831"
+  },
+  "search_india": {
+   "status": 200,
+   "bytes": 14,
+   "snip": "{\"indexes\":[]}"
+  },
+  "index_list": {
+   "status": 404,
+   "bytes": 431,
+   "snip": "<!doctype html><html lang=\"en\"><head><title>HTTP Status 404 \u2013 Not Found</title><style type=\"text/css\">body {font-family:Tahoma,Arial,sans-serif;} h1, h2, h3, b {color:white;background-color:#525D76;} h1 {font-size:22px;} h2 {font-size:16px;} h3 {font-size:14px;} p {font-size:12px;} a {color:black;} .line {height:1px;background-color:#525D76;border:none;}</style></head><body><h1>HTTP Status 404 \u2013 Not Found</h1></body></html>"
+  },
+  "eod_page": {
+   "status": 200,
+   "bytes": 1838,
+   "snip": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1, shrink-to-fit=no\"><title>Challenge Validation</title><link rel=\"stylesheet\" type=\"text/css\" href=\"/-Y5Ycg5bq9TITNM6LQ/VQ/ah1lAWY3PQQ/JWMMc/xh5OhVY\"><script type=\"text/javasc"
+  },
+  "index_profile": {
+   "status": 200,
+   "bytes": 1838,
+   "snip": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1, shrink-to-fit=no\"><title>Challenge Validation</title><link rel=\"stylesheet\" type=\"text/css\" href=\"/-Y5Ycg5bq9TITNM6LQ/VQ/ah1lAWY3PQQ/JWMMc/xh5OhVY\"><script type=\"text/javasc"
+  },
+  "fundamentals": {
+   "status": 404,
+   "bytes": 431,
+   "snip": "<!doctype html><html lang=\"en\"><head><title>HTTP Status 404 \u2013 Not Found</title><style type=\"text/css\">body {font-family:Tahoma,Arial,sans-serif;} h1, h2, h3, b {color:white;background-color:#525D76;} h1 {font-size:22px;} h2 {font-size:16px;} h3 {font-size:14px;} p {font-size:12px;} a {color:black;} .line {height:1px;background-color:#525D76;border:none;}</style></head><body><h1>HTTP Status 404 \u2013 N"
+  },
+  "eod_js": [],
+  "eod_api": []
  }
 }
