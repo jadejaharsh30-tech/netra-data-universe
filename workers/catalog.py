@@ -4,7 +4,7 @@ import re, sys
 from .common import ROOT, DATA, STATUS, rj, wj, now, registry, clean
 
 VAL_IDX = "NIFTY 50"
-SKIP = {"month", "quarter", "period", "month_end", "index", "currency", "partial_month"}
+SKIP = {"month", "quarter", "period", "month_end", "index", "currency", "partial_month", "history_from"}
 WORD = re.compile(r"[a-z0-9]+")
 # metric-name prefix -> (column, index) where the automatic match is wrong; column None = keep the text reading
 OVERRIDE = {

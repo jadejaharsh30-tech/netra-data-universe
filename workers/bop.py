@@ -417,7 +417,7 @@ def fetch(s, idx):
             nd = pd.DataFrame(recs)
             t = pd.concat([tabs[k], nd], ignore_index=True) if len(tabs[k]) else nd
             # a later release (higher prid) carries the revised figure
-            tabs[k] = t.sort_values("prid").drop_duplicates(KEYS[k], keep="last").sort_values(KEYS[k]).reset_index(drop=True)
+            tabs[k] = t.sort_values("prid", kind="stable").drop_duplicates(KEYS[k], keep="last").sort_values(KEYS[k]).reset_index(drop=True)
             save_table(f"bop_{k}", tabs[k])
     save_table("bop_releases", idx.sort_values("prid"))
     left = int(((idx["kind"].isin(PARSERS)) & (~idx["status"].astype(str).isin(["done", "skip"])) & (idx["tries"].fillna(0) < 3)).sum())

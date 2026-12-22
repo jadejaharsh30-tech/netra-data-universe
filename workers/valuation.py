@@ -84,7 +84,7 @@ def like_for_like(o, jump):
         r["pe_zscore_expanding"] = (pe - mu) / sd
         r["pe_10y_rolling_avg"] = pe.rolling(120, min_periods=60).mean()
         r["pe_10y_median"] = pe.rolling(120, min_periods=60).median()  # robust to loss-year P/E spikes
-        r["pctile_history_from"] = str(pe.first_valid_index())
+        r["history_from"] = str(pe.first_valid_index())
         out.append(r)
     return pd.concat(out)
 
@@ -136,7 +136,7 @@ def compute(store, gsec):
     # Latest daily snapshot, 24 indices
     lastd = nv["date"].max()
     snap = nv[nv["date"] == lastd][["index", "pe", "pb", "dy"]].merge(
-        val.groupby("index").last()[["pe_pctile_full_hist", "pe_10y_median", "eps_yoy_pct", "implied_roe_pct", "pctile_history_from"]].reset_index(), on="index")
+        val.groupby("index").last()[["pe_pctile_full_hist", "pe_10y_median", "eps_yoy_pct", "implied_roe_pct", "history_from"]].reset_index(), on="index")
     snap = snap.sort_values("index")
     return val, ye, snap, splice, lastd
 
@@ -159,7 +159,7 @@ def main():
     write_series("india_co_valuations_monthly", val, AGENT, "India Co. valuations — 24 Nifty indices, month-end", "M",
                  "EPS = close / P/E, as published. NSE moved P/E from standalone to consolidated earnings on 31-Mar-2021. Growth, percentiles, z-scores and "
                  "10-year averages are on one earnings basis: older EPS is scaled by that day's jump. For Auto, Metal, Infrastructure, Realty, Midcap 100/150, "
-                 "MidSmallcap 400 and Smallcap 100 the jump is too large to scale, so they compare only with months since Mar-2021 (see pctile_history_from).")
+                 "MidSmallcap 400 and Smallcap 100 the jump is too large to scale, so they compare only with months since Mar-2021 (see history_from).")
     write_series("india_co_eps_yearly", ye, AGENT, "India Co. EPS — Nifty 50, CY and FY", "A",
                  f"Pre-Mar-2021 EPS multiplied by {splice:.4f} so growth is on a consolidated basis throughout.")
     write_series("valuation_snapshot", snap, AGENT, "Valuation snapshot — latest trading day", "D", f"As of {lastd:%d-%b-%Y}. 10Y figure is a median: NSE's P/E spikes when index earnings collapse (Smallcap 250 in 2016, Realty and Auto in 2020–21).")
