@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T22:56:05+00:00",
+ "updated": "2026-12-22T05:24:05+00:00",
  "repo": "jadejaharsh30-tech/netra-data-universe",
  "agents": [
   {
@@ -660,7 +660,56 @@
    "metrics": {
     "live": 1,
     "snapshot": 0,
-    "recipe": 22
+    "recipe": 12
+   }
+  },
+  {
+   "id": "funds",
+   "name": "Flows & Funds",
+   "runner": "github-actions",
+   "phase": "live",
+   "sections": [
+    "07",
+    "08",
+    "22"
+   ],
+   "schedule": "Weekdays 21:41 IST",
+   "sources": [
+    "AMFI monthly report (MF flows/AUM/folios by category)",
+    "SEBI daily MF trade data",
+    "NSE FII/DII daily and MTF daily files",
+    "NSDL FPI fortnightly sector reports and monthly category series",
+    "Supervisor's monthly entries: SIP flows, demat accounts"
+   ],
+   "role": "MF flows and AUM by category (small-cap AUM, flows vs index returns, gold/silver ETF investor returns); MF net equity buying; DII/FII daily; FPI flows by sector; FPI debt (General/VRR/FAR); FPI+FDI; MTF leverage; SIP and demat.",
+   "workflow": "funds.yml",
+   "cron": [
+    "11 16 * * 1-5"
+   ],
+   "max_age_hours": 80,
+   "datasets": [
+    "mf_flows_monthly",
+    "domestic_flows_monthly",
+    "fpi_sector_fortnightly",
+    "fpi_debt_monthly",
+    "foreign_flows_quarterly",
+    "mtf_daily",
+    "sip_demat_monthly"
+   ],
+   "task_default": "Reading AMFI, SEBI, NSDL, NSE",
+   "status": {
+    "id": "funds",
+    "state": "running",
+    "task": "Starting (push: schedule)",
+    "started": "2026-12-22T05:24:05+00:00",
+    "error": null,
+    "updated": "2026-12-22T05:24:05+00:00"
+   },
+   "runs": [],
+   "metrics": {
+    "live": 0,
+    "snapshot": 0,
+    "recipe": 14
    }
   },
   {
@@ -1765,7 +1814,7 @@
    "metrics": {
     "live": 32,
     "snapshot": 0,
-    "recipe": 13
+    "recipe": 9
    }
   },
   {
