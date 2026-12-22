@@ -16,6 +16,8 @@ Plain HTML, CSS and ES modules. No build step and no libraries. The site only re
 
 **Add a dataset:** nothing to do. Anything listed under an agent's `datasets` in `agents/registry.json` appears in Explorer.
 
+**After changing any file here:** raise every `?v=` number in `chartbook.html` by one. GitHub Pages lets browsers keep files for 10 minutes; the number makes them fetch the matching set at once, instead of pairing a new page with old scripts.
+
 **When an agent publishes:** nothing to do. An open page looks for new data every five minutes, fetches again only the datasets whose agent has run, and changes only the figures and charts that differ. `check()` in `app.js` does this and `pull()` in `core.js` finds what changed.
 
 **After fixing a bad series:** delete its line from `HOLD` in `core.js`.

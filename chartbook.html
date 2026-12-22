@@ -6,8 +6,8 @@
 <script>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23ffb81c'/%3E%3Cpath d='M6 8v16M10 8v16M14 8v16M26 8v16' stroke='%2315171c' stroke-width='1.8'/%3E%3Crect x='18' y='5' width='4.5' height='22' rx='1' fill='%2315171c'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/app.css">
-<link rel="stylesheet" href="assets/motion.css">
+<link rel="stylesheet" href="assets/app.css?v=2">
+<link rel="stylesheet" href="assets/motion.css?v=2">
 </head><body>
 <a class="sr" href="#main">Skip to content</a>
 <header class="mast"><div class="wrap">
@@ -23,5 +23,6 @@
 <p><span id="stamp"></span><br>This is the new version, still being built. <a href="index.html">Open the current site</a>.</p></div></footer>
 <dialog id="dlg" aria-labelledby="dlg-t"></dialog>
 <noscript><p style="padding:20px">This site draws its charts in the browser, so it needs JavaScript.</p></noscript>
-<script type="module" src="assets/app.js"></script>
+<script type="importmap">{"imports":{"./assets/core.js":"./assets/core.js?v=2","./assets/charts.js":"./assets/charts.js?v=2","./assets/motion.js":"./assets/motion.js?v=2","./assets/pages.js":"./assets/pages.js?v=2"}}</script>
+<script type="module" src="assets/app.js?v=2"></script>
 </body></html>
