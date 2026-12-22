@@ -1,256 +1,209 @@
 {
- "probed": "2026-12-22T05:53:34+00:00",
+ "probed": "2026-12-22T10:19:11+00:00",
  "rates": {
-  "msci_World": [
-   990100,
-   3,
-   4740.97
+  "shiller.xls": [
+   200,
+   1628672
   ],
-  "msci_ACWI": [
-   892400,
-   3,
-   1087.53
+  "ff5.zip": [
+   200,
+   11961
   ],
-  "msci_EM": [
-   891800,
-   3,
-   1525.46
+  "mom.zip": [
+   200,
+   5612
   ],
-  "msci_India": [
-   935600,
-   3,
-   1025.46
+  "dev5.zip": [
+   200,
+   6835
   ],
-  "msci_China": [
-   302400,
-   3,
-   64.94
+  "devmom.zip": [
+   200,
+   2273
   ],
-  "msci_China_iso": [
-   915600,
-   0,
-   ""
+  "em5.zip": [
+   200,
+   7004
   ],
-  "msci_Taiwan": [
-   915800,
-   3,
-   1633.74
+  "emmom.zip": [
+   200,
+   2280
   ],
-  "msci_Korea": [
-   941000,
-   3,
-   1139.22
+  "gscpi.xlsx": [
+   200,
+   278528
   ],
-  "msci_Brazil": [
-   907600,
-   3,
-   1668.24
+  "cli.csv": [
+   200,
+   40280
   ],
-  "msci_SouthAfrica": [
-   971000,
-   3,
-   650.65
+  "fred_ECBASSETSW": [
+   1459,
+   "2026-12-11",
+   "5898671",
+   null
   ],
-  "msci_Mexico": [
-   948400,
-   0,
-   ""
+  "fred_JPNASSETS": [
+   344,
+   "2026-11-01",
+   "6274633",
+   null
   ],
-  "msci_Indonesia": [
-   936000,
-   0,
-   ""
+  "fred_TOTALSL": [
+   1006,
+   "2026-10-01",
+   "5224398.1500000004",
+   null
   ],
-  "msci_Thailand": [
-   976400,
-   0,
-   ""
+  "fred_PCEDG": [
+   814,
+   "2026-10-01",
+   "2440.9",
+   null
   ],
-  "msci_Malaysia": [
-   945800,
-   0,
-   ""
+  "fred_PSAVERT": [
+   814,
+   "2026-10-01",
+   "4.1",
+   null
   ],
-  "msci_Philippines": [
-   960800,
-   0,
-   ""
+  "fred_FRGSHPUSM649NCIS": [
+   443,
+   "2026-11-01",
+   "1.073",
+   null
   ],
-  "msci_Poland": [
-   961600,
-   3,
-   1051.55
+  "fred_WTREGEN": [
+   2137,
+   "2026-12-16",
+   "849676",
+   null
   ],
-  "msci_Turkey": [
-   979200,
-   3,
-   290.12
+  "fred_DEXTAUS": [
+   11275,
+   "2026-12-18",
+   "33.14",
+   null
   ],
-  "msci_SaudiArabia": [
-   968200,
-   0,
-   ""
+  "fred_DEXKOUS": [
+   11920,
+   "2026-12-18",
+   "1341.06",
+   null
   ],
-  "msci_USA": [
-   984000,
-   3,
-   7054.75
+  "fred_DEXBZUS": [
+   8340,
+   "2026-12-18",
+   "5.6691",
+   null
   ],
-  "msci_Japan": [
-   939200,
-   3,
-   5350.93
+  "fred_DEXSFUS": [
+   14600,
+   "2026-12-18",
+   "17.7375",
+   null
   ],
-  "msci_UK": [
-   982600,
-   3,
-   1670.1
+  "fred_DEXJPUS": [
+   14600,
+   "2026-12-18",
+   "161.67",
+   null
   ],
-  "msci_Germany": [
-   927600,
-   0,
-   ""
+  "fred_DEXUSUK": [
+   14600,
+   "2026-12-18",
+   "1.2787",
+   null
   ],
-  "msci_France": [
-   925000,
-   3,
-   2685.48
+  "fred_DEXINUS": [
+   14079,
+   "2026-12-18",
+   "92.31",
+   null
   ],
-  "msci_EMAsia": [
-   891600,
-   0,
-   ""
+  "fred_DEXCHUS": [
+   11991,
+   "2026-12-18",
+   "6.703",
+   null
   ],
-  "msci_EMLatAm": [
-   891700,
-   0,
-   ""
+  "fred_DEXUSEU": [
+   7295,
+   "2026-12-18",
+   "1.0693",
+   null
   ],
-  "msci_WorldValue": [
-   705130,
-   3,
-   2136.47
+  "fred_CCUSMA02PLM618N": [
+   839,
+   "2026-11-01",
+   "3.9969190476",
+   null
   ],
-  "msci_WorldGrowth": [
-   705132,
-   0,
-   ""
+  "fred_CCUSMA02TRM618N": [
+   839,
+   "2026-11-01",
+   "50.3140952381",
+   null
   ],
-  "msci_WorldQuality": [
-   702787,
-   3,
-   5085.83
+  "fred_CCUSMA02IDM618N": [
+   719,
+   "2026-11-01",
+   "18209.2380952381",
+   null
   ],
-  "msci_WorldMomentum": [
-   703755,
-   3,
-   4851.24
+  "fred_CCUSMA02MXM618N": [
+   839,
+   "2026-11-01",
+   "18.839977619",
+   null
   ],
-  "msci_WorldSmall": [
-   106230,
-   3,
-   727.18
+  "fred_DEXHKUS": [
+   11991,
+   "2026-12-18",
+   "7.8334",
+   null
   ],
-  "msci_WorldMid": [
-   106231,
-   3,
-   1304.99
+  "fred_DEXMAUS": [
+   14600,
+   "2026-12-18",
+   "4.182",
+   null
   ],
-  "msci_EMSmall": [
-   132237,
-   3,
-   613.56
+  "fred_DEXTHUS": [
+   11991,
+   "2026-12-18",
+   "34.22",
+   null
   ],
-  "msci_ACWIIT": [
-   106798,
-   3,
-   529.0
+  "fred_DEXCAUS": [
+   14600,
+   "2026-12-18",
+   "1.4418",
+   null
   ],
-  "shiller_xls": {
-   "status": 200,
-   "bytes": 1628672,
-   "ct": "application/vnd.ms-excel",
-   "snip": ""
-  },
-  "shiller_page": {
-   "status": 200,
-   "bytes": 121558,
-   "ct": "text/html;charset=utf-8",
-   "snip": "<!DOCTYPE html><html lang=\"en-US\"><head><meta charSet=\"utf-8\"/><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/><title>Shiller"
-  },
-  "french_ff5": {
-   "status": 200,
-   "bytes": 11961,
-   "ct": "application/x-zip-compressed",
-   "snip": ""
-  },
-  "french_dev_mom": {
-   "status": 404,
-   "bytes": 1245,
-   "ct": "text/html",
-   "snip": "<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Strict//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd\">\r\n<html xmlns=\"http://www.w3.org/1999/xhtml\">\r\n<head>\r\n<meta http-equiv=\"Content-Type\" cont"
-  },
-  "gscpi": {
-   "status": 200,
-   "bytes": 278528,
-   "ct": "application/vnd.ms-excel",
-   "snip": ""
-  },
-  "cpb_page": {
-   "status": 404,
-   "bytes": 74618,
-   "ct": "text/html; charset=utf-8",
-   "snip": "<!DOCTYPE html>\n<html lang=\"en\" dir=\"ltr\">\n  <head>\n    <meta charset=\"utf-8\" />\n<script>var _paq = _paq || [];(function(){var u=((\"https:\" == document.location.protocol) ? \"https://www.cpb.nl/analytics/\" : \"http://www.cpb.nl/analytics/\");_paq.push([\"setSiteId\", \"1\"]);_paq.push([\"setTrackerUrl\", u+\""
-  },
-  "oecd_cli": {
-   "status": 200,
-   "bytes": 12955,
-   "ct": "application/vnd.sdmx.data+csv; charset=u",
-   "snip": ""
-  },
-  "multpl_pe": "ConnectionError: HTTPSConnectionPool(host='www.multpl.com', port=443): Max retries exceeded with url: /s-p-500-pe-ratio/table/by-month (C",
-  "multpl_cape": "ConnectionError: HTTPSConnectionPool(host='www.multpl.com', port=443): Max retries exceeded with url: /shiller-pe/table/by-month (Caused ",
-  "ember_api": {
-   "status": 403,
-   "bytes": 27,
-   "ct": "application/json",
-   "snip": "{\"detail\":\"No API key set\"}"
-  },
-  "ember_csv": {
-   "status": 403,
-   "bytes": 5482,
-   "ct": "text/html; charset=UTF-8",
-   "snip": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta nam"
-  },
-  "ecb_bs": {
-   "status": 200,
-   "bytes": 901,
-   "ct": "text/csv",
-   "snip": "KEY,FREQ,REF_AREA,BS_REP_SECTOR,BS_ITEM,COUNT_AREA,CURRENCY_TRANS,TIME_PERIOD,OBS_VALUE,OBS_STATUS,OBS_CONF,OBS_PRE_BREAK,OBS_COM,TIME_FORMAT,BREAKS,COLLECTION,COMPILING_ORG,DISS_ORG,PUBL_ECB,PUBL_MU,PUBL_PUBLIC,AGG_EQUN,COMPILATION,COVERAGE,DECIMALS,SOURCE_AGENCY,TITLE,TITLE_COMPL,UNIT,UNIT_MULT\r\nI"
-  },
-  "boj_bs": {
-   "status": 200,
-   "bytes": 141796,
-   "ct": "text/html",
-   "snip": "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01//EN\"\n\"http://www.w3.org/TR/html4/strict.dtd\">\n<html lang=\"en\">\n<head>\n<meta http-equiv=\"Content-Type\" content=\"text/html; charset=Shift_JIS\">\n<meta http-eq"
-  },
-  "drewry": {
-   "status": 200,
-   "bytes": 119054,
-   "ct": "text/html;charset=UTF-8",
-   "snip": "<!DOCTYPE html>\n<html lang=\"En\"> \n<head>\n<!-- Affino, www.affino.com -->\n<meta charset=\"UTF-8\">\n<link rel=\"preconnect\" href=\"https://d3oqpwy03c1jnz.cloudfront.net\">\n<link rel=\"dns-prefetch\" href=\"//d3"
-  },
-  "wfe": {
-   "status": 200,
-   "bytes": 50138,
-   "ct": "text/html; charset=utf-8",
-   "snip": "<!DOCTYPE html>\n<html>\n  <head>\n    <title>Focus Issue 114: December 2026 | The World Federation of Exchanges</title>\n    \n    \n            \n            \n    \n    <meta name=\"robots\" content=\",\">\n\n   "
-  },
-  "cofer_imf": {
-   "status": 403,
-   "bytes": 407,
-   "ct": "text/html",
-   "snip": "<HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;data&#46;imf&#46;org&#47;en&#47;datasets&#47;IMF&#46;STA&#58;CO"
-  }
+  "fred_DEXUSAL": [
+   14600,
+   "2026-12-18",
+   "0.6475",
+   null
+  ],
+  "fred_DEXSZUS": [
+   14600,
+   "2026-12-18",
+   "0.8683",
+   null
+  ],
+  "fred_DEXSDUS": [
+   14600,
+   "2026-12-18",
+   "10.5236",
+   null
+  ],
+  "fred_CCUSMA02CLM618N": [
+   839,
+   "2026-11-01",
+   "1001.796652381",
+   null
+  ]
  }
 }
