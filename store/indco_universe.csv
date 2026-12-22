@@ -1,0 +1,752 @@
+sym,industry,n500,n50
+360ONE,Financial Services,1,0
+ABB,Capital Goods,1,0
+ACC,Construction Materials,1,0
+ACMESOLAR,Power,1,0
+AIAENG,Capital Goods,1,0
+APLAPOLLO,Capital Goods,1,0
+AUBANK,Financial Services,1,0
+AWL,Fast Moving Consumer Goods,1,0
+AXISCADES,Capital Goods,0,0
+AADHARHFC,Financial Services,1,0
+AARTIIND,Chemicals,1,0
+AARTIPHARM,Healthcare,0,0
+AAVAS,Financial Services,1,0
+ABBOTINDIA,Healthcare,1,0
+ACE,Capital Goods,1,0
+ACUTAAS,Healthcare,1,0
+ADANIENSOL,Power,1,0
+ADANIENT,Metals & Mining,1,1
+ADANIGREEN,Power,1,0
+ADANIPORTS,Services,1,1
+ADANIPOWER,Power,1,0
+ATGL,Oil Gas & Consumable Fuels,1,0
+ABCAPITAL,Financial Services,1,0
+ABFRL,Consumer Services,0,0
+ABLBL,Consumer Services,0,0
+ABREL,Realty,1,0
+ABSLAMC,Financial Services,1,0
+CPPLUS,Capital Goods,1,0
+AVL,Consumer Services,0,0
+ADVENZYMES,Healthcare,0,0
+AEGISLOG,Oil Gas & Consumable Fuels,1,0
+AEGISVOPAK,Oil Gas & Consumable Fuels,1,0
+AEQUS,Capital Goods,0,0
+AEROFLEX,Capital Goods,0,0
+AETHER,Chemicals,1,0
+AFCONS,Construction,1,0
+AFFLE,Information Technology,1,0
+AJANTPHARM,Healthcare,1,0
+AKUMS,Healthcare,0,0
+ALKEM,Healthcare,1,0
+ALKYLAMINE,Chemicals,0,0
+ABDL,Fast Moving Consumer Goods,1,0
+AMAGI,Information Technology,0,0
+ARE&M,Automobile and Auto Components,1,0
+AMBER,Consumer Durables,1,0
+AMBUJACEM,Construction Materials,1,0
+ANANDRATHI,Financial Services,1,0
+ANANTRAJ,Realty,1,0
+ANGELONE,Financial Services,1,0
+ANTHEM,Healthcare,1,0
+ANURAS,Chemicals,1,0
+APARINDS,Capital Goods,1,0
+APOLLOHOSP,Healthcare,1,1
+APOLLO,Capital Goods,0,0
+APOLLOTYRE,Automobile and Auto Components,1,0
+APTUS,Financial Services,1,0
+ACI,Chemicals,0,0
+ARVINDFASN,Consumer Services,0,0
+ARVIND,Textiles,0,0
+ASAHIINDIA,Automobile and Auto Components,1,0
+ASHAPURMIN,Metals & Mining,0,0
+ASHOKLEY,Capital Goods,1,0
+ASHOKA,Construction,0,0
+ASIANPAINT,Consumer Durables,1,1
+ASTERDM,Healthcare,1,0
+ASTRAMICRO,Capital Goods,0,0
+ASTRAL,Capital Goods,1,0
+ATHERENERG,Automobile and Auto Components,1,0
+ATLANTAELE,Capital Goods,0,0
+ATUL,Chemicals,1,0
+AURIONPRO,Information Technology,0,0
+AUROPHARMA,Healthcare,1,0
+AIIL,Financial Services,1,0
+AVALON,Capital Goods,0,0
+AVANTIFEED,Fast Moving Consumer Goods,1,0
+DMART,Consumer Services,1,0
+AXISBANK,Financial Services,1,1
+AZAD,Capital Goods,1,0
+BEML,Capital Goods,1,0
+BLS,Consumer Services,1,0
+BSE,Financial Services,1,1
+BAGMANE,Realty,1,0
+BAJAJ-AUTO,Automobile and Auto Components,1,1
+BAJAJCON,Fast Moving Consumer Goods,0,0
+BAJFINANCE,Financial Services,1,1
+BAJAJFINSV,Financial Services,1,1
+BAJAJHLDNG,Financial Services,1,0
+BAJAJHFL,Financial Services,1,0
+BALAMINES,Chemicals,0,0
+BALKRISIND,Automobile and Auto Components,1,0
+BALRAMCHIN,Fast Moving Consumer Goods,1,0
+BALUFORGE,Capital Goods,0,0
+BANCOINDIA,Automobile and Auto Components,0,0
+BANDHANBNK,Financial Services,1,0
+BANKBARODA,Financial Services,1,0
+BANKINDIA,Financial Services,1,0
+MAHABANK,Financial Services,1,0
+BATAINDIA,Consumer Durables,1,0
+BELRISE,Automobile and Auto Components,1,0
+BERGEPAINT,Consumer Durables,1,0
+BHARATCOAL,Oil Gas & Consumable Fuels,1,0
+BDL,Capital Goods,1,0
+BEL,Capital Goods,1,1
+BHARATFORG,Automobile and Auto Components,1,0
+BHEL,Capital Goods,1,0
+BPCL,Oil Gas & Consumable Fuels,1,0
+BHARTIARTL,Telecommunication,1,1
+BHARTIHEXA,Telecommunication,1,0
+GROWW,Financial Services,1,0
+BIOCON,Healthcare,1,0
+BIRLACORPN,Construction Materials,0,0
+BSOFT,Information Technology,1,0
+BBOX,Information Technology,1,0
+BLACKBUCK,Services,0,0
+BLUEJET,Healthcare,0,0
+BLUESTARCO,Consumer Durables,1,0
+BLUESTONE,Consumer Durables,0,0
+BORORENEW,Capital Goods,0,0
+BOSCHLTD,Automobile and Auto Components,1,0
+FIRSTCRY,Consumer Services,1,0
+BRIGADE,Realty,1,0
+BRITANNIA,Fast Moving Consumer Goods,1,0
+BIRET,Realty,1,0
+MAPMYINDIA,Information Technology,0,0
+CCL,Fast Moving Consumer Goods,1,0
+CESC,Power,1,0
+CGPOWER,Capital Goods,1,0
+CIEINDIA,Automobile and Auto Components,1,0
+CMRGREEN,Capital Goods,0,0
+CMSINFO,Services,0,0
+CRISIL,Financial Services,1,0
+CSBBANK,Financial Services,0,0
+CAMPUS,Consumer Durables,0,0
+CANFINHOME,Financial Services,1,0
+CANBK,Financial Services,1,0
+CANHLIFE,Financial Services,1,0
+CRAMC,Financial Services,0,0
+CAPILLARY,Information Technology,0,0
+CAPLIPOINT,Healthcare,1,0
+CGCL,Financial Services,1,0
+CARBORUNIV,Capital Goods,1,0
+CARTRADE,Consumer Services,1,0
+CASTROLIND,Oil Gas & Consumable Fuels,1,0
+CEATLTD,Automobile and Auto Components,1,0
+CEIGALL,Construction,0,0
+CELLO,Consumer Durables,0,0
+CEMPRO,Construction,1,0
+CENTRALBK,Financial Services,1,0
+CDSL,Financial Services,1,0
+CMPDI,Services,1,0
+CENTUM,Capital Goods,0,0
+CERA,Consumer Durables,0,0
+CHALET,Consumer Services,0,0
+CHAMBLFERT,Chemicals,1,0
+CHENNPETRO,Oil Gas & Consumable Fuels,1,0
+CHOICEIN,Financial Services,1,0
+CHOLAHLDNG,Financial Services,1,0
+CHOLAFIN,Financial Services,1,0
+CIPLA,Healthcare,1,1
+CUB,Financial Services,1,0
+CLEANMAX,Power,1,0
+CLEAN,Chemicals,1,0
+COALINDIA,Oil Gas & Consumable Fuels,1,1
+COCHINSHIP,Capital Goods,1,0
+COFORGE,Information Technology,1,0
+COHANCE,Healthcare,1,0
+COLPAL,Fast Moving Consumer Goods,1,0
+CAMS,Financial Services,1,0
+CONCORDBIO,Healthcare,1,0
+CONCOR,Services,1,0
+COROMANDEL,Chemicals,1,0
+CRAFTSMAN,Automobile and Auto Components,1,0
+CREDITACC,Financial Services,1,0
+CROMPTON,Consumer Durables,1,0
+CUMMINSIND,Capital Goods,1,0
+CUPID,Fast Moving Consumer Goods,1,0
+CYIENT,Information Technology,1,0
+DCBBANK,Financial Services,0,0
+DLF,Realty,1,0
+DOMS,Fast Moving Consumer Goods,1,0
+DABUR,Fast Moving Consumer Goods,1,0
+DALBHARAT,Construction Materials,1,0
+DATAPATTNS,Capital Goods,1,0
+DATAMATICS,Information Technology,0,0
+DEEPAKFERT,Chemicals,1,0
+DEEPAKNTR,Chemicals,1,0
+DELHIVERY,Services,1,0
+DEVYANI,Consumer Services,1,0
+DIACABS,Capital Goods,0,0
+DBL,Construction,0,0
+DIVISLAB,Healthcare,1,0
+DIXON,Consumer Durables,1,0
+LALPATHLAB,Healthcare,1,0
+DRREDDY,Healthcare,1,1
+DUMMYINXGN,Construction,0,0
+DYNAMATECH,Capital Goods,0,0
+EIDPARRY,Fast Moving Consumer Goods,1,0
+E2E,Information Technology,0,0
+EIHOTEL,Consumer Services,1,0
+EMBASSY,Realty,1,0
+EPL,Capital Goods,0,0
+EDELWEISS,Financial Services,0,0
+EICHERMOT,Automobile and Auto Components,1,1
+ELECON,Capital Goods,1,0
+EMIL,Consumer Services,0,0
+ELECTCAST,Capital Goods,0,0
+ELGIEQUIP,Capital Goods,1,0
+ELLEN,Chemicals,0,0
+EMAMILTD,Fast Moving Consumer Goods,1,0
+EMBDL,Realty,0,0
+EMCURE,Healthcare,1,0
+EMMVEE,Capital Goods,1,0
+ENDURANCE,Automobile and Auto Components,1,0
+ENGINERSIN,Construction,1,0
+ENTERO,Consumer Services,0,0
+EIEL,Utilities,0,0
+EQUITASBNK,Financial Services,0,0
+ERIS,Healthcare,0,0
+ESCORTS,Capital Goods,1,0
+ETERNAL,Consumer Services,1,1
+EXIDEIND,Automobile and Auto Components,1,0
+NYKAA,Consumer Services,1,0
+FEDFINA,Financial Services,0,0
+FEDERALBNK,Financial Services,1,0
+FACT,Chemicals,1,0
+FIEMIND,Automobile and Auto Components,0,0
+FINCABLES,Capital Goods,1,0
+FINPIPE,Capital Goods,0,0
+FSL,Services,1,0
+FIVESTAR,Financial Services,1,0
+FORCEMOT,Automobile and Auto Components,1,0
+FORTIS,Healthcare,1,0
+FRACTAL,Information Technology,1,0
+UTLSOLAR,Capital Goods,0,0
+GAIL,Oil Gas & Consumable Fuels,1,0
+GVT&D,Capital Goods,1,0
+GMRAIRPORT,Services,1,0
+GMRP&UI,Power,0,0
+EBGNG,Information Technology,0,0
+GABRIEL,Automobile and Auto Components,1,0
+GALLANTT,Capital Goods,1,0
+GRSE,Capital Goods,1,0
+GRWRHITECH,Capital Goods,0,0
+GICRE,Financial Services,1,0
+GENUSPOWER,Capital Goods,0,0
+GILLETTE,Fast Moving Consumer Goods,1,0
+GLAND,Healthcare,1,0
+GLAXO,Healthcare,1,0
+GLENMARK,Healthcare,1,0
+MEDANTA,Healthcare,1,0
+GPIL,Capital Goods,1,0
+GODFRYPHLP,Fast Moving Consumer Goods,1,0
+GODREJAGRO,Fast Moving Consumer Goods,0,0
+GODREJCP,Fast Moving Consumer Goods,1,0
+GODREJIND,Diversified,1,0
+GODREJPROP,Realty,1,0
+GOKEX,Textiles,0,0
+GOKULAGRO,Fast Moving Consumer Goods,0,0
+GOLDIAM,Consumer Durables,0,0
+GRANULES,Healthcare,1,0
+GRAPHITE,Capital Goods,1,0
+GRASIM,Construction Materials,1,1
+GRAVITA,Metals & Mining,1,0
+GESHIP,Services,1,0
+GREAVESCOT,Capital Goods,0,0
+GRINDWELL,Capital Goods,0,0
+GUJALKALI,Chemicals,0,0
+GAEL,Fast Moving Consumer Goods,0,0
+FLUOROCHEM,Chemicals,1,0
+GMDCLTD,Metals & Mining,1,0
+GNFC,Chemicals,0,0
+GPPL,Services,0,0
+GSFC,Chemicals,0,0
+HGINFRA,Construction,0,0
+HBLENGINE,Capital Goods,1,0
+HCLTECH,Information Technology,1,1
+HDBFS,Financial Services,1,0
+HDFCAMC,Financial Services,1,0
+HDFCBANK,Financial Services,1,1
+HDFCLIFE,Financial Services,1,1
+HEGAM,Capital Goods,1,0
+HFCL,Telecommunication,1,0
+HAPPSTMNDS,Information Technology,0,0
+HAPPYFORGE,Capital Goods,0,0
+HAVELLS,Consumer Durables,1,0
+HCG,Healthcare,0,0
+HERITGFOOD,Fast Moving Consumer Goods,0,0
+HEROMOTOCO,Automobile and Auto Components,1,0
+HEXT,Information Technology,1,0
+HSCL,Chemicals,1,0
+HINDALCO,Metals & Mining,1,1
+HAL,Capital Goods,1,0
+HCC,Construction,0,0
+HINDCOPPER,Metals & Mining,1,0
+HINDPETRO,Oil Gas & Consumable Fuels,1,0
+HINDUNILVR,Fast Moving Consumer Goods,1,1
+HINDZINC,Metals & Mining,1,0
+POWERINDIA,Capital Goods,1,0
+HOMEFIRST,Financial Services,1,0
+HONASA,Fast Moving Consumer Goods,1,0
+HONAUT,Capital Goods,1,0
+HUDCO,Financial Services,1,0
+HYUNDAI,Automobile and Auto Components,1,0
+ICICIBANK,Financial Services,1,1
+ICICILIFE,Financial Services,1,0
+ICICIGI,Financial Services,1,0
+ICICIAMC,Financial Services,1,0
+IDBI,Financial Services,1,0
+IDFCFIRSTB,Financial Services,1,0
+IFBIND,Consumer Durables,0,0
+IFCI,Financial Services,1,0
+IIFLCAPS,Financial Services,0,0
+IIFL,Financial Services,1,0
+INOXINDIA,Capital Goods,1,0
+IRB,Construction,1,0
+IRCON,Construction,1,0
+ITCHOTELS,Consumer Services,1,0
+ITC,Fast Moving Consumer Goods,1,1
+ITI,Telecommunication,1,0
+INDGN,Healthcare,0,0
+INDIACEM,Construction Materials,1,0
+INDIAGLYCO,Fast Moving Consumer Goods,0,0
+INDIAMART,Consumer Services,1,0
+INDIANB,Financial Services,1,0
+IEX,Financial Services,1,0
+INDHOTEL,Consumer Services,1,0
+IMFA,Metals & Mining,0,0
+IOC,Oil Gas & Consumable Fuels,1,0
+IOB,Financial Services,1,0
+IRCTC,Consumer Services,1,0
+IRFC,Financial Services,1,0
+IREDA,Financial Services,1,0
+INDIGOPNTS,Consumer Durables,0,0
+ICIL,Textiles,0,0
+IGL,Oil Gas & Consumable Fuels,1,0
+INDUSTOWER,Telecommunication,1,0
+INDUSINDBK,Financial Services,1,0
+NAUKRI,Consumer Services,1,0
+INFY,Information Technology,1,1
+INOXWIND,Capital Goods,1,0
+INTELLECT,Information Technology,1,0
+INDIGO,Services,1,1
+IGIL,Services,1,0
+IKS,Information Technology,1,0
+IONEXCHANG,Utilities,0,0
+IPCALAB,Healthcare,1,0
+JKCEMENT,Construction Materials,1,0
+JAIBALAJI,Metals & Mining,0,0
+JBMA,Automobile and Auto Components,1,0
+JKPAPER,Forest Materials,0,0
+JKTYRE,Automobile and Auto Components,1,0
+JMFINANCIL,Financial Services,1,0
+JSWCEMENT,Construction Materials,1,0
+JSWENERGY,Power,1,0
+JSWINFRA,Services,1,0
+JSWSTEEL,Metals & Mining,1,1
+JAINREC,Metals & Mining,1,0
+JPPOWER,Power,1,0
+J&KBANK,Financial Services,1,0
+JAMNAAUTO,Automobile and Auto Components,0,0
+JSFB,Financial Services,0,0
+JAYNECOIND,Capital Goods,0,0
+JSLL,Consumer Services,0,0
+JINDALSAW,Capital Goods,1,0
+JSL,Metals & Mining,1,0
+JINDALSTEL,Metals & Mining,1,0
+JIOFIN,Financial Services,1,1
+JUBLFOOD,Consumer Services,1,0
+JUBLINGREA,Chemicals,1,0
+JUBLPHARMA,Healthcare,0,0
+JWL,Capital Goods,1,0
+JUSTDIAL,Consumer Services,0,0
+JYOTHYLAB,Fast Moving Consumer Goods,0,0
+JYOTICNC,Capital Goods,1,0
+KPRMILL,Textiles,1,0
+KEI,Capital Goods,1,0
+KNRCON,Construction,0,0
+KPIGREEN,Power,0,0
+KPITTECH,Information Technology,1,0
+KRBL,Fast Moving Consumer Goods,0,0
+KRN,Capital Goods,0,0
+KSB,Capital Goods,1,0
+KAJARIACER,Consumer Durables,1,0
+KPIL,Construction,1,0
+KALYANKJIL,Consumer Durables,1,0
+KANSAINER,Consumer Durables,0,0
+KTKBANK,Financial Services,0,0
+KARURVYSYA,Financial Services,1,0
+KSCL,Fast Moving Consumer Goods,0,0
+KAYNES,Capital Goods,1,0
+KEC,Construction,1,0
+KFINTECH,Financial Services,1,0
+KIRLOSBROS,Capital Goods,1,0
+KIRLOSENG,Capital Goods,1,0
+KIRLPNU,Capital Goods,0,0
+KITEX,Textiles,0,0
+KMEW,Services,0,0
+KOTAKBANK,Financial Services,1,1
+KIMS,Healthcare,1,0
+KWIL,Fast Moving Consumer Goods,0,0
+LTF,Financial Services,1,0
+LTTS,Information Technology,1,0
+LGEINDIA,Consumer Durables,1,0
+LICHSGFIN,Financial Services,1,0
+LTFOODS,Fast Moving Consumer Goods,1,0
+LTM,Information Technology,1,0
+LT,Construction,1,1
+LATENTVIEW,Information Technology,0,0
+LAURUSLABS,Healthcare,1,0
+LXCHEM,Chemicals,0,0
+IXIGO,Consumer Services,0,0
+THELEELA,Consumer Services,0,0
+LEMONTREE,Consumer Services,1,0
+LENSKART,Consumer Services,1,0
+LICI,Financial Services,1,0
+LINDEINDIA,Chemicals,1,0
+LLOYDSENGG,Capital Goods,0,0
+LLOYDSENT,Metals & Mining,0,0
+LLOYDSME,Metals & Mining,1,0
+LODHA,Realty,1,0
+LUMAXTECH,Automobile and Auto Components,0,0
+LUMAXIND,Automobile and Auto Components,0,0
+LUPIN,Healthcare,1,0
+MMTC,Services,1,0
+MOIL,Metals & Mining,0,0
+MRF,Automobile and Auto Components,1,0
+MSTCLTD,Services,0,0
+MTARTECH,Capital Goods,1,0
+MBAPL,Chemicals,0,0
+MGL,Oil Gas & Consumable Fuels,1,0
+M&MFIN,Financial Services,1,0
+M&M,Automobile and Auto Components,1,1
+MANAPPURAM,Financial Services,1,0
+MRPL,Oil Gas & Consumable Fuels,1,0
+MANKIND,Healthcare,1,0
+MANORAMA,Fast Moving Consumer Goods,0,0
+MARICO,Fast Moving Consumer Goods,1,0
+MARKSANS,Healthcare,0,0
+MARUTI,Automobile and Auto Components,1,1
+MASTEK,Information Technology,0,0
+MFSL,Financial Services,1,0
+MAXHEALTH,Healthcare,1,1
+MAZDOCK,Capital Goods,1,0
+MEDPLUS,Consumer Services,0,0
+MEESHO,Consumer Services,1,0
+METROPOLIS,Healthcare,0,0
+MINDACORP,Automobile and Auto Components,1,0
+MIDHANI,Capital Goods,0,0
+MSUMI,Automobile and Auto Components,1,0
+MOTILALOFS,Financial Services,1,0
+MPHASIS,Information Technology,1,0
+BECTORFOOD,Fast Moving Consumer Goods,0,0
+MCX,Financial Services,1,0
+MUTHOOTFIN,Financial Services,1,0
+NATCOPHARM,Healthcare,1,0
+NBCC,Construction,1,0
+NCC,Construction,1,0
+NEOGEN,Chemicals,0,0
+NHPC,Power,1,0
+NLCINDIA,Power,1,0
+NMDC,Metals & Mining,1,0
+NSLNISP,Metals & Mining,1,0
+NTPCGREEN,Power,1,0
+NTPC,Power,1,1
+NH,Healthcare,1,0
+NATIONALUM,Metals & Mining,1,0
+NFL,Chemicals,0,0
+NAVA,Power,1,0
+NAVINFLUOR,Chemicals,1,0
+NAZARA,Media Entertainment & Publication,0,0
+NEPHROPLUS,Healthcare,0,0
+NESTLEIND,Fast Moving Consumer Goods,1,1
+NETWEB,Information Technology,1,0
+NETWORK18,Media Entertainment & Publication,0,0
+NEULANDLAB,Healthcare,1,0
+NEWGEN,Information Technology,0,0
+NAM-INDIA,Financial Services,1,0
+NIVABUPA,Financial Services,0,0
+NORTHARC,Financial Services,0,0
+NUVAMA,Financial Services,1,0
+NUVOCO,Construction Materials,1,0
+OBEROIRLTY,Realty,1,0
+ONGC,Oil Gas & Consumable Fuels,1,1
+OIL,Oil Gas & Consumable Fuels,1,0
+OLAELEC,Automobile and Auto Components,1,0
+OLECTRA,Automobile and Auto Components,1,0
+OMNI,Capital Goods,0,0
+KISSHT,Financial Services,0,0
+PAYTM,Financial Services,1,0
+ONESOURCE,Healthcare,1,0
+OFSS,Information Technology,1,0
+OSWALPUMPS,Capital Goods,0,0
+PNGJL,Consumer Durables,0,0
+POLICYBZR,Financial Services,1,0
+PCJEWELLER,Consumer Durables,0,0
+PCBL,Chemicals,1,0
+PDSL,Textiles,0,0
+PGEL,Consumer Durables,1,0
+PIIND,Chemicals,1,0
+PNBHOUSING,Financial Services,1,0
+PNCINFRA,Construction,0,0
+PTC,Power,0,0
+PTCIL,Capital Goods,1,0
+PVRINOX,Media Entertainment & Publication,1,0
+PAGEIND,Textiles,1,0
+PAISALO,Financial Services,0,0
+PARADEEP,Chemicals,1,0
+PARAS,Capital Goods,0,0
+PARKHOSPS,Healthcare,0,0
+PATANJALI,Fast Moving Consumer Goods,1,0
+PGIL,Textiles,0,0
+PERSISTENT,Information Technology,1,0
+PETRONET,Oil Gas & Consumable Fuels,1,0
+PFIZER,Healthcare,0,0
+PHOENIXLTD,Realty,1,0
+PWL,Consumer Services,1,0
+PICCADIL,Fast Moving Consumer Goods,0,0
+PIDILITIND,Chemicals,1,0
+PINELABS,Financial Services,1,0
+PIRAMALFIN,Financial Services,1,0
+PPLPHARMA,Healthcare,1,0
+POLYMED,Healthcare,1,0
+POLYCAB,Capital Goods,1,0
+POONAWALLA,Financial Services,1,0
+PFC,Financial Services,1,0
+POWERGRID,Power,1,1
+POWERMECH,Construction,0,0
+POWERICA,Capital Goods,0,0
+PRAJIND,Capital Goods,0,0
+PRECWIRE,Capital Goods,0,0
+PREMIERENE,Capital Goods,1,0
+PRESTIGE,Realty,1,0
+PRICOLLTD,Automobile and Auto Components,0,0
+PFOCUS,Media Entertainment & Publication,1,0
+PRIVISCL,Chemicals,1,0
+PGHL,Healthcare,0,0
+PNB,Financial Services,1,0
+PURVA,Realty,0,0
+QPOWER,Capital Goods,0,0
+QUESS,Services,0,0
+RRKABEL,Capital Goods,1,0
+RBLBANK,Financial Services,1,0
+RECLTD,Financial Services,1,0
+RHIM,Capital Goods,1,0
+RITES,Construction,1,0
+RADICO,Fast Moving Consumer Goods,1,0
+RVNL,Construction,1,0
+RAILTEL,Telecommunication,1,0
+RAIN,Chemicals,0,0
+RAINBOW,Healthcare,1,0
+RALLIS,Chemicals,0,0
+RKFORGE,Automobile and Auto Components,1,0
+RCF,Chemicals,0,0
+RATEGAIN,Information Technology,0,0
+RATNAMANI,Capital Goods,0,0
+RTNPOWER,Power,0,0
+RAYMONDLSL,Textiles,0,0
+REDINGTON,Services,1,0
+REFEX,Utilities,0,0
+RELAXO,Consumer Durables,0,0
+RELIANCE,Oil Gas & Consumable Fuels,1,1
+RPOWER,Power,1,0
+RELIGARE,Financial Services,0,0
+RESPONIND,Consumer Durables,0,0
+RBA,Consumer Services,0,0
+ROUTE,Telecommunication,0,0
+RUBICON,Healthcare,1,0
+SJS,Automobile and Auto Components,0,0
+SBFC,Financial Services,0,0
+SBICARD,Financial Services,1,0
+SBILIFE,Financial Services,1,1
+SEDEMAC,Automobile and Auto Components,0,0
+SGMART,Metals & Mining,0,0
+SIGMAADV,Capital Goods,0,0
+SJVN,Power,1,0
+SKYGOLD,Consumer Durables,0,0
+SMLMAH,Capital Goods,0,0
+SHRIPISTON,Automobile and Auto Components,1,0
+SRF,Chemicals,1,0
+LOTUSDEV,Realty,0,0
+SAFARI,Consumer Durables,0,0
+SAGILITY,Information Technology,1,0
+SAILIFE,Healthcare,1,0
+SAMHI,Consumer Services,0,0
+SAMMAANCAP,Financial Services,1,0
+MOTHERSON,Automobile and Auto Components,1,0
+SANDUMA,Metals & Mining,0,0
+SANSERA,Automobile and Auto Components,1,0
+SAPPHIRE,Consumer Services,0,0
+SARDAEN,Metals & Mining,1,0
+SAREGAMA,Media Entertainment & Publication,0,0
+SCHAEFFLER,Automobile and Auto Components,1,0
+SCHNEIDER,Capital Goods,1,0
+SENCO,Consumer Durables,0,0
+SENORES,Healthcare,0,0
+SHADOWFAX,Services,0,0
+SHAILY,Consumer Durables,0,0
+SHAKTIPUMP,Capital Goods,0,0
+SHARDACROP,Chemicals,0,0
+SHAREINDIA,Financial Services,0,0
+SFL,Consumer Durables,0,0
+SHILCTECH,Capital Goods,0,0
+SHILPAMED,Healthcare,0,0
+SCI,Services,1,0
+SHREECEM,Construction Materials,1,0
+RENUKA,Fast Moving Consumer Goods,0,0
+SHREEJISPG,Services,0,0
+SHRIRAMFIN,Financial Services,1,1
+SHYAMMETL,Capital Goods,1,0
+ENRIN,Capital Goods,1,0
+SIEMENS,Capital Goods,1,0
+SIGNATURE,Realty,1,0
+SKIPPER,Capital Goods,0,0
+SOBHA,Realty,1,0
+SOLARINDS,Chemicals,1,0
+SONACOMS,Automobile and Auto Components,1,0
+SONATSOFTW,Information Technology,0,0
+SOUTHBANK,Financial Services,0,0
+STARHEALTH,Financial Services,1,0
+SBIN,Financial Services,1,1
+SAIL,Metals & Mining,1,0
+SWSOLAR,Construction,0,0
+STLTECH,Telecommunication,1,0
+STAR,Healthcare,0,0
+STYLAMIND,Consumer Durables,0,0
+SUBROS,Capital Goods,0,0
+SUDARSCHEM,Chemicals,0,0
+SUDEEPPHRM,Chemicals,0,0
+SUMICHEM,Chemicals,1,0
+SPARC,Healthcare,0,0
+SUNPHARMA,Healthcare,1,1
+SUNTV,Media Entertainment & Publication,1,0
+SUNDARMFIN,Financial Services,1,0
+SUNDRMFAST,Automobile and Auto Components,0,0
+SUNFLAG,Capital Goods,0,0
+SUNTECK,Realty,0,0
+SUPREMEIND,Capital Goods,1,0
+SPLPETRO,Chemicals,0,0
+SUPRIYA,Healthcare,0,0
+SURYAROSNI,Capital Goods,0,0
+SUVEN,Healthcare,0,0
+SUZLON,Capital Goods,1,0
+SWANCORP,Chemicals,1,0
+SWIGGY,Consumer Services,1,0
+SYNGENE,Healthcare,1,0
+SYRMA,Capital Goods,1,0
+TARC,Realty,0,0
+TBOTEK,Consumer Services,1,0
+TDPOWERSYS,Capital Goods,1,0
+TTKPRESTIG,Consumer Durables,0,0
+TVSMOTOR,Automobile and Auto Components,1,0
+TVSSCS,Services,0,0
+TMB,Financial Services,0,0
+TANLA,Information Technology,0,0
+TATACAP,Financial Services,1,0
+TATACHEM,Chemicals,1,0
+TATACOMM,Telecommunication,1,0
+TCS,Information Technology,1,1
+TATACONSUM,Fast Moving Consumer Goods,1,1
+TATAELXSI,Information Technology,1,0
+TATAINVEST,Financial Services,1,0
+TMCV,Capital Goods,1,0
+TMPV,Automobile and Auto Components,1,1
+TATAPOWER,Power,1,0
+TATASTEEL,Metals & Mining,1,1
+TATATECH,Information Technology,1,0
+TTML,Telecommunication,1,0
+TECHM,Information Technology,1,1
+TECHNOE,Construction,1,0
+TEGA,Capital Goods,1,0
+TEJASNET,Telecommunication,1,0
+TENNIND,Automobile and Auto Components,1,0
+TEXRAIL,Capital Goods,0,0
+THANGAMAYL,Consumer Durables,1,0
+NIACL,Financial Services,1,0
+RAMCOCEM,Construction Materials,1,0
+THERMAX,Capital Goods,1,0
+THOMASCOOK,Consumer Services,0,0
+THYROCARE,Healthcare,0,0
+TI,Fast Moving Consumer Goods,0,0
+TIMETECHNO,Capital Goods,0,0
+TIMEX,Consumer Durables,0,0
+TIMKEN,Capital Goods,1,0
+TIPSMUSIC,Media Entertainment & Publication,0,0
+TITAGARH,Capital Goods,1,0
+TITAN,Consumer Durables,1,1
+TORNTPHARM,Healthcare,1,0
+TORNTPOWER,Power,1,0
+TARIL,Capital Goods,1,0
+TRANSRAILL,Capital Goods,0,0
+TRENT,Consumer Services,1,1
+TRIDENT,Textiles,1,0
+TRITURBINE,Capital Goods,1,0
+TIINDIA,Automobile and Auto Components,1,0
+UCOBANK,Financial Services,1,0
+UNOMINDA,Automobile and Auto Components,1,0
+UPL,Chemicals,1,0
+UTIAMC,Financial Services,1,0
+UJJIVANSFB,Financial Services,0,0
+ULTRACEMCO,Construction Materials,1,1
+UNIMECH,Capital Goods,0,0
+UNIONBANK,Financial Services,1,0
+UBL,Fast Moving Consumer Goods,1,0
+UNITDSPR,Fast Moving Consumer Goods,1,0
+URBANCO,Consumer Services,1,0
+USHAMART,Capital Goods,1,0
+VGUARD,Consumer Durables,0,0
+VMART,Consumer Services,0,0
+VIPIND,Consumer Durables,0,0
+V2RETAIL,Consumer Services,0,0
+DBREALTY,Realty,0,0
+WABAG,Utilities,0,0
+VAIBHAVGBL,Consumer Durables,0,0
+VTL,Textiles,1,0
+VBL,Fast Moving Consumer Goods,1,0
+MANYAVAR,Consumer Services,0,0
+VAML,Metals & Mining,1,0
+VISL,Metals & Mining,1,0
+VEDL,Metals & Mining,1,0
+VOGL,Oil Gas & Consumable Fuels,1,0
+VEDPOWER,Power,1,0
+VESUVIUS,Capital Goods,0,0
+VIJAYA,Healthcare,1,0
+VIKRAMSOLR,Capital Goods,0,0
+VMM,Consumer Services,1,0
+VIYASH,Healthcare,0,0
+IDEA,Telecommunication,1,0
+VOLTAMP,Capital Goods,0,0
+VOLTAS,Consumer Durables,1,0
+WAAREEENER,Capital Goods,1,0
+WAAREERTL,Capital Goods,0,0
+WAKEFIT,Consumer Durables,0,0
+WEWORK,Services,0,0
+WEBELSOLAR,Capital Goods,0,0
+WELCORP,Capital Goods,1,0
+WELENT,Construction,0,0
+WELSPUNLIV,Textiles,1,0
+WESTLIFE,Consumer Services,0,0
+WHIRLPOOL,Consumer Durables,1,0
+WIPRO,Information Technology,1,0
+WOCKPHARMA,Healthcare,1,0
+YATHARTH,Healthcare,0,0
+YESBANK,Financial Services,1,0
+ZFCVINDIA,Automobile and Auto Components,1,0
+ZAGGLE,Information Technology,0,0
+ZEEL,Media Entertainment & Publication,1,0
+ZENTEC,Capital Goods,1,0
+ZENSARTECH,Information Technology,1,0
+ZYDUSLIFE,Healthcare,1,0
+ZYDUSWELL,Fast Moving Consumer Goods,1,0
+ECLERX,Services,1,0
