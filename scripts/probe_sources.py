@@ -53,42 +53,67 @@ json.dump({"probed": datetime.now(timezone.utc).replace(microsecond=0).isoformat
 
 # ---- Rates & Credit: which RBI / FBIL / CCIL / BIS / FRED feeds give data (shape only) ----
 def rates_probe():
-    """External sector: older-format samples of RBI releases (HTML only) + Comtrade checks. Samples go to tmp_samples/ (deleted after the build)."""
+    """Flows & Funds sources: AMFI, NSDL FPI, SEBI, NSE FII/DII and MTF, depositories, MSCI."""
     res = {}
-    base = "https://www.rbi.org.in/Scripts/"
-    os.makedirs("tmp_samples", exist_ok=True)
-    pl = s.get(base + "BS_PressReleaseDisplay.aspx", timeout=30).text
-    hidden = dict(re.findall(r'<input type="hidden" name="([^"]+)" id="[^"]*" value="([^"]*)"', pl))
-    def month(y, m):
-        r = s.post(base + "BS_PressReleaseDisplay.aspx", data={**hidden, "hdnYear": str(y), "hdnMonth": str(m), "UsrFontCntr$txtSearch": "", "UsrFontCntr$btn": ""}, timeout=40)
-        return re.findall(r"prid=(\d+)['\"]?>([^<]+)</a>", r.text)
-    want = {"bopq": r"balance of payments during", "wss": r"weekly statistical supplement", "debt": r"external debt as at", "svc": r"trade in services",
-            "iip": r"international investment position", "var": r"sources of variation"}
-    for y, m in ((2026, 12), (2026, 9), (2022, 12), (2019, 9), (2016, 12), (2013, 12), (2010, 12), (2009, 6)):
+    def g(name, url, method="GET", find=None, save=None, **kw):
+        t0 = time.time()
         try:
-            L = month(y, m)
-            for k, pat in want.items():
-                h = [(pid, t) for pid, t in L if re.search(pat, t.lower())]
-                if k == "wss" and (y, m) not in ((2022, 12), (2016, 12), (2013, 12), (2010, 12)):
-                    continue
-                if h:
-                    pg = s.get(base + "BS_PressReleaseDisplay.aspx?prid=" + h[0][0], timeout=30).text
-                    open(f"tmp_samples/{k}_{y}_{m:02d}.html", "w").write(pg)
-                    res[f"{k}_{y}_{m:02d}"] = h[0][1][:90]
-                time.sleep(0.4)
-        except Exception as e:
-            res[f"err_{y}"] = str(e)[:150]
-    def g(name, url):
-        try:
-            r = s.get(url, timeout=40)
-            j = r.json()
-            res[name] = {"status": r.status_code, "count": j.get("count"), "first": (j.get("data") or [{}])[:2], "error": j.get("error")}
+            r = s.request(method, url, timeout=40, **kw)
+            ct = r.headers.get("content-type", "")
+            rec = {"status": r.status_code, "bytes": len(r.content), "ct": ct[:45], "secs": round(time.time() - t0, 1), "final": r.url[:120]}
+            txt = r.text if any(w in ct for w in ("text", "json", "xml", "csv", "javascript")) else ""
+            if find and txt:
+                rec["hits"] = sorted(set(re.findall(find, txt, re.I)))[:40]
+            elif txt:
+                rec["snip"] = re.sub(r"\s+", " ", txt[:300])
+            res[name] = rec
+            return r
         except Exception as e:
             res[name] = f"{type(e).__name__}: {str(e)[:150]}"
-        time.sleep(1.5)
-    g("ct_ind_m_84_imports", "https://comtradeapi.un.org/public/v1/preview/C/M/HS?reporterCode=699&period=202606,202607,202608,202609&partnerCode=0&flowCode=M&cmdCode=84,85")
-    g("ct_multi_a_export", "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=699,410,490,704,156,484,458,764&period=2023,2024&partnerCode=0&flowCode=X&cmdCode=84,85")
-    g("ct_ind_latest_m", "https://comtradeapi.un.org/public/v1/preview/C/M/HS?reporterCode=699&period=202610,202611&partnerCode=0&flowCode=M&cmdCode=TOTAL")
+    # AMFI
+    g("amfi_monthly_page", "https://www.amfiindia.com/research-information/amfi-monthly", find=r'href="([^"]+\.(?:xlsx?|pdf|zip)[^"]*)"')
+    g("amfi_portal_repo_nov", "https://portal.amfiindia.com/spages/amnov2026repo.xls")
+    g("amfi_portal_repo_oct", "https://portal.amfiindia.com/spages/amoct2026repo.xls")
+    g("amfi_portal_repo_2019", "https://portal.amfiindia.com/spages/amjun2019repo.xls")
+    g("amfi_navall", "https://portal.amfiindia.com/spages/NAVAll.txt")
+    g("amfi_navhist", "https://portal.amfiindia.com/DownloadNAVHistoryReport_Po.aspx?frmdt=01-Dec-2026&todt=03-Dec-2026")
+    g("amfi_home", "https://www.amfiindia.com/", find=r'(?:href|src)="([^"]*(?:api|monthly|aum|sip|json)[^"]*)"')
+    g("amfi_aum_page", "https://www.amfiindia.com/research-information/aum-data", find=r'(?:href|src|action)="([^"]+)"')
+    # NSDL FPI
+    g("nsdl_fortnight_sel", "https://www.fpi.nsdl.co.in/web/Reports/FPI_Fortnightly_Selection.aspx", find=r'(?:value|href)="([^"]*(?:Sector|sector|\.html)[^"]*)"')
+    for d in ("Nov302026", "Nov152026", "Dec152026", "Mar312019"):
+        g("nsdl_sector_" + d, f"https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_{d}.html")
+    g("nsdl_monthly", "https://www.fpi.nsdl.co.in/web/Reports/Monthly.aspx", find=r'>([^<]*(?:Debt|VRR|FAR|Equity)[^<]*)<')
+    g("nsdl_yearwise_debt", "https://www.fpi.nsdl.co.in/web/Reports/Yearwise.aspx?RptType=5", find=r'>([^<]*(?:Debt|VRR|FAR)[^<]*)<')
+    # depositories (demat accounts)
+    g("nsdl_stats", "https://nsdl.co.in/about/statistics.php", find=r'>([^<]*(?:accounts|Accounts)[^<]*)<')
+    g("cdsl_home", "https://www.cdslindia.com/", find=r'>([^<]*(?:BO Accounts|accounts)[^<]*)<')
+    # SEBI MF statistics
+    g("sebi_mf", "https://www.sebi.gov.in/statistics/mutual-fund/mutualfunddata.html", find=r'href="([^"]+)"')
+    g("sebi_mf_action", "https://www.sebi.gov.in/sebiweb/other/OtherAction.do?doMfd=yes&type=2")
+    # NSE
+    from requests import Session as _S
+    ns = _S(); ns.headers.update(s.headers)
+    try:
+        ns.get("https://www.nseindia.com/", timeout=30)
+    except Exception as e:
+        res["nse_home"] = str(e)[:100]
+    def ng(name, path):
+        try:
+            r = ns.get("https://www.nseindia.com/api/" + path, timeout=40, headers={"Referer": "https://www.nseindia.com/reports/fii-dii", "Accept": "application/json"})
+            res[name] = {"status": r.status_code, "snip": r.text[:400]}
+        except Exception as e:
+            res[name] = str(e)[:150]
+    ng("nse_fiidii", "fiidiiTradeReact")
+    ng("nse_fiidii_nse", "fiidiiTradeNse")
+    ng("nse_business_growth_cm", "historical/cm/businessGrowth?type=yearly")
+    ng("nse_business_growth_fo", "historical/fo/businessGrowth?type=yearly")
+    for u in ("https://nsearchives.nseindia.com/content/equities/mrg_trading_181226.zip", "https://nsearchives.nseindia.com/archives/equities/mrg_trading/mrg_trading_181226.zip",
+              "https://nsearchives.nseindia.com/content/equities/mrg_trading_18122026.zip", "https://nsearchives.nseindia.com/archives/equities/mtf/mrg_trading_181226.zip"):
+        g("mtf_" + u.split("/")[-2] + "_" + u.split("/")[-1], u, headers={"Referer": "https://www.nseindia.com/"})
+    # MSCI end-of-day index levels (EM, India, world) — public chart endpoint
+    g("msci_em", "https://app2.msci.com/products/service/index/indexmaster/getLevelDataForGraph?currency_symbol=USD&index_variant=STRD&start_date=20261101&end_date=20261218&data_frequency=DAILY&index_codes=891800")
+    g("msci_india", "https://app2.msci.com/products/service/index/indexmaster/getLevelDataForGraph?currency_symbol=USD&index_variant=STRD&start_date=20261101&end_date=20261218&data_frequency=DAILY&index_codes=935600")
     return res
 
 
