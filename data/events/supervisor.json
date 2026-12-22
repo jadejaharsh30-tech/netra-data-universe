@@ -1,5 +1,11 @@
 [
  {
+  "t": "2026-12-22T14:31:39+00:00",
+  "agent": "supervisor",
+  "kind": "check",
+  "text": "All checks pass: P/E 20.82, EPS 1228 (+2.8% m/m Nov), FPI 12M -$17.2bn (Nov), REER 93.76, gold +6.1% vs fair midpoint (Oct), GSR 80.6, US HY 3.68%, AAA spread 1.10pp, CPI 6.17% (Nov), bank credit +20.3% (30-Nov), reserves $702bn (11-Dec; 11 days old is the normal WSS lag, next print due ~26-Dec), MSCI code checks unchanged (no ok→rejected). India Co. (new today): backfill in progress, 2026Q3 growth columns empty until year-ago quarters load; last finished run had NSE refuse 592 of ~750 downloads (79%), the 19:40 IST pacing fix is being tested by the run that started 19:41 IST."
+ },
+ {
   "t": "2026-12-21T14:30:53+00:00",
   "agent": "supervisor",
   "kind": "data",
