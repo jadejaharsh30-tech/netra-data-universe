@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T20:50:06+00:00",
+ "updated": "2026-12-22T20:55:21+00:00",
  "repo": "jadejaharsh30-tech/netra-data-universe",
  "agents": [
   {
@@ -2453,24 +2453,34 @@
    "task_default": "Reading RBI releases",
    "status": {
     "id": "rates",
-    "state": "running",
-    "task": "Starting (schedule: schedule)",
-    "started": "2026-12-22T20:32:12+00:00",
+    "state": "ok",
+    "task": "Idle — waiting for next schedule",
+    "started": "2026-12-22T20:32:14+00:00",
     "error": null,
-    "updated": "2026-12-22T20:32:12+00:00",
-    "finished": "2026-12-21T22:36:27+00:00",
-    "last_success": "2026-12-21T22:36:27+00:00",
-    "duration_s": 1381.3,
-    "rows_updated": 808,
-    "message": "808 RBI releases read, 1884 queued; 36 archive months listed",
-    "data_through": "2026-12-20",
+    "updated": "2026-12-22T20:55:15+00:00",
+    "finished": "2026-12-22T20:55:15+00:00",
+    "last_success": "2026-12-22T20:55:15+00:00",
+    "duration_s": 1381.7,
+    "rows_updated": 846,
+    "message": "846 RBI releases read, 2110 queued; 36 archive months listed",
+    "data_through": "2026-12-21",
     "warnings": [
-     "4 RBI release(s) could not be parsed this run; retried up to 3 times",
-     "Backfill in progress: 1884 RBI releases queued for the next runs"
+     "5 RBI release(s) could not be parsed this run; retried up to 3 times",
+     "Backfill in progress: 2110 RBI releases queued for the next runs"
     ],
-    "next_run": "2026-12-22T14:43:00+00:00"
+    "next_run": "2026-12-23T14:43:00+00:00"
    },
    "runs": [
+    {
+     "started": "2026-12-22T20:32:14+00:00",
+     "trigger": "schedule",
+     "url": "https://github.com/jadejaharsh30-tech/netra-data-universe/actions/runs/51162661963",
+     "outcome": "ok",
+     "finished": "2026-12-22T20:55:15+00:00",
+     "duration_s": 1381.7,
+     "rows": 846,
+     "message": "846 RBI releases read, 2110 queued; 36 archive months listed"
+    },
     {
      "started": "2026-12-21T22:13:26+00:00",
      "trigger": "schedule",
@@ -2520,6 +2530,12 @@
   }
  ],
  "events": [
+  {
+   "t": "2026-12-22T20:55:15+00:00",
+   "agent": "rates",
+   "kind": "data",
+   "text": "Bank credit +20.3% YoY, deposits +16.8% (as on 30-Nov-2026); C/D 82.9%."
+  },
   {
    "t": "2026-12-22T20:50:05+00:00",
    "agent": "ownership",
@@ -2873,12 +2889,6 @@
    "agent": "ownership",
    "kind": "failure",
    "text": "RuntimeError: Could not read 4218/4361 insider XBRL files from NSE"
-  },
-  {
-   "t": "2026-12-19T14:30:09+00:00",
-   "agent": "supervisor",
-   "kind": "check",
-   "text": "All checks pass: P/E 20.96, EPS 1228 (0.0% m/m), FPI 12M -$17.2bn (Nov), REER 93.76, gold +6.1% vs fair midpoint (Oct), GSR 80.6, US HY 3.68%, AAA spread 1.10pp. Nov-26 FPI equity inflow of $16.7bn (Rs 1.56 lakh cr) is about 2x the previous record month; press reports of the NSDL data give the same figure."
   }
  ],
  "totals": {
