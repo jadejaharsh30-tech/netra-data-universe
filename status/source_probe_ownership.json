@@ -1,540 +1,274 @@
 {
- "probed": "2026-12-22T12:27:02+00:00",
+ "probed": "2026-12-22T12:29:25+00:00",
  "rates": {
-  "fr_q_2026_11": {
-   "status": 200,
-   "n": 1,
-   "top": "list",
-   "first": {
-    "audited": "Un-Audited",
-    "bank": "N",
-    "broadCastDate": "03-Nov-2026 10:29:23",
-    "companyName": "Gammon India Limited",
-    "consolidated": "Non-Consolidated",
-    "cumulative": "Non-cumulative",
-    "difference": "00:00:57",
-    "exchdisstime": "03-Nov-2026 10:30:20",
-    "filingDate": "03-Nov-2026 10:29",
-    "financialYear": "01-Apr-2024 To 31-Mar-2025",
-    "format": "New",
-    "fromDate": "01-Apr-2024",
-    "indAs": "Ind-AS New",
-    "industry": "-",
-    "isin": "INE259B01020",
-    "oldNewFlag": "N",
-    "params": "01-Apr-202430-Jun-2024Q1UNNNNEGAMMONIND",
-    "period": "Quarterly",
-    "reInd": "N",
-    "relatingTo": "First Quarter",
-    "resultDescription": null,
-    "resultDetailedDataLink": null,
-    "seqNumber": "1197629",
-    "symbol": "GAMMONIND",
-    "toDate": "30-Jun-2024",
-    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/-"
-   }
-  },
-  "fr_q_2025_05": {
-   "status": 200,
-   "n": 5,
-   "top": "list",
-   "first": null
-  },
-  "fr_q_2024_11": {
-   "status": 200,
-   "n": 2317,
-   "top": "list",
-   "first": {
-    "audited": "Un-Audited",
-    "bank": "N",
-    "broadCastDate": "15-Nov-2024 22:03:49",
-    "companyName": "Alicon Castalloy Limited",
-    "consolidated": "Consolidated",
-    "cumulative": "Non-cumulative",
-    "difference": "00:00:16",
-    "exchdisstime": "15-Nov-2024 22:04:05",
-    "filingDate": "15-Nov-2024 22:03",
-    "financialYear": "01-Apr-2024 To 31-Mar-2025",
-    "format": "New",
-    "fromDate": "01-Jul-2024",
-    "indAs": "Ind-AS New",
-    "industry": "-",
-    "isin": "INE062D01024",
-    "oldNewFlag": "N",
-    "params": "01-Jul-202430-Sep-2024Q2UNNCNEALICON",
-    "period": "Quarterly",
-    "reInd": "N",
-    "relatingTo": "Second Quarter",
-    "resultDescription": null,
-    "resultDetailedDataLink": null,
-    "seqNumber": "1189117",
-    "symbol": "ALICON",
-    "toDate": "30-Sep-2024",
-    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_116875_1315808_15112024100348.xml"
-   }
-  },
-  "fr_q_2021_05": {
-   "status": 200,
-   "n": 688,
-   "top": "list",
-   "first": null
-  },
-  "fr_q_2018_05": {
-   "status": 200,
-   "n": 600,
-   "top": "list",
-   "first": {
-    "audited": "Audited",
-    "bank": "N",
-    "broadCastDate": "30-May-2018 18:23:02",
-    "companyName": "Indo-National Limited",
-    "consolidated": "Non-Consolidated",
-    "cumulative": "Non-cumulative",
-    "difference": "00:03:36",
-    "exchdisstime": "30-May-2018 18:26:38",
-    "filingDate": "30-May-2018 18:23",
-    "financialYear": "01-Apr-2017 To 31-Mar-2018",
-    "format": "New",
-    "fromDate": "01-Jan-2018",
-    "indAs": "Ind-AS New",
-    "industry": "-",
-    "isin": "INE567A01010",
-    "oldNewFlag": "N",
-    "params": "01-Jan-201831-Mar-2018Q4ANNNNENIPPOBATRY",
-    "period": "Quarterly",
-    "reInd": "N",
-    "relatingTo": "Fourth Quarter",
-    "resultDescription": null,
-    "resultDetailedDataLink": null,
-    "seqNumber": "1041661",
-    "symbol": "NIPPOBATRY",
-    "toDate": "31-Mar-2018",
-    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_35551_10849_24052018101144_WEB.xml"
-   }
-  },
-  "fr_q_2015_05": {
-   "status": 200,
-   "n": 975,
-   "top": "list",
-   "first": null
-  },
-  "fr_q_2012_05": {
-   "status": 200,
-   "n": 1220,
-   "top": "list",
-   "first": null
-  },
-  "fr_annual": {
-   "status": 200,
-   "n": 2322,
-   "top": "list",
-   "first": {
-    "audited": "Audited",
-    "bank": "N",
-    "broadCastDate": "31-May-2024 23:00:36",
-    "companyName": "Amit Spinning Industries Limited",
-    "consolidated": "Non-Consolidated",
-    "cumulative": "Cumulative",
-    "difference": "00:00:36",
-    "exchdisstime": "31-May-2024 23:01:12",
-    "filingDate": "31-May-2024 23:00",
-    "financialYear": "01-Apr-2023 To 31-Mar-2024",
-    "format": "New",
-    "fromDate": "01-Apr-2023",
-    "indAs": "Ind-AS New",
-    "industry": "-",
-    "isin": "INE988A01026",
-    "oldNewFlag": "N",
-    "params": "01-Apr-202331-Mar-2024ANANCNNEASIL",
-    "period": "Annual",
-    "reInd": "N",
-    "relatingTo": "Annual",
-    "resultDescription": null,
-    "resultDetailedDataLink": null,
-    "seqNumber": "1177036",
-    "symbol": "ASIL",
-    "toDate": "31-Mar-2024",
-    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_108686_1151471_31052024110033.xml"
-   }
-  },
-  "fr_sym": {
-   "status": 200,
-   "n": 130,
-   "top": "list",
-   "first": null
-  },
-  "int_plain": {
-   "status": 200,
-   "n": 0,
-   "top": [
-    "data",
-    "msg"
-   ],
-   "first": null
-  },
-  "int_fin": {
-   "status": 200,
-   "n": 20,
-   "top": [
-    "data",
-    "size",
-    "page",
-    "totalCount"
-   ],
-   "first": {
-    "attFileSize": "0 Bytes",
-    "audited": "Un-Audited",
-    "broadcast_Date": null,
-    "cmName": "Orkla India Limited",
-    "consolidated": "Consolidated",
-    "creation_Date": "22-Dec-2026 15:19:11",
-    "diff": "00:00:00",
-    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_220097_22122026151911_iXBRL_WEB.html",
-    "ixbrlFileSize": "91.06 KB",
-    "pdf_attach": null,
-    "qe_Date": "30-SEP-2026",
-    "revised_Date": "22-DEC-2026 15:19:11",
-    "revision_Remark": "The only change made in the resubmitted XBRL filing is the presentation of EPS figures to one decimal place instead of two decimal places_ in line with the PDF financial results_",
-    "seq_Id": "220097",
-    "smName": "Orkla India Limited",
-    "symbol": "ORKLAINDIA",
-    "type": "Integrated Filing- Financials",
-    "type_Sub": "Revision",
-    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1767267_22122026031911_WEB.xml",
-    "xbrlFileSize": "98.42 KB"
-   }
-  },
-  "int_dates": {
-   "status": 200,
-   "n": 20,
-   "top": [
-    "data",
-    "size",
-    "page",
-    "totalCount"
-   ],
-   "first": {
-    "attFileSize": "0 Bytes",
-    "audited": "Un-Audited",
-    "broadcast_Date": null,
-    "cmName": "Hero Motors Limited",
-    "consolidated": "Standalone",
-    "creation_Date": "15-Nov-2026 20:51:36",
-    "diff": "00:00:16",
-    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_214761_15112026205135_iXBRL_WEB.html",
-    "ixbrlFileSize": "141.33 KB",
-    "pdf_attach": "https://nsearchives.nseindia.in/corporate/null",
-    "qe_Date": "30-SEP-2026",
-    "revised_Date": "15-NOV-2026 20:51:20",
-    "revision_Remark": null,
-    "seq_Id": "214761",
-    "smName": "Hero Motors Limited",
-    "symbol": "HEROMOTORS",
-    "type": "Integrated Filing- Financials",
-    "type_Sub": "Revision",
-    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1758906_15112026085134_WEB.xml",
-    "xbrlFileSize": "257.02 KB"
-   }
-  },
-  "int_period": {
-   "status": 200,
-   "n": 20,
-   "top": [
-    "data",
-    "size",
-    "page",
-    "totalCount"
-   ],
-   "first": {
-    "attFileSize": "0 Bytes",
-    "audited": "Un-Audited",
-    "broadcast_Date": null,
-    "cmName": "Orkla India Limited",
-    "consolidated": "Consolidated",
-    "creation_Date": "22-Dec-2026 15:19:11",
-    "diff": "00:00:00",
-    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_220097_22122026151911_iXBRL_WEB.html",
-    "ixbrlFileSize": "91.06 KB",
-    "pdf_attach": null,
-    "qe_Date": "30-SEP-2026",
-    "revised_Date": "22-DEC-2026 15:19:11",
-    "revision_Remark": "The only change made in the resubmitted XBRL filing is the presentation of EPS figures to one decimal place instead of two decimal places_ in line with the PDF financial results_",
-    "seq_Id": "220097",
-    "smName": "Orkla India Limited",
-    "symbol": "ORKLAINDIA",
-    "type": "Integrated Filing- Financials",
-    "type_Sub": "Revision",
-    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1767267_22122026031911_WEB.xml",
-    "xbrlFileSize": "98.42 KB"
-   }
-  },
-  "int_sym": {
-   "status": 200,
-   "n": 22,
-   "top": [
-    "data",
-    "size",
-    "page",
-    "totalCount"
-   ],
-   "first": {
-    "attFileSize": "0 Bytes",
-    "audited": null,
-    "broadcast_Date": "29-Oct-2026 18:58:44",
-    "cmName": "Tata Consultancy Services Limited",
-    "consolidated": null,
-    "creation_Date": "29-Oct-2026 18:59:02",
-    "diff": "00:00:18",
-    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_GOVERNANCE_206648_29102026185902_iXBRL_WEB.html",
-    "ixbrlFileSize": "69.54 KB",
-    "pdf_attach": "https://nsearchives.nseindia.in/corporate/null",
-    "qe_Date": "30-SEP-2026",
-    "revised_Date": null,
-    "revision_Remark": null,
-    "seq_Id": "206648",
-    "smName": "Tata Consultancy Services Limited",
-    "symbol": "TCS",
-    "type": "Integrated Filing- Governance",
-    "type_Sub": "New",
-    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_GOVERNANCE_1749234_29102026065901_WEB.xml",
-    "xbrlFileSize": "96.99 KB"
-   }
-  },
-  "cmp_reliance": {
-   "status": 200,
-   "n": 0,
-   "top": [
-    "resCmpData",
-    "bankNonBnking"
-   ],
-   "first": null
-  },
-  "xbrl_links_2018_05": [
-   534,
+  "n500": [
+   500,
    [
-    [
-     "NIPPOBATRY",
-     "Non-Consolidated",
-     "N",
-     "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_35551_10849_24052018101144_WEB.xml"
-    ],
-    [
-     "NIPPOBATRY",
-     "Non-Consolidated",
-     "N",
-     "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_35551_10849_24052018101144_WEB.xml"
-    ],
-    [
-     "VIDHIING",
-     "Non-Consolidated",
-     "N",
-     "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_35553_10858_24052018105232_WEB.xml"
-    ]
+    "Automobile and Auto Components",
+    "Capital Goods",
+    "Chemicals",
+    "Construction",
+    "Construction Materials",
+    "Consumer Durables",
+    "Consumer Services",
+    "Diversified",
+    "Fast Moving Consumer Goods",
+    "Financial Services",
+    "Healthcare",
+    "Information Technology",
+    "Media Entertainment & Publication",
+    "Metals & Mining",
+    "Oil Gas & Consumable Fuels",
+    "Power",
+    "Realty",
+    "Services",
+    "Telecommunication",
+    "Textiles"
    ]
   ],
-  "xml_2018_05_ECLERX": [
-   200,
-   22998,
-   "Consolidated",
-   "N",
-   "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_35574_10971_24052018011553_WEB_2.xml"
-  ],
-  "xml_2018_05_REPCOHOME": [
-   200,
-   18141,
-   "Consolidated",
-   "N",
-   "https://nsearchives.nseindia.in/corporate/xbrl/NONINDAS_35577_10975_24052018011957_WEB.xml"
-  ],
-  "xbrl_links_2021_05": [
-   688,
-   [
-    [
-     "POONAWALLA",
-     "Consolidated",
-     "F",
-     "https://nsearchives.nseindia.in/corporate/xbrl/NBFC_INDAS_70785_454001_31052021111240_WEB.xml"
-    ],
-    [
-     "POONAWALLA",
-     "Non-Consolidated",
-     "F",
-     "https://nsearchives.nseindia.in/corporate/xbrl/NBFC_INDAS_70784_453996_31052021110721_WEB.xml"
-    ],
-    [
-     "MARKSANS",
-     "Consolidated",
-     "N",
-     "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_70783_453963_31052021092000_WEB.xml"
-    ]
+  "old_FY18Q4": {
+   "rows": 3279,
+   "with_xbrl": 2311,
+   "n500_syms_xbrl": 262,
+   "n500_consol": 131,
+   "prefixes": [
+    "BANKING",
+    "INDAS",
+    "NONINDAS"
+   ],
+   "bank_flags": [
+    "B",
+    "N"
    ]
-  ],
-  "xml_2021_05_POONAWALLA": [
-   200,
-   47533,
-   "Consolidated",
-   "F",
-   "https://nsearchives.nseindia.in/corporate/xbrl/NBFC_INDAS_70785_454001_31052021111240_WEB.xml"
-  ],
-  "xml_2021_05_MARKSANS": [
-   200,
-   38678,
-   "Consolidated",
-   "N",
-   "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_70783_453963_31052021092000_WEB.xml"
-  ],
-  "xbrl_links_2024_11": [
-   2317,
-   [
-    [
-     "ALICON",
-     "Consolidated",
-     "N",
-     "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_116875_1315808_15112024100348.xml"
-    ],
-    [
-     "ALICON",
-     "Non-Consolidated",
-     "N",
-     "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_116874_1315805_15112024100219.xml"
-    ],
-    [
-     "SHIRPUR-G",
-     "Consolidated",
-     "N",
-     "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_116873_1315797_15112024092119.xml"
-    ]
+  },
+  "old_FY19Q4": {
+   "rows": 2617,
+   "with_xbrl": 2174,
+   "n500_syms_xbrl": 295,
+   "n500_consol": 177,
+   "prefixes": [
+    "BANKING",
+    "INDAS",
+    "NONINDAS"
+   ],
+   "bank_flags": [
+    "B",
+    "N"
    ]
-  ],
-  "xml_2024_11_ALICON": [
-   200,
-   49099,
-   "Consolidated",
-   "N",
-   "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_116875_1315808_15112024100348.xml"
-  ],
-  "xml_2024_11_SHIRPUR-G": [
-   200,
-   44889,
-   "Consolidated",
-   "N",
-   "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_116873_1315797_15112024092119.xml"
-  ],
-  "xbrl_links_2025_05": [
-   0,
-   []
-  ],
-  "xbrl_links_2026_11": [
-   0,
-   []
-  ],
-  "xbrl_links_int_dates": [
-   20,
-   [
-    [
-     "HEROMOTORS",
-     "Standalone",
-     null,
-     "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1758906_15112026085134_WEB.xml"
-    ],
-    [
-     "HEROMOTORS",
-     "Consolidated",
-     null,
-     "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1758905_15112026072330_WEB.xml"
-    ],
-    [
-     "HEROMOTORS",
-     "Standalone",
-     null,
-     "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1758904_15112026072234_WEB.xml"
-    ]
+  },
+  "old_FY20Q4": {
+   "rows": 4067,
+   "with_xbrl": 4066,
+   "n500_syms_xbrl": 358,
+   "n500_consol": 322,
+   "prefixes": [
+    "BANKING",
+    "INDAS",
+    "NBFC_INDAS",
+    "NONINDAS"
+   ],
+   "bank_flags": [
+    "B",
+    "F",
+    "N"
    ]
-  ],
-  "xml_int_dates_HEROMOTORS": [
-   200,
-   77785,
-   "Consolidated",
-   "None",
-   "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1758905_15112026072330_WEB.xml"
-  ],
-  "xml_int_dates_JAIPURKURT": [
-   200,
-   60587,
-   "Consolidated",
-   "None",
-   "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1758903_15112026064258_WEB.xml"
-  ],
-  "xbrl_links_int_period": [
-   20,
-   [
-    [
-     "ORKLAINDIA",
-     "Consolidated",
-     null,
-     "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1767267_22122026031911_WEB.xml"
-    ],
-    [
-     "ORKLAINDIA",
-     "Standalone",
-     null,
-     "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1767260_22122026031052_WEB.xml"
-    ],
-    [
-     "TRAVELPLUS",
-     "Standalone",
-     null,
-     "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1767080_22122026123351_WEB.xml"
-    ]
+  },
+  "old_FY22Q4": {
+   "rows": 3088,
+   "with_xbrl": 3084,
+   "n500_syms_xbrl": 399,
+   "n500_consol": 364,
+   "prefixes": [
+    "BANKING",
+    "INDAS",
+    "NBFC_INDAS",
+    "NONINDAS"
+   ],
+   "bank_flags": [
+    "B",
+    "F",
+    "N"
    ]
-  ],
-  "xml_int_period_ORKLAINDIA": [
-   200,
-   100783,
-   "Consolidated",
-   "None",
-   "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1767267_22122026031911_WEB.xml"
-  ],
-  "xml_int_period_RAJESHEXPO": [
-   200,
-   91700,
-   "Consolidated",
-   "None",
-   "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1766857_21122026033625_WEB.xml"
-  ],
-  "xbrl_links_int_sym": [
-   22,
-   [
-    [
-     "TCS",
-     null,
-     null,
-     "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_GOVERNANCE_1749234_29102026065901_WEB.xml"
-    ],
-    [
-     "TCS",
-     "Consolidated",
-     null,
-     "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1734607_08102026100810_WEB.xml"
-    ],
-    [
-     "TCS",
-     "Standalone",
-     null,
-     "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1734606_08102026100748_WEB.xml"
-    ]
+  },
+  "old_FY24Q4": {
+   "rows": 3459,
+   "with_xbrl": 3454,
+   "n500_syms_xbrl": 433,
+   "n500_consol": 398,
+   "prefixes": [
+    "BANKING",
+    "INDAS",
+    "NBFC_INDAS",
+    "NONINDAS"
+   ],
+   "bank_flags": [
+    "B",
+    "F",
+    "N"
    ]
+  },
+  "old_FY25Q3": {
+   "rows": 3865,
+   "with_xbrl": 3865,
+   "n500_syms_xbrl": 454,
+   "n500_consol": 421,
+   "prefixes": [
+    "BANKING",
+    "INDAS",
+    "NBFC_INDAS",
+    "NONINDAS"
+   ],
+   "bank_flags": [
+    "B",
+    "F",
+    "N"
+   ]
+  },
+  "old_FY17Q4": {
+   "rows": 2161,
+   "with_xbrl": 0,
+   "n500_syms_xbrl": 0,
+   "n500_consol": 0,
+   "prefixes": [],
+   "bank_flags": []
+  },
+  "old_annual_FY19": [
+   2390,
+   283
   ],
-  "xml_int_sym_TCS": [
-   200,
-   45281,
-   "Consolidated",
-   "None",
-   "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1690004_09072026063620_WEB.xml"
+  "int_size_100": [
+   100,
+   4647,
+   null
   ],
-  "xbrl_links_int_plain": [
-   0,
-   []
+  "int_size_1000": [
+   1000,
+   4647,
+   null
+  ],
+  "int_size_5000": [
+   4647,
+   4647,
+   null
+  ],
+  "int_31-Mar-2025": {
+   "rows": 4440,
+   "xbrl": 4440,
+   "syms": 2177,
+   "n500": 467,
+   "n500_consol": 429,
+   "prefixes": [
+    "INTEGRATED_FILING_BANKING",
+    "INTEGRATED_FILING_GI",
+    "INTEGRATED_FILING_INDAS",
+    "INTEGRATED_FILING_LI",
+    "INTEGRATED_FILING_NBFC_INDAS",
+    "INTEGRATED_FILING_NONINDAS"
+   ]
+  },
+  "int_30-Jun-2025": {
+   "rows": 4122,
+   "xbrl": 4122,
+   "syms": 2213,
+   "n500": 472,
+   "n500_consol": 433,
+   "prefixes": [
+    "INTEGRATED_FILING_BANKING",
+    "INTEGRATED_FILING_GI",
+    "INTEGRATED_FILING_INDAS",
+    "INTEGRATED_FILING_LI",
+    "INTEGRATED_FILING_NBFC_INDAS",
+    "INTEGRATED_FILING_NONINDAS"
+   ]
+  },
+  "int_30-Sep-2025": {
+   "rows": 4656,
+   "xbrl": 4656,
+   "syms": 2260,
+   "n500": 484,
+   "n500_consol": 444,
+   "prefixes": [
+    "INTEGRATED_FILING_BANKING",
+    "INTEGRATED_FILING_GI",
+    "INTEGRATED_FILING_INDAS",
+    "INTEGRATED_FILING_LI",
+    "INTEGRATED_FILING_NBFC_INDAS",
+    "INTEGRATED_FILING_NONINDAS"
+   ]
+  },
+  "int_31-Dec-2025": {
+   "rows": 4444,
+   "xbrl": 4444,
+   "syms": 2288,
+   "n500": 490,
+   "n500_consol": 449,
+   "prefixes": [
+    "INTEGRATED_FILING_BANKING",
+    "INTEGRATED_FILING_GI",
+    "INTEGRATED_FILING_INDAS",
+    "INTEGRATED_FILING_LI",
+    "INTEGRATED_FILING_NBFC_INDAS",
+    "INTEGRATED_FILING_NONINDAS"
+   ]
+  },
+  "int_31-Mar-2026": {
+   "rows": 5018,
+   "xbrl": 5018,
+   "syms": 2316,
+   "n500": 495,
+   "n500_consol": 448,
+   "prefixes": [
+    "INTEGRATED_FILING_BANKING",
+    "INTEGRATED_FILING_GI",
+    "INTEGRATED_FILING_INDAS",
+    "INTEGRATED_FILING_LI",
+    "INTEGRATED_FILING_NBFC_INDAS",
+    "INTEGRATED_FILING_NONINDAS"
+   ]
+  },
+  "int_30-Jun-2026": {
+   "rows": 4458,
+   "xbrl": 4458,
+   "syms": 2371,
+   "n500": 495,
+   "n500_consol": 452,
+   "prefixes": [
+    "IF_INS_COM_IND_AS",
+    "INTEGRATED_FILING_BANKING",
+    "INTEGRATED_FILING_GI",
+    "INTEGRATED_FILING_INDAS",
+    "INTEGRATED_FILING_LI",
+    "INTEGRATED_FILING_NBFC_INDAS",
+    "INTEGRATED_FILING_NONINDAS"
+   ]
+  },
+  "int_30-Sep-2026": {
+   "rows": 4647,
+   "xbrl": 4647,
+   "syms": 2404,
+   "n500": 495,
+   "n500_consol": 452,
+   "prefixes": [
+    "IF_INS_COM_IND_AS",
+    "INTEGRATED_FILING_BANKING",
+    "INTEGRATED_FILING_GI",
+    "INTEGRATED_FILING_INDAS",
+    "INTEGRATED_FILING_LI",
+    "INTEGRATED_FILING_NBFC_INDAS",
+    "INTEGRATED_FILING_NONINDAS"
+   ]
+  },
+  "int_31-Dec-2024": {
+   "rows": 0,
+   "xbrl": 0,
+   "syms": 0,
+   "n500": 0,
+   "n500_consol": 0,
+   "prefixes": []
+  },
+  "dl": [
+   28,
+   7.7
   ]
  }
 }
