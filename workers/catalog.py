@@ -13,7 +13,7 @@ OVERRIDE = {
     "Banks: Bank Nifty P/B": ("pb", "NIFTY BANK"), "FPI net equity flows": ("eq_usd_bn_roll12m", None),
     
     "Top 10 EW TRI / Nifty 500": ("top10ew_vs_nifty500_ratio_pctile", None), 
-    "Gold returns vs local equity": (None, None), "India–US CPI inflation differential": ("india_us_inflation_diff_pp", None),
+    "India–US CPI inflation differential": ("india_us_inflation_diff_pp", None),
     "USD/INR YoY": ("usdinr_yoy_pct", None), "IT: Nifty IT P/E": ("pe", "NIFTY IT"), "Pharma:": ("pe", "NIFTY PHARMA"),
     "US total credit to non-financial": ("total_nonfin_credit_pct_gdp_bis", None), "US federal interest payments": ("federal_interest_pct_gdp", None),
     "US fiscal deficit (3M avg)": ("fed_bs_12m_change_usd_bn", None), "US high-yield OAS": ("us_hy_oas_pct", None),
