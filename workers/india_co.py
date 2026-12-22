@@ -19,6 +19,7 @@ History is backfilled newest quarter first, within a time budget per run.
 import json
 import re
 import sys
+import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 from io import StringIO
@@ -254,6 +255,19 @@ def parse(txt, fn, q, m_listed):
     return r if not np.isnan(r["pat"]) else None
 
 
+class Pace:
+    """Keeps downloads to a steady rate across threads; NSE refuses (403) when asked too fast."""
+
+    def __init__(self, gap):
+        self.gap, self.next, self.lock = gap, 0.0, threading.Lock()
+
+    def wait(self):
+        with self.lock:
+            t = max(time.time(), self.next)
+            self.next = t + self.gap
+        time.sleep(max(0, t - time.time()))
+
+
 def fetch_all(s, idx):
     fin = load_table("indco_fin", pd.DataFrame(columns=["q", "sym", "b", "fam", "m"] + VALS), dtype={"sym": str}, keep_default_na=False, na_values=[""])
     if len(fin) and any(c not in fin for c in VALS):           # a column was added to the parser: read everything again
@@ -261,8 +275,11 @@ def fetch_all(s, idx):
         fin = fin.iloc[0:0]
     todo = idx[~idx["st"].isin(["ok", "gone", "bad"]) & (idx["tries"] < 4)].sort_values(["q", "b"], ascending=[False, True])
 
+    pace = Pace(0.16)
+
     def one(t):
         i, q, fn, m = t
+        pace.wait()
         try:
             r = s.get(FILES + fn, timeout=40, headers={"Referer": "https://www.nseindia.com/"})
             if r.status_code == 404:
@@ -274,30 +291,32 @@ def fetch_all(s, idx):
         except Exception as e:
             return i, "err" + type(e).__name__[:12], None
     work = [(i, r.q, r.file, r.m) for i, r in zip(todo.index, todo.itertuples(index=False))]
-    recs, codes, n, streak = [], {}, 0, 0
+    recs, codes, n, pauses, k = [], {}, 0, 0, 0
     with ThreadPoolExecutor(3) as ex:
-        for k in range(0, len(work), 150):
-            if left() < 240:
-                break
-            batch = work[k:k + 150]
-            if (k // 150) % 4 == 0:
+        while k < len(work) and left() > 200:
+            batch = work[k:k + 60]
+            if (k // 60) % 10 == 0:
                 set_status(AGENT, task=f"Reading results filings for {batch[0][1]} — {len(work) - k:,} to go")
-            fail = 0
-            for i, st, rec in ex.map(one, batch):
+            refused = []
+            for t, (i, st, rec) in zip(batch, ex.map(one, batch)):
                 codes[st] = codes.get(st, 0) + 1
                 idx.at[i, "st"], idx.at[i, "tries"] = st, int(idx.at[i, "tries"]) + (0 if st.startswith("http") else 1)
                 n += 1
                 if rec:
                     rec.update(q=idx.at[i, "q"], sym=idx.at[i, "sym"], b=idx.at[i, "b"])
                     recs.append(rec)
-                elif st not in ("gone", "bad"):
-                    fail += 1
-            streak = streak + 1 if fail > len(batch) * 0.2 else 0
-            if streak:
-                time.sleep(45 * streak)
-            if streak >= 4:
-                print("NSE is refusing downloads; stopping this run early")
-                break
+                elif st.startswith("http"):
+                    refused.append(t)
+            k += len(batch)
+            if len(refused) > 6:                       # too fast for NSE: wait, slow down, and put the refused ones back in the queue
+                pauses += 1
+                if pauses > 6 or left() < 500:
+                    print("NSE keeps refusing downloads; stopping this run early")
+                    break
+                pace.gap = min(1.0, pace.gap * 1.4)
+                print(f"refused {len(refused)} of {len(batch)} after {n} files; pausing, then one file every {pace.gap:.2f}s")
+                work[k:k] = refused
+                time.sleep(90 * pauses)
     if recs:
         nd = pd.DataFrame(recs)[["q", "sym", "b", "fam", "m"] + VALS]
         fin = pd.concat([fin, nd], ignore_index=True) if len(fin) else nd
@@ -824,7 +843,7 @@ def main():
     if len(lost):
         warnings.append(f"{len(lost):,} of {len(idx):,} listed filings are missing from NSE's archive or unreadable")
     odd = {k: v for k, v in codes.items() if k not in ("ok", "gone", "bad")}
-    if n and sum(odd.values()) > 0.2 * n:
+    if codes.get("ok", 0) + codes.get("gone", 0) + codes.get("bad", 0) < sum(odd.values()):
         warnings.append("NSE refused many downloads: " + ", ".join(f"{k} {v}" for k, v in sorted(odd.items(), key=lambda x: -x[1])[:3]))
         if codes.get("ok", 0) == 0 and n >= 50:
             raise RuntimeError(f"No results filing could be read: {odd}")
