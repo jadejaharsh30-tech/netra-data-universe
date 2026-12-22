@@ -53,20 +53,28 @@ json.dump({"probed": datetime.now(timezone.utc).replace(microsecond=0).isoformat
 
 # ---- Rates & Credit: which RBI / FBIL / CCIL / BIS / FRED feeds give data (shape only) ----
 def rates_probe():
-    """NSDL monthly-by-year FPI table (RptType=6) samples, USD and INR; to tmp_samples/."""
+    """AMFI FY2018-19 report layout + SEBI large-page download behaviour; samples to tmp_samples/."""
     res = {}
     os.makedirs("tmp_samples", exist_ok=True)
-    URL = "https://www.fpi.nsdl.co.in/web/Reports/Yearwise.aspx?RptType=6"
-    pg = s.get(URL, timeout=40).text
-    hidden = dict(re.findall(r'<input type="hidden" name="([^"]+)" id="[^"]*" value="([^"]*)"', pg))
-    res["hidden"] = list(hidden)
-    res["selects"] = re.findall(r'<select[^>]+name="([^"]+)"', pg)
-    for yr, cur in (("2024", "USD"), ("2014", "USD"), ("2026", "USD")):
-        form = {**hidden, "__EVENTTARGET": "ddl", "__EVENTARGUMENT": "", "ddl": yr, "hdnCurr": cur}
-        h = s.post(URL, data=form, timeout=60, headers={"Referer": URL}).content
-        open(f"tmp_samples/nsdl_rpt6_{yr}_{cur}.html", "wb").write(h)
-        res[f"rpt6_{yr}_{cur}"] = len(h)
-        time.sleep(1)
+    r = s.get("https://portal.amfiindia.com/spages/amaug2018repo.xls", timeout=60)
+    open("tmp_samples/amaug2018repo.xls", "wb").write(r.content); res["amfi"] = [r.status_code, len(r.content)]
+    for attempt in range(2):
+        t0 = time.time()
+        try:
+            got = 0
+            with s.get("https://www.sebi.gov.in/sebiweb/other/OtherAction.do?doMfd=yes&type=4", timeout=(30, 300), stream=True) as rr:
+                for ch in rr.iter_content(1 << 16):
+                    got += len(ch)
+            res[f"sebi4_try{attempt}"] = ["ok", got, round(time.time() - t0, 1)]
+            break
+        except Exception as e:
+            res[f"sebi4_try{attempt}"] = [type(e).__name__, str(e)[:120], round(time.time() - t0, 1)]
+    for q in ("&fromDate=01-01-2015&toDate=31-01-2015", "&year=2015&month=1"):
+        try:
+            rr = s.get("https://www.sebi.gov.in/sebiweb/other/OtherAction.do?doMfd=yes&type=4" + q, timeout=60)
+            res["sebi4" + q] = [rr.status_code, len(rr.content)]
+        except Exception as e:
+            res["sebi4" + q] = str(e)[:100]
     return res
 
 
