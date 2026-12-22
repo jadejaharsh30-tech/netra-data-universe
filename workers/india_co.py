@@ -392,6 +392,24 @@ def screen(fin):
         md = med.get((f.at[i, "sym"], f.at[i, "b"]), np.nan)
         if md > 0 and abs(f.at[i, "pat"]) / md > 20:
             f.at[i, "why"] = f"profit ₹{f.at[i, 'pat']:,.0f} cr doesn't match the filing's own EPS"
+    # profit must add up from its own parts (associates and tax explain modest gaps, not 20x the company's normal profit)
+    parts = f[["pbe", "exc", "disc"]].fillna(0)
+    gap = (f["pat"] - parts.sum(axis=1)).abs()
+    usual = pd.Series([med.get(k, np.nan) for k in zip(f["sym"], f["b"])], index=f.index)
+    odd = (f["why"] == "") & (f["fam"] != "INS") & f["pbe"].notna() & (f["pat"].abs() > 1000) & (f["pat"].abs() > 20 * usual) & (gap > 3 * parts.abs().sum(axis=1) + 100) \
+        & (f["pat"].abs() > 20 * f.groupby("sym")["rev"].transform(lambda x: x.abs().max()))
+    for i in f.index[odd]:
+        f.at[i, "why"] = f"profit ₹{f.at[i, 'pat']:,.0f} cr doesn't add up from the filing's own lines"
+    # companies with next to no business can't have thousands of crores of loss or balance sheet: unit errors
+    tiny = f.groupby("sym")["rev"].transform(lambda x: x.abs().max()).fillna(0) < 5
+    f.loc[tiny & (f["why"] == "") & (f["pbe"].abs() > 1000), "why"] = "loss out of all proportion to a company with no revenue"
+    big = tiny & ~f["fam"].isin(FIN_FAM) & ((f[["assets", "equity", "debt", "cash", "cfo", "capex"]].abs() > 5000).any(axis=1))
+    f.loc[big, ["assets", "equity", "debt", "cash", "cfo", "capex"]] = np.nan
+    # the same results filed under a second symbol (DVR shares): keep the symbol with the most recent filings
+    d = f[(f["why"] == "") & (f["rev"] > 10) & (f["pat"] != 0)]
+    d = d.assign(end=d.groupby("sym")["o"].transform("max"), n=d.groupby("sym")["o"].transform("size")).sort_values(["end", "n", "sym"], ascending=[False, False, True])
+    dup = d[d.duplicated(["q", "b", "rev", "pat", "pbe"], keep="first")]
+    f.loc[dup.index, "why"] = "same results as another listed symbol"
     return f
 
 
