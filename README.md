@@ -3,12 +3,13 @@
 A live, public map of the macro, earnings and flow numbers behind DSP's **Netra**, plus the agents that keep them fresh.
 
 - **Site:** `https://jadejaharsh30-tech.github.io/netra-data-universe/` has two views: *Data Universe* (`#universe`) and *Control Room* (`#control-room`).
-- **304 metrics.** Each comes with its definition, free source, paid source, gotchas and Netra usage. They live in `agents/catalog_seed.json`, and the published version is in `data/catalog.json`.
+- **309 metrics.** Each comes with its definition, free source, paid source, gotchas and Netra usage. They live in `agents/catalog_seed.json`, and the published version is in `data/catalog.json`.
 
 ## Agents
 | Agent | Runs on | Schedule (IST) | Owns |
 |---|---|---|---|
 | Valuation | GitHub Actions | Weekdays 19:07, catch-up 07:53 | P/E, P/B, DY, EPS, ROE for 24 Nifty indices; India Co. EPS by year |
+| India Co. Fundamentals | GitHub Actions | Mon–Sat 22:53 | Results of every NSE-listed company that files quarterly (XBRL, 2018 on): revenue and profit growth, margins, profit-to-GDP, sector contribution, concentration, loss-makers, multibaggers, wage bill, debt, interest cover, cash flow, capex, P/E and P/B bands, market cap to GDP |
 | Flows | GitHub Actions | Mon–Sat 09:11 | FPI monthly flows (NSDL), rolling sums, percentiles |
 | External & Rupee | GitHub Actions | Weekdays 07:23 | USD/INR, BIS REER/NEER, India–US rates, real rates, EM FX (needs the FRED_API_KEY secret) |
 | Global & US | GitHub Actions | Tue & Fri 07:37 | US debt stack, interest burden, Treasury holders, profits, AI capex; real yields, spreads, curve, Fed, dollar, M2, housing, jobs |
@@ -31,7 +32,7 @@ Metrics without a live agent show their starter data as *snapshot*.
 
 ## Layout
 ```
-agents/      registry.json (who does what), catalog_seed.json (the 304 metrics), PLAYBOOK.md (Claude agents' instructions)
+agents/      registry.json (who does what), catalog_seed.json (the 309 metrics), PLAYBOOK.md (Claude agents' instructions)
 workers/     one Python file per data agent, plus common.py, catalog.py (publisher), status.py (status CLI), netra_scan.py
 store/       raw history the workers extend (NSE daily valuations, NSDL monthly, FRED series)
 data/        published: catalog.json, headline.json, events.json, series/*.json, netra/*.json

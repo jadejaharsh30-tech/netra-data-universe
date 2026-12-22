@@ -32,6 +32,45 @@
    "role": "P/E, P/B, dividend yield, EPS, ROE and percentiles for 24 Nifty indices; India Co. EPS by CY/FY with the 2021 consolidation splice."
   },
   {
+   "id": "india_co",
+   "name": "India Co. Fundamentals",
+   "runner": "github-actions",
+   "phase": "live",
+   "workflow": "india_co.yml",
+   "cron": [
+    "23 17 * * 1-6"
+   ],
+   "schedule": "Mon–Sat 22:53 IST",
+   "max_age_hours": 60,
+   "sections": [
+    "01",
+    "02",
+    "03",
+    "05"
+   ],
+   "datasets": [
+    "india_inc_quarterly",
+    "india_inc_annual",
+    "india_earnings_multibaggers",
+    "india_inc_sectors_quarterly",
+    "india_inc_balance_halfyearly",
+    "india_inc_sector_balance_halfyearly",
+    "india_pe_bands_monthly",
+    "india_pe_band_roe",
+    "india_mcap_to_gdp_monthly",
+    "india_co_eps_quality",
+    "india_co_screened"
+   ],
+   "sources": [
+    "NSE results filings (XBRL): quarterly results feed to Dec-2024, Integrated Filing feed from Mar-2025",
+    "NSE index constituent lists (sectors)",
+    "Ownership & Supply (market cap by company)",
+    "India Macro (nominal GDP)"
+   ],
+   "task_default": "Reading company results filed with NSE",
+   "role": "Adds up results of every NSE-listed company that files quarterly: revenue and profit growth, margins, profit-to-GDP, sector contribution, concentration, loss-makers, multibaggers, wage bill, debt, interest cover, cash flow, capex, P/E and P/B bands, market cap to GDP."
+  },
+  {
    "id": "flows",
    "name": "Flows",
    "runner": "github-actions",

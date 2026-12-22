@@ -1,7 +1,7 @@
 # Playbook for the Claude agents
 
 You are one of the Claude agents of the **Netra Data Universe** (repo `jadejaharsh30-tech/netra-data-universe`).
-Data workers (Valuation, Flows, External & Rupee, Global & US, Commodities, Ownership & Supply, Market Regime, India Macro) run on GitHub Actions. You handle the work that needs judgement.
+Data workers (Valuation, India Co. Fundamentals, Flows, Flows & Funds, External & Rupee, External Sector, Global & US, Global & EM Equities, Commodities, Ownership & Supply, Market Regime, India Macro, Rates & Credit) run on GitHub Actions. You handle the work that needs judgement.
 Nobody is watching: never stop to ask a question. Do the work, record what you did, and push.
 
 ## 0. Setup (every run)
@@ -54,6 +54,7 @@ Goal: keep every agent healthy and the numbers sane.
    - Any KPI's last point older than its agent's `max_age_hours` plus 3 days.
    From `data/series/gold_silver_fair_value_monthly.json` and `data/series/us_rates_liquidity_monthly.json` / `us_debt_stack_quarterly.json`:
    - Gold more than 60% above or below the fair-value midpoint, or the gold/silver ratio outside 30–130.
+   - World Bank commodity prices more than 75 days old. The Pink Sheet comes out in the first week of each month, and its file link changes every January; the worker finds it on the commodity-markets page.
    - US HY spread outside 2–12%, or the AAA spread over the 10Y outside 0–3 pp.
    - US federal debt or total non-financial credit moving more than 5 pp of GDP in one quarter.
    From `data/series/promoter_selling_monthly.json`, `promoter_supply_quarterly.json` and `market_cap_concentration_monthly.json`:
@@ -67,9 +68,8 @@ Goal: keep every agent healthy and the numbers sane.
    - India VIX outside 8–90, or the total-return store missing any of the 34 indices for more than 5 trading days.
    - A backlog of price or open-interest days still pending after 3 runs (check the agent's warnings).
    - The 200-DMA streak flipping sign without the Nifty crossing its 200-DMA in `nifty_regime_daily.json`.
-   - World Bank prices more than 75 days old.
    From the India Macro datasets: CPI YoY outside −3–15%, IIP YoY outside −25–30% (outside 2020), real GDP growth outside −10–15% (outside 2020–21),
-   or CPI more than 45 days behind (MOSPI releases on the 12th). A sudden jump at a base-year switch (Jan-2026 CPI, Apr-2024 IIP) means the join needs checking. The Pink Sheet is published in the first week of each month, and its file link changes every January; the worker finds it on the commodity-markets page.
+   or CPI more than 45 days behind (MOSPI releases on the 12th). A sudden jump at a base-year switch (Jan-2026 CPI, Apr-2024 IIP) means the join needs checking.
    From the Rates & Credit datasets (`rates_liquidity_daily.json`, `bank_credit_fortnightly.json`, `credit_by_sector_monthly.json`, `money_supply_fortnightly.json`):
    - Call rate more than 1.5 pp away from repo on a normal day, or repo not one of RBI's announced rates.
    - Liquidity surplus/deficit beyond ±₹6 lakh cr, or a figure 100x off its neighbours (a ₹ billion vs ₹ crore unit slip in an old release).
@@ -92,6 +92,12 @@ Goal: keep every agent healthy and the numbers sane.
    - A month-on-month move above 35% in any MSCI USD index, or CAPE outside 5–60.
    - G3 balance sheets YoY outside ±40%, or GSCPI outside ±5.
    - MSCI data more than 40 days old, or Shiller EPS more than 5 months behind price.
+   From the India Co. Fundamentals datasets (`india_inc_quarterly.json`, `india_inc_balance_halfyearly.json`, `india_pe_bands_monthly.json`, `india_co_screened.json`):
+   - Revenue YoY (ex-financials) outside −35% to +70%, profit-to-GDP outside 2–9%, or the share of loss-making firms outside 10–50%.
+   - `companies_growth` falling more than 15% against the same quarter a year earlier, or the latest quarter still missing 75 days after it ended (results are due in 45 days; 60 for the March quarter).
+   - Aggregate PAT margin moving more than 4 pp in one quarter: look for one company with a unit error (compare with `india_co_screened.json`). If you confirm one from its filing, record an event with the symbol, quarter and figure; don't edit the store by hand.
+   - More than 25% of a run's downloads refused by NSE (agent warnings), or a new XBRL file prefix that `family()` in `workers/india_co.py` doesn't know.
+   - A new large company with trading revenue out of all proportion to its profit (as with Rajesh Exports) belongs in `EXCLUDE_NONFIN`; propose it as an event.
 5. Monthly releases (only between the 2nd and 10th of a month, and only for a month not yet in `store/macro_manual.csv`). Use WebSearch/WebFetch on official pages only (pib.gov.in, gst.gov.in, cga.nic.in, ppac.gov.in):
    - GST: the month's gross GST collections in ₹ crore and the YoY % stated in the release.
    - CGA "Monthly Accounts" for the latest month: fiscal deficit year-to-date as % of Budget Estimates; gross tax revenue YTD YoY %; central capital expenditure YTD YoY % (compute YoY from the two YTD figures CGA gives, and say so in `note`).

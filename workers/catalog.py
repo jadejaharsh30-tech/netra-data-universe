@@ -1,4 +1,4 @@
-"""Publisher: rebuilds data/catalog.json (304 metrics with owner, live value, freshness) and status/summary.json
+"""Publisher: rebuilds data/catalog.json (every metric with owner, live value, freshness) and status/summary.json
 (everything the Control Room shows). Every agent runs this before committing."""
 import re, sys
 from .common import ROOT, DATA, STATUS, rj, wj, now, registry, clean
@@ -8,7 +8,7 @@ SKIP = {"month", "quarter", "period", "month_end", "index", "currency", "partial
 WORD = re.compile(r"[a-z0-9]+")
 # metric-name prefix -> (column, index) where the automatic match is wrong; column None = keep the text reading
 OVERRIDE = {
-    "India Co. EPS — long-run": (None, None), "Midcap 150 / Smallcap 250": ("pe", "NIFTY MIDCAP 150"),
+    "Midcap 150 / Smallcap 250": ("pe", "NIFTY MIDCAP 150"),
     "Nifty P/B relative to midcaps": ("nifty_pb_rel_midcap150_pct", None), "Nifty Top 10 EW: P/E": ("pe_pctile_full_hist", "NIFTY TOP 10 EQUAL WEIGHT"),
     "Banks: Bank Nifty P/B": ("pb", "NIFTY BANK"), "FPI net equity flows": ("eq_usd_bn_roll12m", None),
     
@@ -130,6 +130,37 @@ OVERRIDE = {
     "NY Fed Global Supply Chain Pressure Index": ("gscpi", None, "global_liquidity_cycle_monthly"),
     "Global growth barometer / OECD CLI": ("oecd_cli_g20", None, "global_liquidity_cycle_monthly"),
     "US Treasury net marketable borrowing; TGA": ("tga_usd_bn", None, "global_liquidity_cycle_monthly"),
+    # India Co. Fundamentals agent
+    "India Co. EPS — long-run": ("eps_cagr_pct", "Last 15 years", "india_co_eps_quality"),
+    "Broad India Inc. aggregate revenue": ("pat_yoy_pct", None, "india_inc_quarterly"),
+    "Revenue CAGR vs PAT CAGR by cycle": ("pat_minus_revenue_cagr_pp", None, "india_inc_annual"),
+    "Corporate profit-to-GDP": ("profit_to_gdp_pct", None, "india_inc_quarterly"),
+    "PAT growth vs nominal GDP growth": ("pat_minus_gdp_growth_pp", None, "india_inc_quarterly"),
+    "Sector contribution to aggregate profit growth": ("pat_growth_contrib_pp", "Financial Services", "india_inc_sectors_quarterly"),
+    "Profit concentration (top 20": ("top20_profit_share_pct", None, "india_inc_quarterly"),
+    "Number of firms reporting losses": ("pct_loss_making_firms", None, "india_inc_quarterly"),
+    "Earnings \"multibaggers\" count": ("earnings_3x_firms", None, "india_earnings_multibaggers"),
+    "Corporate wage bill growth": ("n500_wage_bill_yoy_pct", None, "india_inc_quarterly"),
+    "Sector 5Y PAT and market-cap CAGR": ("pat_5y_cagr_pct", "Financial Services", "india_inc_sectors_quarterly"),
+    "Aggregate PAT margin (BSE 500": ("n500_pat_margin_nonfin_pct", None, "india_inc_quarterly"),
+    "Sector aggregate EBITDA margin": ("ebitda_margin_pctile", "All ex-financials", "india_inc_sectors_quarterly"),
+    "Median operating margin": ("median_operating_margin_pct", None, "india_inc_quarterly"),
+    "DuPont: asset turnover": ("asset_turnover_x", None, "india_inc_balance_halfyearly"),
+    "DuPont: equity multiplier": ("equity_multiplier_x", None, "india_inc_balance_halfyearly"),
+    "Operating cash flow margin": ("cfo_margin_pct", None, "india_inc_balance_halfyearly"),
+    "Median debt / assets": ("median_debt_to_assets_pct", None, "india_inc_balance_halfyearly"),
+    "Net debt (ex-financials)": ("net_debt_to_ebitda_x", None, "india_inc_balance_halfyearly"),
+    "Median net debt / equity": ("nifty50_median_net_debt_to_equity_x", None, "india_inc_balance_halfyearly"),
+    "Interest coverage (median EBIT": ("median_interest_cover_x", None, "india_inc_balance_halfyearly"),
+    "BSE 500 / BSE Allcap capex": ("capex_5y_cagr_pct", None, "india_inc_balance_halfyearly"),
+    "DSP Capex Tracker — BSE 500 capex": ("n500_capex_yoy_pct", None, "india_inc_balance_halfyearly"),
+    "Market cap to GDP": ("mcap_to_gdp_pct", None, "india_mcap_to_gdp_monthly"),
+    "SMID median TTM P/E": ("median_pe_ttm", "SMID (101-500)", "india_pe_bands_monthly"),
+    "Distribution of NSE 500 by P/E band": ("pct_pe_over_60", "Top 500", "india_pe_bands_monthly"),
+    "BSE Allcap: # companies by P/E band": ("median_roe_pct", "Over 60x", "india_pe_band_roe"),
+    "Banks: operating profit growth; banks mcap": ("n500_bank_pat_share_pct", None, "india_inc_quarterly"),
+    "Realty: BSE Realty net debt": ("net_debt_to_ebitda_x", "Realty", "india_inc_sector_balance_halfyearly"),
+    "Industries with trough sales growth": ("pct_sectors_sales_below_gdp", None, "india_inc_quarterly"),
 }
 
 
@@ -189,7 +220,7 @@ def fmt(v, col):
         return f"{v:.0f}%"
     if "streak" in col:
         return f"{v:+.0f} days" if "days" in col else f"{v:.0f}"
-    if col.startswith(("months_since", "days_since")) or col.endswith(("_highs", "_lows", "_windows")):
+    if col.startswith(("months_since", "days_since")) or col.endswith(("_highs", "_lows", "_windows", "_firms")):
         return f"{v:,.0f}"
     if "corr" in col:
         return f"{v:+.2f}"
@@ -208,6 +239,8 @@ def fmt(v, col):
     if "pctile" in col:
         n = round(v); suf = "th" if 10 <= n % 100 <= 20 else {1: "st", 2: "nd", 3: "rd"}.get(n % 10, "th")
         return f"{n}{suf} pctile"
+    if col.endswith("_x"):
+        return f"{v:.2f}x"
     if col in ("pe", "pb") or col.endswith("_ratio") or col.startswith("beer"):
         return f"{v:.2f}x"
     return f"{v:,.2f}" if abs(v) < 1000 else f"{v:,.0f}"
