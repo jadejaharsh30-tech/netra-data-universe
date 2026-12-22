@@ -53,28 +53,32 @@ json.dump({"probed": datetime.now(timezone.utc).replace(microsecond=0).isoformat
 
 # ---- Rates & Credit: which RBI / FBIL / CCIL / BIS / FRED feeds give data (shape only) ----
 def rates_probe():
-    """AMFI FY2018-19 report layout + SEBI large-page download behaviour; samples to tmp_samples/."""
+    """MSCI public index endpoints: history depth, index search, valuation fields."""
     res = {}
-    os.makedirs("tmp_samples", exist_ok=True)
-    r = s.get("https://portal.amfiindia.com/spages/amaug2018repo.xls", timeout=60)
-    open("tmp_samples/amaug2018repo.xls", "wb").write(r.content); res["amfi"] = [r.status_code, len(r.content)]
-    for attempt in range(2):
-        t0 = time.time()
+    B = "https://app2.msci.com/products/service/index/indexmaster/"
+    def g(name, url, n=500):
         try:
-            got = 0
-            with s.get("https://www.sebi.gov.in/sebiweb/other/OtherAction.do?doMfd=yes&type=4", timeout=(30, 300), stream=True) as rr:
-                for ch in rr.iter_content(1 << 16):
-                    got += len(ch)
-            res[f"sebi4_try{attempt}"] = ["ok", got, round(time.time() - t0, 1)]
-            break
+            r = s.get(url, timeout=40)
+            res[name] = {"status": r.status_code, "bytes": len(r.content), "snip": r.text[:n]}
         except Exception as e:
-            res[f"sebi4_try{attempt}"] = [type(e).__name__, str(e)[:120], round(time.time() - t0, 1)]
-    for q in ("&fromDate=01-01-2015&toDate=31-01-2015", "&year=2015&month=1"):
+            res[name] = str(e)[:150]
+        time.sleep(0.5)
+    g("em_monthly_1988", B + "getLevelDataForGraph?currency_symbol=USD&index_variant=STRD&start_date=19871231&end_date=19900131&data_frequency=END_OF_MONTH&index_codes=891800", 300)
+    g("em_gross_daily", B + "getLevelDataForGraph?currency_symbol=USD&index_variant=GRTR&start_date=20261201&end_date=20261218&data_frequency=DAILY&index_codes=891800", 300)
+    g("multi_codes", B + "getLevelDataForGraph?currency_symbol=USD&index_variant=STRD&start_date=20261201&end_date=20261205&data_frequency=DAILY&index_codes=891800,935600,990100", 600)
+    g("local_ccy", B + "getLevelDataForGraph?currency_symbol=INR&index_variant=STRD&start_date=20261201&end_date=20261205&data_frequency=DAILY&index_codes=935600", 300)
+    g("search_india", B + "searchIndexes?index_name=INDIA&index_variant=STRD", 800)
+    g("index_list", "https://app2.msci.com/products/service/index/indexmaster/getIndexList", 500)
+    g("eod_page", "https://www.msci.com/end-of-day-data-search", 300)
+    g("index_profile", "https://www.msci.com/indexes/index/891800", 300)
+    g("fundamentals", "https://app2.msci.com/products/service/index/indexmaster/getIndexFundamentals?index_code=935600", 400)
+    for nm in ("index_codes_js", ):
         try:
-            rr = s.get("https://www.sebi.gov.in/sebiweb/other/OtherAction.do?doMfd=yes&type=4" + q, timeout=60)
-            res["sebi4" + q] = [rr.status_code, len(rr.content)]
+            h = s.get("https://www.msci.com/end-of-day-data-search", timeout=40).text
+            res["eod_js"] = sorted(set(re.findall(r'(?:src|href)="([^"]+\.js[^"]*)"', h)))[:15]
+            res["eod_api"] = sorted(set(re.findall(r'(/products/service/[A-Za-z/]+)', h)))[:30]
         except Exception as e:
-            res["sebi4" + q] = str(e)[:100]
+            res["eod_js"] = str(e)[:100]
     return res
 
 
