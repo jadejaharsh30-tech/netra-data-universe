@@ -1,17 +1,17 @@
 {
  "id": "valuation",
- "state": "running",
- "task": "Starting (push: schedule)",
- "started": "2026-12-22T18:32:16+00:00",
- "error": null,
- "updated": "2026-12-22T18:32:16+00:00",
- "finished": "2026-12-22T09:06:54+00:00",
+ "state": "failed",
+ "task": "Failed — waiting for Duty Analyst or a manual re-run",
+ "started": "2026-12-22T18:32:23+00:00",
+ "error": "RuntimeError: NSE archive refused the request (HTTP 403) — runner IP likely blocked",
+ "updated": "2026-12-22T18:32:24+00:00",
+ "finished": "2026-12-22T18:32:24+00:00",
  "last_success": "2026-12-22T09:06:54+00:00",
- "duration_s": 0.9,
+ "duration_s": 0.3,
  "rows_updated": 0,
  "message": "No new NSE file yet; data through 21-Dec-2026",
  "data_through": "2026-12-21",
  "warnings": [],
- "next_run": "2026-12-22T13:37:00+00:00",
- "trace": "Traceback (most recent call last):\n  File \"/home/runner/work/netra-data-universe/netra-data-universe/workers/common.py\", line 119, in run_agent\n    res = fn() or {}\n          ^^^^\n  File \"/home/runner/work/netra-data-universe/netra-data-universe/workers/valuation.py\", line 112, in main\n    new, got = fetch_new(store)\n               ^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/netra-data-universe/netra-data-universe/workers/valuation.py\", line 46, in fetch_new\n    raise RuntimeError(\"NSE archive refused the request (HTTP 403) — runner IP likely blocked\")\nRuntimeError: NSE archive refused the request (HTTP 403) — runner IP likely blocked\n"
+ "next_run": "2026-12-23T02:23:00+00:00",
+ "trace": "Traceback (most recent call last):\n  File \"/home/runner/work/netra-data-universe/netra-data-universe/workers/common.py\", line 119, in run_agent\n    res = fn() or {}\n          ^^^^\n  File \"/home/runner/work/netra-data-universe/netra-data-universe/workers/valuation.py\", line 147, in main\n    new, got, probe_warn = fetch_new(store)\n                           ^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/netra-data-universe/netra-data-universe/workers/valuation.py\", line 40, in fetch_new\n    raise RuntimeError(\"NSE archive refused the request (HTTP 403) — runner IP likely blocked\")\nRuntimeError: NSE archive refused the request (HTTP 403) — runner IP likely blocked\n"
 }
