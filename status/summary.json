@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T15:19:55+00:00",
+ "updated": "2026-12-22T15:52:47+00:00",
  "repo": "jadejaharsh30-tech/netra-data-universe",
  "agents": [
   {
@@ -396,24 +396,34 @@
    "role": "Adds up results of every NSE-listed company that files quarterly: revenue and profit growth, margins, profit-to-GDP, sector contribution, concentration, loss-makers, multibaggers, wage bill, debt, interest cover, cash flow, capex, P/E and P/B bands, market cap to GDP.",
    "status": {
     "id": "india_co",
-    "state": "running",
-    "task": "Starting (workflow_dispatch: backfill 2)",
-    "started": "2026-12-22T15:19:49+00:00",
+    "state": "ok",
+    "task": "Idle — waiting for next schedule",
+    "started": "2026-12-22T15:19:57+00:00",
     "error": null,
-    "updated": "2026-12-22T15:19:49+00:00",
-    "finished": "2026-12-22T14:43:44+00:00",
-    "last_success": "2026-12-22T14:43:44+00:00",
-    "duration_s": 1962.4,
-    "rows_updated": 11819,
-    "message": "11,819 filings read, 58,074 queued; 0 new listed; 46 screened out",
+    "updated": "2026-12-22T15:52:47+00:00",
+    "finished": "2026-12-22T15:52:47+00:00",
+    "last_success": "2026-12-22T15:52:47+00:00",
+    "duration_s": 1970.2,
+    "rows_updated": 11880,
+    "message": "11,880 filings read, 46,171 queued; 0 new listed; 91 screened out",
     "data_through": "2026Q3",
     "warnings": [
-     "Backfill in progress: 58,051 filings queued (2018Q1 to 2025Q3)",
+     "Backfill in progress: 46,171 filings queued (2018Q1 to 2024Q1)",
      "11 of 70,062 listed filings are missing from NSE's archive or unreadable"
     ],
     "next_run": "2026-12-22T17:23:00+00:00"
    },
    "runs": [
+    {
+     "started": "2026-12-22T15:19:57+00:00",
+     "trigger": "manual",
+     "url": "https://github.com/jadejaharsh30-tech/netra-data-universe/actions/runs/51086399416",
+     "outcome": "ok",
+     "finished": "2026-12-22T15:52:47+00:00",
+     "duration_s": 1970.2,
+     "rows": 11880,
+     "message": "11,880 filings read, 46,171 queued; 0 new listed; 91 screened out"
+    },
     {
      "started": "2026-12-22T14:46:29+00:00",
      "trigger": "code change",
@@ -456,9 +466,9 @@
     }
    ],
    "metrics": {
-    "live": 21,
+    "live": 26,
     "snapshot": 0,
-    "recipe": 13
+    "recipe": 8
    }
   },
   {
@@ -2704,8 +2714,8 @@
   }
  ],
  "totals": {
-  "live": 166,
+  "live": 171,
   "snapshot": 0,
-  "recipe": 143
+  "recipe": 138
  }
 }
