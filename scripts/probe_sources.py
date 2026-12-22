@@ -61,7 +61,7 @@ def rates_probe():
     res["links"] = links[:20]
     for u in links[:3]:
         try:
-            r = s.get(u if u.startswith("http") else "https://shillerdata.com" + u, timeout=60)
+            r = s.get(("https:" + u) if u.startswith("//") else u, timeout=60)
             fn = "tmp_samples/shiller_new." + ("xlsx" if r.content[:2] == b"PK" else "xls")
             open(fn, "wb").write(r.content); res["got_" + u[-40:]] = [r.status_code, len(r.content), fn]
             break
