@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T16:47:02+00:00",
+ "updated": "2026-12-22T17:20:01+00:00",
  "repo": "jadejaharsh30-tech/netra-data-universe",
  "agents": [
   {
@@ -396,24 +396,34 @@
    "role": "Adds up results of every NSE-listed company that files quarterly: revenue and profit growth, margins, profit-to-GDP, sector contribution, concentration, loss-makers, multibaggers, wage bill, debt, interest cover, cash flow, capex, P/E and P/B bands, market cap to GDP.",
    "status": {
     "id": "india_co",
-    "state": "running",
-    "task": "Starting (workflow_dispatch: backfill 5)",
-    "started": "2026-12-22T16:46:57+00:00",
+    "state": "ok",
+    "task": "Idle — waiting for next schedule",
+    "started": "2026-12-22T16:47:04+00:00",
     "error": null,
-    "updated": "2026-12-22T16:46:57+00:00",
-    "finished": "2026-12-22T15:52:47+00:00",
-    "last_success": "2026-12-22T15:52:47+00:00",
-    "duration_s": 1970.2,
-    "rows_updated": 11880,
-    "message": "11,880 filings read, 46,171 queued; 0 new listed; 91 screened out",
+    "updated": "2026-12-22T17:20:00+00:00",
+    "finished": "2026-12-22T17:20:00+00:00",
+    "last_success": "2026-12-22T17:20:00+00:00",
+    "duration_s": 1976.4,
+    "rows_updated": 11941,
+    "message": "11,941 filings read, 22,111 queued; 0 new listed; 114 screened out",
     "data_through": "2026Q3",
     "warnings": [
-     "Backfill in progress: 34,111 filings queued (2018Q1 to 2022Q3)",
-     "59 of 70,062 listed filings are missing from NSE's archive or unreadable"
+     "Backfill in progress: 22,111 filings queued (2018Q1 to 2020Q4)",
+     "118 of 70,062 listed filings are missing from NSE's archive or unreadable"
     ],
     "next_run": "2026-12-22T17:23:00+00:00"
    },
    "runs": [
+    {
+     "started": "2026-12-22T16:47:04+00:00",
+     "trigger": "manual",
+     "url": "https://github.com/jadejaharsh30-tech/netra-data-universe/actions/runs/51106221067",
+     "outcome": "ok",
+     "finished": "2026-12-22T17:20:00+00:00",
+     "duration_s": 1976.4,
+     "rows": 11941,
+     "message": "11,941 filings read, 22,111 queued; 0 new listed; 114 screened out"
+    },
     {
      "started": "2026-12-22T16:13:30+00:00",
      "trigger": "manual",
@@ -476,9 +486,9 @@
     }
    ],
    "metrics": {
-    "live": 27,
+    "live": 28,
     "snapshot": 0,
-    "recipe": 7
+    "recipe": 6
    }
   },
   {
@@ -2724,8 +2734,8 @@
   }
  ],
  "totals": {
-  "live": 172,
+  "live": 173,
   "snapshot": 0,
-  "recipe": 137
+  "recipe": 136
  }
 }
