@@ -10,6 +10,7 @@ Rules that keep the totals honest
   * Growth uses a common sample: a company counts only if it reported in both periods on the same basis (consolidated, else standalone).
   * Consolidated accounts are used when filed. Standalone is also read where it is needed to match an older standalone-only year.
   * Banks, NBFCs and insurers are left out of revenue, margin, debt and cash-flow totals (they stay in profit totals).
+  * "Ex one-offs" profit = reported profit minus the exceptional items in the filing (not tax-adjusted; banks and insurers don't report them).
   * Filings that cover more than one quarter, or whose size is out of line with the company's own history (unit errors), are screened out
     and listed in india_co_screened.
   * A quarter is published only once at least 97% of its filings have been tried.
@@ -46,7 +47,7 @@ EXCLUDE_NONFIN = {"RAJESHEXPO": "gold trading: revenue of lakhs of crores on alm
 T0 = time.time()
 P = pd.Period
 
-VALS = ["rev", "oi", "emp", "fin", "dep", "pbe", "pat", "eps", "shares", "assets", "equity", "debt", "cash", "cfo", "capex"]
+VALS = ["rev", "oi", "emp", "fin", "dep", "pbe", "exc", "pat", "eps", "shares", "assets", "equity", "debt", "cash", "cfo", "capex"]
 
 
 def left():
@@ -225,6 +226,10 @@ def parse(txt, fn, q, m_listed):
         r["emp"], r["fin"] = g(D, "EmployeeBenefitExpense"), g(D, "FinanceCosts")
         r["dep"] = g(D, "DepreciationDepletionAndAmortisationExpense", "DepreciationAndAmortisationExpense")
         r["pbe"] = g(D, "ProfitBeforeExceptionalItemsAndTax", "ProfitBeforeExceptionalAndExtraordinaryItemsAndTax", "ProfitBeforeTax")
+        # exceptional items: signs vary between filers, so take profit after minus profit before, and only when the filing's own figure agrees
+        gap = g(D, "ProfitBeforeTax") - r["pbe"]
+        own = abs(add(g(D, "ExceptionalItemsBeforeTax", "ExceptionalItems"), g(D, "ExtraordinaryItems")))
+        r["exc"] = gap if own > 0 and r["pbe"] != 0 and abs(abs(gap) - own) <= 0.1 * own else 0.0
         r["pat"] = nz(g(D, "ProfitOrLossAttributableToOwnersOfParent"), g(D, "ProfitLossForPeriod", "ProfitLossForThePeriod"))
         r["equity"] = nz(g(I, "EquityAttributableToOwnersOfParent"), g(I, "Equity"), g(I, "ShareholdersFunds"))
         r["debt"] = add(g(I, "BorrowingsNoncurrent", "LongTermBorrowings"), g(I, "BorrowingsCurrent", "ShortTermBorrowings"),
@@ -251,6 +256,9 @@ def parse(txt, fn, q, m_listed):
 
 def fetch_all(s, idx):
     fin = load_table("indco_fin", pd.DataFrame(columns=["q", "sym", "b", "fam", "m"] + VALS), dtype={"sym": str}, keep_default_na=False, na_values=[""])
+    if len(fin) and any(c not in fin for c in VALS):           # a column was added to the parser: read everything again
+        idx.loc[idx["st"] == "ok", ["st", "tries"]] = ["", 0]
+        fin = fin.iloc[0:0]
     todo = idx[~idx["st"].isin(["ok", "gone", "bad"]) & (idx["tries"] < 4)].sort_values(["q", "b"], ascending=[False, True])
 
     def one(t):
@@ -277,16 +285,16 @@ def fetch_all(s, idx):
             fail = 0
             for i, st, rec in ex.map(one, batch):
                 codes[st] = codes.get(st, 0) + 1
-                idx.at[i, "st"], idx.at[i, "tries"] = st, int(idx.at[i, "tries"]) + 1
+                idx.at[i, "st"], idx.at[i, "tries"] = st, int(idx.at[i, "tries"]) + (0 if st.startswith("http") else 1)
                 n += 1
                 if rec:
                     rec.update(q=idx.at[i, "q"], sym=idx.at[i, "sym"], b=idx.at[i, "b"])
                     recs.append(rec)
                 elif st not in ("gone", "bad"):
                     fail += 1
-            streak = streak + 1 if fail > len(batch) * 0.6 else 0
+            streak = streak + 1 if fail > len(batch) * 0.2 else 0
             if streak:
-                time.sleep(20)
+                time.sleep(45 * streak)
             if streak >= 4:
                 print("NSE is refusing downloads; stopping this run early")
                 break
@@ -321,8 +329,17 @@ def screen(fin):
     f["o"] = [P(q, "Q").ordinal for q in f["q"]]
     f["why"] = ""
     f.loc[f["m"].notna() & (f["m"] != 3), "why"] = "covers " + f["m"].fillna(0).astype(int).astype(str) + " months"
+    for i in f.index[f["why"].str.startswith("covers")]:       # wrong dates but a quarter's worth of revenue: keep
+        n = f[(f["sym"] == f.at[i, "sym"]) & (f["b"] == f.at[i, "b"]) & (f["why"] == "") & ((f["o"] - f.at[i, "o"]).abs() <= 4)]["rev"]
+        if len(n) >= 2 and n.median() > 5 and 0.5 < f.at[i, "rev"] / n.median() < 1.5:
+            f.at[i, "why"] = ""
     hy = f[f["m"].notna()].groupby("sym")["m"].apply(lambda x: (x == 6).mean() >= 0.6)      # small companies that report only half-yearly
     f.loc[f["sym"].isin(hy[hy].index) & (f["why"] != "") & ~f["sym"].isin(EXCLUDE_NONFIN), "why"] = "half-yearly filer"
+    sh = f[f["shares"] > 0].groupby(["sym", "b"])["shares"].median()
+
+    def eps_agrees(i):                                         # profit matches EPS x the company's usual share count: a real jump, not a unit error
+        e, n, m = f.at[i, "eps"], f.at[i, "shares"], sh.get((f.at[i, "sym"], f.at[i, "b"]), np.nan)
+        return e != 0 and n > 0 and 0.2 < n / m < 5 and 0.5 < f.at[i, "pat"] / (e * n) < 2
     ok = f["why"] == ""
     for col, floor, times in (("rev", 20, 30), ("assets", 50, 30)):
         base = f[ok & f[col].notna()].sort_values(["sym", "b", "o"])
@@ -335,6 +352,8 @@ def screen(fin):
                 med = np.median(nb)
                 if (med > floor and v[k] > 0 and med / v[k] > times and v[k] < floor) or (v[k] > floor and med > 0.05 and v[k] / med > times * 3) \
                         or (med > floor and v[k] / med > times):
+                    if col == "rev" and eps_agrees(g.index[k]):
+                        continue
                     if col == "rev":
                         f.at[g.index[k], "why"] = f"revenue ₹{v[k]:,.1f} cr against ₹{med:,.1f} cr in nearby quarters"
                     else:                                      # only the balance sheet is off: keep the P&L
@@ -440,6 +459,7 @@ def build(fin, idx, uni):
     f = f[f["why"] == ""].copy()
     f["ebitda"] = f["pbe"] + f["fin"].fillna(0) + f["dep"].fillna(0) - f["oi"].fillna(0)
     f["ebit"] = f["pbe"] + f["fin"].fillna(0)
+    f["patx"] = f["pat"] - f["exc"].fillna(0)
     ind = dict(zip(uni["sym"], uni["industry"]))
     fins = set(f.loc[f["fam"].isin(FIN_FAM), "sym"]) | {k for k, v in ind.items() if v == "Financial Services"}
     allc = set(f["sym"])
@@ -461,6 +481,7 @@ def build(fin, idx, uni):
         y, r = back(q, 4), {"quarter": q}
         r["revenue_yoy_pct"], r["companies_growth"] = growth(pf.m("rev"), q, y)
         r["pat_yoy_pct"], _ = growth(pn.m("pat"), q, y)
+        r["pat_ex_oneoffs_yoy_pct"], _ = growth(pn.m("patx"), q, y)
         r["pat_nonfin_yoy_pct"], _ = growth(pf.m("pat"), q, y)
         r["ebitda_nonfin_yoy_pct"], _ = growth(pf.m("ebitda"), q, y)
         r["wage_bill_yoy_pct"], _ = growth(pn.m("emp"), q, y)
@@ -475,11 +496,15 @@ def build(fin, idx, uni):
         r["median_operating_margin_pct"] = (x["e"] / x["r"]).median() * 100 if len(x) > 100 else np.nan
         r["ttm_revenue_growth_pct"], _ = growth(pf.ttm("rev"), q, y)
         r["ttm_pat_growth_pct"], r["companies_ttm"] = growth(pn.ttm("pat"), q, y)
+        r["ttm_pat_ex_oneoffs_growth_pct"], _ = growth(pn.ttm("patx"), q, y)
         r["ttm_pat_margin_nonfin_pct"] = ratio(pf.ttm("pat"), pf.ttm("rev"), q)
         lv = one_each(pn.ttm("pat", loose=True)[[q]].dropna())[q]
         if len(lv) > 800:
             r["ttm_pat_lakh_cr"] = lv.sum() / 1e5
             r["profit_to_gdp_pct"] = lv.sum() / gdp[q] * 100 if q in gdp.index and not np.isnan(gdp[q]) else np.nan
+            lx = one_each(pn.ttm("patx", loose=True)[[q]].dropna())[q]
+            r["ttm_oneoffs_lakh_cr"] = (lv.sum() - lx.sum()) / 1e5
+            r["profit_to_gdp_ex_oneoffs_pct"] = lx.sum() / gdp[q] * 100 if q in gdp.index and not np.isnan(gdp[q]) else np.nan
             r["top20_profit_share_pct"] = lv.nlargest(20).sum() / lv.sum() * 100
             r["pct_loss_making_firms"] = (lv < 0).mean() * 100
             r["loss_making_firms"] = int((lv < 0).sum())
@@ -495,14 +520,14 @@ def build(fin, idx, uni):
     inc = pd.DataFrame(rows).set_index("quarter")
     if len(gdp):
         inc["ttm_nominal_gdp_growth_pct"] = gdp_g.reindex(inc.index)
-        inc["pat_minus_gdp_growth_pp"] = inc["ttm_pat_growth_pct"] - inc["ttm_nominal_gdp_growth_pct"]
+        inc["pat_minus_gdp_growth_pp"] = inc["ttm_pat_ex_oneoffs_growth_pct"] - inc["ttm_nominal_gdp_growth_pct"]
     o["inc"] = inc
 
     # ---- by financial year (four quarters to March), with chained growth
     rows, ri, pi = [], 100.0, 100.0
     for q in [x for x in quarters if x.endswith("Q1")]:
-        rg, pg = inc.at[q, "ttm_revenue_growth_pct"], inc.at[q, "ttm_pat_growth_pct"]
-        r = {"fy": "FY" + q[2:4], "revenue_growth_pct": rg, "pat_growth_pct": pg, "pat_margin_nonfin_pct": inc.at[q, "ttm_pat_margin_nonfin_pct"],
+        rg, pg = inc.at[q, "ttm_revenue_growth_pct"], inc.at[q, "ttm_pat_ex_oneoffs_growth_pct"]
+        r = {"fy": "FY" + q[2:4], "revenue_growth_pct": rg, "pat_ex_oneoffs_growth_pct": pg, "pat_reported_growth_pct": inc.at[q, "ttm_pat_growth_pct"], "pat_margin_nonfin_pct": inc.at[q, "ttm_pat_margin_nonfin_pct"],
              "profit_to_gdp_pct": inc.at[q, "profit_to_gdp_pct"] if "profit_to_gdp_pct" in inc else np.nan}
         if rows and not np.isnan(rg) and not np.isnan(pg):
             ri, pi = ri * (1 + rg / 100), pi * (1 + pg / 100)
@@ -515,7 +540,7 @@ def build(fin, idx, uni):
         o["fy"] = pd.DataFrame(rows).drop(columns="_c", errors="ignore").set_index("fy").dropna(how="all")
 
     # ---- multibaggers: trailing-12M profit now vs five years ago
-    rows, T = [], pn.ttm("pat")
+    rows, T = [], pn.ttm("patx")
     for q in quarters:
         b = back(q, 20)
         if b not in T or q not in T:
@@ -544,7 +569,7 @@ def build(fin, idx, uni):
             pp = pn if fing else pf
             r = {"quarter": q, "index": g}
             r["revenue_yoy_pct"] = np.nan if fing else growth(pp.m("rev"), q, y, syms)[0]
-            r["pat_yoy_pct"] = growth(pp.m("pat"), q, y, syms)[0]
+            r["pat_yoy_pct"] = growth(pp.m("patx"), q, y, syms)[0]
             r["wage_bill_yoy_pct"] = growth(pp.m("emp"), q, y, syms)[0]
             if not fing:
                 r["ttm_revenue_growth_pct"] = growth(pp.ttm("rev"), q, y, syms)[0]
@@ -747,17 +772,17 @@ def publish(o):
     W = lambda sid, df, title, fr, note="": write_series(sid, df, AGENT, title, fr, NOTE + note)
     if "inc" in o:
         W("india_inc_quarterly", per(o["inc"], "quarter"), "India Inc. — revenue, profit, margins, wages, breadth (quarterly)", "Q",
-          "TTM = trailing four quarters. Profit = net profit attributable to owners. Operating margin leaves out other income. Profit-to-GDP uses MOSPI nominal GDP; "
+          "Ex one-offs leaves out exceptional items as filed, without a tax adjustment (Vodafone Idea booked a one-time gain of about ₹57,500 cr in Jan–Mar 2026). TTM = trailing four quarters. Profit = net profit attributable to owners. Operating margin leaves out other income. Profit-to-GDP uses MOSPI nominal GDP; "
           "for totals, a company missing one quarter is filled with the average of its other three. n500 = today's Nifty 500, so its history favours past winners. Calendar quarters (2026Q3 = Jul–Sep 2026).")
     if "fy" in o:
         W("india_inc_annual", per(o["fy"], "fy"), "India Inc. — revenue vs profit growth by financial year", "A",
-          "Growth indices chain each year's common-sample growth; the CAGR starts from the first year shown. Filings start in 2018, so earlier cycles aren't covered.")
+          "Profit growth, index and CAGR leave out exceptional items; reported growth is alongside. Growth indices chain each year's common-sample growth; the CAGR starts from the first year shown. Filings start in 2018, so earlier cycles aren't covered.")
     if "multi" in o:
         W("india_earnings_multibaggers", per(o["multi"], "quarter"), "Companies whose earnings multiplied over five years", "Q",
-          "Trailing 12M profit vs five years earlier, companies with at least ₹10 cr of profit in the base year. Delisted companies drop out, which flatters the count.")
+          "Trailing 12M profit before exceptional items vs five years earlier, companies with at least ₹10 cr of profit in the base year. Delisted companies drop out, which flatters the count.")
     if "sector" in o:
         W("india_inc_sectors_quarterly", o["sector"], "India Inc. by sector — growth, margins, share of profit growth (quarterly)", "Q",
-          "NSE's sector for each Nifty Total Market company (about 750); other companies count only in the totals. Margin percentile is against the sector's own history since 2018. "
+          "Profit growth and contribution leave out exceptional items. NSE's sector for each Nifty Total Market company (about 750); other companies count only in the totals. Margin percentile is against the sector's own history since 2018. "
           "Contribution = the sector's change in TTM profit ÷ last year's total profit.")
     if "bs" in o:
         W("india_inc_balance_halfyearly", per(o["bs"], "half_end"), "India Inc. ex-financials — debt, interest cover, cash flow, capex (half-yearly)", "H",
@@ -768,7 +793,7 @@ def publish(o):
           "NSE's sectors, Nifty Total Market companies. Trailing 12M EBITDA and capex; March and September ends.")
     if "bands" in o:
         W("india_pe_bands_monthly", o["bands"], "How stocks are spread across P/E and P/B bands (monthly)", "M",
-          "Top 500 by market cap that month (NSE market-cap file, from mid-2024). TTM profit is taken as known two months after the quarter ends. Median P/E leaves out loss-makers.")
+          "Top 500 by market cap that month (NSE market-cap file, from mid-2024). TTM profit (before exceptional items) is taken as known two months after the quarter ends. Median P/E leaves out loss-makers.")
     if "band_roe" in o:
         W("india_pe_band_roe", o["band_roe"], "ROE by P/E band — all NSE companies, latest month", "M", "ROE = TTM profit ÷ latest net worth, capped at −100% to 200% for the average.")
     if "mcap_gdp" in o:
@@ -806,7 +831,7 @@ def main():
     if last and "inc" in o:
         r = o["inc"].loc[last]
         if (not len(prev) or prev["quarter"].iloc[-1] != last) and not np.isnan(r["pat_yoy_pct"]):
-            ev.append({"kind": "data", "text": f"India Inc. {last}: profit {r['pat_yoy_pct']:+.1f}% YoY, revenue ex-financials {r['revenue_yoy_pct']:+.1f}% ({int(r['companies_growth']):,} companies)."})
+            ev.append({"kind": "data", "text": f"India Inc. {last}: profit {r['pat_yoy_pct']:+.1f}% YoY ({r['pat_ex_oneoffs_yoy_pct']:+.1f}% ex one-offs), revenue ex-financials {r['revenue_yoy_pct']:+.1f}% ({int(r['companies_growth']):,} companies)."})
     return {"rows": int(codes.get("ok", 0)), "message": f"{codes.get('ok', 0):,} filings read" + (f", {todo:,} queued" if todo else "") + f"; {n_new:,} new listed; {len(bad):,} screened out",
             "data_through": last, "events": ev, "warnings": warnings}
 

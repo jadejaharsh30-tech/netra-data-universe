@@ -132,7 +132,7 @@ OVERRIDE = {
     "US Treasury net marketable borrowing; TGA": ("tga_usd_bn", None, "global_liquidity_cycle_monthly"),
     # India Co. Fundamentals agent
     "India Co. EPS — long-run": ("eps_cagr_pct", "Last 15 years", "india_co_eps_quality"),
-    "Broad India Inc. aggregate revenue": ("pat_yoy_pct", None, "india_inc_quarterly"),
+    "Broad India Inc. aggregate revenue": ("pat_ex_oneoffs_yoy_pct", None, "india_inc_quarterly"),
     "Revenue CAGR vs PAT CAGR by cycle": ("pat_minus_revenue_cagr_pp", None, "india_inc_annual"),
     "Corporate profit-to-GDP": ("profit_to_gdp_pct", None, "india_inc_quarterly"),
     "PAT growth vs nominal GDP growth": ("pat_minus_gdp_growth_pp", None, "india_inc_quarterly"),
