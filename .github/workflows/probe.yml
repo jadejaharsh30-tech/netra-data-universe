@@ -27,6 +27,6 @@ jobs:
         run: |
           git config user.name "ndu-agents[bot]"
           git config user.email "ndu-agents@users.noreply.github.com"
-          git add status/source_probe.json status/source_probe_ownership.json
+          git add status/source_probe.json status/source_probe_ownership.json; [ -d tmp_samples ] && git add tmp_samples || true
           git commit -q -m "probe: source reachability" || exit 0
           for i in 1 2 3; do git pull -q --rebase -X theirs origin main && git push -q origin HEAD:main && exit 0; sleep 5; done
