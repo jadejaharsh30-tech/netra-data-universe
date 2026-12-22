@@ -163,6 +163,8 @@ def fmt(v, col):
         return "—"
     if "usd_bn" in col and "pct" not in col:
         return (("-" if v < 0 else "+") + f"${abs(v):,.1f}bn") if any(w in col for w in ("roll", "change", "balance", "current_account", "_net", "basic_bop")) else f"{'-' if v < 0 else ''}${abs(v):,.1f}bn"
+    if "pct_aum" in col:
+        return f"{v:+.1f}% of AUM"
     if "per_100" in col:
         return f"${v:,.1f} per $100"
     if "lakh_cr" in col:

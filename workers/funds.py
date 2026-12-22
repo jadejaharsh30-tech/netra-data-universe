@@ -132,7 +132,7 @@ def amfi(s, warnings):
     have = set(t["month"].astype(str))
     today = pd.Timestamp.today()
     months = [str(p) for p in pd.period_range("2018-04", (today - pd.DateOffset(months=1)).strftime("%Y-%m"), freq="M")]
-    bad = set(tried.loc[tried["status"] == "404", "month"].astype(str))
+    bad = set(tried.loc[tried["status"].isin(["404", "noparse"]), "month"].astype(str))   # FY2018-19 reports use a per-AMC layout: skipped
     recent = {str(pd.Period(today, "M") - k) for k in (1, 2)}
     todo = [m for m in reversed(months) if m not in have and (m not in bad or m in recent)]
     new, tr = [], []
@@ -181,8 +181,22 @@ def sebi(s, warnings):
     stale = (not len(t)) or pd.to_datetime(t["date"]).max() < pd.Timestamp.today() - pd.Timedelta(days=25)
     url = "https://www.sebi.gov.in/sebiweb/other/OtherAction.do?doMfd=yes&type=" + ("4" if stale else "2")
     try:
-        r = s.get(url, timeout=180)
-        rows = parse_sebi(r.text)
+        page = None
+        for attempt in range(3):                        # the full history page is ~18 MB; stream it and retry on a dropped connection
+            try:
+                buf = io.BytesIO()
+                with s.get(url, timeout=(30, 300), stream=True) as r:
+                    for ch in r.iter_content(1 << 16):
+                        buf.write(ch)
+                page = buf.getvalue().decode("utf-8", "ignore")
+                break
+            except Exception as e:
+                print("SEBI attempt", attempt + 1, e); time.sleep(10)
+        if page is None and url.endswith("type=4"):
+            url = url[:-1] + "2"                        # fall back to the current month so the daily series keeps going
+            page = s.get(url, timeout=60).text
+            warnings.append("SEBI full MF history didn't download; took the current month only (history retried next run)")
+        rows = parse_sebi(page or "")
         if not rows:
             raise RuntimeError("no rows parsed")
         nd = pd.DataFrame(rows)
