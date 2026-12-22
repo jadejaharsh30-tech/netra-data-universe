@@ -221,8 +221,9 @@ def compute():
     val = load_table("valuation_daily").assign(date=lambda x: pd.to_datetime(x["date"]))
     n50 = val[val["index"] == "NIFTY 50"].set_index("date")["close"].sort_index()
     vm = series_json("india_co_valuations_monthly")
-    vpe = vm.pivot(index="month", columns="index", values="pe"); vpb = vm.pivot(index="month", columns="index", values="pb")
-    veps = vm[vm["index"] == "NIFTY 50"].set_index("month")["eps"]
+    # P/E on one earnings basis (Valuation agent): older Nifty 50 P/Es are scaled; Midcap 150 starts in Mar-2021, where its basis changed too much to scale
+    vpe = vm.pivot(index="month", columns="index", values="pe_consolidated_basis"); vpb = vm.pivot(index="month", columns="index", values="pb")
+    vn = vm[vm["index"] == "NIFTY 50"].set_index("month"); veps = vn["close"] / vn["pe_consolidated_basis"]
     for d_ in (vpe, vpb):
         d_.index = pd.PeriodIndex(d_.index, freq="M")
     veps.index = pd.PeriodIndex(veps.index, freq="M")
@@ -298,13 +299,7 @@ def compute():
     if "india_vix" in daily:
         vmo = daily["india_vix"].resample("ME").mean(); vmo.index = vmo.index.to_period("M")
         mr["india_vix_month_avg"] = vmo; mr["india_vix_pctile"] = pct_rank_expanding(vmo.dropna(), 12).reindex(mr.index)
-    eps_c = veps.copy()
-    try:
-        splice = val[(val["index"] == "NIFTY 50") & (val["date"] <= "2021-03-30")]["pe"].iloc[-1] / val[(val["index"] == "NIFTY 50") & (val["date"] == "2021-03-31")]["pe"].iloc[0]
-        eps_c[eps_c.index < pd.Period("2021-03", "M")] *= splice
-    except Exception:
-        pass
-    mr["price_to_peak_eps"] = (n50m / eps_c.reindex(n50m.index).cummax())
+    mr["price_to_peak_eps"] = (n50m / veps.reindex(n50m.index).cummax())
     # US realized vol vs VIX, volatility composite
     try:
         spx = load("SP500"); vix_us = load("VIXCLS")
@@ -374,12 +369,7 @@ def compute():
     # ---- base-rate tables (Nifty 50 TRI) ----
     n50t = tm["NIFTY 50"].dropna()
     fwd = lambda yrs: ((n50t.shift(-12 * yrs) / n50t) ** (1 / yrs) - 1) * 100
-    pe = vpe["NIFTY 50"].reindex(n50t.index)
-    pe_c = pe.copy()
-    try:
-        pe_c[pe_c.index < pd.Period("2021-03", "M")] /= splice   # standalone P/E on a consolidated basis
-    except Exception:
-        pass
+    pe_c = vpe["NIFTY 50"].reindex(n50t.index)            # one earnings basis throughout
     b = pd.DataFrame({"pe": pe_c, "f3": fwd(3), "f5": fwd(5)}).dropna(subset=["pe"])
     b["q"] = pd.qcut(b["pe"], 5, labels=False) + 1
     tq = b.groupby("q").agg(pe_from=("pe", "min"), pe_to=("pe", "max"), next_3y_cagr_pct=("f3", "mean"), next_5y_cagr_pct=("f5", "mean"),
@@ -499,7 +489,7 @@ def main():
     ms, mr, daily, tables = compute()
     k = lambda d_: d_.rename_axis("month").reset_index().assign(month=lambda x: x["month"].astype(str))
     write_series("market_structure_signals_monthly", k(ms), AGENT, "Market structure — size, style and sector ratios (TRI), monthly", "M",
-                 "Ratios of total-return indices with their percentile in their own history. Valuation spreads from Valuation agent P/E and P/B.")
+                 "Ratios of total-return indices with their percentile in their own history. Valuation spreads from Valuation agent P/E and P/B; the midcap P/E premium starts in Mar-2021, when NSE moved P/E to consolidated earnings.")
     write_series("nifty_regime_monthly", k(mr), AGENT, "Nifty regime — streaks, drawdowns, VIX, breadth, positioning, volatility — monthly", "M",
                  "Breadth uses today's Nifty 500 constituents (survivorship bias) and starts in 2024. PSU share uses today's Nifty PSE constituents.")
     dly = daily.drop(columns=["nifty50", "dma200"]).dropna(how="all")

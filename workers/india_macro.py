@@ -96,7 +96,16 @@ def cpi(m):
         rows = []
         for ser in ("Back", "Current"):
             rows += m.rows("CPI", {"base_year": "2012", "series": ser, "state_code": "99", "sector_code": str(sector), "group_code": str(group)})
-        rows = [r for r in rows if str(r.get("subgroup") or "Overall").strip().lower().endswith("overall")]   # a group also returns its sub-groups
+        total = lambda rr: [r for r in rr if str(r.get("subgroup") or "Overall").strip().lower().endswith("overall")]   # a group also returns its sub-groups
+        rows = total(rows)
+        # MOSPI's pages can overlap, which drops a row here and there: ask for any missing month on its own
+        have = sorted({month_of(r) for r in rows if month_of(r)})
+        for p in [x for x in pd.period_range(have[0], have[-1], freq="M") if x not in have][:12] if have else []:
+            try:
+                rows += total(m.rows("CPI", {"base_year": "2012", "series": "Back" if p.year < 2013 else "Current", "state_code": "99", "sector_code": str(sector),
+                                             "group_code": str(group), "year": str(p.year), "month_code": str(p.month)}))
+            except RuntimeError as e:
+                print("CPI gap", p, e)
         s = pd.Series({month_of(r): num(pick(r, "inflation")) for r in rows if month_of(r)}).sort_index()
         i = pd.Series({month_of(r): num(pick(r, "index")) for r in rows if month_of(r)}).sort_index()
         return s, i
