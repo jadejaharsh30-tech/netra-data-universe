@@ -1,52 +1,256 @@
 {
- "probed": "2026-12-22T05:49:59+00:00",
+ "probed": "2026-12-22T05:53:34+00:00",
  "rates": {
-  "em_monthly_1988": {
+  "msci_World": [
+   990100,
+   3,
+   4740.97
+  ],
+  "msci_ACWI": [
+   892400,
+   3,
+   1087.53
+  ],
+  "msci_EM": [
+   891800,
+   3,
+   1525.46
+  ],
+  "msci_India": [
+   935600,
+   3,
+   1025.46
+  ],
+  "msci_China": [
+   302400,
+   3,
+   64.94
+  ],
+  "msci_China_iso": [
+   915600,
+   0,
+   ""
+  ],
+  "msci_Taiwan": [
+   915800,
+   3,
+   1633.74
+  ],
+  "msci_Korea": [
+   941000,
+   3,
+   1139.22
+  ],
+  "msci_Brazil": [
+   907600,
+   3,
+   1668.24
+  ],
+  "msci_SouthAfrica": [
+   971000,
+   3,
+   650.65
+  ],
+  "msci_Mexico": [
+   948400,
+   0,
+   ""
+  ],
+  "msci_Indonesia": [
+   936000,
+   0,
+   ""
+  ],
+  "msci_Thailand": [
+   976400,
+   0,
+   ""
+  ],
+  "msci_Malaysia": [
+   945800,
+   0,
+   ""
+  ],
+  "msci_Philippines": [
+   960800,
+   0,
+   ""
+  ],
+  "msci_Poland": [
+   961600,
+   3,
+   1051.55
+  ],
+  "msci_Turkey": [
+   979200,
+   3,
+   290.12
+  ],
+  "msci_SaudiArabia": [
+   968200,
+   0,
+   ""
+  ],
+  "msci_USA": [
+   984000,
+   3,
+   7054.75
+  ],
+  "msci_Japan": [
+   939200,
+   3,
+   5350.93
+  ],
+  "msci_UK": [
+   982600,
+   3,
+   1670.1
+  ],
+  "msci_Germany": [
+   927600,
+   0,
+   ""
+  ],
+  "msci_France": [
+   925000,
+   3,
+   2685.48
+  ],
+  "msci_EMAsia": [
+   891600,
+   0,
+   ""
+  ],
+  "msci_EMLatAm": [
+   891700,
+   0,
+   ""
+  ],
+  "msci_WorldValue": [
+   705130,
+   3,
+   2136.47
+  ],
+  "msci_WorldGrowth": [
+   705132,
+   0,
+   ""
+  ],
+  "msci_WorldQuality": [
+   702787,
+   3,
+   5085.83
+  ],
+  "msci_WorldMomentum": [
+   703755,
+   3,
+   4851.24
+  ],
+  "msci_WorldSmall": [
+   106230,
+   3,
+   727.18
+  ],
+  "msci_WorldMid": [
+   106231,
+   3,
+   1304.99
+  ],
+  "msci_EMSmall": [
+   132237,
+   3,
+   613.56
+  ],
+  "msci_ACWIIT": [
+   106798,
+   3,
+   529.0
+  ],
+  "shiller_xls": {
    "status": 200,
-   "bytes": 301,
-   "snip": "{\"timestamp\":\"Dec 22, 2026, 5:49:59\u202fAM\",\"user\":\"sys_x_bmapip01\",\"error_code\":\" 100 100\",\"error_message\":\" null Invalid Parameter start_date : '19871231. Calculation date cannot be earlier than 19970101' null Invalid Parameter end_date : '19900131. Calculation date cannot be earlier than 19970101'\"}"
+   "bytes": 1628672,
+   "ct": "application/vnd.ms-excel",
+   "snip": ""
   },
-  "em_gross_daily": {
+  "shiller_page": {
    "status": 200,
-   "bytes": 857,
-   "snip": "{\"msci_index_code\":\"891800\",\"index_variant_type\":\"GRTR\",\"ISO_currency_symbol\":\"USD\",\"indexes\":{\"INDEX_LEVELS\":[{\"level_eod\":4254.575639269799,\"calc_date\":20261201},{\"level_eod\":4242.470162977825,\"calc_date\":20261202},{\"level_eod\":4282.804127980949,\"calc_date\":20261203},{\"level_eod\":4187.533774073496"
+   "bytes": 121558,
+   "ct": "text/html;charset=utf-8",
+   "snip": "<!DOCTYPE html><html lang=\"en-US\"><head><meta charSet=\"utf-8\"/><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/><title>Shiller"
   },
-  "multi_codes": {
+  "french_ff5": {
    "status": 200,
-   "bytes": 328,
-   "snip": "{\"msci_index_code\":\"891800\",\"index_variant_type\":\"STRD\",\"ISO_currency_symbol\":\"USD\",\"indexes\":{\"INDEX_LEVELS\":[{\"level_eod\":1525.4645405878866,\"calc_date\":20261201},{\"level_eod\":1520.9019941459057,\"calc_date\":20261202},{\"level_eod\":1534.944536173407,\"calc_date\":20261203},{\"level_eod\":1500.7884842913993,\"calc_date\":20261204}]}}"
+   "bytes": 11961,
+   "ct": "application/x-zip-compressed",
+   "snip": ""
   },
-  "local_ccy": {
-   "status": 200,
-   "bytes": 327,
-   "snip": "{\"msci_index_code\":\"935600\",\"index_variant_type\":\"STRD\",\"ISO_currency_symbol\":\"INR\",\"indexes\":{\"INDEX_LEVELS\":[{\"level_eod\":3077.12446355022,\"calc_date\":20261201},{\"level_eod\":3050.8280321722978,\"calc_date\":20261202},{\"level_eod\":3049.9098550356834,\"calc_date\":20261203},{\"level_eod\":3052.37964472831"
-  },
-  "search_india": {
-   "status": 200,
-   "bytes": 14,
-   "snip": "{\"indexes\":[]}"
-  },
-  "index_list": {
+  "french_dev_mom": {
    "status": 404,
-   "bytes": 431,
-   "snip": "<!doctype html><html lang=\"en\"><head><title>HTTP Status 404 \u2013 Not Found</title><style type=\"text/css\">body {font-family:Tahoma,Arial,sans-serif;} h1, h2, h3, b {color:white;background-color:#525D76;} h1 {font-size:22px;} h2 {font-size:16px;} h3 {font-size:14px;} p {font-size:12px;} a {color:black;} .line {height:1px;background-color:#525D76;border:none;}</style></head><body><h1>HTTP Status 404 \u2013 Not Found</h1></body></html>"
+   "bytes": 1245,
+   "ct": "text/html",
+   "snip": "<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Strict//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd\">\r\n<html xmlns=\"http://www.w3.org/1999/xhtml\">\r\n<head>\r\n<meta http-equiv=\"Content-Type\" cont"
   },
-  "eod_page": {
+  "gscpi": {
    "status": 200,
-   "bytes": 1838,
-   "snip": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1, shrink-to-fit=no\"><title>Challenge Validation</title><link rel=\"stylesheet\" type=\"text/css\" href=\"/-Y5Ycg5bq9TITNM6LQ/VQ/ah1lAWY3PQQ/JWMMc/xh5OhVY\"><script type=\"text/javasc"
+   "bytes": 278528,
+   "ct": "application/vnd.ms-excel",
+   "snip": ""
   },
-  "index_profile": {
-   "status": 200,
-   "bytes": 1838,
-   "snip": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1, shrink-to-fit=no\"><title>Challenge Validation</title><link rel=\"stylesheet\" type=\"text/css\" href=\"/-Y5Ycg5bq9TITNM6LQ/VQ/ah1lAWY3PQQ/JWMMc/xh5OhVY\"><script type=\"text/javasc"
-  },
-  "fundamentals": {
+  "cpb_page": {
    "status": 404,
-   "bytes": 431,
-   "snip": "<!doctype html><html lang=\"en\"><head><title>HTTP Status 404 \u2013 Not Found</title><style type=\"text/css\">body {font-family:Tahoma,Arial,sans-serif;} h1, h2, h3, b {color:white;background-color:#525D76;} h1 {font-size:22px;} h2 {font-size:16px;} h3 {font-size:14px;} p {font-size:12px;} a {color:black;} .line {height:1px;background-color:#525D76;border:none;}</style></head><body><h1>HTTP Status 404 \u2013 N"
+   "bytes": 74618,
+   "ct": "text/html; charset=utf-8",
+   "snip": "<!DOCTYPE html>\n<html lang=\"en\" dir=\"ltr\">\n  <head>\n    <meta charset=\"utf-8\" />\n<script>var _paq = _paq || [];(function(){var u=((\"https:\" == document.location.protocol) ? \"https://www.cpb.nl/analytics/\" : \"http://www.cpb.nl/analytics/\");_paq.push([\"setSiteId\", \"1\"]);_paq.push([\"setTrackerUrl\", u+\""
   },
-  "eod_js": [],
-  "eod_api": []
+  "oecd_cli": {
+   "status": 200,
+   "bytes": 12955,
+   "ct": "application/vnd.sdmx.data+csv; charset=u",
+   "snip": ""
+  },
+  "multpl_pe": "ConnectionError: HTTPSConnectionPool(host='www.multpl.com', port=443): Max retries exceeded with url: /s-p-500-pe-ratio/table/by-month (C",
+  "multpl_cape": "ConnectionError: HTTPSConnectionPool(host='www.multpl.com', port=443): Max retries exceeded with url: /shiller-pe/table/by-month (Caused ",
+  "ember_api": {
+   "status": 403,
+   "bytes": 27,
+   "ct": "application/json",
+   "snip": "{\"detail\":\"No API key set\"}"
+  },
+  "ember_csv": {
+   "status": 403,
+   "bytes": 5482,
+   "ct": "text/html; charset=UTF-8",
+   "snip": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta nam"
+  },
+  "ecb_bs": {
+   "status": 200,
+   "bytes": 901,
+   "ct": "text/csv",
+   "snip": "KEY,FREQ,REF_AREA,BS_REP_SECTOR,BS_ITEM,COUNT_AREA,CURRENCY_TRANS,TIME_PERIOD,OBS_VALUE,OBS_STATUS,OBS_CONF,OBS_PRE_BREAK,OBS_COM,TIME_FORMAT,BREAKS,COLLECTION,COMPILING_ORG,DISS_ORG,PUBL_ECB,PUBL_MU,PUBL_PUBLIC,AGG_EQUN,COMPILATION,COVERAGE,DECIMALS,SOURCE_AGENCY,TITLE,TITLE_COMPL,UNIT,UNIT_MULT\r\nI"
+  },
+  "boj_bs": {
+   "status": 200,
+   "bytes": 141796,
+   "ct": "text/html",
+   "snip": "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01//EN\"\n\"http://www.w3.org/TR/html4/strict.dtd\">\n<html lang=\"en\">\n<head>\n<meta http-equiv=\"Content-Type\" content=\"text/html; charset=Shift_JIS\">\n<meta http-eq"
+  },
+  "drewry": {
+   "status": 200,
+   "bytes": 119054,
+   "ct": "text/html;charset=UTF-8",
+   "snip": "<!DOCTYPE html>\n<html lang=\"En\"> \n<head>\n<!-- Affino, www.affino.com -->\n<meta charset=\"UTF-8\">\n<link rel=\"preconnect\" href=\"https://d3oqpwy03c1jnz.cloudfront.net\">\n<link rel=\"dns-prefetch\" href=\"//d3"
+  },
+  "wfe": {
+   "status": 200,
+   "bytes": 50138,
+   "ct": "text/html; charset=utf-8",
+   "snip": "<!DOCTYPE html>\n<html>\n  <head>\n    <title>Focus Issue 114: December 2026 | The World Federation of Exchanges</title>\n    \n    \n            \n            \n    \n    <meta name=\"robots\" content=\",\">\n\n   "
+  },
+  "cofer_imf": {
+   "status": 403,
+   "bytes": 407,
+   "ct": "text/html",
+   "snip": "<HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;data&#46;imf&#46;org&#47;en&#47;datasets&#47;IMF&#46;STA&#58;CO"
+  }
  }
 }
