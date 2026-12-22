@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T18:38:18+00:00",
+ "updated": "2026-12-22T18:38:47+00:00",
  "repo": "jadejaharsh30-tech/netra-data-universe",
  "agents": [
   {
@@ -396,16 +396,16 @@
    "role": "Adds up results of every NSE-listed company that files quarterly: revenue and profit growth, margins, profit-to-GDP, sector contribution, concentration, loss-makers, multibaggers, wage bill, debt, interest cover, cash flow, capex, P/E and P/B bands, market cap to GDP.",
    "status": {
     "id": "india_co",
-    "state": "ok",
-    "task": "Idle — waiting for next schedule",
-    "started": "2026-12-22T18:05:19+00:00",
+    "state": "running",
+    "task": "Starting (push: schedule)",
+    "started": "2026-12-22T18:38:41+00:00",
     "error": null,
-    "updated": "2026-12-22T18:38:12+00:00",
-    "finished": "2026-12-22T18:38:12+00:00",
-    "last_success": "2026-12-22T18:38:12+00:00",
-    "duration_s": 1973.2,
-    "rows_updated": 11877,
-    "message": "11,877 filings read, 10,231 queued; 0 new listed; 124 screened out",
+    "updated": "2026-12-22T18:38:41+00:00",
+    "finished": "2026-12-22T17:20:00+00:00",
+    "last_success": "2026-12-22T17:20:00+00:00",
+    "duration_s": 1976.4,
+    "rows_updated": 11941,
+    "message": "11,941 filings read, 22,111 queued; 0 new listed; 114 screened out",
     "data_through": "2026Q3",
     "warnings": [
      "Backfill in progress: 10,231 filings queued (2018Q1 to 2019Q3)",
