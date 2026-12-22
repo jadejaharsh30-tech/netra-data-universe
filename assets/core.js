@@ -78,9 +78,7 @@ const getJSON = (p, fresh) => fetch(p + (fresh ? '?t=' + Math.floor(Date.now() /
 
 // Readings held back because the source data is wrong there. Each has a reason, shown in "Source and data".
 // Delete a line once the agent that owns the series has been fixed.
-export const HOLD = [
-  { ds: 'market_structure_signals_monthly', c: /pe_premium_to_nifty50/, drop: t => t < '2021-03', why: 'NSE moved P/E to consolidated earnings in March 2021. That changed the midcap P/E far more than the Nifty’s, so earlier premiums (up to 285%) can’t be compared with today’s.' }
-];
+export const HOLD = [];
 export class Dataset {
   constructor(j) { Object.assign(this, j);
     // "2001-02" is a fiscal year here but February everywhere else, so relabel it
