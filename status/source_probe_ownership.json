@@ -1,629 +1,1065 @@
 {
- "probed": "2026-12-22T13:26:36+00:00",
+ "probed": "2026-12-22T18:18:15+00:00",
  "rates": {
-  "ind_niftytotalmarket_list.csv@nsearchives.nseindia.com": [
-   200,
-   49134,
-   "Company Name,Industry,Symbol,Series,ISIN Code\n360 ONE WAM Ltd.,Financial Services,360ONE,EQ,INE466L01038\nABB India Ltd.,"
+  "n": 2340,
+  "rows_oct19": [
+   {
+    "baseyear": "2012",
+    "year": 2019,
+    "month": "October",
+    "state": "All India",
+    "sector": "Combined",
+    "group": "Food and Beverages",
+    "subgroup": "Sugar and Confectionery",
+    "index": "114.0",
+    "inflation": "1.33",
+    "status": "F"
+   },
+   {
+    "baseyear": "2012",
+    "year": 2019,
+    "month": "October",
+    "state": "All India",
+    "sector": "Combined",
+    "group": "Food and Beverages",
+    "subgroup": "Spices",
+    "index": "145.4",
+    "inflation": "3.86",
+    "status": "F"
+   },
+   {
+    "baseyear": "2012",
+    "year": 2019,
+    "month": "October",
+    "state": "All India",
+    "sector": "Combined",
+    "group": "Food and Beverages",
+    "subgroup": "Pulses and Products",
+    "index": "132.5",
+    "inflation": "11.72",
+    "status": "F"
+   },
+   {
+    "baseyear": "2012",
+    "year": 2019,
+    "month": "October",
+    "state": "All India",
+    "sector": "Combined",
+    "group": "Food and Beverages",
+    "subgroup": "Non-alcoholic Beverages",
+    "index": "135.1",
+    "inflation": "2.58",
+    "status": "F"
+   },
+   {
+    "baseyear": "2012",
+    "year": 2019,
+    "month": "October",
+    "state": "All India",
+    "sector": "Combined",
+    "group": "Food and Beverages",
+    "subgroup": "Prepared Meals, Snacks, Sweets etc.",
+    "index": "157.1",
+    "inflation": "2.21",
+    "status": "F"
+   },
+   {
+    "baseyear": "2012",
+    "year": 2019,
+    "month": "October",
+    "state": "All India",
+    "sector": "Combined",
+    "group": "Food and Beverages",
+    "subgroup": "Cereals and Products",
+    "index": "141.8",
+    "inflation": "2.16",
+    "status": "F"
+   },
+   {
+    "baseyear": "2012",
+    "year": 2019,
+    "month": "October",
+    "state": "All India",
+    "sector": "Combined",
+    "group": "Food and Beverages",
+    "subgroup": "Meat and Fish",
+    "index": "161.0",
+    "inflation": "9.75",
+    "status": "F"
+   },
+   {
+    "baseyear": "2012",
+    "year": 2019,
+    "month": "October",
+    "state": "All India",
+    "sector": "Combined",
+    "group": "Food and Beverages",
+    "subgroup": "Egg",
+    "index": "142.6",
+    "inflation": "6.26",
+    "status": "F"
+   },
+   {
+    "baseyear": "2012",
+    "year": 2019,
+    "month": "October",
+    "state": "All India",
+    "sector": "Combined",
+    "group": "Food and Beverages",
+    "subgroup": "Milk and Products",
+    "index": "146.2",
+    "inflation": "3.10",
+    "status": "F"
+   },
+   {
+    "baseyear": "2012",
+    "year": 2019,
+    "month": "October",
+    "state": "All India",
+    "sector": "Combined",
+    "group": "Food and Beverages",
+    "subgroup": "Food and Beverages-Overall",
+    "index": "149.6",
+    "inflation": "6.93",
+    "status": "F"
+   },
+   {
+    "baseyear": "2012",
+    "year": 2019,
+    "month": "October",
+    "state": "All India",
+    "sector": "Combined",
+    "group": "Food and Beverages",
+    "subgroup": "Oils and Fats",
+    "index": "123.9",
+    "inflation": "1.98",
+    "status": "F"
+   },
+   {
+    "baseyear": "2012",
+    "year": 2019,
+    "month": "October",
+    "state": "All India",
+    "sector": "Combined",
+    "group": "Food and Beverages",
+    "subgroup": "Fruits",
+    "index": "148.0",
+    "inflation": "4.08",
+    "status": "F"
+   },
+   {
+    "baseyear": "2012",
+    "year": 2019,
+    "month": "October",
+    "state": "All India",
+    "sector": "Combined",
+    "group": "Food and Beverages",
+    "subgroup": "Vegetables",
+    "index": "188.4",
+    "inflation": "26.10",
+    "status": "F"
+   }
   ],
-  "ind_niftytotalmarket_list.csv@www.niftyindices.com": [
-   200,
-   49134,
-   "Company Name,Industry,Symbol,Series,ISIN Code\n360 ONE WAM Ltd.,Financial Services,360ONE,EQ,INE466L01038\nABB India Ltd.,"
+  "rows_2012": [
+   {
+    "baseyear": "2012",
+    "year": 2012,
+    "month": "February",
+    "state": "All India",
+    "sector": "Combined",
+    "group": "Food and Beverages",
+    "subgroup": "Food and Beverages-Overall",
+    "index": "94.2",
+    "inflation": "5.49",
+    "status": "F"
+   },
+   {
+    "baseyear": "2012",
+    "year": 2012,
+    "month": "February",
+    "state": "All India",
+    "sector": "Combined",
+    "group": "Food and Beverages",
+    "subgroup": "Cereals and Products",
+    "index": "95.2",
+    "inflation": "2.48",
+    "status": "F"
+   },
+   {
+    "baseyear": "2012",
+    "year": 2012,
+    "month": "February",
+    "state": "All India",
+    "sector": "Combined",
+    "group": "Food and Beverages",
+    "subgroup": "Meat and Fish",
+    "index": "94.4",
+    "inflation": "10.02",
+    "status": "F"
+   },
+   {
+    "baseyear": "2012",
+    "year": 2012,
+    "month": "February",
+    "state": "All India",
+    "sector": "Combined",
+    "group": "Food and Beverages",
+    "subgroup": "Egg",
+    "index": "95.8",
+    "inflation": "6.80",
+    "status": "F"
+   },
+   {
+    "baseyear": "2012",
+    "year": 2012,
+    "month": "February",
+    "state": "All India",
+    "sector": "Combined",
+    "group": "Food and Beverages",
+    "subgroup": "Milk and Products",
+    "index": "96.4",
+    "inflation": "15.04",
+    "status": "F"
+   },
+   {
+    "baseyear": "2012",
+    "year": 2012,
+    "month": "February",
+    "state": "All India",
+    "sector": "Combined",
+    "group": "Food and Beverages",
+    "subgroup": "Oils and Fats",
+    "index": "93.9",
+    "inflation": "13.13",
+    "status": "F"
+   },
+   {
+    "baseyear": "2012",
+    "year": 2012,
+    "month": "February",
+    "state": "All India",
+    "sector": "Combined",
+    "group": "Food and Beverages",
+    "subgroup": "Fruits",
+    "index": "93.3",
+    "inflation": "9.64",
+    "status": "F"
+   },
+   {
+    "baseyear": "2012",
+    "year": 2012,
+    "month": "February",
+    "state": "All India",
+    "sector": "Combined",
+    "group": "Food and Beverages",
+    "subgroup": "Vegetables",
+    "index": "86.5",
+    "inflation": "-10.82",
+    "status": "F"
+   },
+   {
+    "baseyear": "2012",
+    "year": 2012,
+    "month": "February",
+    "state": "All India",
+    "sector": "Combined",
+    "group": "Food and Beverages",
+    "subgroup": "Pulses and Products",
+    "index": "94.2",
+    "inflation": "2.28",
+    "status": "F"
+   },
+   {
+    "baseyear": "2012",
+    "year": 2012,
+    "month": "February",
+    "state": "All India",
+    "sector": "Combined",
+    "group": "Food and Beverages",
+    "subgroup": "Sugar and Confectionery",
+    "index": "93.8",
+    "inflation": "3.19",
+    "status": "F"
+   },
+   {
+    "baseyear": "2012",
+    "year": 2012,
+    "month": "February",
+    "state": "All India",
+    "sector": "Combined",
+    "group": "Food and Beverages",
+    "subgroup": "Spices",
+    "index": "99.6",
+    "inflation": "4.40",
+    "status": "F"
+   },
+   {
+    "baseyear": "2012",
+    "year": 2012,
+    "month": "February",
+    "state": "All India",
+    "sector": "Combined",
+    "group": "Food and Beverages",
+    "subgroup": "Non-alcoholic Beverages",
+    "index": "96.6",
+    "inflation": "7.10",
+    "status": "F"
+   },
+   {
+    "baseyear": "2012",
+    "year": 2012,
+    "month": "February",
+    "state": "All India",
+    "sector": "Combined",
+    "group": "Food and Beverages",
+    "subgroup": "Prepared Meals, Snacks, Sweets etc.",
+    "index": "95.6",
+    "inflation": "12.47",
+    "status": "F"
+   }
   ],
-  "ind_nifty50list.csv@nsearchives.nseindia.com": [
-   200,
-   3344,
-   "Company Name,Industry,Symbol,Series,ISIN Code\nAdani Enterprises Ltd.,Metals & Mining,ADANIENT,EQ,INE423A01024\nAdani Port"
+  "general_oct19": [
+   {
+    "baseyear": "2012",
+    "year": 2019,
+    "month": "October",
+    "state": "All India",
+    "sector": "Combined",
+    "group": "General",
+    "subgroup": "General-Overall",
+    "index": "147.2",
+    "inflation": "4.62",
+    "status": "F"
+   }
   ],
-  "ind_nifty50list.csv@www.niftyindices.com": [
-   200,
-   3344,
-   "Company Name,Industry,Symbol,Series,ISIN Code\nAdani Enterprises Ltd.,Metals & Mining,ADANIENT,EQ,INE423A01024\nAdani Port"
+  "general_apr20": [
+   {
+    "baseyear": "2012",
+    "year": 2020,
+    "month": "May",
+    "state": "All India",
+    "sector": "Combined",
+    "group": "General",
+    "subgroup": "General-Overall",
+    "index": "150.9",
+    "inflation": null,
+    "status": "F*"
+   },
+   {
+    "baseyear": "2012",
+    "year": 2020,
+    "month": "April",
+    "state": "All India",
+    "sector": "Combined",
+    "group": "General",
+    "subgroup": "General-Overall",
+    "index": "151.4",
+    "inflation": null,
+    "status": "F*"
+   }
   ],
-  "2018Q2|INDAS": {
-   "filings": 1470,
-   "ok": "24/24",
-   "tags": {
-    "EmployeeBenefitExpense": 24,
-    "FinanceCosts": 24,
-    "ProfitBeforeExceptionalItemsAndTax": 24,
-    "ProfitLossForPeriod": 24,
-    "ProfitOrLossAttributableToOwnersOfParent": 17,
-    "DateOfStartOfReportingPeriod": 24,
-    "RevenueFromOperations": 24
-   }
-  },
-  "2018Q2|NONINDAS": {
-   "filings": 46,
-   "ok": "3/5",
-   "tags": {
-    "EmployeeBenefitExpense": 3,
-    "FinanceCosts": 3,
-    "ProfitLossForThePeriod": 3,
-    "RevenueFromOperations": 3
-   }
-  },
-  "2018Q2|BANKING": {
-   "filings": 40,
-   "ok": "3/5",
-   "tags": {
-    "ProfitLossForThePeriod": 3
-   }
-  },
-  "2019Q1|INDAS": {
-   "filings": 1373,
-   "ok": "21/24",
-   "tags": {
-    "EmployeeBenefitExpense": 21,
-    "FinanceCosts": 21,
-    "ProfitBeforeExceptionalItemsAndTax": 21,
-    "ProfitLossForPeriod": 21,
-    "ProfitOrLossAttributableToOwnersOfParent": 7,
-    "DateOfStartOfReportingPeriod": 21,
-    "RevenueFromOperations": 21
-   }
-  },
-  "2019Q1|NONINDAS": {
-   "filings": 37,
-   "ok": "5/5",
-   "tags": {
-    "EmployeeBenefitExpense": 5,
-    "FinanceCosts": 5,
-    "ProfitLossForThePeriod": 5,
-    "RevenueFromOperations": 5
-   }
-  },
-  "2019Q1|BANKING": {
-   "filings": 30,
-   "ok": "1/5",
-   "tags": {
-    "ProfitLossForThePeriod": 1
-   }
-  },
-  "2019Q3|INDAS": {
-   "filings": 1761,
-   "ok": "24/24",
-   "tags": {
-    "EmployeeBenefitExpense": 24,
-    "FinanceCosts": 24,
-    "ProfitBeforeExceptionalItemsAndTax": 24,
-    "ProfitLossForPeriod": 24,
-    "ProfitOrLossAttributableToOwnersOfParent": 7,
-    "DateOfStartOfReportingPeriod": 24,
-    "RevenueFromOperations": 24
-   }
-  },
-  "2019Q3|NONINDAS": {
-   "filings": 3,
-   "ok": "3/3",
-   "tags": {
-    "EmployeeBenefitExpense": 3,
-    "FinanceCosts": 3,
-    "ProfitLossForThePeriod": 3,
-    "RevenueFromOperations": 3
-   }
-  },
-  "2019Q3|BANKING": {
-   "filings": 2,
-   "ok": "2/2",
-   "tags": {
-    "ProfitLossForThePeriod": 2
-   }
-  },
-  "2020Q1|INDAS": {
-   "filings": 2434,
-   "ok": "24/24",
-   "tags": {
-    "EmployeeBenefitExpense": 24,
-    "FinanceCosts": 24,
-    "ProfitBeforeExceptionalItemsAndTax": 24,
-    "ProfitLossForPeriod": 24,
-    "ProfitOrLossAttributableToOwnersOfParent": 12,
-    "DateOfStartOfReportingPeriod": 24,
-    "RevenueFromOperations": 24
-   }
-  },
-  "2020Q1|NBFC_INDAS": {
-   "filings": 125,
-   "ok": "5/5",
-   "tags": {
-    "Borrowings": 4,
-    "EmployeeBenefitExpense": 5,
-    "FinanceCosts": 5,
-    "ProfitBeforeExceptionalItemsAndTax": 5,
-    "ProfitLossForPeriod": 4,
-    "ProfitOrLossAttributableToOwnersOfParent": 4,
-    "DateOfStartOfReportingPeriod": 5,
-    "RevenueFromOperations": 5
-   }
-  },
-  "2020Q1|BANKING": {
-   "filings": 37,
-   "ok": "5/5",
-   "tags": {
-    "ProfitLossForThePeriod": 5
-   }
-  },
-  "2020Q1|NONINDAS": {
-   "filings": 7,
-   "ok": "5/5",
-   "tags": {
-    "EmployeeBenefitExpense": 5,
-    "FinanceCosts": 5,
-    "ProfitLossForThePeriod": 5,
-    "RevenueFromOperations": 5
-   }
-  },
-  "2020Q3|INDAS": {
-   "filings": 1945,
-   "ok": "24/24",
-   "tags": {
-    "CashFlowsFromUsedInOperatingActivities": 24,
-    "PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities": 24,
-    "EmployeeBenefitExpense": 24,
-    "FinanceCosts": 24,
-    "ProfitBeforeExceptionalItemsAndTax": 24,
-    "ProfitLossForPeriod": 24,
-    "ProfitOrLossAttributableToOwnersOfParent": 10,
-    "DateOfStartOfReportingPeriod": 24,
-    "RevenueFromOperations": 24
-   }
-  },
-  "2020Q3|NONINDAS": {
-   "filings": 4,
-   "ok": "4/4",
-   "tags": {
-    "EmployeeBenefitExpense": 4,
-    "FinanceCosts": 4,
-    "ProfitLossForThePeriod": 4,
-    "RevenueFromOperations": 4
-   }
-  },
-  "2020Q3|NBFC_INDAS": {
-   "filings": 98,
-   "ok": "5/5",
-   "tags": {
-    "Borrowings": 4,
-    "CashFlowsFromUsedInOperatingActivities": 4,
-    "PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities": 4,
-    "EmployeeBenefitExpense": 5,
-    "FinanceCosts": 5,
-    "ProfitBeforeExceptionalItemsAndTax": 5,
-    "ProfitLossForPeriod": 5,
-    "ProfitOrLossAttributableToOwnersOfParent": 3,
-    "DateOfStartOfReportingPeriod": 5,
-    "RevenueFromOperations": 5
-   }
-  },
-  "2020Q3|BANKING": {
-   "filings": 43,
-   "ok": "5/5",
-   "tags": {
-    "CashFlowsFromUsedInOperatingActivities": 2,
-    "ProfitLossForThePeriod": 5
-   }
-  },
-  "2021Q3|INDAS": {
-   "filings": 1749,
-   "ok": "24/24",
-   "tags": {
-    "CashFlowsFromUsedInOperatingActivities": 24,
-    "PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities": 24,
-    "EmployeeBenefitExpense": 24,
-    "FinanceCosts": 24,
-    "ProfitBeforeExceptionalItemsAndTax": 24,
-    "ProfitLossForPeriod": 24,
-    "ProfitOrLossAttributableToOwnersOfParent": 12,
-    "DateOfStartOfReportingPeriod": 24,
-    "RevenueFromOperations": 24
-   }
-  },
-  "2021Q3|NBFC_INDAS": {
-   "filings": 120,
-   "ok": "5/5",
-   "tags": {
-    "Borrowings": 5,
-    "CashFlowsFromUsedInOperatingActivities": 5,
-    "PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities": 5,
-    "EmployeeBenefitExpense": 5,
-    "FinanceCosts": 5,
-    "ProfitBeforeExceptionalItemsAndTax": 5,
-    "ProfitLossForPeriod": 5,
-    "ProfitOrLossAttributableToOwnersOfParent": 2,
-    "DateOfStartOfReportingPeriod": 5,
-    "RevenueFromOperations": 5
-   }
-  },
-  "2021Q3|NONINDAS": {
-   "filings": 2,
-   "ok": "2/2",
-   "tags": {
-    "CashFlowsFromUsedInOperatingActivities": 2,
-    "EmployeeBenefitExpense": 2,
-    "FinanceCosts": 2,
-    "ProfitLossForThePeriod": 2,
-    "RevenueFromOperations": 2
-   }
-  },
-  "2021Q3|BANKING": {
-   "filings": 19,
-   "ok": "2/5",
-   "tags": {
-    "CashFlowsFromUsedInOperatingActivities": 2,
-    "ProfitLossForThePeriod": 2
-   }
-  },
-  "2022Q1|INDAS": {
-   "filings": 2495,
-   "ok": "24/24",
-   "tags": {
-    "CashFlowsFromUsedInOperatingActivities": 23,
-    "PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities": 23,
-    "EmployeeBenefitExpense": 24,
-    "FinanceCosts": 24,
-    "ProfitBeforeExceptionalItemsAndTax": 24,
-    "ProfitLossForPeriod": 24,
-    "ProfitOrLossAttributableToOwnersOfParent": 8,
-    "DateOfStartOfReportingPeriod": 24,
-    "RevenueFromOperations": 24
-   }
-  },
-  "2022Q1|NBFC_INDAS": {
-   "filings": 143,
-   "ok": "5/5",
-   "tags": {
-    "Borrowings": 5,
-    "CashFlowsFromUsedInOperatingActivities": 5,
-    "PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities": 5,
-    "EmployeeBenefitExpense": 5,
-    "FinanceCosts": 5,
-    "ProfitBeforeExceptionalItemsAndTax": 5,
-    "ProfitLossForPeriod": 5,
-    "ProfitOrLossAttributableToOwnersOfParent": 2,
-    "DateOfStartOfReportingPeriod": 5,
-    "RevenueFromOperations": 5
-   }
-  },
-  "2022Q1|NONINDAS": {
-   "filings": 3,
-   "ok": "3/3",
-   "tags": {
-    "CashFlowsFromUsedInOperatingActivities": 3,
-    "EmployeeBenefitExpense": 3,
-    "FinanceCosts": 3,
-    "ProfitLossForThePeriod": 3,
-    "RevenueFromOperations": 3
-   }
-  },
-  "2022Q1|BANKING": {
-   "filings": 40,
-   "ok": "5/5",
-   "tags": {
-    "CashFlowsFromUsedInOperatingActivities": 5,
-    "ProfitLossForThePeriod": 5
-   }
-  },
-  "2023Q1|INDAS": {
-   "filings": 2644,
-   "ok": "24/24",
-   "tags": {
-    "Assets": 24,
-    "Equity": 24,
-    "EquityAttributableToOwnersOfParent": 24,
-    "BorrowingsNoncurrent": 24,
-    "BorrowingsCurrent": 24,
-    "CashAndCashEquivalents": 24,
-    "CashFlowsFromUsedInOperatingActivities": 24,
-    "PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities": 24,
-    "EmployeeBenefitExpense": 24,
-    "FinanceCosts": 24,
-    "ProfitBeforeExceptionalItemsAndTax": 24,
-    "ProfitLossForPeriod": 24,
-    "ProfitOrLossAttributableToOwnersOfParent": 6,
-    "DateOfStartOfReportingPeriod": 24,
-    "RevenueFromOperations": 24
-   }
-  },
-  "2023Q1|NBFC_INDAS": {
-   "filings": 158,
-   "ok": "5/5",
-   "tags": {
-    "Assets": 5,
-    "Equity": 5,
-    "Borrowings": 4,
-    "CashAndCashEquivalents": 5,
-    "CashFlowsFromUsedInOperatingActivities": 5,
-    "PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities": 5,
-    "EmployeeBenefitExpense": 5,
-    "FinanceCosts": 5,
-    "ProfitBeforeExceptionalItemsAndTax": 5,
-    "ProfitLossForPeriod": 5,
-    "ProfitOrLossAttributableToOwnersOfParent": 3,
-    "DateOfStartOfReportingPeriod": 5,
-    "RevenueFromOperations": 5
-   }
-  },
-  "2023Q1|NONINDAS": {
-   "filings": 1,
-   "ok": "1/1",
-   "tags": {
-    "Assets": 1,
-    "CashAndCashEquivalents": 1,
-    "CashFlowsFromUsedInOperatingActivities": 1,
-    "EmployeeBenefitExpense": 1,
-    "FinanceCosts": 1,
-    "ProfitLossForThePeriod": 1,
-    "DateOfStartOfReportingPeriod": 1,
-    "RevenueFromOperations": 1
-   }
-  },
-  "2023Q1|BANKING": {
-   "filings": 37,
-   "ok": "1/5",
-   "tags": {
-    "CashFlowsFromUsedInOperatingActivities": 1,
-    "ProfitLossForThePeriod": 1
-   }
-  },
-  "2024Q1|INDAS": {
-   "filings": 2863,
-   "ok": "24/24",
-   "tags": {
-    "Assets": 24,
-    "Equity": 24,
-    "EquityAttributableToOwnersOfParent": 24,
-    "BorrowingsNoncurrent": 24,
-    "BorrowingsCurrent": 24,
-    "CashAndCashEquivalents": 24,
-    "CashFlowsFromUsedInOperatingActivities": 24,
-    "PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities": 24,
-    "EmployeeBenefitExpense": 24,
-    "FinanceCosts": 24,
-    "ProfitBeforeExceptionalItemsAndTax": 24,
-    "ProfitLossForPeriod": 24,
-    "ProfitOrLossAttributableToOwnersOfParent": 11,
-    "DateOfStartOfReportingPeriod": 24,
-    "RevenueFromOperations": 24
-   }
-  },
-  "2024Q1|NBFC_INDAS": {
-   "filings": 151,
-   "ok": "5/5",
-   "tags": {
-    "Assets": 5,
-    "Equity": 5,
-    "Borrowings": 5,
-    "CashAndCashEquivalents": 5,
-    "CashFlowsFromUsedInOperatingActivities": 5,
-    "PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities": 5,
-    "EmployeeBenefitExpense": 5,
-    "FinanceCosts": 5,
-    "ProfitBeforeExceptionalItemsAndTax": 5,
-    "ProfitLossForPeriod": 5,
-    "DateOfStartOfReportingPeriod": 5,
-    "RevenueFromOperations": 5
-   }
-  },
-  "2024Q1|BANKING": {
-   "filings": 35,
-   "ok": "5/5",
-   "tags": {
-    "Assets": 5,
-    "Borrowings": 5,
-    "CashFlowsFromUsedInOperatingActivities": 5,
-    "ProfitLossForThePeriod": 5,
-    "DateOfStartOfReportingPeriod": 5
-   }
-  },
-  "2024Q1|NONINDAS": {
-   "filings": 2,
-   "ok": "2/2",
-   "tags": {
-    "Assets": 2,
-    "CashAndCashEquivalents": 2,
-    "CashFlowsFromUsedInOperatingActivities": 2,
-    "EmployeeBenefitExpense": 2,
-    "FinanceCosts": 2,
-    "ProfitLossForThePeriod": 2,
-    "DateOfStartOfReportingPeriod": 2,
-    "RevenueFromOperations": 2
-   }
-  },
-  "2026Q1|INDAS": {
-   "filings": 4566,
-   "ok": "24/24",
-   "tags": {
-    "Assets": 24,
-    "Equity": 24,
-    "EquityAttributableToOwnersOfParent": 24,
-    "BorrowingsNoncurrent": 24,
-    "BorrowingsCurrent": 24,
-    "CashAndCashEquivalents": 24,
-    "CashFlowsFromUsedInOperatingActivities": 24,
-    "PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities": 24,
-    "EmployeeBenefitExpense": 24,
-    "FinanceCosts": 24,
-    "ProfitBeforeExceptionalItemsAndTax": 24,
-    "ProfitLossForPeriod": 24,
-    "ProfitOrLossAttributableToOwnersOfParent": 12,
-    "DateOfStartOfReportingPeriod": 24,
-    "RevenueFromOperations": 24
-   }
-  },
-  "2026Q1|NBFC_INDAS": {
-   "filings": 332,
-   "ok": "5/5",
-   "tags": {
-    "Assets": 5,
-    "Equity": 5,
-    "EquityAttributableToOwnersOfParent": 5,
-    "Borrowings": 5,
-    "CashAndCashEquivalents": 5,
-    "CashFlowsFromUsedInOperatingActivities": 5,
-    "PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities": 5,
-    "EmployeeBenefitExpense": 5,
-    "FinanceCosts": 5,
-    "ProfitBeforeExceptionalItemsAndTax": 5,
-    "ProfitLossForPeriod": 5,
-    "ProfitOrLossAttributableToOwnersOfParent": 2,
-    "DateOfStartOfReportingPeriod": 5,
-    "RevenueFromOperations": 5
-   }
-  },
-  "2026Q1|BANKING": {
-   "filings": 76,
-   "ok": "5/5",
-   "tags": {
-    "Assets": 5,
-    "Borrowings": 5,
-    "CashFlowsFromUsedInOperatingActivities": 5,
-    "ProfitLossForThePeriod": 5,
-    "DateOfStartOfReportingPeriod": 5
-   }
-  },
-  "2026Q1|LI": {
-   "filings": 12,
-   "ok": "5/5",
-   "tags": {
-    "Assets": 5,
-    "Borrowings": 5,
-    "CashFlowsFromUsedInOperatingActivities": 5,
-    "PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities": 5,
-    "DateOfStartOfReportingPeriod": 5
-   }
-  },
-  "2026Q1|NONINDAS": {
-   "filings": 23,
-   "ok": "5/5",
-   "tags": {
-    "Assets": 5,
-    "CashAndCashEquivalents": 5,
-    "CashFlowsFromUsedInOperatingActivities": 5,
-    "PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities": 5,
-    "EmployeeBenefitExpense": 5,
-    "FinanceCosts": 5,
-    "ProfitLossForThePeriod": 5,
-    "DateOfStartOfReportingPeriod": 5,
-    "RevenueFromOperations": 5
-   }
-  },
-  "2026Q1|GI": {
-   "filings": 9,
-   "ok": "5/5",
-   "tags": {
-    "Assets": 5,
-    "Borrowings": 5,
-    "CashFlowsFromUsedInOperatingActivities": 5,
-    "PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities": 5,
-    "DateOfStartOfReportingPeriod": 5
-   }
-  },
-  "2026Q3|INDAS": {
-   "filings": 4251,
-   "ok": "24/24",
-   "tags": {
-    "Assets": 24,
-    "Equity": 24,
-    "EquityAttributableToOwnersOfParent": 24,
-    "BorrowingsNoncurrent": 24,
-    "BorrowingsCurrent": 24,
-    "CashAndCashEquivalents": 24,
-    "CashFlowsFromUsedInOperatingActivities": 24,
-    "PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities": 24,
-    "EmployeeBenefitExpense": 24,
-    "FinanceCosts": 24,
-    "ProfitBeforeExceptionalItemsAndTax": 24,
-    "ProfitLossForPeriod": 24,
-    "ProfitOrLossAttributableToOwnersOfParent": 11,
-    "DateOfStartOfReportingPeriod": 24,
-    "RevenueFromOperations": 24
-   }
-  },
-  "2026Q3|NONINDAS": {
-   "filings": 12,
-   "ok": "5/5",
-   "tags": {
-    "Assets": 4,
-    "CashAndCashEquivalents": 4,
-    "CashFlowsFromUsedInOperatingActivities": 4,
-    "PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities": 4,
-    "EmployeeBenefitExpense": 5,
-    "FinanceCosts": 5,
-    "ProfitLossForThePeriod": 5,
-    "DateOfStartOfReportingPeriod": 5,
-    "RevenueFromOperations": 5
-   }
-  },
-  "2026Q3|NBFC_INDAS": {
-   "filings": 293,
-   "ok": "5/5",
-   "tags": {
-    "Assets": 5,
-    "Equity": 5,
-    "EquityAttributableToOwnersOfParent": 5,
-    "Borrowings": 5,
-    "CashAndCashEquivalents": 5,
-    "CashFlowsFromUsedInOperatingActivities": 5,
-    "PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities": 5,
-    "EmployeeBenefitExpense": 5,
-    "FinanceCosts": 5,
-    "ProfitBeforeExceptionalItemsAndTax": 5,
-    "ProfitLossForPeriod": 5,
-    "ProfitOrLossAttributableToOwnersOfParent": 1,
-    "DateOfStartOfReportingPeriod": 5,
-    "RevenueFromOperations": 5
-   }
-  },
-  "2026Q3|IF_INS_COM_IND_AS": {
-   "filings": 8,
-   "ok": "5/5",
-   "tags": {
-    "Assets": 5,
-    "Equity": 5,
-    "Borrowings": 5,
-    "CashAndCashEquivalents": 5,
-    "CashFlowsFromUsedInOperatingActivities": 5,
-    "ProfitLossForPeriod": 5,
-    "DateOfStartOfReportingPeriod": 5
-   }
-  },
-  "2026Q3|LI": {
-   "filings": 7,
-   "ok": "5/5",
-   "tags": {
-    "Assets": 5,
-    "Borrowings": 5,
-    "CashFlowsFromUsedInOperatingActivities": 5,
-    "PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities": 5,
-    "DateOfStartOfReportingPeriod": 5
-   }
-  },
-  "2026Q3|BANKING": {
-   "filings": 70,
-   "ok": "5/5",
-   "tags": {
-    "Assets": 5,
-    "Borrowings": 5,
-    "CashFlowsFromUsedInOperatingActivities": 5,
-    "ProfitLossForThePeriod": 5,
-    "DateOfStartOfReportingPeriod": 5
-   }
-  },
-  "2026Q3|GI": {
-   "filings": 6,
-   "ok": "5/5",
-   "tags": {
-    "Assets": 5,
-    "Borrowings": 5,
-    "CashFlowsFromUsedInOperatingActivities": 5,
-    "PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities": 5,
-    "DateOfStartOfReportingPeriod": 5
-   }
-  },
-  "speed": [
-   421,
-   51.4
+  "meta24": "{'data': [{'series': [{'series': 'Current', 'viz': 'line'}, {'series': 'Back', 'viz': 'line'}], 'year': [{'year': 2025, 'series': 'Current'}, {'year': 2026, 'series': 'Current'}], 'state': [{'state_code': 1, 'state_name': 'All India'}, {'state_code': 2, 'state_name': 'Andaman And Nicobar Islands'}, {'state_code': 3, 'state_name': 'Andhra Pradesh'}, {'state_code': 4, 'state_name': 'Arunachal Pradesh'}, {'state_code': 5, 'state_name': 'Assam'}, {'state_code': 6, 'state_name': 'Bihar'}, {'state_code': 7, 'state_name': 'Chandigarh'}, {'state_code': 8, 'state_name': 'Chhattisgarh'}, {'state_code': 9, 'state_name': 'Goa'}, {'state_code': 10, 'state_name': 'Gujarat'}, {'state_code': 11, 'state_name': 'Haryana'}, {'state_code': 12, 'state_name': 'Himachal Pradesh'}, {'state_code': 13, 'state_name': 'Jammu And Kashmir'}, {'state_code': 14, 'state_name': 'Jharkhand'}, {'state_code': 15, 'state_name': 'Karnataka'}, {'state_code': 16, 'state_name': 'Kerala'}, {'state_code': 17, 'state_name': 'Ladakh'}, {'state_code': 18, 'state_name': 'Lakshadweep'}, {'state_code': 19, 'state_name': 'Madhya Pradesh'}, {'state_code': 20, 'state_name': 'Maharashtra'}, {'state_code': 21, 'state_name': 'Manipur'}, {'state_code': 22, 'state_name': 'Meghalaya'}, {'state_code': 23, 'state_name': 'Mizoram'}, {'state_code': 24, 'state_name': 'Nagaland'}, {'state_code': 25, 'state_name': 'NCT of Delhi'}, {'state_code': 26, 'state_name': 'Odisha'}, {'state_code': 27, 'state_name': 'Puducherry'}, {'state_code': 28, 'state_name': 'Punjab'}, {'state_code': 29, 'state_name': 'Rajasthan'}, {'state_code': 30, 'state_name': 'Sikkim'}, {'state_code': 31, 'state_name': 'Tamil Nadu'}, {'state_code': 32, 'state_name': 'Telangana'}, {'state_code': 33, 'state_name': 'The Dadra And Nagar Haveli And Daman And Diu'}, {'state_code': 34, 'state_name': 'Tripura'}, {'state_code': 35, 'state_name': 'Uttar Pradesh'}, {'state_code': 36, 'state_name': 'Uttarakhand'}, {'state_code': 37, 'state_name': 'West Bengal'}], 'sector': [{'sector_code': 1, 'sector_name': 'Rural'}, {'sector_code': 2, 'sector_name': 'Urban'}, {'sector_code': 3, 'sector_name': 'Combined'}], 'month': [{'month_code': 1, 'month_name': 'January'}, {'month_code': 2, 'month_name': 'February'}, {'month_code': 3, 'month_name': 'March'}, {'month_code': 4, 'month_name': 'April'}, {'month_code': 5, 'month_name': 'May'}, {'month_code': 6, 'month_name': 'June'}, {'month_code': 7, 'month_name': 'July'}, {'month_code': 8, 'month_name': 'August'}, {'month_code': 9, 'month_name': 'September'}, {'month_code': 10, 'month_name': 'October'}, {'month_code': 11, 'month_name': 'November'}, {'month_code': 12, 'month_name': 'December'}], 'division': [{'division_code': 0, 'division_name': 'CPI (General)'}, {'division_code': 1, 'division_name': 'Food and beverages'}, {'division_code': 2, 'division_name': 'Paan, tobacco and intoxicants'}, {'division_code': 3, 'division_name': 'Clothing and footwear'}, {'division_code': 4, 'division_name': 'Housing, water, electricity,",
+  "div0_2026": [
+   23,
+   [
+    {
+     "base_year": "2024",
+     "series": "Current",
+     "year": "2026",
+     "month": "October",
+     "state": "All India",
+     "sector": "Combined",
+     "division": "CPI (General)",
+     "group": null,
+     "class": null,
+     "sub_class": null,
+     "item": null,
+     "code": null,
+     "index": "110.06",
+     "inflation": "6.09",
+     "imputation": null
+    }
+   ]
+  ],
+  "div1_2026": [
+   5037,
+   [
+    {
+     "base_year": "2024",
+     "series": "Current",
+     "year": "2026",
+     "month": "October",
+     "state": "All India",
+     "sector": "Combined",
+     "division": "Food and beverages",
+     "group": null,
+     "class": null,
+     "sub_class": null,
+     "item": null,
+     "code": "01",
+     "index": "112.78",
+     "inflation": "8.51",
+     "imputation": null
+    },
+    {
+     "base_year": "2024",
+     "series": "Current",
+     "year": "2026",
+     "month": "October",
+     "state": "All India",
+     "sector": "Combined",
+     "division": "Food and beverages",
+     "group": "Food",
+     "class": null,
+     "sub_class": null,
+     "item": null,
+     "code": "01.1",
+     "index": "113.23",
+     "inflation": "8.94",
+     "imputation": null
+    },
+    {
+     "base_year": "2024",
+     "series": "Current",
+     "year": "2026",
+     "month": "October",
+     "state": "All India",
+     "sector": "Combined",
+     "division": "Food and beverages",
+     "group": "Beverages",
+     "class": null,
+     "sub_class": null,
+     "item": null,
+     "code": "01.2",
+     "index": "104.35",
+     "inflation": "0.61",
+     "imputation": null
+    },
+    {
+     "base_year": "2024",
+     "series": "Current",
+     "year": "2026",
+     "month": "October",
+     "state": "All India",
+     "sector": "Combined",
+     "division": "Food and beverages",
+     "group": "Services for processing primary goods for food",
+     "class": null,
+     "sub_class": null,
+     "item": null,
+     "code": "01.3",
+     "index": "110.18",
+     "inflation": "4.33",
+     "imputation": null
+    },
+    {
+     "base_year": "2024",
+     "series": "Current",
+     "year": "2026",
+     "month": "October",
+     "state": "All India",
+     "sector": "Combined",
+     "division": "Food and beverages",
+     "group": "Food",
+     "class": "Cereals and cereal products",
+     "sub_class": null,
+     "item": null,
+     "code": "01.1.1",
+     "index": "110.01",
+     "inflation": "5.95",
+     "imputation": null
+    },
+    {
+     "base_year": "2024",
+     "series": "Current",
+     "year": "2026",
+     "month": "October",
+     "state": "All India",
+     "sector": "Combined",
+     "division": "Food and beverages",
+     "group": "Food",
+     "class": "Meat, fresh, chilled or frozen",
+     "sub_class": null,
+     "item": null,
+     "code": "01.1.2",
+     "index": "112.89",
+     "inflation": "10.64",
+     "imputation": null
+    },
+    {
+     "base_year": "2024",
+     "series": "Current",
+     "year": "2026",
+     "month": "October",
+     "state": "All India",
+     "sector": "Combined",
+     "division": "Food and beverages",
+     "group": "Food",
+     "class": "Fish and other seafood",
+     "sub_class": null,
+     "item": null,
+     "code": "01.1.3",
+     "index": "115.67",
+     "inflation": "8.57",
+     "imputation": null
+    },
+    {
+     "base_year": "2024",
+     "series": "Current",
+     "year": "2026",
+     "month": "October",
+     "state": "All India",
+     "sector": "Combined",
+     "division": "Food and beverages",
+     "group": "Food",
+     "class": "Milk, other dairy products and eggs",
+     "sub_class": null,
+     "item": null,
+     "code": "01.1.4",
+     "index": "109.62",
+     "inflation": "5.57",
+     "imputation": null
+    },
+    {
+     "base_year": "2024",
+     "series": "Current",
+     "year": "2026",
+     "month": "October",
+     "state": "All India",
+     "sector": "Combined",
+     "division": "Food and beverages",
+     "group": "Food",
+     "class": "Oils and fats",
+     "sub_class": null,
+     "item": null,
+     "code": "01.1.5",
+     "index": "131.68",
+     "inflation": "10.09",
+     "imputation": null
+    },
+    {
+     "base_year": "2024",
+     "series": "Current",
+     "year": "2026",
+     "month": "October",
+     "state": "All India",
+     "sector": "Combined",
+     "division": "Food and beverages",
+     "group": "Food",
+     "class": "Fruits and nuts",
+     "sub_class": null,
+     "item": null,
+     "code": "01.1.6",
+     "index": "124.31",
+     "inflation": "11.85",
+     "imputation": null
+    },
+    {
+     "base_year": "2024",
+     "series": "Current",
+     "year": "2026",
+     "month": "October",
+     "state": "All India",
+     "sector": "Combined",
+     "division": "Food and beverages",
+     "group": "Food",
+     "class": "Vegetables, tubers, plantains, cooking bananas and pulses",
+     "sub_class": null,
+     "item": null,
+     "code": "01.1.7",
+     "index": "107.06",
+     "inflation": "10.93",
+     "imputation": null
+    },
+    {
+     "base_year": "2024",
+     "series": "Current",
+     "year": "2026",
+     "month": "October",
+     "state": "All India",
+     "sector": "Combined",
+     "division": "Food and beverages",
+     "group": "Food",
+     "class": "Sugar, confectionery and desserts",
+     "sub_class": null,
+     "item": null,
+     "code": "01.1.8",
+     "index": "118.07",
+     "inflation": "13.02",
+     "imputation": null
+    }
+   ]
+  ],
+  "debt_18585": [
+   [
+    "India\u2019s External Debt as at the end of March 2008"
+   ],
+   [
+    "Item",
+    "External debt outstanding at the end-of (US $ million)",
+    "Absolute variation (US $ million)",
+    "Percentage variation (US $ million)"
+   ],
+   [
+    "8. Short term Debt",
+    "44,313 (20.0)",
+    "26,376 (15.5)",
+    "19,539 (14.1)",
+    "17,937",
+    "6,837",
+    "68.0",
+    "35.0"
+   ],
+   [
+    "Total Debt (1 to 8)",
+    "221,212 (100.0)",
+    "169,669 (100.0)",
+    "138,133 (100.0)",
+    "51,543",
+    "31,536",
+    "30.4",
+    "22.8"
+   ],
+   [
+    "Memo Items"
+   ],
+   [
+    "B. Short-Term Debt",
+    "44,313 (20.0)",
+    "26,376 (15.5)",
+    "19,539 (14.1)",
+    "17,937",
+    "6,837",
+    "68.0",
+    "35.0"
+   ],
+   [
+    "",
+    "Short term",
+    "Long term",
+    "Total"
+   ],
+   [
+    "4.Short term debt",
+    "43,662",
+    "-",
+    "-",
+    "-",
+    "43,662"
+   ],
+   [
+    "5. Total",
+    "82,062",
+    "17,458",
+    "17,627",
+    "101,277",
+    "221,212"
+   ],
+   [
+    "Memo Items",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "Short term debt (Residual maturity as per cent of total debt",
+    "37.6",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "Short term debt (Residual maturity as per cent of Reserves)",
+    "26.5",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "At end-March"
+   ],
+   [
+    "Total",
+    "100.0",
+    "100.0",
+    "100.0",
+    "100.0",
+    "100.0"
+   ],
+   [
+    "Year",
+    "Exter-nal Debt ($ bn)",
+    "Ratio of External Debt to GDP (%)",
+    "Debt Service Ratio (%)",
+    "Ratio of Foreign Exchange Reserves to Total Debt (%)",
+    "Ratio of Concessi-onal Debt to Total Debt (%)",
+    "Ratio of ShortTerm Debt to Foreign Exchange Reserves (%)",
+    "Ratio of Short Term Debt to Total Debt (%)"
+   ],
+   [
+    "Year",
+    "External Debt ($ bn)",
+    "External Debt to GNP (%)",
+    "Debt Service ratio (%)",
+    "Forex Reserves to Total Debt (%)",
+    "Concess- ional Debt to Total Debt (%)",
+    "Short Term to Total Debt (%)"
+   ]
+  ],
+  "debt_19179": [
+   [
+    "India\u2019s External Debt as at the end of June 2008"
+   ],
+   [
+    "At end of",
+    "Total External Debt",
+    "Variation"
+   ],
+   [
+    "Item",
+    "External debt outstanding at the end-of (US $ million)",
+    "Absolute variation (US $ million)",
+    "Percentage variation (per cent)"
+   ],
+   [
+    "8. Short term Debt",
+    "26,376 (15.5)",
+    "43,820 (19.8)",
+    "46,018 (20.8)",
+    "17,444",
+    "2,198",
+    "66.1",
+    "5.0"
+   ],
+   [
+    "Total Debt (1 to 8)",
+    "169,669 (100.0)",
+    "220,719 (100.0)",
+    "221,303 (100.0)",
+    "51,050",
+    "584",
+    "30.1",
+    "0.3"
+   ],
+   [
+    "Memo Items"
+   ],
+   [
+    "B. Short-Term Debt",
+    "26,376 (15.5)",
+    "43,820 (19.8)",
+    "46,018 (20.8)",
+    "17,444",
+    "2,198",
+    "66.1",
+    "5.0"
+   ],
+   [
+    "",
+    "Short term",
+    "Long term",
+    "Total"
+   ],
+   [
+    "4.Short term debt",
+    "45,342",
+    "-",
+    "-",
+    "-",
+    "45,342"
+   ],
+   [
+    "Total (1 to 4)",
+    "89,010",
+    "16,489",
+    "17,110",
+    "98,694",
+    "221,303"
+   ],
+   [
+    "Memo Items",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "Short term debt (Residual maturity as per cent of total debt",
+    "40.2",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "Short term debt (Residual maturity as per cent of Reserves)",
+    "28.5",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "(Percentage share in total external debt)"
+   ],
+   [
+    "",
+    "As at end March",
+    "As at end June"
+   ],
+   [
+    "Total",
+    "100.0",
+    "100.0",
+    "100.0",
+    "100.0",
+    "100.0"
+   ],
+   [
+    "Year",
+    "External Debt ($ bn)",
+    "Ratio of External Debt to GDP (%)",
+    "Debt Service Ratio (%)",
+    "Ratio of Foreign Exchange Reserves to Total Debt (%)",
+    "Ratio of Concessi-onal Debt to Total Debt (%)",
+    "Ratio of Short-Term Debt to Foreign Exchange Reserves (%)",
+    "Ratio of Short- Term Debt to Total Debt (%)"
+   ],
+   [
+    "Item",
+    "1990-91",
+    "2000-01",
+    "2003-04",
+    "2004-05",
+    "2005-06",
+    "2006-07",
+    "2007-08",
+    "2008-09*"
+   ],
+   [
+    "6. Total Debt Service (1 to 5)",
+    "8,982",
+    "12,821",
+    "19,165",
+    "9,155",
+    "19,560",
+    "11,854",
+    "16,492",
+    "3,172"
+   ],
+   [
+    "Year",
+    "External Debt ($ bn)",
+    "External Debt to GNP (%)",
+    "Debt Service ratio (%)",
+    "Forex Reserves to Total Debt (%)",
+    "Concess-ional Debt to Total Debt (%)",
+    "Short -Term to Total Debt (%)"
+   ]
+  ],
+  "debt_20940": [
+   [
+    "India\u2019s External Debt as at the end of March 2009"
+   ],
+   [
+    "At end of",
+    "Total",
+    "Variation"
+   ],
+   [
+    "Item",
+    "End- March"
+   ],
+   [
+    "9. Short-term Debt",
+    "8,544",
+    "5,046",
+    "4,431",
+    "17,723",
+    "19,539",
+    "28,130",
+    "46,999",
+    "49,373"
+   ],
+   [
+    "Total (8+9)",
+    "83,801",
+    "93,531",
+    "1,11,645",
+    "1,32,973",
+    "1,38,133",
+    "1,71,331",
+    "2,24,573",
+    "2,29,887"
+   ],
+   [
+    "P: Provisional IMF: International Monetary Fund; ECBs: External Commercial Borrowings; NRI: Non-Resident Indian Note: Figures in parentheses are percentage to total external debt. Source: Ministry of Finance, Government of India and Reserve Bank of India."
+   ],
+   [
+    "Item",
+    "External debt outstanding at the end-of (US $ million)",
+    "Absolute variation (US $ million)",
+    "Percentage variation (per cent)"
+   ],
+   [
+    "8. Short-Term Debt Of which: (i) Short-Term Trade Credit",
+    "28,130",
+    "46,999",
+    "49,373",
+    "18,869",
+    "2,374",
+    "67.1",
+    "5.1"
+   ],
+   [
+    "Total Debt (1 to 8)",
+    "171,331",
+    "224,573",
+    "229,887",
+    "53,242",
+    "5,314",
+    "31.1",
+    "2.4"
+   ],
+   [
+    "Memo Items",
+    "",
+    "",
+    ""
+   ],
+   [
+    "B. Short-Term Debt",
+    "28,130",
+    "46,999",
+    "49,373",
+    "18,869",
+    "2,374",
+    "67.1",
+    "5.1"
+   ],
+   [
+    "Year",
+    "Approvals#",
+    "Gross Disbursement*",
+    "Amortisation*",
+    "Interest*",
+    "Total Servicing",
+    "ECB Debt Outstanding"
+   ],
+   [
+    "Table 5: Currency Composition of External Debt (Percentage share in total external debt)"
+   ],
+   [
+    "",
+    "As at end March"
+   ],
+   [
+    "Total",
+    "100.0",
+    "100.0",
+    "100.0",
+    "100.0",
+    "100.0",
+    "100.0"
+   ],
+   [
+    "Sr. No.",
+    "Borrower",
+    "End-March 2008",
+    "End-March 2009"
+   ],
+   [
+    "1.",
+    "Short-Term",
+    "615",
+    "939"
+   ],
+   [
+    "1.",
+    "Short-term",
+    "1,115",
+    "764"
+   ],
+   [
+    "1.",
+    "Short-Term {(i)+(ii)}",
+    "45,269",
+    "47,670"
+   ],
+   [
+    "",
+    "Total External Debt (A+B+C)",
+    "2,24,573",
+    "2,29,887"
+   ],
+   [
+    "Table 7: Short-Term Debt by Original Maturity"
+   ],
+   [
+    "Components",
+    "End-March"
+   ],
+   [
+    "A",
+    "Short-Term Debt",
+    "8,544",
+    "3,628",
+    "17,723",
+    "19,539",
+    "28,130",
+    "46,999",
+    "49,373"
+   ],
+   [
+    "@: Short-term deposits of less than one-year maturity under FCNR(A) were withdrawn with effect from May 15, 1993, such deposits under FCNR(B) and NR(E)RA were withdrawn effective October 1999 and April 2003, respectively. #: Data on short-term Trade Credits of less than six months in respect of suppliers\u2019 credit and FII investment in debt papers are included since end-March 2005. *: On balance of payments basis. Source: Ministry of Finance, Government of India and Reserve Bank of India"
+   ],
+   [
+    "Table 8: Residual Maturity of External Debt Outstanding as at End-March 2009"
+   ],
+   [
+    "",
+    "Short-term",
+    "Long-term",
+    "Total (2) to (5)"
+   ],
+   [
+    "4. Short-term Debt* (Original maturity)",
+    "49,373",
+    "-",
+    "-",
+    "-",
+    "49,373"
+   ],
+   [
+    "Total (1 to 4)",
+    "93,273",
+    "18,228",
+    "21,293",
+    "97,093",
+    "229,887"
+   ],
+   [
+    "Memo Items",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "Short-term debt (Residual maturity as per cent of total debt",
+    "40.6",
+    "",
+    "",
+    "",
+    ""
+   ]
   ]
  }
 }

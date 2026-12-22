@@ -1,5 +1,5 @@
 {
- "probed": "2026-12-22T13:26:36+00:00",
+ "probed": "2026-12-22T18:18:15+00:00",
  "runner": "github-actions",
  "results": [
   {
@@ -8,7 +8,7 @@
    "ok": true,
    "status": 200,
    "bytes": 56195,
-   "secs": 0.1,
+   "secs": 0.2,
    "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\" /> <script defer=\"defer\" type=\"text/javascript"
   },
   {
@@ -17,7 +17,7 @@
    "ok": true,
    "status": 200,
    "bytes": 588632,
-   "secs": 0.1,
+   "secs": 0.2,
    "snippet": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
   },
   {
@@ -26,7 +26,7 @@
    "ok": true,
    "status": 200,
    "bytes": 1937,
-   "secs": 3.9,
+   "secs": 5.9,
    "snippet": "KEY,FREQ,REF_AREA,ADJUSTMENT,BS_REP_SECTOR,BS_ITEM,MATURITY_ORIG,DATA_TYPE,COUNT_AREA,BS_COUNT_SECTOR,CURRENCY_TRANS,BS_SUFFIX,TIME_PERIOD,OBS_VALUE,OBS_STATUS,"
   },
   {
@@ -35,8 +35,8 @@
    "ok": true,
    "status": 200,
    "bytes": 370,
-   "secs": 0.2,
-   "snippet": "{\"realtime_start\":\"2026-11-24\",\"realtime_end\":\"2026-11-24\",\"observation_start\":\"1600-01-01\",\"observation_end\":\"9999-12-31\",\"units\":\"lin\",\"output_type\":1,\"file_t"
+   "secs": 0.7,
+   "snippet": "{\"realtime_start\":\"2026-12-22\",\"realtime_end\":\"2026-12-22\",\"observation_start\":\"1600-01-01\",\"observation_end\":\"9999-12-31\",\"units\":\"lin\",\"output_type\":1,\"file_t"
   },
   {
    "source": "niftyindices P/E history",
@@ -44,8 +44,8 @@
    "ok": true,
    "status": 200,
    "bytes": 1847,
-   "secs": 0.4,
-   "snippet": "[{\"RequestNumber\":\"pepb6393354278730956110\",\"Index Name\":\"Nifty 50\",\"pe\":\"20.96\",\"pb\":\"3.16\",\"divYield\":\"1.33\",\"DATE\":\"18 Dec 2026\"},{\"RequestNumber\":\"pepb63933"
+   "secs": 0.5,
+   "snippet": "[{\"RequestNumber\":\"pepb6393356028793756260\",\"Index Name\":\"Nifty 50\",\"pe\":\"20.96\",\"pb\":\"3.16\",\"divYield\":\"1.33\",\"DATE\":\"18 Dec 2026\"},{\"RequestNumber\":\"pepb63933"
   },
   {
    "source": "niftyindices TRI history",
@@ -53,15 +53,15 @@
    "ok": true,
    "status": 200,
    "bytes": 2001,
-   "secs": 0.3,
-   "snippet": "[{\"RequestNumber\":\"TRI63933542787590919400\",\"Index Name\":\"Nifty 50\",\"Date\":\"18 Dec 2026\",\"TotalReturnsIndex\":\"39126.47\",\"NTR_Value\":\"33917.27\"},{\"RequestNumber\""
+   "secs": 0.4,
+   "snippet": "[{\"RequestNumber\":\"TRI63933560288318340900\",\"Index Name\":\"Nifty 50\",\"Date\":\"18 Dec 2026\",\"TotalReturnsIndex\":\"39126.47\",\"NTR_Value\":\"33917.27\"},{\"RequestNumber\""
   },
   {
    "source": "nseindia.com home",
    "needed_for": "ownership",
    "ok": false,
    "status": 403,
-   "bytes": 366,
+   "bytes": 370,
    "secs": 0.1,
    "snippet": "<HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1> You don't have permission to access \"http&#58;&#47;&#47;www&#46;nseindia&#46;co"
   },
@@ -71,7 +71,7 @@
    "ok": true,
    "status": 200,
    "bytes": 45013,
-   "secs": 0.4,
+   "secs": 0.7,
    "snippet": "{\"as_on_date\":\"22-Dec-2026\",\"BULK_DEALS_DATA\":[{\"buySell\":\"BUY\",\"clientName\":\"AGARWAL AARNAV SUMIT\",\"date\":\"22-Dec-2026\",\"name\":\"Aarnav Fashions Limited\",\"qty\":"
   },
   {
@@ -89,7 +89,7 @@
    "ok": true,
    "status": 200,
    "bytes": 16612,
-   "secs": 1.5,
+   "secs": 1.1,
    "snippet": "<!DOCTYPE html><html lang=\"en\" data-critters-container=\"\"><head> <meta charset=\"utf-8\"> <title> LIVE Stock/Share Market | Indian Stock/Share Marke"
   },
   {
@@ -98,7 +98,7 @@
    "ok": true,
    "status": 200,
    "bytes": 486,
-   "secs": 1.6,
+   "secs": 1.7,
    "snippet": "<!doctype html><html lang=\"en\"><head><meta charset=\"UTF-8\"><title>Ministry of Statistics and Program Implementation | Government Of India</title><link rel=\"styl"
   },
   {
@@ -107,7 +107,7 @@
    "ok": true,
    "status": 200,
    "bytes": 3326,
-   "secs": 1.0,
+   "secs": 1.2,
    "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"UTF-8\"> <script> // Fix lang attribute based on domain (function() { var hostnam"
   },
   {
@@ -116,7 +116,7 @@
    "ok": true,
    "status": 200,
    "bytes": 62739,
-   "secs": 2.6,
+   "secs": 0.7,
    "snippet": " <!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\"> <html lang=\"en\" xmlns=\"http://www.w"
   },
   {
@@ -125,7 +125,7 @@
    "ok": true,
    "status": 200,
    "bytes": 50732,
-   "secs": 1.0,
+   "secs": 1.2,
    "snippet": "<!doctype html> <html lang=\"en\" data-critters-container> <head> <meta charset=\"utf-8\"> <title>DBIE</title> <base href=\"#\"> <meta name=\"viewport\" c"
   },
   {
@@ -134,7 +134,7 @@
    "ok": true,
    "status": 200,
    "bytes": 476185,
-   "secs": 0.1,
+   "secs": 0.2,
    "snippet": "DATE,OPEN,HIGH,LOW,CLOSE 01/02/1990,17.240000,17.240000,17.240000,17.240000 01/03/1990,18.190000,18.190000,18.190000,18.190000 01/04/1990,19.220000,19.220000,19"
   }
  ]
