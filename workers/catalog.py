@@ -158,7 +158,7 @@ OVERRIDE = {
     "SMID median TTM P/E": ("median_pe_ttm", "SMID (101-500)", "india_pe_bands_monthly"),
     "Distribution of NSE 500 by P/E band": ("pct_pe_over_60", "Top 500", "india_pe_bands_monthly"),
     "BSE Allcap: # companies by P/E band": ("median_roe_pct", "Over 60x", "india_pe_band_roe"),
-    "Banks: operating profit growth; banks mcap": ("n500_bank_pat_share_pct", None, "india_inc_quarterly"),
+    "Banks: operating profit growth; banks mcap": ("bank_operating_profit_yoy_pct", None, "india_inc_quarterly"),
     "Realty: BSE Realty net debt": ("net_debt_to_ebitda_x", "Realty", "india_inc_sector_balance_halfyearly"),
     "Industries with trough sales growth": ("pct_sectors_sales_below_gdp", None, "india_inc_quarterly"),
 }

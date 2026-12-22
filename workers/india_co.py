@@ -10,7 +10,8 @@ Rules that keep the totals honest
   * Growth uses a common sample: a company counts only if it reported in both periods on the same basis (consolidated, else standalone).
   * Consolidated accounts are used when filed. Standalone is also read where it is needed to match an older standalone-only year.
   * Banks, NBFCs and insurers are left out of revenue, margin, debt and cash-flow totals (they stay in profit totals).
-  * "Ex one-offs" profit = reported profit minus the exceptional items in the filing (not tax-adjusted; banks and insurers don't report them).
+  * "Ex one-offs" profit = reported profit minus the filing's exceptional items (not tax-adjusted) and profit from discontinued operations
+    (where demerger gains are booked). Insurers don't report either.
   * Filings that cover more than one quarter, or whose size is out of line with the company's own history (unit errors), are screened out
     and listed in india_co_screened.
   * A quarter is published only once at least 97% of its filings have been tried.
@@ -48,7 +49,7 @@ EXCLUDE_NONFIN = {"RAJESHEXPO": "gold trading: revenue of lakhs of crores on alm
 T0 = time.time()
 P = pd.Period
 
-VALS = ["rev", "oi", "emp", "fin", "dep", "pbe", "exc", "pat", "eps", "shares", "assets", "equity", "debt", "cash", "cfo", "capex"]
+VALS = ["rev", "oi", "emp", "fin", "dep", "pbe", "exc", "disc", "pat", "eps", "shares", "assets", "equity", "debt", "cash", "cfo", "capex"]
 
 
 def left():
@@ -212,6 +213,10 @@ def parse(txt, fn, q, m_listed):
         r["rev"] = g(D, "InterestEarned")
         r["oi"], r["emp"], r["fin"] = g(D, "OtherIncome"), g(D, "EmployeesCost"), g(D, "InterestExpended")
         r["pat"] = nz(g(D, "ProfitLossAfterTaxesMinorityInterestAndShareOfProfitLossOfAssociates"), g(D, "ProfitLossForThePeriod"))
+        r["pbe"] = g(D, "OperatingProfitBeforeProvisionAndContingencies")            # banks: operating profit before provisions
+        gap = g(D, "ProfitLossFromOrdinaryActivitiesBeforeTax") - (r["pbe"] - g(D, "ProvisionsOtherThanTaxAndContingencies"))
+        own = abs(g(D, "ExceptionalItems"))
+        r["exc"] = gap if own > 0 and abs(abs(gap) - own) <= 0.1 * own else 0.0
         r["equity"] = add(g(I, "Capital"), g(I, "ReservesAndSurplus"))
         r["eps"] = g(D, "BasicEarningsPerShareAfterExtraordinaryItems", "BasicEarningsPerShareBeforeExtraordinaryItems")
     elif fam == "INS":
@@ -231,6 +236,7 @@ def parse(txt, fn, q, m_listed):
         gap = g(D, "ProfitBeforeTax") - r["pbe"]
         own = abs(add(g(D, "ExceptionalItemsBeforeTax", "ExceptionalItems"), g(D, "ExtraordinaryItems")))
         r["exc"] = gap if own > 0 and r["pbe"] != 0 and abs(abs(gap) - own) <= 0.1 * own else 0.0
+        r["disc"] = g(D, "ProfitLossFromDiscontinuedOperationsAfterTax", "ProfitLossFromDiscontinuingOperationAfterTax")
         r["pat"] = nz(g(D, "ProfitOrLossAttributableToOwnersOfParent"), g(D, "ProfitLossForPeriod", "ProfitLossForThePeriod"))
         r["equity"] = nz(g(I, "EquityAttributableToOwnersOfParent"), g(I, "Equity"), g(I, "ShareholdersFunds"))
         r["debt"] = add(g(I, "BorrowingsNoncurrent", "LongTermBorrowings"), g(I, "BorrowingsCurrent", "ShortTermBorrowings"),
@@ -478,7 +484,7 @@ def build(fin, idx, uni):
     f = f[f["why"] == ""].copy()
     f["ebitda"] = f["pbe"] + f["fin"].fillna(0) + f["dep"].fillna(0) - f["oi"].fillna(0)
     f["ebit"] = f["pbe"] + f["fin"].fillna(0)
-    f["patx"] = f["pat"] - f["exc"].fillna(0)
+    f["patx"] = f["pat"] - f["exc"].fillna(0) - f["disc"].fillna(0)
     ind = dict(zip(uni["sym"], uni["industry"]))
     fins = set(f.loc[f["fam"].isin(FIN_FAM), "sym"]) | {k for k, v in ind.items() if v == "Financial Services"}
     allc = set(f["sym"])
@@ -502,6 +508,8 @@ def build(fin, idx, uni):
         r["pat_yoy_pct"], _ = growth(pn.m("pat"), q, y)
         r["pat_ex_oneoffs_yoy_pct"], _ = growth(pn.m("patx"), q, y)
         r["pat_nonfin_yoy_pct"], _ = growth(pf.m("pat"), q, y)
+        r["pat_nonfin_ex_oneoffs_yoy_pct"], _ = growth(pf.m("patx"), q, y)
+        r["bank_operating_profit_yoy_pct"], _ = growth(pn.m("pbe"), q, y, banks)
         r["ebitda_nonfin_yoy_pct"], _ = growth(pf.m("ebitda"), q, y)
         r["wage_bill_yoy_pct"], _ = growth(pn.m("emp"), q, y)
         r["n500_revenue_yoy_pct"], _ = growth(pf.m("rev"), q, y, n500)
@@ -784,24 +792,25 @@ def per(df, key):
 
 NOTE = ("NSE results filings, all NSE-listed companies that file quarterly. Growth compares only companies that reported in both periods on the same basis. "
         "Consolidated accounts where filed. Revenue, margins, debt and cash flow leave out banks, NBFCs, insurers and Rajesh Exports. "
-        "Listed subsidiaries are counted alongside their listed parents. ")
+        "Listed subsidiaries are counted alongside their listed parents. A few large companies whose results don't appear in NSE's feed (e.g. MCX, Abbott India) are missing. ")
 
 
 def publish(o):
     W = lambda sid, df, title, fr, note="": write_series(sid, df, AGENT, title, fr, NOTE + note)
     if "inc" in o:
         W("india_inc_quarterly", per(o["inc"], "quarter"), "India Inc. — revenue, profit, margins, wages, breadth (quarterly)", "Q",
-          "Ex one-offs leaves out exceptional items as filed, without a tax adjustment (Vodafone Idea booked a one-time gain of about ₹57,500 cr in Jan–Mar 2026). TTM = trailing four quarters. Profit = net profit attributable to owners. Operating margin leaves out other income. Profit-to-GDP uses MOSPI nominal GDP; "
+          "Ex one-offs leaves out exceptional items (as filed, no tax adjustment) and profit from discontinued operations, where demerger gains sit: "
+          "Tata Motors' demerger put about ₹80,000 cr into Jul–Sep 2025, and Vodafone Idea's AGR relief about ₹57,500 cr into Jan–Mar 2026. Bank operating profit = before provisions. TTM = trailing four quarters. Profit = net profit attributable to owners. Operating margin leaves out other income. Profit-to-GDP uses MOSPI nominal GDP; "
           "for totals, a company missing one quarter is filled with the average of its other three. n500 = today's Nifty 500, so its history favours past winners. Calendar quarters (2026Q3 = Jul–Sep 2026).")
     if "fy" in o:
         W("india_inc_annual", per(o["fy"], "fy"), "India Inc. — revenue vs profit growth by financial year", "A",
-          "Profit growth, index and CAGR leave out exceptional items; reported growth is alongside. Growth indices chain each year's common-sample growth; the CAGR starts from the first year shown. Filings start in 2018, so earlier cycles aren't covered.")
+          "Profit growth, index and CAGR leave out one-offs; reported growth is alongside. Growth indices chain each year's common-sample growth; the CAGR starts from the first year shown. Filings start in 2018, so earlier cycles aren't covered.")
     if "multi" in o:
         W("india_earnings_multibaggers", per(o["multi"], "quarter"), "Companies whose earnings multiplied over five years", "Q",
-          "Trailing 12M profit before exceptional items vs five years earlier, companies with at least ₹10 cr of profit in the base year. Delisted companies drop out, which flatters the count.")
+          "Trailing 12M profit ex one-offs vs five years earlier, companies with at least ₹10 cr of profit in the base year. Delisted companies drop out, which flatters the count.")
     if "sector" in o:
         W("india_inc_sectors_quarterly", o["sector"], "India Inc. by sector — growth, margins, share of profit growth (quarterly)", "Q",
-          "Profit growth and contribution leave out exceptional items. NSE's sector for each Nifty Total Market company (about 750); other companies count only in the totals. Margin percentile is against the sector's own history since 2018. "
+          "Profit growth and contribution leave out one-offs. NSE's sector for each Nifty Total Market company (about 750); other companies count only in the totals. Margin percentile is against the sector's own history since 2018. "
           "Contribution = the sector's change in TTM profit ÷ last year's total profit.")
     if "bs" in o:
         W("india_inc_balance_halfyearly", per(o["bs"], "half_end"), "India Inc. ex-financials — debt, interest cover, cash flow, capex (half-yearly)", "H",
@@ -812,7 +821,7 @@ def publish(o):
           "NSE's sectors, Nifty Total Market companies. Trailing 12M EBITDA and capex; March and September ends.")
     if "bands" in o:
         W("india_pe_bands_monthly", o["bands"], "How stocks are spread across P/E and P/B bands (monthly)", "M",
-          "Top 500 by market cap that month (NSE market-cap file, from mid-2024). TTM profit (before exceptional items) is taken as known two months after the quarter ends. Median P/E leaves out loss-makers.")
+          "Top 500 by market cap that month (NSE market-cap file, from mid-2024). TTM profit (ex one-offs) is taken as known two months after the quarter ends. Median P/E leaves out loss-makers.")
     if "band_roe" in o:
         W("india_pe_band_roe", o["band_roe"], "ROE by P/E band — all NSE companies, latest month", "M", "ROE = TTM profit ÷ latest net worth, capped at −100% to 200% for the average.")
     if "mcap_gdp" in o:
