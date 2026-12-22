@@ -53,35 +53,20 @@ json.dump({"probed": datetime.now(timezone.utc).replace(microsecond=0).isoformat
 
 # ---- Rates & Credit: which RBI / FBIL / CCIL / BIS / FRED feeds give data (shape only) ----
 def rates_probe():
-    """Flows & Funds round 2: SEBI monthly MF page, MTF archive depth, NSDL monthly-by-year table; samples to tmp_samples/."""
+    """NSDL monthly-by-year FPI table (RptType=6) samples, USD and INR; to tmp_samples/."""
     res = {}
     os.makedirs("tmp_samples", exist_ok=True)
-    for t in ("1", "3", "4"):
-        try:
-            r = s.get(f"https://www.sebi.gov.in/sebiweb/other/OtherAction.do?doMfd=yes&type={t}", timeout=40)
-            open(f"tmp_samples/sebi_mf_type{t}.html", "wb").write(r.content)
-            res["sebi_type" + t] = [r.status_code, len(r.content), re.findall(r"<title>([^<]+)", r.text)[:1]]
-        except Exception as e:
-            res["sebi_type" + t] = str(e)[:100]
-    for d in ("171226", "011226", "031126", "010726", "020126", "010725", "020125", "010724", "020124", "010623", "020123", "010722", "030122", "010621", "010121", "011020", "010720"):
-        try:
-            r = s.get(f"https://nsearchives.nseindia.com/content/equities/mrg_trading_{d}.zip", timeout=30, headers={"Referer": "https://www.nseindia.com/"})
-            res["mtf_" + d] = [r.status_code, len(r.content)]
-        except Exception as e:
-            res["mtf_" + d] = str(e)[:80]
-        time.sleep(0.3)
-    try:
-        from bs4 import BeautifulSoup
-        URL = "https://www.fpi.nsdl.co.in/web/Reports/Yearwise.aspx?RptType=6"
-        soup = BeautifulSoup(s.get(URL, timeout=40).text, "lxml")
-        form = {i.get("name"): i.get("value", "") for i in soup.select("input[type=hidden]") if i.get("name")}
-        for yr in ("2024", "2014"):
-            form.update({"__EVENTTARGET": "ddl", "__EVENTARGUMENT": "", "ddl": yr, "hdnCurr": "USD"})
-            h = s.post(URL, data=form, timeout=60, headers={"Referer": URL}).content
-            open(f"tmp_samples/nsdl_rpt6_{yr}.html", "wb").write(h)
-            res["nsdl_rpt6_" + yr] = len(h)
-    except Exception as e:
-        res["nsdl_rpt6"] = str(e)[:150]
+    URL = "https://www.fpi.nsdl.co.in/web/Reports/Yearwise.aspx?RptType=6"
+    pg = s.get(URL, timeout=40).text
+    hidden = dict(re.findall(r'<input type="hidden" name="([^"]+)" id="[^"]*" value="([^"]*)"', pg))
+    res["hidden"] = list(hidden)
+    res["selects"] = re.findall(r'<select[^>]+name="([^"]+)"', pg)
+    for yr, cur in (("2024", "USD"), ("2014", "USD"), ("2026", "USD")):
+        form = {**hidden, "__EVENTTARGET": "ddl", "__EVENTARGUMENT": "", "ddl": yr, "hdnCurr": cur}
+        h = s.post(URL, data=form, timeout=60, headers={"Referer": URL}).content
+        open(f"tmp_samples/nsdl_rpt6_{yr}_{cur}.html", "wb").write(h)
+        res[f"rpt6_{yr}_{cur}"] = len(h)
+        time.sleep(1)
     return res
 
 
