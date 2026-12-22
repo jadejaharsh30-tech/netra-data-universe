@@ -1,0 +1,2142 @@
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>
+
+</title><meta http-equiv="X-UA-Compatible" content="IE=8; IE=edge">
+    <script type="text/javascript">
+        function ExportDIVtoExcel() {
+            var html = '';
+            html += $("#dvFortnightly").html();
+            html = $.trim(html);
+            html = html.replace(/>/g, '&gt;');
+            html = html.replace(/</g, '&lt;');
+            $("input[id$='HdnValexceldata']").val(html);
+        }
+    </script>
+    <style>
+        table {
+            mso-displayed-decimal-separator: "\.";
+            mso-displayed-thousand-separator: "\,";
+        }
+
+        .font524240 {
+            color: black;
+            font-size: 8.0pt;
+            font-weight: 400;
+            font-style: normal;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            mso-font-charset: 0;
+        }
+
+        .font624240 {
+            color: black;
+            font-size: 8.0pt;
+            font-weight: 700;
+            font-style: normal;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            mso-font-charset: 0;
+        }
+
+        .font724240 {
+            color: black;
+            font-size: 8.0pt;
+            font-weight: 400;
+            font-style: normal;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            mso-font-charset: 0;
+        }
+
+        .font824240 {
+            color: black;
+            font-size: 8.0pt;
+            font-weight: 700;
+            font-style: normal;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            mso-font-charset: 0;
+        }
+
+        .font924240 {
+            color: black;
+            font-size: 8.0pt;
+            font-weight: 700;
+            font-style: italic;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            mso-font-charset: 0;
+        }
+
+        .xl1524240 {
+            padding-top: 1px;
+            padding-right: 1px;
+            padding-left: 1px;
+            mso-ignore: padding;
+            color: black;
+            font-size: 11.0pt;
+            font-weight: 400;
+            font-style: normal;
+            text-decoration: none;
+            font-family: Calibri, sans-serif;
+            mso-font-charset: 0;
+            mso-number-format: General;
+            text-align: general;
+            vertical-align: bottom;
+            mso-background-source: auto;
+            mso-pattern: auto;
+            white-space: nowrap;
+        }
+
+        .xl6324240 {
+            padding-top: 1px;
+            padding-right: 1px;
+            padding-left: 1px;
+            mso-ignore: padding;
+            color: white;
+            font-size: 8.0pt;
+            font-weight: 700;
+            font-style: normal;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            mso-font-charset: 0;
+            mso-number-format: General;
+            text-align: general;
+            vertical-align: bottom;
+            border-top: 1.0pt solid windowtext;
+            border-right: 1.0pt solid windowtext;
+            border-bottom: 1.0pt solid windowtext;
+            border-left: none;
+            background: #8064A2;
+            mso-pattern: black none;
+            white-space: normal;
+        }
+
+        .xl6424240 {
+            padding-top: 1px;
+            padding-right: 1px;
+            padding-left: 1px;
+            mso-ignore: padding;
+            color: black;
+            font-size: 8.0pt;
+            font-weight: 400;
+            font-style: normal;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            mso-font-charset: 0;
+            mso-number-format: General;
+            text-align: general;
+            vertical-align: bottom;
+            border-top: none;
+            border-right: 1.0pt solid windowtext;
+            border-bottom: 1.0pt solid windowtext;
+            border-left: none;
+            background: #FCD5B4;
+            mso-pattern: black none;
+            white-space: normal;
+        }
+
+        .xl6524240 {
+            padding-top: 1px;
+            padding-right: 1px;
+            padding-left: 1px;
+            mso-ignore: padding;
+            color: white;
+            font-size: 8.0pt;
+            font-weight: 700;
+            font-style: normal;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            mso-font-charset: 0;
+            mso-number-format: General;
+            text-align: general;
+            vertical-align: bottom;
+            border-top: none;
+            border-right: 1.0pt solid windowtext;
+            border-bottom: 1.0pt solid windowtext;
+            border-left: none;
+            background: #9BBB59;
+            mso-pattern: black none;
+            white-space: normal;
+        }
+
+        .xl6624240 {
+            padding-top: 1px;
+            padding-right: 1px;
+            padding-left: 1px;
+            mso-ignore: padding;
+            color: white;
+            font-size: 8.0pt;
+            font-weight: 700;
+            font-style: normal;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            mso-font-charset: 0;
+            mso-number-format: General;
+            text-align: center;
+            vertical-align: bottom;
+            border-top: none;
+            border-right: 1.0pt solid windowtext;
+            border-bottom: 1.0pt solid windowtext;
+            border-left: none;
+            background: #9BBB59;
+            mso-pattern: black none;
+            white-space: normal;
+        }
+
+        .xl6724240 {
+            padding-top: 1px;
+            padding-right: 1px;
+            padding-left: 1px;
+            mso-ignore: padding;
+            color: black;
+            font-size: 8.0pt;
+            font-weight: 700;
+            font-style: normal;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            mso-font-charset: 0;
+            mso-number-format: General;
+            text-align: general;
+            vertical-align: bottom;
+            border-top: none;
+            border-right: 1.0pt solid windowtext;
+            border-bottom: 1.0pt solid windowtext;
+            border-left: none;
+            background: white;
+            mso-pattern: black none;
+            white-space: normal;
+        }
+
+        .xl6824240 {
+            padding-top: 1px;
+            padding-right: 1px;
+            padding-left: 1px;
+            mso-ignore: padding;
+            color: black;
+            font-size: 8.0pt;
+            font-weight: 400;
+            font-style: normal;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            mso-font-charset: 0;
+            mso-number-format: "\#\,\#\#0";
+            text-align: right;
+            vertical-align: bottom;
+            border-top: none;
+            border-right: 1.0pt solid windowtext;
+            border-bottom: 1.0pt solid windowtext;
+            border-left: none;
+            background: white;
+            mso-pattern: black none;
+            white-space: normal;
+        }
+
+        .xl6924240 {
+            padding-top: 1px;
+            padding-right: 1px;
+            padding-left: 1px;
+            mso-ignore: padding;
+            color: black;
+            font-size: 8.0pt;
+            font-weight: 400;
+            font-style: normal;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            mso-font-charset: 0;
+            mso-number-format: General;
+            text-align: right;
+            vertical-align: bottom;
+            border-top: none;
+            border-right: 1.0pt solid windowtext;
+            border-bottom: 1.0pt solid windowtext;
+            border-left: none;
+            background: white;
+            mso-pattern: black none;
+            white-space: normal;
+        }
+
+        .xl7024240 {
+            padding-top: 1px;
+            padding-right: 1px;
+            padding-left: 1px;
+            mso-ignore: padding;
+            color: black;
+            font-size: 8.0pt;
+            font-weight: 700;
+            font-style: normal;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            mso-font-charset: 0;
+            mso-number-format: General;
+            text-align: general;
+            vertical-align: bottom;
+            border-top: none;
+            border-right: 1.0pt solid windowtext;
+            border-bottom: 1.0pt solid windowtext;
+            border-left: none;
+            background: #C5D9F1;
+            mso-pattern: black none;
+            white-space: normal;
+        }
+
+        .xl7124240 {
+            padding-top: 1px;
+            padding-right: 1px;
+            padding-left: 1px;
+            mso-ignore: padding;
+            color: black;
+            font-size: 8.0pt;
+            font-weight: 400;
+            font-style: normal;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            mso-font-charset: 0;
+            mso-number-format: "\#\,\#\#0";
+            text-align: right;
+            vertical-align: bottom;
+            border-top: none;
+            border-right: 1.0pt solid windowtext;
+            border-bottom: 1.0pt solid windowtext;
+            border-left: none;
+            background: #C5D9F1;
+            mso-pattern: black none;
+            white-space: normal;
+        }
+
+        .xl7224240 {
+            padding-top: 1px;
+            padding-right: 1px;
+            padding-left: 1px;
+            mso-ignore: padding;
+            color: black;
+            font-size: 8.0pt;
+            font-weight: 400;
+            font-style: normal;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            mso-font-charset: 0;
+            mso-number-format: General;
+            text-align: right;
+            vertical-align: bottom;
+            border-top: none;
+            border-right: 1.0pt solid windowtext;
+            border-bottom: 1.0pt solid windowtext;
+            border-left: none;
+            background: #C5D9F1;
+            mso-pattern: black none;
+            white-space: normal;
+        }
+
+        .xl7324240 {
+            padding-top: 1px;
+            padding-right: 1px;
+            padding-left: 1px;
+            mso-ignore: padding;
+            color: black;
+            font-size: 8.0pt;
+            font-weight: 400;
+            font-style: normal;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            mso-font-charset: 0;
+            mso-number-format: General;
+            text-align: general;
+            vertical-align: bottom;
+            border-top: none;
+            border-right: 1.0pt solid windowtext;
+            border-bottom: 1.0pt solid windowtext;
+            border-left: none;
+            background: white;
+            mso-pattern: black none;
+            white-space: normal;
+        }
+
+        .xl7424240 {
+            padding-top: 1px;
+            padding-right: 1px;
+            padding-left: 1px;
+            mso-ignore: padding;
+            color: black;
+            font-size: 8.0pt;
+            font-weight: 400;
+            font-style: normal;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            mso-font-charset: 0;
+            mso-number-format: General;
+            text-align: general;
+            vertical-align: bottom;
+            border-top: none;
+            border-right: 1.0pt solid windowtext;
+            border-bottom: 1.0pt solid windowtext;
+            border-left: none;
+            background: #C5D9F1;
+            mso-pattern: black none;
+            white-space: normal;
+        }
+
+        .xl7524240 {
+            padding-top: 1px;
+            padding-right: 1px;
+            padding-left: 1px;
+            mso-ignore: padding;
+            color: black;
+            font-size: 8.0pt;
+            font-weight: 700;
+            font-style: normal;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            mso-font-charset: 0;
+            mso-number-format: General;
+            text-align: center;
+            vertical-align: bottom;
+            border-top: none;
+            border-right: 1.0pt solid windowtext;
+            border-bottom: 1.0pt solid windowtext;
+            border-left: 1.0pt solid windowtext;
+            background: #E6B9B8;
+            mso-pattern: black none;
+            white-space: normal;
+        }
+
+        .xl7624240 {
+            padding-top: 1px;
+            padding-right: 1px;
+            padding-left: 1px;
+            mso-ignore: padding;
+            color: black;
+            font-size: 8.0pt;
+            font-weight: 700;
+            font-style: normal;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            mso-font-charset: 0;
+            mso-number-format: General;
+            text-align: general;
+            vertical-align: bottom;
+            border-top: none;
+            border-right: 1.0pt solid windowtext;
+            border-bottom: 1.0pt solid windowtext;
+            border-left: none;
+            background: #E6B9B8;
+            mso-pattern: black none;
+            white-space: normal;
+        }
+
+        .xl7724240 {
+            padding-top: 1px;
+            padding-right: 1px;
+            padding-left: 1px;
+            mso-ignore: padding;
+            color: black;
+            font-size: 8.0pt;
+            font-weight: 700;
+            font-style: normal;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            mso-font-charset: 0;
+            mso-number-format: "\#\,\#\#0";
+            text-align: right;
+            vertical-align: bottom;
+            border-top: none;
+            border-right: 1.0pt solid windowtext;
+            border-bottom: 1.0pt solid windowtext;
+            border-left: none;
+            background: #E6B9B8;
+            mso-pattern: black none;
+            white-space: normal;
+        }
+
+        .xl7824240 {
+            padding-top: 1px;
+            padding-right: 1px;
+            padding-left: 1px;
+            mso-ignore: padding;
+            color: black;
+            font-size: 8.0pt;
+            font-weight: 700;
+            font-style: normal;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            mso-font-charset: 0;
+            mso-number-format: General;
+            text-align: right;
+            vertical-align: bottom;
+            border-top: none;
+            border-right: 1.0pt solid windowtext;
+            border-bottom: 1.0pt solid windowtext;
+            border-left: none;
+            background: #E6B9B8;
+            mso-pattern: black none;
+            white-space: normal;
+        }
+
+        .xl7924240 {
+            padding-top: 1px;
+            padding-right: 1px;
+            padding-left: 1px;
+            mso-ignore: padding;
+            color: black;
+            font-size: 8.0pt;
+            font-weight: 400;
+            font-style: normal;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            mso-font-charset: 0;
+            mso-number-format: General;
+            text-align: general;
+            vertical-align: bottom;
+            background: white;
+            mso-pattern: black none;
+            white-space: nowrap;
+        }
+
+        .xl8024240 {
+            padding-top: 1px;
+            padding-right: 1px;
+            padding-left: 1px;
+            mso-ignore: padding;
+            color: black;
+            font-size: 8.0pt;
+            font-weight: 400;
+            font-style: normal;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            mso-font-charset: 0;
+            mso-number-format: General;
+            text-align: general;
+            vertical-align: bottom;
+            background: white;
+            mso-pattern: black none;
+            white-space: normal;
+        }
+
+        .xl8124240 {
+            padding-top: 1px;
+            padding-right: 1px;
+            padding-left: 1px;
+            mso-ignore: padding;
+            color: black;
+            font-size: 8.0pt;
+            font-weight: 400;
+            font-style: normal;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            mso-font-charset: 0;
+            mso-number-format: General;
+            text-align: center;
+            vertical-align: bottom;
+            background: white;
+            mso-pattern: black none;
+            white-space: nowrap;
+        }
+
+        .xl8224240 {
+            padding-top: 1px;
+            padding-right: 1px;
+            padding-left: 1px;
+            mso-ignore: padding;
+            color: black;
+            font-size: 8.0pt;
+            font-weight: 400;
+            font-style: normal;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            mso-font-charset: 0;
+            mso-number-format: General;
+            text-align: general;
+            vertical-align: top;
+            background: white;
+            mso-pattern: black none;
+            white-space: normal;
+        }
+
+        .xl8324240 {
+            padding-top: 1px;
+            padding-right: 1px;
+            padding-left: 1px;
+            mso-ignore: padding;
+            color: black;
+            font-size: 8.0pt;
+            font-weight: 400;
+            font-style: normal;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            mso-font-charset: 0;
+            mso-number-format: General;
+            text-align: general;
+            vertical-align: bottom;
+            border-top: none;
+            border-right: 1.0pt solid windowtext;
+            border-bottom: 1.0pt solid windowtext;
+            border-left: none;
+            background: #DBE5F1;
+            mso-pattern: black none;
+            white-space: nowrap;
+        }
+
+        .xl8424240 {
+            padding-top: 1px;
+            padding-right: 1px;
+            padding-left: 1px;
+            mso-ignore: padding;
+            color: black;
+            font-size: 8.0pt;
+            font-weight: 400;
+            font-style: normal;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            mso-font-charset: 0;
+            mso-number-format: General;
+            text-align: general;
+            vertical-align: bottom;
+            border-top: none;
+            border-right: 1.0pt solid windowtext;
+            border-bottom: 1.0pt solid windowtext;
+            border-left: none;
+            mso-background-source: auto;
+            mso-pattern: auto;
+            white-space: nowrap;
+        }
+
+        .xl8524240 {
+            padding-top: 1px;
+            padding-right: 1px;
+            padding-left: 1px;
+            mso-ignore: padding;
+            color: black;
+            font-size: 8.0pt;
+            font-weight: 700;
+            font-style: normal;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            mso-font-charset: 0;
+            mso-number-format: General;
+            text-align: center;
+            vertical-align: bottom;
+            border-top: none;
+            border-right: 1.0pt solid windowtext;
+            border-bottom: 1.0pt solid windowtext;
+            border-left: none;
+            background: #DBE5F1;
+            mso-pattern: black none;
+            white-space: nowrap;
+        }
+
+        .xl8624240 {
+            padding-top: 1px;
+            padding-right: 1px;
+            padding-left: 1px;
+            mso-ignore: padding;
+            color: black;
+            font-size: 8.0pt;
+            font-weight: 700;
+            font-style: normal;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            mso-font-charset: 0;
+            mso-number-format: General;
+            text-align: general;
+            vertical-align: bottom;
+            background: white;
+            mso-pattern: black none;
+            white-space: nowrap;
+        }
+
+        .xl8724240 {
+            padding-top: 1px;
+            padding-right: 1px;
+            padding-left: 1px;
+            mso-ignore: padding;
+            color: white;
+            font-size: 8.0pt;
+            font-weight: 700;
+            font-style: normal;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            mso-font-charset: 0;
+            mso-number-format: General;
+            text-align: center;
+            vertical-align: bottom;
+            border: 1.0pt solid windowtext;
+            background: #8064A2;
+            mso-pattern: black none;
+            white-space: normal;
+        }
+
+        .xl8824240 {
+            padding-top: 1px;
+            padding-right: 1px;
+            padding-left: 1px;
+            mso-ignore: padding;
+            color: black;
+            font-size: 8.0pt;
+            font-weight: 400;
+            font-style: normal;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            mso-font-charset: 0;
+            mso-number-format: General;
+            text-align: center;
+            vertical-align: bottom;
+            border-top: none;
+            border-right: 1.0pt solid windowtext;
+            border-bottom: 1.0pt solid windowtext;
+            border-left: 1.0pt solid windowtext;
+            background: #FCD5B4;
+            mso-pattern: black none;
+            white-space: normal;
+        }
+
+        .xl8924240 {
+            padding-top: 1px;
+            padding-right: 1px;
+            padding-left: 1px;
+            mso-ignore: padding;
+            color: white;
+            font-size: 8.0pt;
+            font-weight: 700;
+            font-style: normal;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            mso-font-charset: 0;
+            mso-number-format: General;
+            text-align: center;
+            vertical-align: bottom;
+            border-top: none;
+            border-right: 1.0pt solid windowtext;
+            border-bottom: 1.0pt solid windowtext;
+            border-left: 1.0pt solid windowtext;
+            background: #9BBB59;
+            mso-pattern: black none;
+            white-space: normal;
+        }
+
+        .xl9024240 {
+            padding-top: 1px;
+            padding-right: 1px;
+            padding-left: 1px;
+            mso-ignore: padding;
+            color: black;
+            font-size: 8.0pt;
+            font-weight: 700;
+            font-style: normal;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            mso-font-charset: 0;
+            mso-number-format: General;
+            text-align: center;
+            vertical-align: bottom;
+            border-top: none;
+            border-right: 1.0pt solid windowtext;
+            border-bottom: 1.0pt solid windowtext;
+            border-left: 1.0pt solid windowtext;
+            background: white;
+            mso-pattern: black none;
+            white-space: normal;
+        }
+
+        .xl9124240 {
+            padding-top: 1px;
+            padding-right: 1px;
+            padding-left: 1px;
+            mso-ignore: padding;
+            color: black;
+            font-size: 8.0pt;
+            font-weight: 700;
+            font-style: normal;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            mso-font-charset: 0;
+            mso-number-format: General;
+            text-align: center;
+            vertical-align: bottom;
+            border-top: none;
+            border-right: 1.0pt solid windowtext;
+            border-bottom: 1.0pt solid windowtext;
+            border-left: 1.0pt solid windowtext;
+            background: #C5D9F1;
+            mso-pattern: black none;
+            white-space: normal;
+        }
+
+        .xl9224240 {
+            padding-top: 1px;
+            padding-right: 1px;
+            padding-left: 1px;
+            mso-ignore: padding;
+            color: black;
+            font-size: 8.0pt;
+            font-weight: 400;
+            font-style: normal;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            mso-font-charset: 0;
+            mso-number-format: General;
+            text-align: center;
+            vertical-align: bottom;
+            border-top: none;
+            border-right: none;
+            border-bottom: none;
+            border-left: 1.0pt solid windowtext;
+            background: white;
+            mso-pattern: black none;
+            white-space: nowrap;
+        }
+
+        .xl9324240 {
+            padding-top: 1px;
+            padding-right: 1px;
+            padding-left: 1px;
+            mso-ignore: padding;
+            color: black;
+            font-size: 8.0pt;
+            font-weight: 400;
+            font-style: normal;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            mso-font-charset: 0;
+            mso-number-format: General;
+            text-align: center;
+            vertical-align: top;
+            border-top: none;
+            border-right: none;
+            border-bottom: none;
+            border-left: 1.0pt solid windowtext;
+            background: white;
+            mso-pattern: black none;
+            white-space: normal;
+        }
+
+        .xl9424240 {
+            padding-top: 1px;
+            padding-right: 1px;
+            padding-left: 1px;
+            mso-ignore: padding;
+            color: black;
+            font-size: 8.0pt;
+            font-weight: 400;
+            font-style: normal;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            mso-font-charset: 0;
+            mso-number-format: General;
+            text-align: center;
+            vertical-align: bottom;
+            border-top: none;
+            border-right: 1.0pt solid windowtext;
+            border-bottom: 1.0pt solid windowtext;
+            border-left: 1.0pt solid windowtext;
+            background: #DBE5F1;
+            mso-pattern: black none;
+            white-space: nowrap;
+        }
+
+        .xl9524240 {
+            padding-top: 1px;
+            padding-right: 1px;
+            padding-left: 1px;
+            mso-ignore: padding;
+            color: black;
+            font-size: 8.0pt;
+            font-weight: 400;
+            font-style: normal;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            mso-font-charset: 0;
+            mso-number-format: General;
+            text-align: center;
+            vertical-align: bottom;
+            border-top: none;
+            border-right: 1.0pt solid windowtext;
+            border-bottom: 1.0pt solid windowtext;
+            border-left: 1.0pt solid windowtext;
+            mso-background-source: auto;
+            mso-pattern: auto;
+            white-space: nowrap;
+        }
+
+        .xl9624240 {
+            padding-top: 1px;
+            padding-right: 1px;
+            padding-left: 1px;
+            mso-ignore: padding;
+            color: black;
+            font-size: 11.0pt;
+            font-weight: 400;
+            font-style: normal;
+            text-decoration: none;
+            font-family: Calibri, sans-serif;
+            mso-font-charset: 0;
+            mso-number-format: General;
+            text-align: center;
+            vertical-align: bottom;
+            mso-background-source: auto;
+            mso-pattern: auto;
+            white-space: nowrap;
+        }
+
+        .xl9724240 {
+            padding-top: 1px;
+            padding-right: 1px;
+            padding-left: 1px;
+            mso-ignore: padding;
+            color: black;
+            font-size: 8.0pt;
+            font-weight: 400;
+            font-style: normal;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            mso-font-charset: 0;
+            mso-number-format: "\#\,\#\#0";
+            text-align: general;
+            vertical-align: bottom;
+            background: white;
+            mso-pattern: black none;
+            white-space: nowrap;
+        }
+
+        .xl9824240 {
+            padding-top: 1px;
+            padding-right: 1px;
+            padding-left: 1px;
+            mso-ignore: padding;
+            color: white;
+            font-size: 8.0pt;
+            font-weight: 700;
+            font-style: normal;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            mso-font-charset: 0;
+            mso-number-format: General;
+            text-align: center;
+            vertical-align: bottom;
+            border-top: 1.0pt solid windowtext;
+            border-right: 1.0pt solid windowtext;
+            border-bottom: 1.0pt solid windowtext;
+            border-left: none;
+            background: #8064A2;
+            mso-pattern: black none;
+            white-space: normal;
+        }
+
+        .xl9924240 {
+            padding-top: 1px;
+            padding-right: 1px;
+            padding-left: 1px;
+            mso-ignore: padding;
+            color: black;
+            font-size: 8.0pt;
+            font-weight: 400;
+            font-style: normal;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            mso-font-charset: 0;
+            mso-number-format: General;
+            text-align: center;
+            vertical-align: top;
+            border-top: none;
+            border-right: none;
+            border-bottom: 1.0pt solid windowtext;
+            border-left: 1.0pt solid windowtext;
+            background: #FDE9D9;
+            mso-pattern: black none;
+            white-space: normal;
+        }
+
+        .xl10024240 {
+            padding-top: 1px;
+            padding-right: 1px;
+            padding-left: 1px;
+            mso-ignore: padding;
+            color: black;
+            font-size: 8.0pt;
+            font-weight: 400;
+            font-style: normal;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            mso-font-charset: 0;
+            mso-number-format: General;
+            text-align: center;
+            vertical-align: bottom;
+            border-top: none;
+            border-right: 1.0pt solid windowtext;
+            border-bottom: 1.0pt solid windowtext;
+            border-left: none;
+            background: #FDE9D9;
+            mso-pattern: black none;
+            white-space: normal;
+        }
+
+        .xl10124240 {
+            padding-top: 1px;
+            padding-right: 1px;
+            padding-left: 1px;
+            mso-ignore: padding;
+            color: black;
+            font-size: 8.0pt;
+            font-weight: 400;
+            font-style: normal;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            mso-font-charset: 0;
+            mso-number-format: "\#\,\#\#0";
+            text-align: center;
+            vertical-align: bottom;
+            border-top: none;
+            border-right: 1.0pt solid windowtext;
+            border-bottom: 1.0pt solid windowtext;
+            border-left: none;
+            background: white;
+            mso-pattern: black none;
+            white-space: normal;
+        }
+
+        .xl10224240 {
+            padding-top: 1px;
+            padding-right: 1px;
+            padding-left: 1px;
+            mso-ignore: padding;
+            color: black;
+            font-size: 8.0pt;
+            font-weight: 400;
+            font-style: normal;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            mso-font-charset: 0;
+            mso-number-format: "\#\,\#\#0";
+            text-align: center;
+            vertical-align: bottom;
+            border-top: none;
+            border-right: 1.0pt solid windowtext;
+            border-bottom: 1.0pt solid windowtext;
+            border-left: none;
+            background: #C5D9F1;
+            mso-pattern: black none;
+            white-space: normal;
+        }
+
+        .xl10324240 {
+            padding-top: 1px;
+            padding-right: 1px;
+            padding-left: 1px;
+            mso-ignore: padding;
+            color: black;
+            font-size: 8.0pt;
+            font-weight: 400;
+            font-style: normal;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            mso-font-charset: 0;
+            mso-number-format: General;
+            text-align: center;
+            vertical-align: bottom;
+            border-top: none;
+            border-right: 1.0pt solid windowtext;
+            border-bottom: 1.0pt solid windowtext;
+            border-left: none;
+            background: #C5D9F1;
+            mso-pattern: black none;
+            white-space: normal;
+        }
+
+        .xl10424240 {
+            padding-top: 1px;
+            padding-right: 1px;
+            padding-left: 1px;
+            mso-ignore: padding;
+            color: black;
+            font-size: 8.0pt;
+            font-weight: 400;
+            font-style: normal;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            mso-font-charset: 0;
+            mso-number-format: General;
+            text-align: center;
+            vertical-align: bottom;
+            border-top: none;
+            border-right: 1.0pt solid windowtext;
+            border-bottom: 1.0pt solid windowtext;
+            border-left: none;
+            background: white;
+            mso-pattern: black none;
+            white-space: normal;
+        }
+
+        .xl10524240 {
+            padding-top: 1px;
+            padding-right: 1px;
+            padding-left: 1px;
+            mso-ignore: padding;
+            color: black;
+            font-size: 8.0pt;
+            font-weight: 700;
+            font-style: normal;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            mso-font-charset: 0;
+            mso-number-format: "\#\,\#\#0";
+            text-align: center;
+            vertical-align: bottom;
+            border-top: none;
+            border-right: 1.0pt solid windowtext;
+            border-bottom: 1.0pt solid windowtext;
+            border-left: none;
+            background: #E6B9B8;
+            mso-pattern: black none;
+            white-space: normal;
+        }
+
+        .xl10624240 {
+            padding-top: 1px;
+            padding-right: 1px;
+            padding-left: 1px;
+            mso-ignore: padding;
+            color: black;
+            font-size: 8.0pt;
+            font-weight: 400;
+            font-style: normal;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            mso-font-charset: 0;
+            mso-number-format: "\#\,\#\#0";
+            text-align: center;
+            vertical-align: bottom;
+            background: white;
+            mso-pattern: black none;
+            white-space: nowrap;
+        }
+
+        .xl10724240 {
+            padding-top: 1px;
+            padding-right: 1px;
+            padding-left: 1px;
+            mso-ignore: padding;
+            color: black;
+            font-size: 8.0pt;
+            font-weight: 400;
+            font-style: normal;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            mso-font-charset: 0;
+            mso-number-format: "\#\,\#\#0";
+            text-align: right;
+            vertical-align: bottom;
+            border-top: none;
+            border-right: 1.0pt solid windowtext;
+            border-bottom: 1.0pt solid windowtext;
+            border-left: none;
+            background: #DBE5F1;
+            mso-pattern: black none;
+            white-space: nowrap;
+        }
+
+        .xl10824240 {
+            padding-top: 1px;
+            padding-right: 1px;
+            padding-left: 1px;
+            mso-ignore: padding;
+            color: black;
+            font-size: 8.0pt;
+            font-weight: 400;
+            font-style: normal;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            mso-font-charset: 0;
+            mso-number-format: "\#\,\#\#0";
+            text-align: right;
+            vertical-align: bottom;
+            border-top: none;
+            border-right: 1.0pt solid windowtext;
+            border-bottom: 1.0pt solid windowtext;
+            border-left: none;
+            mso-background-source: auto;
+            mso-pattern: auto;
+            white-space: nowrap;
+        }
+
+        .xl10924240 {
+            padding-top: 1px;
+            padding-right: 1px;
+            padding-left: 1px;
+            mso-ignore: padding;
+            color: black;
+            font-size: 8.0pt;
+            font-weight: 400;
+            font-style: normal;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            mso-font-charset: 0;
+            mso-number-format: General;
+            text-align: right;
+            vertical-align: bottom;
+            border-top: none;
+            border-right: 1.0pt solid windowtext;
+            border-bottom: 1.0pt solid windowtext;
+            border-left: none;
+            mso-background-source: auto;
+            mso-pattern: auto;
+            white-space: nowrap;
+        }
+
+        .xl11024240 {
+            padding-top: 1px;
+            padding-right: 1px;
+            padding-left: 1px;
+            mso-ignore: padding;
+            color: black;
+            font-size: 8.0pt;
+            font-weight: 400;
+            font-style: normal;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            mso-font-charset: 0;
+            mso-number-format: General;
+            text-align: right;
+            vertical-align: bottom;
+            border-top: none;
+            border-right: 1.0pt solid windowtext;
+            border-bottom: 1.0pt solid windowtext;
+            border-left: none;
+            background: #DBE5F1;
+            mso-pattern: black none;
+            white-space: nowrap;
+        }
+
+        .xl11124240 {
+            padding-top: 1px;
+            padding-right: 1px;
+            padding-left: 1px;
+            mso-ignore: padding;
+            color: black;
+            font-size: 8.0pt;
+            font-weight: 700;
+            font-style: normal;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            mso-font-charset: 0;
+            mso-number-format: "\#\,\#\#0";
+            text-align: right;
+            vertical-align: bottom;
+            border-top: none;
+            border-right: 1.0pt solid windowtext;
+            border-bottom: 1.0pt solid windowtext;
+            border-left: none;
+            background: #DBE5F1;
+            mso-pattern: black none;
+            white-space: nowrap;
+        }
+
+        .xl11224240 {
+            padding-top: 1px;
+            padding-right: 1px;
+            padding-left: 1px;
+            mso-ignore: padding;
+            color: black;
+            font-size: 8.0pt;
+            font-weight: 700;
+            font-style: normal;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            mso-font-charset: 0;
+            mso-number-format: "\#\,\#\#0";
+            text-align: right;
+            vertical-align: bottom;
+            border-top: none;
+            border-right: 1.0pt solid windowtext;
+            border-bottom: 1.0pt solid windowtext;
+            border-left: 1.0pt solid windowtext;
+            background: #DBE5F1;
+            mso-pattern: black none;
+            white-space: nowrap;
+        }
+
+        .xl11324240 {
+            padding-top: 1px;
+            padding-right: 1px;
+            padding-left: 1px;
+            mso-ignore: padding;
+            color: white;
+            font-size: 8.0pt;
+            font-weight: 700;
+            font-style: normal;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            mso-font-charset: 0;
+            mso-number-format: General;
+            text-align: center;
+            vertical-align: bottom;
+            border-top: 1.0pt solid windowtext;
+            border-right: none;
+            border-bottom: 1.0pt solid windowtext;
+            border-left: 1.0pt solid windowtext;
+            background: #8064A2;
+            mso-pattern: black none;
+            white-space: normal;
+        }
+
+        .xl11424240 {
+            padding-top: 1px;
+            padding-right: 1px;
+            padding-left: 1px;
+            mso-ignore: padding;
+            color: white;
+            font-size: 8.0pt;
+            font-weight: 700;
+            font-style: normal;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            mso-font-charset: 0;
+            mso-number-format: General;
+            text-align: center;
+            vertical-align: bottom;
+            border-top: 1.0pt solid windowtext;
+            border-right: none;
+            border-bottom: 1.0pt solid windowtext;
+            border-left: none;
+            background: #8064A2;
+            mso-pattern: black none;
+            white-space: normal;
+        }
+
+        .xl11524240 {
+            padding-top: 1px;
+            padding-right: 1px;
+            padding-left: 1px;
+            mso-ignore: padding;
+            color: #7030A0;
+            font-size: 8.0pt;
+            font-weight: 400;
+            font-style: normal;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            mso-font-charset: 0;
+            mso-number-format: General;
+            text-align: center;
+            vertical-align: bottom;
+            border-top: 1.0pt solid windowtext;
+            border-right: none;
+            border-bottom: 1.0pt solid windowtext;
+            border-left: 1.0pt solid windowtext;
+            background: #FCD5B4;
+            mso-pattern: black none;
+            white-space: normal;
+        }
+
+        .xl11624240 {
+            padding-top: 1px;
+            padding-right: 1px;
+            padding-left: 1px;
+            mso-ignore: padding;
+            color: #7030A0;
+            font-size: 8.0pt;
+            font-weight: 400;
+            font-style: normal;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            mso-font-charset: 0;
+            mso-number-format: General;
+            text-align: center;
+            vertical-align: bottom;
+            border-top: 1.0pt solid windowtext;
+            border-right: none;
+            border-bottom: 1.0pt solid windowtext;
+            border-left: none;
+            background: #FCD5B4;
+            mso-pattern: black none;
+            white-space: normal;
+        }
+
+        .xl11724240 {
+            padding-top: 1px;
+            padding-right: 1px;
+            padding-left: 1px;
+            mso-ignore: padding;
+            color: #7030A0;
+            font-size: 8.0pt;
+            font-weight: 400;
+            font-style: normal;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            mso-font-charset: 0;
+            mso-number-format: General;
+            text-align: center;
+            vertical-align: bottom;
+            border-top: 1.0pt solid windowtext;
+            border-right: 1.0pt solid windowtext;
+            border-bottom: 1.0pt solid windowtext;
+            border-left: none;
+            background: #FCD5B4;
+            mso-pattern: black none;
+            white-space: normal;
+        }
+
+        .xl11824240 {
+            padding-top: 1px;
+            padding-right: 1px;
+            padding-left: 1px;
+            mso-ignore: padding;
+            color: black;
+            font-size: 8.0pt;
+            font-weight: 700;
+            font-style: normal;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            mso-font-charset: 0;
+            mso-number-format: General;
+            text-align: general;
+            vertical-align: bottom;
+            border-top: 1.0pt solid windowtext;
+            border-right: none;
+            border-bottom: none;
+            border-left: 1.0pt solid windowtext;
+            background: #FDE9D9;
+            mso-pattern: black none;
+            white-space: normal;
+        }
+
+        .xl11924240 {
+            padding-top: 1px;
+            padding-right: 1px;
+            padding-left: 1px;
+            mso-ignore: padding;
+            color: black;
+            font-size: 8.0pt;
+            font-weight: 700;
+            font-style: normal;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            mso-font-charset: 0;
+            mso-number-format: General;
+            text-align: general;
+            vertical-align: bottom;
+            border-top: 1.0pt solid windowtext;
+            border-right: 1.0pt solid windowtext;
+            border-bottom: none;
+            border-left: none;
+            background: #FDE9D9;
+            mso-pattern: black none;
+            white-space: normal;
+        }
+
+        .xl12024240 {
+            padding-top: 1px;
+            padding-right: 1px;
+            padding-left: 1px;
+            mso-ignore: padding;
+            color: black;
+            font-size: 8.0pt;
+            font-weight: 400;
+            font-style: normal;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            mso-font-charset: 0;
+            mso-number-format: General;
+            text-align: general;
+            vertical-align: bottom;
+            border-top: none;
+            border-right: none;
+            border-bottom: none;
+            border-left: 1.0pt solid windowtext;
+            background: #FDE9D9;
+            mso-pattern: black none;
+            white-space: normal;
+        }
+
+        .xl12124240 {
+            padding-top: 1px;
+            padding-right: 1px;
+            padding-left: 1px;
+            mso-ignore: padding;
+            color: black;
+            font-size: 8.0pt;
+            font-weight: 400;
+            font-style: normal;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            mso-font-charset: 0;
+            mso-number-format: General;
+            text-align: general;
+            vertical-align: bottom;
+            border-top: none;
+            border-right: 1.0pt solid windowtext;
+            border-bottom: none;
+            border-left: none;
+            background: #FDE9D9;
+            mso-pattern: black none;
+            white-space: normal;
+        }
+
+        .xl12224240 {
+            padding-top: 1px;
+            padding-right: 1px;
+            padding-left: 1px;
+            mso-ignore: padding;
+            color: black;
+            font-size: 8.0pt;
+            font-weight: 400;
+            font-style: normal;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            mso-font-charset: 0;
+            mso-number-format: General;
+            text-align: general;
+            vertical-align: bottom;
+            border-top: none;
+            border-right: none;
+            border-bottom: none;
+            border-left: 1.0pt solid windowtext;
+            background: #FDE9D9;
+            mso-pattern: black none;
+            white-space: nowrap;
+        }
+
+        .xl12324240 {
+            padding-top: 1px;
+            padding-right: 1px;
+            padding-left: 1px;
+            mso-ignore: padding;
+            color: black;
+            font-size: 8.0pt;
+            font-weight: 400;
+            font-style: normal;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            mso-font-charset: 0;
+            mso-number-format: General;
+            text-align: general;
+            vertical-align: bottom;
+            border-top: none;
+            border-right: 1.0pt solid windowtext;
+            border-bottom: none;
+            border-left: none;
+            background: #FDE9D9;
+            mso-pattern: black none;
+            white-space: nowrap;
+        }
+
+        .xl12424240 {
+            padding-top: 1px;
+            padding-right: 1px;
+            padding-left: 1px;
+            mso-ignore: padding;
+            color: black;
+            font-size: 8.0pt;
+            font-weight: 400;
+            font-style: normal;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            mso-font-charset: 0;
+            mso-number-format: General;
+            text-align: general;
+            vertical-align: bottom;
+            border-top: none;
+            border-right: none;
+            border-bottom: 1.0pt solid windowtext;
+            border-left: 1.0pt solid windowtext;
+            background: #FDE9D9;
+            mso-pattern: black none;
+            white-space: nowrap;
+        }
+
+        .xl12524240 {
+            padding-top: 1px;
+            padding-right: 1px;
+            padding-left: 1px;
+            mso-ignore: padding;
+            color: black;
+            font-size: 8.0pt;
+            font-weight: 400;
+            font-style: normal;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            mso-font-charset: 0;
+            mso-number-format: General;
+            text-align: general;
+            vertical-align: bottom;
+            border-top: none;
+            border-right: 1.0pt solid windowtext;
+            border-bottom: 1.0pt solid windowtext;
+            border-left: none;
+            background: #FDE9D9;
+            mso-pattern: black none;
+            white-space: nowrap;
+        }
+
+        .xl12624240 {
+            padding-top: 1px;
+            padding-right: 1px;
+            padding-left: 1px;
+            mso-ignore: padding;
+            color: black;
+            font-size: 11.0pt;
+            font-weight: 400;
+            font-style: normal;
+            text-decoration: none;
+            font-family: Calibri, sans-serif;
+            mso-font-charset: 0;
+            mso-number-format: General;
+            text-align: general;
+            vertical-align: bottom;
+            border-top: none;
+            border-right: none;
+            border-bottom: none;
+            border-left: 1.0pt solid windowtext;
+            background: #FDE9D9;
+            mso-pattern: black none;
+            white-space: normal;
+        }
+
+        .xl12724240 {
+            padding-top: 1px;
+            padding-right: 1px;
+            padding-left: 1px;
+            mso-ignore: padding;
+            color: black;
+            font-size: 11.0pt;
+            font-weight: 400;
+            font-style: normal;
+            text-decoration: none;
+            font-family: Calibri, sans-serif;
+            mso-font-charset: 0;
+            mso-number-format: General;
+            text-align: general;
+            vertical-align: bottom;
+            border-top: none;
+            border-right: 1.0pt solid windowtext;
+            border-bottom: none;
+            border-left: none;
+            background: #FDE9D9;
+            mso-pattern: black none;
+            white-space: normal;
+        }
+
+        .xl12824240 {
+            padding-top: 1px;
+            padding-right: 1px;
+            padding-left: 1px;
+            mso-ignore: padding;
+            color: black;
+            font-size: 11.0pt;
+            font-weight: 400;
+            font-style: normal;
+            text-decoration: none;
+            font-family: Calibri, sans-serif;
+            mso-font-charset: 0;
+            mso-number-format: General;
+            text-align: general;
+            vertical-align: bottom;
+            border-top: none;
+            border-right: none;
+            border-bottom: 1.0pt solid windowtext;
+            border-left: 1.0pt solid windowtext;
+            background: #FDE9D9;
+            mso-pattern: black none;
+            white-space: normal;
+        }
+
+        .xl12924240 {
+            padding-top: 1px;
+            padding-right: 1px;
+            padding-left: 1px;
+            mso-ignore: padding;
+            color: black;
+            font-size: 11.0pt;
+            font-weight: 400;
+            font-style: normal;
+            text-decoration: none;
+            font-family: Calibri, sans-serif;
+            mso-font-charset: 0;
+            mso-number-format: General;
+            text-align: general;
+            vertical-align: bottom;
+            border-top: none;
+            border-right: 1.0pt solid windowtext;
+            border-bottom: 1.0pt solid windowtext;
+            border-left: none;
+            background: #FDE9D9;
+            mso-pattern: black none;
+            white-space: normal;
+        }
+
+        .xl13024240 {
+            padding-top: 1px;
+            padding-right: 1px;
+            padding-left: 1px;
+            mso-ignore: padding;
+            color: black;
+            font-size: 8.0pt;
+            font-weight: 700;
+            font-style: normal;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            mso-font-charset: 0;
+            mso-number-format: General;
+            text-align: general;
+            vertical-align: top;
+            border-top: 1.0pt solid windowtext;
+            border-right: none;
+            border-bottom: none;
+            border-left: 1.0pt solid windowtext;
+            background: #FDE9D9;
+            mso-pattern: black none;
+            white-space: normal;
+        }
+
+        .xl13124240 {
+            padding-top: 1px;
+            padding-right: 1px;
+            padding-left: 1px;
+            mso-ignore: padding;
+            color: black;
+            font-size: 8.0pt;
+            font-weight: 700;
+            font-style: normal;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            mso-font-charset: 0;
+            mso-number-format: General;
+            text-align: general;
+            vertical-align: top;
+            border-top: 1.0pt solid windowtext;
+            border-right: 1.0pt solid windowtext;
+            border-bottom: none;
+            border-left: none;
+            background: #FDE9D9;
+            mso-pattern: black none;
+            white-space: normal;
+        }
+
+        .xl13224240 {
+            padding-top: 1px;
+            padding-right: 1px;
+            padding-left: 1px;
+            mso-ignore: padding;
+            color: black;
+            font-size: 8.0pt;
+            font-weight: 700;
+            font-style: normal;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            mso-font-charset: 0;
+            mso-number-format: General;
+            text-align: general;
+            vertical-align: top;
+            border-top: none;
+            border-right: none;
+            border-bottom: none;
+            border-left: 1.0pt solid windowtext;
+            background: #FDE9D9;
+            mso-pattern: black none;
+            white-space: normal;
+        }
+
+        .xl13324240 {
+            padding-top: 1px;
+            padding-right: 1px;
+            padding-left: 1px;
+            mso-ignore: padding;
+            color: black;
+            font-size: 8.0pt;
+            font-weight: 700;
+            font-style: normal;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            mso-font-charset: 0;
+            mso-number-format: General;
+            text-align: general;
+            vertical-align: top;
+            border-top: none;
+            border-right: 1.0pt solid windowtext;
+            border-bottom: none;
+            border-left: none;
+            background: #FDE9D9;
+            mso-pattern: black none;
+            white-space: normal;
+        }
+
+        .xl13424240 {
+            padding-top: 1px;
+            padding-right: 1px;
+            padding-left: 1px;
+            mso-ignore: padding;
+            color: black;
+            font-size: 8.0pt;
+            font-weight: 700;
+            font-style: italic;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            mso-font-charset: 0;
+            mso-number-format: General;
+            text-align: center;
+            vertical-align: bottom;
+            border-top: 1.0pt solid windowtext;
+            border-right: none;
+            border-bottom: 1.0pt solid windowtext;
+            border-left: 1.0pt solid windowtext;
+            background: #9BBB59;
+            mso-pattern: black none;
+            white-space: normal;
+        }
+
+        .xl13524240 {
+            padding-top: 1px;
+            padding-right: 1px;
+            padding-left: 1px;
+            mso-ignore: padding;
+            color: black;
+            font-size: 8.0pt;
+            font-weight: 700;
+            font-style: italic;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            mso-font-charset: 0;
+            mso-number-format: General;
+            text-align: center;
+            vertical-align: bottom;
+            border-top: 1.0pt solid windowtext;
+            border-right: none;
+            border-bottom: 1.0pt solid windowtext;
+            border-left: none;
+            background: #9BBB59;
+            mso-pattern: black none;
+            white-space: normal;
+        }
+
+        .xl13624240 {
+            padding-top: 1px;
+            padding-right: 1px;
+            padding-left: 1px;
+            mso-ignore: padding;
+            color: black;
+            font-size: 8.0pt;
+            font-weight: 700;
+            font-style: italic;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            mso-font-charset: 0;
+            mso-number-format: General;
+            text-align: center;
+            vertical-align: bottom;
+            border-top: 1.0pt solid windowtext;
+            border-right: 1.0pt solid black;
+            border-bottom: 1.0pt solid windowtext;
+            border-left: none;
+            background: #9BBB59;
+            mso-pattern: black none;
+            white-space: normal;
+        }
+
+        .xl13724240 {
+            padding-top: 1px;
+            padding-right: 1px;
+            padding-left: 1px;
+            mso-ignore: padding;
+            color: black;
+            font-size: 8.0pt;
+            font-weight: 400;
+            font-style: italic;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            mso-font-charset: 0;
+            mso-number-format: General;
+            text-align: center;
+            vertical-align: top;
+            border-top: 1.0pt solid windowtext;
+            border-right: none;
+            border-bottom: 1.0pt solid windowtext;
+            border-left: 1.0pt solid windowtext;
+            background: #FDE9D9;
+            mso-pattern: black none;
+            white-space: normal;
+        }
+
+        .xl13824240 {
+            padding-top: 1px;
+            padding-right: 1px;
+            padding-left: 1px;
+            mso-ignore: padding;
+            color: black;
+            font-size: 8.0pt;
+            font-weight: 400;
+            font-style: italic;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            mso-font-charset: 0;
+            mso-number-format: General;
+            text-align: center;
+            vertical-align: top;
+            border-top: 1.0pt solid windowtext;
+            border-right: none;
+            border-bottom: 1.0pt solid windowtext;
+            border-left: none;
+            background: #FDE9D9;
+            mso-pattern: black none;
+            white-space: normal;
+        }
+
+        .xl13924240 {
+            padding-top: 1px;
+            padding-right: 1px;
+            padding-left: 1px;
+            mso-ignore: padding;
+            color: black;
+            font-size: 8.0pt;
+            font-weight: 400;
+            font-style: italic;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            mso-font-charset: 0;
+            mso-number-format: General;
+            text-align: center;
+            vertical-align: top;
+            border-top: 1.0pt solid windowtext;
+            border-right: 1.0pt solid black;
+            border-bottom: 1.0pt solid windowtext;
+            border-left: none;
+            background: #FDE9D9;
+            mso-pattern: black none;
+            white-space: normal;
+        }
+
+        .xl14024240 {
+            padding-top: 1px;
+            padding-right: 1px;
+            padding-left: 1px;
+            mso-ignore: padding;
+            color: black;
+            font-size: 8.0pt;
+            font-weight: 700;
+            font-style: italic;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            mso-font-charset: 0;
+            mso-number-format: General;
+            text-align: center;
+            vertical-align: bottom;
+            border-top: none;
+            border-right: none;
+            border-bottom: 1.0pt solid windowtext;
+            border-left: 1.0pt solid windowtext;
+            background: white;
+            mso-pattern: black none;
+            white-space: normal;
+        }
+
+        .xl14124240 {
+            padding-top: 1px;
+            padding-right: 1px;
+            padding-left: 1px;
+            mso-ignore: padding;
+            color: black;
+            font-size: 8.0pt;
+            font-weight: 700;
+            font-style: italic;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            mso-font-charset: 0;
+            mso-number-format: General;
+            text-align: center;
+            vertical-align: bottom;
+            border-top: none;
+            border-right: none;
+            border-bottom: 1.0pt solid windowtext;
+            border-left: none;
+            background: white;
+            mso-pattern: black none;
+            white-space: normal;
+        }
+
+        .xl14224240 {
+            padding-top: 1px;
+            padding-right: 1px;
+            padding-left: 1px;
+            mso-ignore: padding;
+            color: black;
+            font-size: 8.0pt;
+            font-weight: 400;
+            font-style: normal;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            mso-font-charset: 0;
+            mso-number-format: General;
+            text-align: general;
+            vertical-align: bottom;
+            border-top: 1.0pt solid windowtext;
+            border-right: none;
+            border-bottom: 1.0pt solid windowtext;
+            border-left: 1.0pt solid windowtext;
+            background: #FDE9D9;
+            mso-pattern: black none;
+            white-space: normal;
+        }
+
+        .xl14324240 {
+            padding-top: 1px;
+            padding-right: 1px;
+            padding-left: 1px;
+            mso-ignore: padding;
+            color: black;
+            font-size: 8.0pt;
+            font-weight: 400;
+            font-style: normal;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            mso-font-charset: 0;
+            mso-number-format: General;
+            text-align: general;
+            vertical-align: bottom;
+            border-top: 1.0pt solid windowtext;
+            border-right: none;
+            border-bottom: 1.0pt solid windowtext;
+            border-left: none;
+            background: #FDE9D9;
+            mso-pattern: black none;
+            white-space: normal;
+        }
+
+        .xl14424240 {
+            padding-top: 1px;
+            padding-right: 1px;
+            padding-left: 1px;
+            mso-ignore: padding;
+            color: black;
+            font-size: 8.0pt;
+            font-weight: 400;
+            font-style: normal;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            mso-font-charset: 0;
+            mso-number-format: General;
+            text-align: general;
+            vertical-align: bottom;
+            border-top: 1.0pt solid windowtext;
+            border-right: 1.0pt solid windowtext;
+            border-bottom: 1.0pt solid windowtext;
+            border-left: none;
+            background: #FDE9D9;
+            mso-pattern: black none;
+            white-space: normal;
+        }
+
+        .xl14524240 {
+            padding-top: 1px;
+            padding-right: 1px;
+            padding-left: 1px;
+            mso-ignore: padding;
+            color: black;
+            font-size: 8.0pt;
+            font-weight: 400;
+            font-style: normal;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            mso-font-charset: 0;
+            mso-number-format: General;
+            text-align: general;
+            vertical-align: top;
+            border-top: none;
+            border-right: none;
+            border-bottom: none;
+            border-left: 1.0pt solid windowtext;
+            background: #FDE9D9;
+            mso-pattern: black none;
+            white-space: normal;
+        }
+
+        .xl14624240 {
+            padding-top: 1px;
+            padding-right: 1px;
+            padding-left: 1px;
+            mso-ignore: padding;
+            color: black;
+            font-size: 8.0pt;
+            font-weight: 400;
+            font-style: normal;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            mso-font-charset: 0;
+            mso-number-format: General;
+            text-align: general;
+            vertical-align: top;
+            border-top: none;
+            border-right: 1.0pt solid windowtext;
+            border-bottom: none;
+            border-left: none;
+            background: #FDE9D9;
+            mso-pattern: black none;
+            white-space: normal;
+        }
+
+        .xl14724240 {
+            padding-top: 1px;
+            padding-right: 1px;
+            padding-left: 1px;
+            mso-ignore: padding;
+            color: black;
+            font-size: 8.0pt;
+            font-weight: 400;
+            font-style: normal;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            mso-font-charset: 0;
+            mso-number-format: General;
+            text-align: general;
+            vertical-align: top;
+            border-top: none;
+            border-right: none;
+            border-bottom: 1.0pt solid windowtext;
+            border-left: 1.0pt solid windowtext;
+            background: #FDE9D9;
+            mso-pattern: black none;
+            white-space: normal;
+        }
+
+        .xl14824240 {
+            padding-top: 1px;
+            padding-right: 1px;
+            padding-left: 1px;
+            mso-ignore: padding;
+            color: black;
+            font-size: 8.0pt;
+            font-weight: 400;
+            font-style: normal;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            mso-font-charset: 0;
+            mso-number-format: General;
+            text-align: general;
+            vertical-align: top;
+            border-top: none;
+            border-right: 1.0pt solid windowtext;
+            border-bottom: 1.0pt solid windowtext;
+            border-left: none;
+            background: #FDE9D9;
+            mso-pattern: black none;
+            white-space: normal;
+        }
+    </style>
+</head>
+<body>
+    <script src="../Scripts/jquery-1.10.2.js" type="text/javascript"></script>
+    
+    <script src="../Scripts/dw_event.js" type="text/javascript"></script>
+    <script src="../Scripts/font.js" type="text/javascript"></script>
+    <form id="form1" action="./FPI_Fortnightly.aspx?Date=Dec+31%2c+2015" method="post">
+<div class="aspNetHidden">
+<input name="__VIEWSTATE" id="__VIEWSTATE" type="hidden" value="/wEPDwUKLTE4MzI2MjI0OQ9kFgICAw9kFgICAQ8WAh4JaW5uZXJodG1sBbOdAzx0YWJsZSBib3JkZXI9MCBjZWxscGFkZGluZz0wIGNlbGxzcGFjaW5nPTAgd2lkdGg9MjA1OCBzdHlsZT0nYm9yZGVyLWNvbGxhcHNlOmNvbGxhcHNlO3RhYmxlLWxheW91dDpmaXhlZDsnPjx0ciBoZWlnaHQ9MjE+PHRkIGhlaWdodD0yMSBjbGFzcz14bDg3MjQyNDA+PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsODcyNDI0MCB3aWR0aD0yMzc+PC90ZD48dGQgaGVpZ2h0PTIxIGNvbHNwYW49JzYnIGNsYXNzPXhsODcyNDI0MD5BVUMgYXMgb24gRGVjZW1iZXIgMTUsIDIwMTU8L3RkPjx0ZCBoZWlnaHQ9MjEgY29sc3Bhbj0nNicgY2xhc3M9eGw4NzI0MjQwPk5ldCBJbnZlc3RtZW50IERlY2VtYmVyIDAxLTE1LCAyMDE1PC90ZD48dGQgaGVpZ2h0PTIxIGNvbHNwYW49JzYnIGNsYXNzPXhsODcyNDI0MD5OZXQgSW52ZXN0bWVudCBEZWNlbWJlciAxNi0zMSwgMjAxNTwvdGQ+PHRkIGhlaWdodD0yMSBjb2xzcGFuPSc2JyBjbGFzcz14bDg3MjQyNDA+QVVDIGFzIG9uIERlY2VtYmVyIDMxLCAyMDE1PC90ZD48L3RyPjx0ciBoZWlnaHQ9MjE+PHRkIGhlaWdodD0yMSBjbGFzcz14bDg4MjQyNDA+PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsODgyNDI0MD48L3RkPjx0ZCBoZWlnaHQ9MjEgY29sc3Bhbj0nMycgY2xhc3M9eGw4ODI0MjQwPklOIElOUiBDci48L3RkPjx0ZCBoZWlnaHQ9MjEgY29sc3Bhbj0nMycgY2xhc3M9eGw4ODI0MjQwPklOIFVTRCBNbjwvdGQ+PHRkIGhlaWdodD0yMSBjb2xzcGFuPSczJyBjbGFzcz14bDg4MjQyNDA+SU4gSU5SIENyLjwvdGQ+PHRkIGhlaWdodD0yMSBjb2xzcGFuPSczJyBjbGFzcz14bDg4MjQyNDA+SU4gVVNEIE1uPC90ZD48dGQgaGVpZ2h0PTIxIGNvbHNwYW49JzMnIGNsYXNzPXhsODgyNDI0MD5JTiBJTlIgQ3IuPC90ZD48dGQgaGVpZ2h0PTIxIGNvbHNwYW49JzMnIGNsYXNzPXhsODgyNDI0MD5JTiBVU0QgTW48L3RkPjx0ZCBoZWlnaHQ9MjEgY29sc3Bhbj0nMycgY2xhc3M9eGw4ODI0MjQwPklOIElOUiBDci48L3RkPjx0ZCBoZWlnaHQ9MjEgY29sc3Bhbj0nMycgY2xhc3M9eGw4ODI0MjQwPklOIFVTRCBNbjwvdGQ+PC90cj48dHIgaGVpZ2h0PTIxPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw4OTI0MjQwPlNyLiBOby48L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw4OTI0MjQwPlNlY3RvcnM8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw4OTI0MjQwPkVxdWl0eTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDg5MjQyNDA+RGVidDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDg5MjQyNDA+VG90YWw8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw4OTI0MjQwPkVxdWl0eTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDg5MjQyNDA+RGVidDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDg5MjQyNDA+VG90YWw8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw4OTI0MjQwPkVxdWl0eTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDg5MjQyNDA+RGVidDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDg5MjQyNDA+VG90YWw8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw4OTI0MjQwPkVxdWl0eTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDg5MjQyNDA+RGVidDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDg5MjQyNDA+VG90YWw8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw4OTI0MjQwPkVxdWl0eTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDg5MjQyNDA+RGVidDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDg5MjQyNDA+VG90YWw8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw4OTI0MjQwPkVxdWl0eTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDg5MjQyNDA+RGVidDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDg5MjQyNDA+VG90YWw8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw4OTI0MjQwPkVxdWl0eTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDg5MjQyNDA+RGVidDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDg5MjQyNDA+VG90YWw8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw4OTI0MjQwPkVxdWl0eTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDg5MjQyNDA+RGVidDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDg5MjQyNDA+VG90YWw8L3RkPjwvdHI+PHRyIGhlaWdodD0yMT48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsOTAyNDI0MD4xPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjcyNDI0MD5BdXRvbW9iaWxlcyAmIEF1dG8gQ29tcG9uZW50czwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MTIxLDIwODwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MTIxLDIwODwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MTgsMDc5PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4wPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4xOCwwNzk8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjEsOTg0PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4wPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4xLDk4NDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+Mjk2PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4wPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4yOTY8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjEwOTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MjcwPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4zNzk8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjE2PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD40MTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+NTc8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjEyMywwOTE8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjI3MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MTIzLDM2MTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MTgsNTU4PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD40MTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MTgsNTk5PC90ZD48L3RyPjx0ciBoZWlnaHQ9MjE+PHRkIGhlaWdodD0yMSBjbGFzcz14bDkxMjQyNDA+MjwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcwMjQyNDA+VG90YWwgIEZpbmFuY2lhbCBTZXJ2aWNlczwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+Mzg3LDA0MjwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+NTMsMTgwPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD40NDAsMjIyPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD41Nyw3MzA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjcsOTMyPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD42NSw2NjI8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPi0xLDQ2NDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+LTQyNzwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+LTEsODkxPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4tMjE4PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4tNjQ8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPi0yODI8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjU2NzwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+LTk3MzwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+LTQwNjwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+ODU8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPi0xNDc8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPi02MTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+NDA0LDM0NjwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+NTIsMjE4PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD40NTYsNTY0PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD42MCw5NjM8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjcsODczPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD42OCw4MzY8L3RkPjwvdHI+PHRyIGhlaWdodD0yMT48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsOTAyNDI0MD4yYTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY3MjQyNDA+QmFua3M8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjE3Myw1MTk8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjIsMjI0PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4xNzUsNzQzPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4yNSw4ODI8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjMzMjwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MjYsMjEzPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4tMTI5PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD40MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+LTg5PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4tMTk8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjY8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPi0xMzwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MTcyPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD41PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4xNzc8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjI2PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4xPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4yNzwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MTgwLDAzNDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MiwyMjk8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjE4MiwyNjM8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjI3LDE0NDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MzM2PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4yNyw0ODA8L3RkPjwvdHI+PHRyIGhlaWdodD0yMT48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsOTEyNDI0MD4yYjwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcwMjQyNDA+T3RoZXIgRmluYW5jaWFsIFNlcnZpY2VzPGZvbnQgY2xhc3M9Zm9udDcxMTA4Nz48c3VwPjE8L3N1cD48L2ZvbnQ+PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4yMTMsNTIzPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD41MCw5NTY8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjI2NCw0Nzg8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjMxLDg0ODwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+Nyw2MDA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjM5LDQ0OTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+LTEsMzM1PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4tNDY3PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4tMSw4MDI8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPi0xOTk8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPi03MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+LTI2OTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+Mzk1PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4tOTc4PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4tNTg0PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD41OTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+LTE0ODwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+LTg4PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4yMjQsMzExPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD40OSw5OTA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjI3NCwzMDE8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjMzLDgyMDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+Nyw1Mzc8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjQxLDM1NjwvdGQ+PC90cj48dHIgaGVpZ2h0PTIxPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw5MDI0MjQwPjM8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2NzI0MjQwPkNhcGl0YWwgR29vZHM8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjEwMCw5NTY8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjEsMjIyPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4xMDIsMTc5PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4xNSwwNTg8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjE4MjwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MTUsMjQxPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4tNTA4PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4wPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4tNTA4PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4tNzY8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPi03NjwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+LTM5PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4wPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4tMzk8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPi02PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4wPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4tNjwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MTAzLDgxNjwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MSwyMjI8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjEwNSwwMzk8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjE1LDY1MjwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MTg0PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4xNSw4Mzc8L3RkPjwvdHI+PHRyIGhlaWdodD0yMT48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsOTEyNDI0MD40PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzAyNDI0MD5DaGVtaWNhbHMgJiBQZXRyb2NoZW1pY2FsczwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MjEsMTgyPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4wPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4yMSwxODI8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjMsMTU5PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4wPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4zLDE1OTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+LTI3MTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+LTI3MTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+LTQwPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4wPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4tNDA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPi02MTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+LTYxPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4tOTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+LTk8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjIxLDk0NDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MjEsOTQ0PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4zLDMwOTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MywzMDk8L3RkPjwvdHI+PHRyIGhlaWdodD0yMT48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsOTAyNDI0MD41PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjcyNDI0MD5Db2FsPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4xNyw3ODI8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjE3LDc4MjwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+Miw2NTI8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjIsNjUyPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4tMTEzPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4wPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4tMTEzPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4tMTc8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPi0xNzwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+LTE1NTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+LTE1NTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+LTIzPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4wPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4tMjM8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjE4LDQzODwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MTgsNDM4PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4yLDc4MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+Miw3ODA8L3RkPjwvdHI+PHRyIGhlaWdodD0yMT48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsOTEyNDI0MD42PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzAyNDI0MD5Db21tZXJjaWFsIFNlcnZpY2VzICYgU3VwcGxpZXM8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjQsNzQ4PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4yMDA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjQsOTQ4PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD43MDg8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjMwPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD43Mzg8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjI8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjI8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjc8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjc8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjE8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjE8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjQsNzkxPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4yMDA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjQsOTkxPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD43MjI8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjMwPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD43NTM8L3RkPjwvdHI+PHRyIGhlaWdodD0yMT48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsOTAyNDI0MD43PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjcyNDI0MD5Db25zdHJ1Y3Rpb24gTWF0ZXJpYWxzPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4zNSwyMTA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjk4MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MzYsMTkwPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD41LDI1MjwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MTQ2PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD41LDM5ODwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+LTE4NzwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MTAwPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4tODc8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPi0yODwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MTU8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPi0xMzwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+LTExNDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+LTExNDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+LTE3PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4wPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4tMTc8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjM1LDc1MjwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+OTgwPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4zNiw3MzI8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjUsMzkwPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4xNDg8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjUsNTM4PC90ZD48L3RyPjx0ciBoZWlnaHQ9MjE+PHRkIGhlaWdodD0yMSBjbGFzcz14bDkxMjQyNDA+ODwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcwMjQyNDA+Q29uc3VtZXIgRHVyYWJsZXM8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjQsNzY5PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4wPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD40LDc2OTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+NzExPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4wPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD43MTE8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjEzPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4wPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4xMzwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MjwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MjwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MTI8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjEyPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4yPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4wPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4yPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD41LDAyOTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+NSwwMjk8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjc1ODwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+NzU4PC90ZD48L3RyPjx0ciBoZWlnaHQ9MjE+PHRkIGhlaWdodD0yMSBjbGFzcz14bDkwMjQyNDA+OTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY3MjQyNDA+RGl2ZXJzaWZpZWQ8Zm9udCBjbGFzcz1mb250NzExMDg3PjxzdXA+Mjwvc3VwPjwvZm9udD48L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjUsMDIyPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4wPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD41LDAyMjwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+NzQ5PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4wPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD43NDk8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPi0xMTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+LTExPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4tMjwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+LTI8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjY8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjY8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjE8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjE8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjUsNDg5PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4wPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD41LDQ4OTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+ODI4PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4wPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD44Mjg8L3RkPjwvdHI+PHRyIGhlaWdodD0yMT48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsOTEyNDI0MD4xMDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcwMjQyNDA+RGl2ZXJzaWZpZWQgQ29uc3VtZXIgU2VydmljZXM8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjQwMjwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+NDAyPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD42MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+NjA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPi0xOTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+LTE5PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4tMzwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+LTM8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPi01PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4wPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4tNTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+LTE8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPi0xPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4zODU8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjM4NTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+NTg8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjU4PC90ZD48L3RyPjx0ciBoZWlnaHQ9MjE+PHRkIGhlaWdodD0yMSBjbGFzcz14bDkwMjQyNDA+MTE8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2NzI0MjQwPkZvb2QsIEJldmVyYWdlcyAmIFRvYmFjY288L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjkwLDYyNjwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+OTAsNjI2PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4xMyw1MTc8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjEzLDUxNzwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+LTc1MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+LTc1MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+LTExMjwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+LTExMjwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+LTM2MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+LTM2MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+LTU0PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4wPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4tNTQ8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjkxLDQ0ODwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+OTEsNDQ4PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4xMyw3ODg8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjEzLDc4ODwvdGQ+PC90cj48dHIgaGVpZ2h0PTIxPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw5MTI0MjQwPjEyPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzAyNDI0MD5Gb3Jlc3QgTWF0ZXJpYWxzPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4xLDEwMzwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MSwxMDM8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjE2NTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MTY1PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4yPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4wPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4yPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4wPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4wPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4wPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4tMzwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+LTM8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjEsMTc3PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4wPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4xLDE3NzwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MTc4PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4wPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4xNzg8L3RkPjwvdHI+PHRyIGhlaWdodD0yMT48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsOTAyNDI0MD4xMzwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY3MjQyNDA+R2VuZXJhbCBJbmR1c3RyaWFsczwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MTQsMTI5PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4zODU8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjE0LDUxNDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MiwxMDc8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjU3PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4yLDE2NTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+LTE4MjwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+LTE4MjwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+LTI3PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4wPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4tMjc8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPi0xMzk8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPi0xMzk8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPi0yMTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+LTIxPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4xNCw4MzI8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjM4NTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MTUsMjE3PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4yLDIzNjwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+NTg8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjIsMjk0PC90ZD48L3RyPjx0ciBoZWlnaHQ9MjE+PHRkIGhlaWdodD0yMSBjbGFzcz14bDkxMjQyNDA+MTQ8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MDI0MjQwPkhhcmR3YXJlIFRlY2hub2xvZ3kgJiBFcXVpcG1lbnQ8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjY5PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4wPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD42OTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MTA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjEwPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4tMjwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+LTI8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPi0zPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4wPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4tMzwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+Njg8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjY4PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4xMDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MTA8L3RkPjwvdHI+PHRyIGhlaWdodD0yMT48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsOTAyNDI0MD4xNTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY3MjQyNDA+SGVhbHRoY2FyZSBFcXVpcG1lbnQgJiBTdXBwbGllczwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+Mzg8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjM4PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD42PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4wPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD42PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4tMjwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+LTI8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPi0xNDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+LTE0PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4tMjwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+LTI8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjI3PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4wPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4yNzwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+NDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+NDwvdGQ+PC90cj48dHIgaGVpZ2h0PTIxPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw5MTI0MjQwPjE2PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzAyNDI0MD5IZWFsdGhjYXJlIFNlcnZpY2VzPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD45LDMwMjwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+OSwzMDI8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjEsMzg3PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4wPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4xLDM4NzwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+Mjk8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjI5PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD40PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4wPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD40PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD41NjwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+NTY8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjk8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjk8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjksODI1PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4wPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD45LDgyNTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MSw0ODE8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjEsNDgxPC90ZD48L3RyPjx0ciBoZWlnaHQ9MjE+PHRkIGhlaWdodD0yMSBjbGFzcz14bDkwMjQyNDA+MTc8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2NzI0MjQwPkhvdGVscywgUmVzdGF1cmFudHMgJiBUb3VyaXNtPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD43LDQzNTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MTI1PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD43LDU2MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MSwxMDk8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjE5PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4xLDEyODwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+LTU1PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4xMzwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+LTQyPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4tODwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MjwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+LTY8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPi0xMzwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+LTEzPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4tMjwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+LTI8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjcsNzM1PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4xMjU8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjcsODYwPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4xLDE2NjwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MTk8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjEsMTg1PC90ZD48L3RyPjx0ciBoZWlnaHQ9MjE+PHRkIGhlaWdodD0yMSBjbGFzcz14bDkxMjQyNDA+MTg8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MDI0MjQwPkhvdXNlaG9sZCAmIFBlcnNvbmFsIFByb2R1Y3RzPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD42OSwyODY8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjY5LDI4NjwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MTAsMzM0PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4wPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4xMCwzMzQ8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjE3NDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MTc0PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4yNjwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MjY8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjI5MTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+LTEyNTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MTY2PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD40NDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+LTE5PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4yNTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+NjgsOTQ5PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4wPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD42OCw5NDk8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjEwLDM5NTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MTAsMzk1PC90ZD48L3RyPjx0ciBoZWlnaHQ9MjE+PHRkIGhlaWdodD0yMSBjbGFzcz14bDkwMjQyNDA+MTk8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2NzI0MjQwPk1lZGlhPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4yOCwzNzE8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjgwNjwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MjksMTc2PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD40LDIzMjwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MTIwPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD40LDM1MjwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+NDE8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjM2PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD43NzwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+NjwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+NTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MTE8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPi02MTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+LTYyPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4tOTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+LTk8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjMwLDU1OTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+ODI2PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4zMSwzODU8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjQsNjA3PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4xMjU8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjQsNzMyPC90ZD48L3RyPjx0ciBoZWlnaHQ9MjE+PHRkIGhlaWdodD0yMSBjbGFzcz14bDkxMjQyNDA+MjA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MDI0MjQwPk1ldGFscyAmIE1pbmluZzwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MjEsMDYxPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD45MzA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjIxLDk5MjwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MywxNDE8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjEzOTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MywyODA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPi0xNDE8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPi02MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+LTIwMTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+LTIxPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4tOTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+LTMwPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4tNjI8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPi02MjwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+LTk8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPi05PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4yMiwwNTM8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjkzNDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MjIsOTg3PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4zLDMyNTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MTQxPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4zLDQ2NjwvdGQ+PC90cj48dHIgaGVpZ2h0PTIxPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw5MDI0MjQwPjIxPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjcyNDI0MD5PaWwgJiBHYXM8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjk3LDkwMDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MjQ5PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD45OCwxNDg8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjE0LDYwMjwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+Mzc8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjE0LDYzOTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+LTU2NjwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+LTU2NjwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+LTg0PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4wPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4tODQ8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjk8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPi0yNTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+LTE2PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4xPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4tNDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+LTI8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjEwMiwxMTQ8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjIyNDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MTAyLDMzNzwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MTUsMzk2PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4zNDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MTUsNDI5PC90ZD48L3RyPjx0ciBoZWlnaHQ9MjE+PHRkIGhlaWdodD0yMSBjbGFzcz14bDkxMjQyNDA+MjI8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MDI0MjQwPlBoYXJtYWNldXRpY2FscyAmIEJpb3RlY2hub2xvZ3k8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjE2Miw0ODE8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjE2Miw0ODE8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjI0LDIzNTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MjQsMjM1PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4tMSw5Njk8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPi0xLDk2OTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+LTI5NDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+LTI5NDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MSwzNjI8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjEsMzYyPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4yMDU8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjIwNTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MTcwLDk0NzwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MTcwLDk0NzwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MjUsNzc0PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4wPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4yNSw3NzQ8L3RkPjwvdHI+PHRyIGhlaWdodD0yMT48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsOTAyNDI0MD4yMzwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY3MjQyNDA+UmVhbHR5PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4xMyw1MDQ8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjI5NTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MTMsNzk5PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4yLDAxNDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+NDQ8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjIsMDU4PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4tODQ8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjEwPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4tNzQ8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPi0xMzwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+LTExPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4yPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4wPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4yPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4wPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4wPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4wPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4xNCwyOTM8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjI5NTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MTQsNTg3PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4yLDE1NTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+NDQ8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjIsMTk5PC90ZD48L3RyPjx0ciBoZWlnaHQ9MjE+PHRkIGhlaWdodD0yMSBjbGFzcz14bDkxMjQyNDA+MjQ8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MDI0MjQwPlJldGFpbGluZzwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+NywzMzg8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjcsMzM4PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4xLDA5NTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MSwwOTU8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjczPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4wPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD43MzwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MTE8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjExPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4tMTk8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPi0xOTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+LTM8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPi0zPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD43LDYzNDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+Nyw2MzQ8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjEsMTUxPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4wPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4xLDE1MTwvdGQ+PC90cj48dHIgaGVpZ2h0PTIxPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw5MDI0MjQwPjI1PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjcyNDI0MD5Tb2Z0d2FyZSAmIFNlcnZpY2VzPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4yNDgsNjUyPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4wPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4yNDgsNjUyPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4zNywwODg8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjM3LDA4ODwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+LTQyOTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+LTQyOTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+LTY0PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4wPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4tNjQ8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjM3OTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+Mzc5PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD41NzwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+NTc8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjI1NCwxNTQ8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjI1NCwxNTQ8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjM4LDMxOTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MzgsMzE5PC90ZD48L3RyPjx0ciBoZWlnaHQ9MjE+PHRkIGhlaWdodD0yMSBjbGFzcz14bDkxMjQyNDA+MjY8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MDI0MjQwPlRlbGVjb20gU2VydmljZXM8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjM4LDk2NzwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MywyNjM8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjQyLDIzMDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+NSw4MTI8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjQ4NzwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+NiwyOTk8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPi00NDQ8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjU8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPi00Mzk8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPi02NjwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+LTY1PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4tMTUwPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD41PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4tMTQ1PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4tMjM8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjE8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPi0yMjwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+NDIsNTc0PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4zLDI2NDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+NDUsODM4PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD42LDQxOTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+NDkyPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD42LDkxMTwvdGQ+PC90cj48dHIgaGVpZ2h0PTIxPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw5MDI0MjQwPjI3PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjcyNDI0MD5UZWxlY29tbXVuaWNhdGlvbnMgRXF1aXBtZW50PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4yMjg8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjIyODwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MzQ8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjM0PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4tMTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+LTE8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPi0xMzwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+LTEzPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4tMjwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+LTI8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjIzMTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MjMxPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4zNTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MzU8L3RkPjwvdHI+PHRyIGhlaWdodD0yMT48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsOTEyNDI0MD4yODwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcwMjQyNDA+VGV4dGlsZXMsIEFwcGFyZWxzICYgQWNjZXNzb3JpZXM8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjI5LDcwNTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MjksNzA1PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD40LDQzMTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+NCw0MzE8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjM3PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4wPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4zNzwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+NTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+NTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MTI8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjEyPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4yPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4wPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4yPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4zMCwzNTc8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjMwLDM1NzwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+NCw1Nzc8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjQsNTc3PC90ZD48L3RyPjx0ciBoZWlnaHQ9MjE+PHRkIGhlaWdodD0yMSBjbGFzcz14bDkwMjQyNDA+Mjk8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2NzI0MjQwPlRyYW5zcG9ydGF0aW9uPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4zNCw3Mjk8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjcyMDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MzUsNDQ5PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD41LDE4MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MTA3PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD41LDI4NzwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+LTE2NDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+LTY8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPi0xNzA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPi0yNDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+LTE8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPi0yNTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+LTQ4PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4wPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4tNDg8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPi03PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4wPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4tNzwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MzQsOTQxPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD43MjA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjM1LDY2MTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+NSwyNjg8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjEwOTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+NSwzNzc8L3RkPjwvdHI+PHRyIGhlaWdodD0yMT48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsOTEyNDI0MD4yOSBhPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzAyNDI0MD5BaXJsaW5lczwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MzI5PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD42OTk8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjEsMDI4PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD40OTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MTA0PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4xNTM8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPi0xOTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+LTE5PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4tMzwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+LTM8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjI2PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4wPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4yNjwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+NDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+NDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+Mzg3PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD42OTk8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjEsMDg2PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD41ODwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MTA1PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4xNjQ8L3RkPjwvdHI+PHRyIGhlaWdodD0yMT48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsOTAyNDI0MD4yOSBiPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjcyNDI0MD5Mb2dpc3RpY3M8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjMsMzQ2PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4xPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4zLDM0NzwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+NDk5PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4wPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD40OTk8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjE2PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4wPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4xNjwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MjwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MjwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MjU8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjI1PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD40PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4wPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD40PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4zLDA5MzwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MywwOTQ8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjQ2NjwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+NDY2PC90ZD48L3RyPjx0ciBoZWlnaHQ9MjE+PHRkIGhlaWdodD0yMSBjbGFzcz14bDkxMjQyNDA+MjkgYzwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcwMjQyNDA+TWFyaW5lIFBvcnQgJiBTZXJ2aWNlczwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MTksNDY5PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4wPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4xOSw0Njk8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjIsOTA0PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4wPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4yLDkwNDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+LTE5NzwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+LTE5NzwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+LTI5PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4wPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4tMjk8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPi04NTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+LTg1PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4tMTM8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPi0xMzwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MTksODQ2PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4wPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4xOSw4NDY8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjIsOTkyPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4wPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4yLDk5MjwvdGQ+PC90cj48dHIgaGVpZ2h0PTIxPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw5MDI0MjQwPjI5IGQ8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2NzI0MjQwPlJvYWRzICYgSGlnaHdheXM8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjIsNzQ3PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4yMDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+Miw3Njc8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjQxMDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MzwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+NDEzPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4tODwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+LTY8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPi0xNDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+LTE8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPi0xPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4tMjwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MTY8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjE2PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4yPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4wPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4yPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4yLDg1NjwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MjA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjIsODc2PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD40MzE8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjM8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjQzNDwvdGQ+PC90cj48dHIgaGVpZ2h0PTIxPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw5MTI0MjQwPjI5IGU8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MDI0MjQwPlNoaXBwaW5nPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4xLDQ3MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MSw0NzA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjIxOTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MjE5PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4yNTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MjU8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjQ8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjQ8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjEyPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4wPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4xMjwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MjwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MjwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MSw0NjY8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjEsNDY2PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4yMjE8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjIyMTwvdGQ+PC90cj48dHIgaGVpZ2h0PTIxPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw5MDI0MjQwPjI5IGY8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2NzI0MjQwPlN1cmZhY2UgVHJhbnNwb3J0YXRpb248L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjU3PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4wPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD41NzwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+OTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+OTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+LTI8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPi0yPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4wPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4wPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4wPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4tMTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+LTE8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjU1PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4wPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD41NTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+ODwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+ODwvdGQ+PC90cj48dHIgaGVpZ2h0PTIxPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw5MTI0MjQwPjI5IGc8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MDI0MjQwPlRyYW5zcG9ydCBSZWxhdGVkIFNlcnZpY2VzPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD43LDMxMDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+NywzMTA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjEsMDkwPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4wPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4xLDA5MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MjE8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjIxPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4zPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4wPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4zPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4tNDA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPi00MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+LTY8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPi02PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD43LDIzOTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+NywyMzk8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjEsMDkxPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4wPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4xLDA5MTwvdGQ+PC90cj48dHIgaGVpZ2h0PTIxPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw5MDI0MjQwPjMwPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjcyNDI0MD5VdGlsaXRpZXM8Zm9udCBjbGFzcz1mb250NzExMDg3PjxzdXA+Mzwvc3VwPjwvZm9udD48L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjU2LDc2MTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+Niw5NzY8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjYzLDczNjwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+OCw0NjY8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjEsMDQwPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD45LDUwNzwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+LTEyNzwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+LTM3PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4tMTY0PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4tMTk8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPi02PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4tMjU8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjM2MTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MTQ8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjM3NTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+NTQ8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjI8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjU3PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD42Miw3MjQ8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjYsOTc1PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD42OSw2OTk8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjksNDU3PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4xLDA1MjwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MTAsNTA5PC90ZD48L3RyPjx0ciBoZWlnaHQ9MjE+PHRkIGhlaWdodD0yMSBjbGFzcz14bDkxMjQyNDA+MzE8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MDI0MjQwPlNvdmVyZWlnbjwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MTcxLDQ5NDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MTcxLDQ5NDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MjUsNTgwPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4yNSw1ODA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjM0NzwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+MzQ3PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4wPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD41MjwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+NTI8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPi0xLDUzOTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDcxMjQyNDA+LTEsNTM5PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4wPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4tMjMyPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4tMjMyPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4wPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4xNjksNjU3PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4xNjksNjU3PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4wPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzEyNDI0MD4yNSw1Nzk8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3MTI0MjQwPjI1LDU3OTwvdGQ+PC90cj48dHIgaGVpZ2h0PTIxPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw5MDI0MjQwPjMyPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjcyNDI0MD5PdGhlcnM8Zm9udCBjbGFzcz1mb250NzExMDg3PjxzdXA+NDwvc3VwPjwvZm9udD48L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjI3NCwyMDM8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjEwOSwwMTc8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjM4MywyMTk8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjQwLDg5OTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MTYsMjYxPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD41NywxNjA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPi0xMTE8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPi05MDM8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPi0xLDAxNDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+LTE3PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4tMTM1PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4tMTUxPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD41MTU8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPi0yLDE5MTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+LTEsNjc1PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD43ODwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+LTMzMDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+LTI1MzwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+Mjg1LDYwODwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MTA2LDkxNDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+MzkyLDUyMjwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDY5MjQyNDA+NDMsMDYxPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNjkyNDI0MD4xNiwxMTk8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw2OTI0MjQwPjU5LDE4MTwvdGQ+PC90cj48dHIgaGVpZ2h0PTIxPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3NTI0MjQwPjwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDc2MjQyNDA+R3JhbmQgVG90YWw8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3NzI0MjQwPjEsOTA0LDIwNjwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDc3MjQyNDA+MzQ5LDg0MTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDc3MjQyNDA+MiwyNTQsMDQ4PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzcyNDI0MD4yODQsMDI1PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzcyNDI0MD41MiwxODE8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3NzI0MjQwPjMzNiwyMDc8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3NzI0MjQwPi01LDI0NjwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDc3MjQyNDA+LTkyMzwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDc3MjQyNDA+LTYsMTY5PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzcyNDI0MD4tNzgyPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzcyNDI0MD4tMTM4PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzcyNDI0MD4tOTIwPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzcyNDI0MD4yLDQyOTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDc3MjQyNDA+LTQsNTY1PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzcyNDI0MD4tMiwxMzY8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3NzI0MjQwPjM2NjwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDc3MjQyNDA+LTY4ODwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDc3MjQyNDA+LTMyMjwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDc3MjQyNDA+MSw5NzUsMzI5PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzcyNDI0MD4zNDUsMjEwPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsNzcyNDI0MD4yLDMyMCw1Mzk8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3NzI0MjQwPjI5Nyw4MjE8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw3NzI0MjQwPjUyLDA0NzwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDc3MjQyNDA+MzQ5LDg2OTwvdGQ+PC90cj48L3RhYmxlPjwvYnI+PHRhYmxlIHN0eWxlPSdib3JkZXI6IDFweCBzb2xpZCBibGFjaztwYWRkaW5nOiA1cHg7YmFja2dyb3VuZDojZmRlOWQ5O2ZvbnQtc2l6ZToxMHB0Oyc+PHRyPjx0ZCBjb2xzcGFuPTU+PHN1cD4xPC9zdXA+ICc8Yj5PdGhlciBGaW5hbmNpYWwgU2VydmljZXM8L2I+JyBpbmNsdWRlcyBGaW5hbmNpYWwgU2VjdG9yIG90aGVyIHRoYW4gPC90ZD48L3RyPjx0cj48dGQgY29sc3Bhbj01PidCYW5rJy4gU3ViLWNhdGVnb3J5IHVuZGVyICAnT3RoZXIgRmluYW5jaWFsIFNlcnZpY2VzJyBhcmUgYXMgPC9icj48L3RkPjwvdHI+PHRyPjx0ZCBjb2xzcGFuPTU+Zm9sbG93czo8L2JyPjwvdGQ+PC90cj48dHI+PHRkIGNvbHNwYW49NSBzdHlsZT0ndGV4dC1hbGlnbjpsZWZ0Oyc+IC0gRmluYW5jaWFsIEluc3RpdHV0aW9uczwvYnI+PC90ZD48L3RyPjx0cj48dGQgY29sc3Bhbj01IHN0eWxlPSd0ZXh0LWFsaWduOmxlZnQ7Jz4gLSBIb2xkaW5nIENvbXBhbmllczwvYnI+PC90ZD48L3RyPjx0cj48dGQgY29sc3Bhbj01IHN0eWxlPSd0ZXh0LWFsaWduOmxlZnQ7Jz4gLSBIb3VzaW5nIEZpbmFuY2UgQ29tcGFuaWVzPC9icj48L3RkPjwvdHI+PHRyPjx0ZCBjb2xzcGFuPTUgc3R5bGU9J3RleHQtYWxpZ246bGVmdDsnPiAtIEludmVzdG1lbnQgQ29tcGFuaWVzPC9icj48L3RkPjwvdHI+PHRyPjx0ZCBjb2xzcGFuPTUgc3R5bGU9J3RleHQtYWxpZ246bGVmdDsnPiAtIE90aGVyIEZpbmFuY2UgY29tcGFuaWVzIChpbmNsdWRpbmcgTkJGQ3MpPC9icj48L3RkPjwvdHI+PC90YWJsZT48L2JyPjx0YWJsZSBzdHlsZT0nYm9yZGVyOiAxcHggc29saWQgYmxhY2s7cGFkZGluZzogNXB4O2JhY2tncm91bmQ6I2ZkZTlkOTtmb250LXNpemU6MTBwdDsnPjx0cj48dGQgY29sc3Bhbj01PjxzdXA+Mjwvc3VwPiBBUyBwZXIgQlNFIENsYXNzaWZpY2F0aW9uIENvbXBhbmllcyB1bmRlciAgJzxiPkRpdmVyc2lmaWVkPC9iPicgYXJlIGFzIDwvYnI+PC90ZD48L3RyPjx0cj48dGQgY29sc3Bhbj01PmZvbGxvd3M6PC9icj48L3RkPjwvdHI+PHRyPjx0ZCBjb2xzcGFuPTUgc3R5bGU9J3RleHQtYWxpZ246bGVmdDsnPi0gTWVyY2F0b3IgTGltaXRlZDwvYnI+PC90ZD48L3RyPjx0cj48dGQgY29sc3Bhbj01IHN0eWxlPSd0ZXh0LWFsaWduOmxlZnQ7Jz4tIEt1dGNoIFNhbHQgJiBBbGxpZWQgSW5kdXN0cmllcyBMdGQuPC9icj48L3RkPjwvdHI+PHRyPjx0ZCBjb2xzcGFuPTUgc3R5bGU9J3RleHQtYWxpZ246bGVmdDsnPi0gU1ZBUlRDT1JQPC9icj48L3RkPjwvdHI+PHRyPjx0ZCBjb2xzcGFuPTUgc3R5bGU9J3RleHQtYWxpZ246bGVmdDsnPi0gQWR2YW5jZWQgTWljcm9uaWMgRGV2aWNlcyBMdGQuPC9icj48L3RkPjwvdHI+PHRyPjx0ZCBjb2xzcGFuPTUgc3R5bGU9J3RleHQtYWxpZ246bGVmdDsnPi0gVkJDIEluZHVzdHJpZXMgTHRkPC9icj48L3RkPjwvdHI+PHRyPjx0ZCBjb2xzcGFuPTUgc3R5bGU9J3RleHQtYWxpZ246bGVmdDsnPi0gQ29zY28gKEluZGlhKSBsdGQuPC9icj48L3RkPjwvdHI+PHRyPjx0ZCBjb2xzcGFuPTUgc3R5bGU9J3RleHQtYWxpZ246bGVmdDsnPi0gRENNIFNocmlyYW0gQ29uc29saWRhdGVkIEx0ZC48L2JyPjwvdGQ+PC90cj48dHI+PHRkIGNvbHNwYW49NSBzdHlsZT0ndGV4dC1hbGlnbjpsZWZ0Oyc+LSBDaW1tY28gTHRkPC9icj48L3RkPjwvdHI+PHRyPjx0ZCBjb2xzcGFuPTUgc3R5bGU9J3RleHQtYWxpZ246bGVmdDsnPi0gR2lsbGFuZGVycyBBcmJ1dGhub3QgJiBDby4gTHRkLjwvYnI+PC90ZD48L3RyPjx0cj48dGQgY29sc3Bhbj01IHN0eWxlPSd0ZXh0LWFsaWduOmxlZnQ7Jz4tIEFESVRZQSBCSVJMQSBOVVZPIExURC48L2JyPjwvdGQ+PC90cj48dHI+PHRkIGNvbHNwYW49NSBzdHlsZT0ndGV4dC1hbGlnbjpsZWZ0Oyc+LSBLRVNPUkFNIElORDwvYnI+PC90ZD48L3RyPjx0cj48dGQgY29sc3Bhbj01IHN0eWxlPSd0ZXh0LWFsaWduOmxlZnQ7Jz4tIEVtcGlyZSBJbmR1c3RyaWVzIEx0ZC4sPC9icj48L3RkPjwvdHI+PHRyPjx0ZCBjb2xzcGFuPTUgc3R5bGU9J3RleHQtYWxpZ246bGVmdDsnPi0gQkFMTUVSIExBV1JJPC9icj48L3RkPjwvdHI+PHRyPjx0ZCBjb2xzcGFuPTUgc3R5bGU9J3RleHQtYWxpZ246bGVmdDsnPi0gM00gSU5ESUEgTFREPC9icj48L3RkPjwvdHI+PC90YWJsZT48L2JyPjx0YWJsZSBzdHlsZT0nYm9yZGVyOiAxcHggc29saWQgYmxhY2s7cGFkZGluZzogNXB4O2JhY2tncm91bmQ6I2ZkZTlkOTtmb250LXNpemU6MTBwdDsnPjx0cj48dGQgY29sc3Bhbj01IHN0eWxlPSd0ZXh0LWFsaWduOmxlZnQ7Jz48c3VwPjM8L3N1cD4gU3ViLWNhdGVnb3J5IHVuZGVyICAnPGI+VXRpbGl0aWVzPC9iPicgYXJlIGFzIGZvbGxvd3M6PC9icj48L3RkPjwvdHI+PHRyPjx0ZCBjb2xzcGFuPTUgc3R5bGU9J3RleHQtYWxpZ246bGVmdDsnPiAtIEVsZWN0cmljIFV0aWxpdGllczwvYnI+PC90ZD48L3RyPjx0cj48dGQgY29sc3Bhbj01IHN0eWxlPSd0ZXh0LWFsaWduOmxlZnQ7Jz4tIE90aGVyIFV0aWxpdGllcyAoSW5jbHVkaW5nIFBpcGVsaW5lcyk8L2JyPjwvdGQ+PC90cj48L3RhYmxlPjwvYnI+PGZvbnQgY2xhc3M9J2ZvbnQ5MjQyNDAnPjxzdXA+NDwvc3VwPiBBVUMgb2YgVG9wIDEwIGNvbXBhbmllcyB1bmRlciBPdGhlcnMgQ2F0ZWdvcnkgaW4gRGVidCBpcyBhcyBiZWxvdzwvZm9udD48dGFibGUgc3R5bGU9J2JvcmRlci1jb2xsYXBzZTpjb2xsYXBzZTt0YWJsZS1sYXlvdXQ6Zml4ZWQ7Jz48dHIgaGVpZ2h0PTMyPjx0ZCBjbGFzcz14bDg3MjQyNDAgc3R5bGU9J3BhZGRpbmc6IDVweDsnPlNyLiBOby48L3RkPjx0ZCBjbGFzcz14bDYzMjQyNDAgc3R5bGU9J3BhZGRpbmc6IDVweDsnPkNvbXBhbmllczwvdGQ+PHRkIGNsYXNzPXhsOTgyNDI0MCBzdHlsZT0ncGFkZGluZzogNXB4Oyc+QXMgb24gRGVjZW1iZXIgMzEsIDIwMTUgaW4gSU5SIENyLjwvdGQ+PHRkIGNsYXNzPXhsNjMyNDI0MCBzdHlsZT0ncGFkZGluZzogNXB4Oyc+Q29tcGFuaWVzPC90ZD48dGQgY2xhc3M9eGw2MzI0MjQwIHN0eWxlPSdwYWRkaW5nOiA1cHg7Jz5BcyBvbiBEZWNlbWJlciAxNSwgMjAxNSBpbiBJTlIgQ3IuPC90ZD48L3RyPjx0ciBoZWlnaHQ9MjE+PHRkIGhlaWdodD0yMSBjbGFzcz14bDk0MjQyNDA+MTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDgzMjQyNDA+VGhlIEluZGlhIERlYnQgT3Bwb3J0dW5pdGllcyBGdW5kPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsMTA3MjQyNDA+NiwzMzA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw4MzI0MjQwPlRoZSBJbmRpYSBEZWJ0IE9wcG9ydHVuaXRpZXMgRnVuZDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDEwNzI0MjQwPjYsMzMwPC90ZD48L3RyPjx0ciBoZWlnaHQ9MjE+PHRkIGhlaWdodD0yMSBjbGFzcz14bDk1MjQyNDA+MjwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDg0MjQyNDA+RW1wb3dlciBSZXNlYXJjaCBLbm93bGVkZ2UgU2VydmljZXMgUHJpdmF0ZSBMaW1pdGVkPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsMTA4MjQyNDA+NCw2MDA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw4NDI0MjQwPkVtcG93ZXIgUmVzZWFyY2ggS25vd2xlZGdlIFNlcnZpY2VzIFByaXZhdGUgTGltaXRlZDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDEwODI0MjQwPjQsNjAwPC90ZD48L3RyPjx0ciBoZWlnaHQ9MjE+PHRkIGhlaWdodD0yMSBjbGFzcz14bDk0MjQyNDA+MzwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDgzMjQyNDA+Rk9PRCBDT1JQT1JBVElPTiBPRiBJTkRJQTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDEwNzI0MjQwPjQsNTAyPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsODMyNDI0MD5GT09EIENPUlBPUkFUSU9OIE9GIElORElBPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsMTA3MjQyNDA+NCw1Mjc8L3RkPjwvdHI+PHRyIGhlaWdodD0yMT48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsOTUyNDI0MD40PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsODQyNDI0MD5CSVJMQSBTVU4gTElGRSBNVVRVQUwgRlVORDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDEwODI0MjQwPjMsODc2PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsODQyNDI0MD5OQUJBUkQ8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGwxMDgyNDI0MD40LDM1MzwvdGQ+PC90cj48dHIgaGVpZ2h0PTIxPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw5NDI0MjQwPjU8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw4MzI0MjQwPk5BQkFSRDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDEwNzI0MjQwPjMsODQ3PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsODMyNDI0MD5CSVJMQSBTVU4gTElGRSBNVVRVQUwgRlVORDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDEwNzI0MjQwPjMsNzg1PC90ZD48L3RyPjx0ciBoZWlnaHQ9MjE+PHRkIGhlaWdodD0yMSBjbGFzcz14bDk1MjQyNDA+NjwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDg0MjQyNDA+RVhJTSBCYW5rPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsMTA4MjQyNDA+Myw1ODg8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw4NDI0MjQwPkVYSU0gQmFuazwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDEwODI0MjQwPjMsNjMwPC90ZD48L3RyPjx0ciBoZWlnaHQ9MjE+PHRkIGhlaWdodD0yMSBjbGFzcz14bDk0MjQyNDA+NzwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDgzMjQyNDA+Vk9EQUZPTkUgU1BBQ0VURUwgTElNSVRFRDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDEwNzI0MjQwPjMsNTAwPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsODMyNDI0MD5JREZDIEJBTksgTElNSVRFRDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDEwNzI0MjQwPjMsNTY3PC90ZD48L3RyPjx0ciBoZWlnaHQ9MjE+PHRkIGhlaWdodD0yMSBjbGFzcz14bDk1MjQyNDA+ODwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDg0MjQyNDA+SURGQyBCQU5LIExJTUlURUQ8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGwxMDgyNDI0MD4zLDMyNTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDg0MjQyNDA+Vk9EQUZPTkUgU1BBQ0VURUwgTElNSVRFRDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDEwODI0MjQwPjMsNTAwPC90ZD48L3RyPjx0ciBoZWlnaHQ9MjE+PHRkIGhlaWdodD0yMSBjbGFzcz14bDk0MjQyNDA+OTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDgzMjQyNDA+RU1HRkwgTHRkPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsMTA3MjQyNDA+MywwMjQ8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw4MzI0MjQwPkVNR0ZMIEx0ZDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDEwNzI0MjQwPjMsMDMxPC90ZD48L3RyPjx0ciBoZWlnaHQ9MjE+PHRkIGhlaWdodD0yMSBjbGFzcz14bDk1MjQyNDA+MTA8L3RkPjx0ZCBoZWlnaHQ9MjEgY2xhc3M9eGw4NDI0MjQwPklORElBTiBSQUlMV0FZIEZJTkFOQ0UgQ09SUE9SQVRJT04gTElNSVRFRDwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDEwODI0MjQwPjIsNjIxPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsODQyNDI0MD5TSVNURU1BIFNIWUFNIFRFTEVTRVJWSUNFUyBMSU1JVEVEPC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsMTA4MjQyNDA+Miw2OTQ8L3RkPjwvdHI+PHRyIGhlaWdodD0yMT48dGQgIGhlaWdodD0yMSBjbGFzcz14bDk0MjQyNDA+PC90ZD48dGQgIGhlaWdodD0yMSBjbGFzcz14bDg1MjQyNDA+VG90YWw8L3RkPjx0ZCAgaGVpZ2h0PTIxIGNsYXNzPXhsMTEyMjQyNDA+MzksMjEzPC90ZD48dGQgIGhlaWdodD0yMSBjbGFzcz14bDg1MjQyNDA+VG90YWw8L3RkPjx0ZCAgaGVpZ2h0PTIxIGNsYXNzPXhsMTExMjQyNDA+NDAsMDE5PC90ZD48L3RyPjwvdGFibGU+PC9icj48dGFibGUgc3R5bGU9J2JvcmRlci1jb2xsYXBzZTpjb2xsYXBzZTt0YWJsZS1sYXlvdXQ6Zml4ZWQ7Jz48dHIgaGVpZ2h0PTIxPjx0ZCBjb2xzcGFuPScyJyBoZWlnaHQ9MjEgY2xhc3M9eGwxMzQyNDI0MCBzdHlsZT0nYm9yZGVyLXJpZ2h0OiBibGFjayAxcHQgc29saWQ7Jz5Ob3RlOiBSQkkgcmVmZXJlbmNlIHJhdGUgaXMgdXNlZCBmb3IgY29udmVyc2lvbiBmcm9tIElOUiB0byBVU0Q8L3RkPjwvdHI+PHRyIGhlaWdodD0yMT48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsOTkyNDI0MCBzdHlsZT0ndGV4dC1hbGlnbjpsZWZ0Oyc+QVVDIGFzIG9uIERlY2VtYmVyIDE1LCAyMDE1PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsOTkyNDI0MCBzdHlsZT0nYm9yZGVyLXJpZ2h0OiBibGFjayAxcHQgc29saWQ7Jz42Ny4wNDM1PC90ZD48L3RyPjx0ciBoZWlnaHQ9MjE+PHRkIGhlaWdodD0yMSBjbGFzcz14bDk5MjQyNDAgc3R5bGU9J3RleHQtYWxpZ246bGVmdDsnPk5ldCBJbnZlc3RtZW50IERlY2VtYmVyIDAxLTE1LCAyMDE1PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsOTkyNDI0MCBzdHlsZT0nYm9yZGVyLXJpZ2h0OiBibGFjayAxcHQgc29saWQ7Jz42Ny4wNDM1PC90ZD48L3RyPjx0ciBoZWlnaHQ9MjE+PHRkIGhlaWdodD0yMSBjbGFzcz14bDk5MjQyNDAgc3R5bGU9J3RleHQtYWxpZ246bGVmdDsnPkFVQyBhcyBvbiBEZWNlbWJlciAzMSwgMjAxNTwvdGQ+PHRkIGhlaWdodD0yMSBjbGFzcz14bDk5MjQyNDAgc3R5bGU9J2JvcmRlci1yaWdodDogYmxhY2sgMXB0IHNvbGlkOyc+NjYuMzI2PC90ZD48L3RyPjx0ciBoZWlnaHQ9MjE+PHRkIGhlaWdodD0yMSBjbGFzcz14bDk5MjQyNDAgc3R5bGU9J3RleHQtYWxpZ246bGVmdDsnPk5ldCBJbnZlc3RtZW50IERlY2VtYmVyIDE2LTMxLCAyMDE1PC90ZD48dGQgaGVpZ2h0PTIxIGNsYXNzPXhsOTkyNDI0MCBzdHlsZT0nYm9yZGVyLXJpZ2h0OiBibGFjayAxcHQgc29saWQ7Jz42Ni4zMjY8L3RkPjwvdHI+PHRyPjx0ZCBjbGFzcz14bDEzNzI0MjQwIGNvbHNwYW49JzInIGhlaWdodD00NiBzdHlsZT0nYm9yZGVyLXJpZ2h0OiBibGFjayAxcHQgc29saWQ7dGV4dC1hbGlnbjpsZWZ0Oyc+SU5SIHRvIFVTRCBjb252ZXJzaW9uIG9mIEZQSS9GSUkgbmV0IEludmVzdG1lbnQgZGV0YWlscyBvbiBOU0RMIHdlYnNpdGUgaXMgPC9icj5kb25lIG9uIHRoZSBiYXNpcyBvZiBkYWlseSBSQkkgcmVmZXJlbmNlIHJhdGUuIEhvd2V2ZXIgaGVyZSBSQkkgcmVmZXJlbmNlIDwvYnI+cmF0ZSBvZiBlbmQgb2YgcGVyaW9kIGlzIHVzZWQgZm9yIGNvbnZlcnNpb24gZnJvbSBJTlIgdG8gVVNELjwvdGQ+PC90cj48L3RhYmxlPjwvYnI+PHRhYmxlIHN0eWxlPSdib3JkZXI6IDFweCBzb2xpZCBibGFjaztwYWRkaW5nOiA1cHg7YmFja2dyb3VuZDojZmRlOWQ5O2ZvbnQtc2l6ZToxMHB0Oyc+PHRyPjx0ZCBzdHlsZT0ndGV4dC1hbGlnbjpsZWZ0Oyc+PC9icj5Ob3RlOiBCU0UgaGFkIGNsYXNzaWZpZWQgbW9yZSB0aGFuIDM0MDAgbnVtYmVyIG9mIGlzc3VlcnMgaW50byAzMSBzZWN0b3JzLiBTRUJJIGhhcyBkZWNpZGVkIHRvIHJlbHkgb24gdGhlIEJTRSBjbGFzc2lmaWNhdGlvbi4gQW55IEZJSSBpbnZlc3RtZW50IG91dHNpZGUgdGhvc2UgMzQwMCBpc3N1ZXJlcywgaXMgY2xhc3NpZmllZCB1bmRlciAnT3RoZXJzJy48L3RkPjwvdHI+PC90YWJsZT5kZKnW4mBIQ/r+8phzbzXIE2v4WtYNJavMD6EF9S6NxoEf">
+</div>
+
+<div class="aspNetHidden">
+
+	<input name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" type="hidden" value="DAC97FA7">
+	<input name="__EVENTVALIDATION" id="__EVENTVALIDATION" type="hidden" value="/wEdAAOyo/p4fT85BmAmE5OgbHTKTaFXXVCSK7QcHRgHFH/DU2rw0n5QEvW/D1XEdQcU0wYyM2/ClTgqfFJMC+ieyOBaHjWNWFDKPK69ufuboT4f/Q==">
+</div>
+        <div id="dvFortnightly"><table width="2058" style="border-collapse: collapse; table-layout: fixed;" border="0" cellspacing="0" cellpadding="0"><tbody><tr height="21"><td height="21" class="xl8724240"></td><td width="237" height="21" class="xl8724240"></td><td height="21" class="xl8724240" colspan="6">AUC as on December 15, 2015</td><td height="21" class="xl8724240" colspan="6">Net Investment December 01-15, 2015</td><td height="21" class="xl8724240" colspan="6">Net Investment December 16-31, 2015</td><td height="21" class="xl8724240" colspan="6">AUC as on December 31, 2015</td></tr><tr height="21"><td height="21" class="xl8824240"></td><td height="21" class="xl8824240"></td><td height="21" class="xl8824240" colspan="3">IN INR Cr.</td><td height="21" class="xl8824240" colspan="3">IN USD Mn</td><td height="21" class="xl8824240" colspan="3">IN INR Cr.</td><td height="21" class="xl8824240" colspan="3">IN USD Mn</td><td height="21" class="xl8824240" colspan="3">IN INR Cr.</td><td height="21" class="xl8824240" colspan="3">IN USD Mn</td><td height="21" class="xl8824240" colspan="3">IN INR Cr.</td><td height="21" class="xl8824240" colspan="3">IN USD Mn</td></tr><tr height="21"><td height="21" class="xl8924240">Sr. No.</td><td height="21" class="xl8924240">Sectors</td><td height="21" class="xl8924240">Equity</td><td height="21" class="xl8924240">Debt</td><td height="21" class="xl8924240">Total</td><td height="21" class="xl8924240">Equity</td><td height="21" class="xl8924240">Debt</td><td height="21" class="xl8924240">Total</td><td height="21" class="xl8924240">Equity</td><td height="21" class="xl8924240">Debt</td><td height="21" class="xl8924240">Total</td><td height="21" class="xl8924240">Equity</td><td height="21" class="xl8924240">Debt</td><td height="21" class="xl8924240">Total</td><td height="21" class="xl8924240">Equity</td><td height="21" class="xl8924240">Debt</td><td height="21" class="xl8924240">Total</td><td height="21" class="xl8924240">Equity</td><td height="21" class="xl8924240">Debt</td><td height="21" class="xl8924240">Total</td><td height="21" class="xl8924240">Equity</td><td height="21" class="xl8924240">Debt</td><td height="21" class="xl8924240">Total</td><td height="21" class="xl8924240">Equity</td><td height="21" class="xl8924240">Debt</td><td height="21" class="xl8924240">Total</td></tr><tr height="21"><td height="21" class="xl9024240">1</td><td height="21" class="xl6724240">Automobiles &amp; Auto Components</td><td height="21" class="xl6924240">121,208</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">121,208</td><td height="21" class="xl6924240">18,079</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">18,079</td><td height="21" class="xl6924240">1,984</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">1,984</td><td height="21" class="xl6924240">296</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">296</td><td height="21" class="xl6924240">109</td><td height="21" class="xl6924240">270</td><td height="21" class="xl6924240">379</td><td height="21" class="xl6924240">16</td><td height="21" class="xl6924240">41</td><td height="21" class="xl6924240">57</td><td height="21" class="xl6924240">123,091</td><td height="21" class="xl6924240">270</td><td height="21" class="xl6924240">123,361</td><td height="21" class="xl6924240">18,558</td><td height="21" class="xl6924240">41</td><td height="21" class="xl6924240">18,599</td></tr><tr height="21"><td height="21" class="xl9124240">2</td><td height="21" class="xl7024240">Total  Financial Services</td><td height="21" class="xl7124240">387,042</td><td height="21" class="xl7124240">53,180</td><td height="21" class="xl7124240">440,222</td><td height="21" class="xl7124240">57,730</td><td height="21" class="xl7124240">7,932</td><td height="21" class="xl7124240">65,662</td><td height="21" class="xl7124240">-1,464</td><td height="21" class="xl7124240">-427</td><td height="21" class="xl7124240">-1,891</td><td height="21" class="xl7124240">-218</td><td height="21" class="xl7124240">-64</td><td height="21" class="xl7124240">-282</td><td height="21" class="xl7124240">567</td><td height="21" class="xl7124240">-973</td><td height="21" class="xl7124240">-406</td><td height="21" class="xl7124240">85</td><td height="21" class="xl7124240">-147</td><td height="21" class="xl7124240">-61</td><td height="21" class="xl7124240">404,346</td><td height="21" class="xl7124240">52,218</td><td height="21" class="xl7124240">456,564</td><td height="21" class="xl7124240">60,963</td><td height="21" class="xl7124240">7,873</td><td height="21" class="xl7124240">68,836</td></tr><tr height="21"><td height="21" class="xl9024240">2a</td><td height="21" class="xl6724240">Banks</td><td height="21" class="xl6924240">173,519</td><td height="21" class="xl6924240">2,224</td><td height="21" class="xl6924240">175,743</td><td height="21" class="xl6924240">25,882</td><td height="21" class="xl6924240">332</td><td height="21" class="xl6924240">26,213</td><td height="21" class="xl6924240">-129</td><td height="21" class="xl6924240">40</td><td height="21" class="xl6924240">-89</td><td height="21" class="xl6924240">-19</td><td height="21" class="xl6924240">6</td><td height="21" class="xl6924240">-13</td><td height="21" class="xl6924240">172</td><td height="21" class="xl6924240">5</td><td height="21" class="xl6924240">177</td><td height="21" class="xl6924240">26</td><td height="21" class="xl6924240">1</td><td height="21" class="xl6924240">27</td><td height="21" class="xl6924240">180,034</td><td height="21" class="xl6924240">2,229</td><td height="21" class="xl6924240">182,263</td><td height="21" class="xl6924240">27,144</td><td height="21" class="xl6924240">336</td><td height="21" class="xl6924240">27,480</td></tr><tr height="21"><td height="21" class="xl9124240">2b</td><td height="21" class="xl7024240">Other Financial Services<font class="font711087"><sup>1</sup></font></td><td height="21" class="xl7124240">213,523</td><td height="21" class="xl7124240">50,956</td><td height="21" class="xl7124240">264,478</td><td height="21" class="xl7124240">31,848</td><td height="21" class="xl7124240">7,600</td><td height="21" class="xl7124240">39,449</td><td height="21" class="xl7124240">-1,335</td><td height="21" class="xl7124240">-467</td><td height="21" class="xl7124240">-1,802</td><td height="21" class="xl7124240">-199</td><td height="21" class="xl7124240">-70</td><td height="21" class="xl7124240">-269</td><td height="21" class="xl7124240">395</td><td height="21" class="xl7124240">-978</td><td height="21" class="xl7124240">-584</td><td height="21" class="xl7124240">59</td><td height="21" class="xl7124240">-148</td><td height="21" class="xl7124240">-88</td><td height="21" class="xl7124240">224,311</td><td height="21" class="xl7124240">49,990</td><td height="21" class="xl7124240">274,301</td><td height="21" class="xl7124240">33,820</td><td height="21" class="xl7124240">7,537</td><td height="21" class="xl7124240">41,356</td></tr><tr height="21"><td height="21" class="xl9024240">3</td><td height="21" class="xl6724240">Capital Goods</td><td height="21" class="xl6924240">100,956</td><td height="21" class="xl6924240">1,222</td><td height="21" class="xl6924240">102,179</td><td height="21" class="xl6924240">15,058</td><td height="21" class="xl6924240">182</td><td height="21" class="xl6924240">15,241</td><td height="21" class="xl6924240">-508</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">-508</td><td height="21" class="xl6924240">-76</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">-76</td><td height="21" class="xl6924240">-39</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">-39</td><td height="21" class="xl6924240">-6</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">-6</td><td height="21" class="xl6924240">103,816</td><td height="21" class="xl6924240">1,222</td><td height="21" class="xl6924240">105,039</td><td height="21" class="xl6924240">15,652</td><td height="21" class="xl6924240">184</td><td height="21" class="xl6924240">15,837</td></tr><tr height="21"><td height="21" class="xl9124240">4</td><td height="21" class="xl7024240">Chemicals &amp; Petrochemicals</td><td height="21" class="xl7124240">21,182</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">21,182</td><td height="21" class="xl7124240">3,159</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">3,159</td><td height="21" class="xl7124240">-271</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">-271</td><td height="21" class="xl7124240">-40</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">-40</td><td height="21" class="xl7124240">-61</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">-61</td><td height="21" class="xl7124240">-9</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">-9</td><td height="21" class="xl7124240">21,944</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">21,944</td><td height="21" class="xl7124240">3,309</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">3,309</td></tr><tr height="21"><td height="21" class="xl9024240">5</td><td height="21" class="xl6724240">Coal</td><td height="21" class="xl6924240">17,782</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">17,782</td><td height="21" class="xl6924240">2,652</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">2,652</td><td height="21" class="xl6924240">-113</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">-113</td><td height="21" class="xl6924240">-17</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">-17</td><td height="21" class="xl6924240">-155</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">-155</td><td height="21" class="xl6924240">-23</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">-23</td><td height="21" class="xl6924240">18,438</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">18,438</td><td height="21" class="xl6924240">2,780</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">2,780</td></tr><tr height="21"><td height="21" class="xl9124240">6</td><td height="21" class="xl7024240">Commercial Services &amp; Supplies</td><td height="21" class="xl7124240">4,748</td><td height="21" class="xl7124240">200</td><td height="21" class="xl7124240">4,948</td><td height="21" class="xl7124240">708</td><td height="21" class="xl7124240">30</td><td height="21" class="xl7124240">738</td><td height="21" class="xl7124240">2</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">2</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">7</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">7</td><td height="21" class="xl7124240">1</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">1</td><td height="21" class="xl7124240">4,791</td><td height="21" class="xl7124240">200</td><td height="21" class="xl7124240">4,991</td><td height="21" class="xl7124240">722</td><td height="21" class="xl7124240">30</td><td height="21" class="xl7124240">753</td></tr><tr height="21"><td height="21" class="xl9024240">7</td><td height="21" class="xl6724240">Construction Materials</td><td height="21" class="xl6924240">35,210</td><td height="21" class="xl6924240">980</td><td height="21" class="xl6924240">36,190</td><td height="21" class="xl6924240">5,252</td><td height="21" class="xl6924240">146</td><td height="21" class="xl6924240">5,398</td><td height="21" class="xl6924240">-187</td><td height="21" class="xl6924240">100</td><td height="21" class="xl6924240">-87</td><td height="21" class="xl6924240">-28</td><td height="21" class="xl6924240">15</td><td height="21" class="xl6924240">-13</td><td height="21" class="xl6924240">-114</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">-114</td><td height="21" class="xl6924240">-17</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">-17</td><td height="21" class="xl6924240">35,752</td><td height="21" class="xl6924240">980</td><td height="21" class="xl6924240">36,732</td><td height="21" class="xl6924240">5,390</td><td height="21" class="xl6924240">148</td><td height="21" class="xl6924240">5,538</td></tr><tr height="21"><td height="21" class="xl9124240">8</td><td height="21" class="xl7024240">Consumer Durables</td><td height="21" class="xl7124240">4,769</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">4,769</td><td height="21" class="xl7124240">711</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">711</td><td height="21" class="xl7124240">13</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">13</td><td height="21" class="xl7124240">2</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">2</td><td height="21" class="xl7124240">12</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">12</td><td height="21" class="xl7124240">2</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">2</td><td height="21" class="xl7124240">5,029</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">5,029</td><td height="21" class="xl7124240">758</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">758</td></tr><tr height="21"><td height="21" class="xl9024240">9</td><td height="21" class="xl6724240">Diversified<font class="font711087"><sup>2</sup></font></td><td height="21" class="xl6924240">5,022</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">5,022</td><td height="21" class="xl6924240">749</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">749</td><td height="21" class="xl6924240">-11</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">-11</td><td height="21" class="xl6924240">-2</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">-2</td><td height="21" class="xl6924240">6</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">6</td><td height="21" class="xl6924240">1</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">1</td><td height="21" class="xl6924240">5,489</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">5,489</td><td height="21" class="xl6924240">828</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">828</td></tr><tr height="21"><td height="21" class="xl9124240">10</td><td height="21" class="xl7024240">Diversified Consumer Services</td><td height="21" class="xl7124240">402</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">402</td><td height="21" class="xl7124240">60</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">60</td><td height="21" class="xl7124240">-19</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">-19</td><td height="21" class="xl7124240">-3</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">-3</td><td height="21" class="xl7124240">-5</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">-5</td><td height="21" class="xl7124240">-1</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">-1</td><td height="21" class="xl7124240">385</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">385</td><td height="21" class="xl7124240">58</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">58</td></tr><tr height="21"><td height="21" class="xl9024240">11</td><td height="21" class="xl6724240">Food, Beverages &amp; Tobacco</td><td height="21" class="xl6924240">90,626</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">90,626</td><td height="21" class="xl6924240">13,517</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">13,517</td><td height="21" class="xl6924240">-750</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">-750</td><td height="21" class="xl6924240">-112</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">-112</td><td height="21" class="xl6924240">-360</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">-360</td><td height="21" class="xl6924240">-54</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">-54</td><td height="21" class="xl6924240">91,448</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">91,448</td><td height="21" class="xl6924240">13,788</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">13,788</td></tr><tr height="21"><td height="21" class="xl9124240">12</td><td height="21" class="xl7024240">Forest Materials</td><td height="21" class="xl7124240">1,103</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">1,103</td><td height="21" class="xl7124240">165</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">165</td><td height="21" class="xl7124240">2</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">2</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">-3</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">-3</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">1,177</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">1,177</td><td height="21" class="xl7124240">178</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">178</td></tr><tr height="21"><td height="21" class="xl9024240">13</td><td height="21" class="xl6724240">General Industrials</td><td height="21" class="xl6924240">14,129</td><td height="21" class="xl6924240">385</td><td height="21" class="xl6924240">14,514</td><td height="21" class="xl6924240">2,107</td><td height="21" class="xl6924240">57</td><td height="21" class="xl6924240">2,165</td><td height="21" class="xl6924240">-182</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">-182</td><td height="21" class="xl6924240">-27</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">-27</td><td height="21" class="xl6924240">-139</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">-139</td><td height="21" class="xl6924240">-21</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">-21</td><td height="21" class="xl6924240">14,832</td><td height="21" class="xl6924240">385</td><td height="21" class="xl6924240">15,217</td><td height="21" class="xl6924240">2,236</td><td height="21" class="xl6924240">58</td><td height="21" class="xl6924240">2,294</td></tr><tr height="21"><td height="21" class="xl9124240">14</td><td height="21" class="xl7024240">Hardware Technology &amp; Equipment</td><td height="21" class="xl7124240">69</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">69</td><td height="21" class="xl7124240">10</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">10</td><td height="21" class="xl7124240">-2</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">-2</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">-3</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">-3</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">68</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">68</td><td height="21" class="xl7124240">10</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">10</td></tr><tr height="21"><td height="21" class="xl9024240">15</td><td height="21" class="xl6724240">Healthcare Equipment &amp; Supplies</td><td height="21" class="xl6924240">38</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">38</td><td height="21" class="xl6924240">6</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">6</td><td height="21" class="xl6924240">-2</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">-2</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">-14</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">-14</td><td height="21" class="xl6924240">-2</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">-2</td><td height="21" class="xl6924240">27</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">27</td><td height="21" class="xl6924240">4</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">4</td></tr><tr height="21"><td height="21" class="xl9124240">16</td><td height="21" class="xl7024240">Healthcare Services</td><td height="21" class="xl7124240">9,302</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">9,302</td><td height="21" class="xl7124240">1,387</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">1,387</td><td height="21" class="xl7124240">29</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">29</td><td height="21" class="xl7124240">4</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">4</td><td height="21" class="xl7124240">56</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">56</td><td height="21" class="xl7124240">9</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">9</td><td height="21" class="xl7124240">9,825</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">9,825</td><td height="21" class="xl7124240">1,481</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">1,481</td></tr><tr height="21"><td height="21" class="xl9024240">17</td><td height="21" class="xl6724240">Hotels, Restaurants &amp; Tourism</td><td height="21" class="xl6924240">7,435</td><td height="21" class="xl6924240">125</td><td height="21" class="xl6924240">7,560</td><td height="21" class="xl6924240">1,109</td><td height="21" class="xl6924240">19</td><td height="21" class="xl6924240">1,128</td><td height="21" class="xl6924240">-55</td><td height="21" class="xl6924240">13</td><td height="21" class="xl6924240">-42</td><td height="21" class="xl6924240">-8</td><td height="21" class="xl6924240">2</td><td height="21" class="xl6924240">-6</td><td height="21" class="xl6924240">-13</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">-13</td><td height="21" class="xl6924240">-2</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">-2</td><td height="21" class="xl6924240">7,735</td><td height="21" class="xl6924240">125</td><td height="21" class="xl6924240">7,860</td><td height="21" class="xl6924240">1,166</td><td height="21" class="xl6924240">19</td><td height="21" class="xl6924240">1,185</td></tr><tr height="21"><td height="21" class="xl9124240">18</td><td height="21" class="xl7024240">Household &amp; Personal Products</td><td height="21" class="xl7124240">69,286</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">69,286</td><td height="21" class="xl7124240">10,334</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">10,334</td><td height="21" class="xl7124240">174</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">174</td><td height="21" class="xl7124240">26</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">26</td><td height="21" class="xl7124240">291</td><td height="21" class="xl7124240">-125</td><td height="21" class="xl7124240">166</td><td height="21" class="xl7124240">44</td><td height="21" class="xl7124240">-19</td><td height="21" class="xl7124240">25</td><td height="21" class="xl7124240">68,949</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">68,949</td><td height="21" class="xl7124240">10,395</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">10,395</td></tr><tr height="21"><td height="21" class="xl9024240">19</td><td height="21" class="xl6724240">Media</td><td height="21" class="xl6924240">28,371</td><td height="21" class="xl6924240">806</td><td height="21" class="xl6924240">29,176</td><td height="21" class="xl6924240">4,232</td><td height="21" class="xl6924240">120</td><td height="21" class="xl6924240">4,352</td><td height="21" class="xl6924240">41</td><td height="21" class="xl6924240">36</td><td height="21" class="xl6924240">77</td><td height="21" class="xl6924240">6</td><td height="21" class="xl6924240">5</td><td height="21" class="xl6924240">11</td><td height="21" class="xl6924240">-61</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">-62</td><td height="21" class="xl6924240">-9</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">-9</td><td height="21" class="xl6924240">30,559</td><td height="21" class="xl6924240">826</td><td height="21" class="xl6924240">31,385</td><td height="21" class="xl6924240">4,607</td><td height="21" class="xl6924240">125</td><td height="21" class="xl6924240">4,732</td></tr><tr height="21"><td height="21" class="xl9124240">20</td><td height="21" class="xl7024240">Metals &amp; Mining</td><td height="21" class="xl7124240">21,061</td><td height="21" class="xl7124240">930</td><td height="21" class="xl7124240">21,992</td><td height="21" class="xl7124240">3,141</td><td height="21" class="xl7124240">139</td><td height="21" class="xl7124240">3,280</td><td height="21" class="xl7124240">-141</td><td height="21" class="xl7124240">-60</td><td height="21" class="xl7124240">-201</td><td height="21" class="xl7124240">-21</td><td height="21" class="xl7124240">-9</td><td height="21" class="xl7124240">-30</td><td height="21" class="xl7124240">-62</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">-62</td><td height="21" class="xl7124240">-9</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">-9</td><td height="21" class="xl7124240">22,053</td><td height="21" class="xl7124240">934</td><td height="21" class="xl7124240">22,987</td><td height="21" class="xl7124240">3,325</td><td height="21" class="xl7124240">141</td><td height="21" class="xl7124240">3,466</td></tr><tr height="21"><td height="21" class="xl9024240">21</td><td height="21" class="xl6724240">Oil &amp; Gas</td><td height="21" class="xl6924240">97,900</td><td height="21" class="xl6924240">249</td><td height="21" class="xl6924240">98,148</td><td height="21" class="xl6924240">14,602</td><td height="21" class="xl6924240">37</td><td height="21" class="xl6924240">14,639</td><td height="21" class="xl6924240">-566</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">-566</td><td height="21" class="xl6924240">-84</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">-84</td><td height="21" class="xl6924240">9</td><td height="21" class="xl6924240">-25</td><td height="21" class="xl6924240">-16</td><td height="21" class="xl6924240">1</td><td height="21" class="xl6924240">-4</td><td height="21" class="xl6924240">-2</td><td height="21" class="xl6924240">102,114</td><td height="21" class="xl6924240">224</td><td height="21" class="xl6924240">102,337</td><td height="21" class="xl6924240">15,396</td><td height="21" class="xl6924240">34</td><td height="21" class="xl6924240">15,429</td></tr><tr height="21"><td height="21" class="xl9124240">22</td><td height="21" class="xl7024240">Pharmaceuticals &amp; Biotechnology</td><td height="21" class="xl7124240">162,481</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">162,481</td><td height="21" class="xl7124240">24,235</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">24,235</td><td height="21" class="xl7124240">-1,969</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">-1,969</td><td height="21" class="xl7124240">-294</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">-294</td><td height="21" class="xl7124240">1,362</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">1,362</td><td height="21" class="xl7124240">205</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">205</td><td height="21" class="xl7124240">170,947</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">170,947</td><td height="21" class="xl7124240">25,774</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">25,774</td></tr><tr height="21"><td height="21" class="xl9024240">23</td><td height="21" class="xl6724240">Realty</td><td height="21" class="xl6924240">13,504</td><td height="21" class="xl6924240">295</td><td height="21" class="xl6924240">13,799</td><td height="21" class="xl6924240">2,014</td><td height="21" class="xl6924240">44</td><td height="21" class="xl6924240">2,058</td><td height="21" class="xl6924240">-84</td><td height="21" class="xl6924240">10</td><td height="21" class="xl6924240">-74</td><td height="21" class="xl6924240">-13</td><td height="21" class="xl6924240">1</td><td height="21" class="xl6924240">-11</td><td height="21" class="xl6924240">2</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">2</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">14,293</td><td height="21" class="xl6924240">295</td><td height="21" class="xl6924240">14,587</td><td height="21" class="xl6924240">2,155</td><td height="21" class="xl6924240">44</td><td height="21" class="xl6924240">2,199</td></tr><tr height="21"><td height="21" class="xl9124240">24</td><td height="21" class="xl7024240">Retailing</td><td height="21" class="xl7124240">7,338</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">7,338</td><td height="21" class="xl7124240">1,095</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">1,095</td><td height="21" class="xl7124240">73</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">73</td><td height="21" class="xl7124240">11</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">11</td><td height="21" class="xl7124240">-19</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">-19</td><td height="21" class="xl7124240">-3</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">-3</td><td height="21" class="xl7124240">7,634</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">7,634</td><td height="21" class="xl7124240">1,151</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">1,151</td></tr><tr height="21"><td height="21" class="xl9024240">25</td><td height="21" class="xl6724240">Software &amp; Services</td><td height="21" class="xl6924240">248,652</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">248,652</td><td height="21" class="xl6924240">37,088</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">37,088</td><td height="21" class="xl6924240">-429</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">-429</td><td height="21" class="xl6924240">-64</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">-64</td><td height="21" class="xl6924240">379</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">379</td><td height="21" class="xl6924240">57</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">57</td><td height="21" class="xl6924240">254,154</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">254,154</td><td height="21" class="xl6924240">38,319</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">38,319</td></tr><tr height="21"><td height="21" class="xl9124240">26</td><td height="21" class="xl7024240">Telecom Services</td><td height="21" class="xl7124240">38,967</td><td height="21" class="xl7124240">3,263</td><td height="21" class="xl7124240">42,230</td><td height="21" class="xl7124240">5,812</td><td height="21" class="xl7124240">487</td><td height="21" class="xl7124240">6,299</td><td height="21" class="xl7124240">-444</td><td height="21" class="xl7124240">5</td><td height="21" class="xl7124240">-439</td><td height="21" class="xl7124240">-66</td><td height="21" class="xl7124240">1</td><td height="21" class="xl7124240">-65</td><td height="21" class="xl7124240">-150</td><td height="21" class="xl7124240">5</td><td height="21" class="xl7124240">-145</td><td height="21" class="xl7124240">-23</td><td height="21" class="xl7124240">1</td><td height="21" class="xl7124240">-22</td><td height="21" class="xl7124240">42,574</td><td height="21" class="xl7124240">3,264</td><td height="21" class="xl7124240">45,838</td><td height="21" class="xl7124240">6,419</td><td height="21" class="xl7124240">492</td><td height="21" class="xl7124240">6,911</td></tr><tr height="21"><td height="21" class="xl9024240">27</td><td height="21" class="xl6724240">Telecommunications Equipment</td><td height="21" class="xl6924240">228</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">228</td><td height="21" class="xl6924240">34</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">34</td><td height="21" class="xl6924240">-1</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">-1</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">-13</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">-13</td><td height="21" class="xl6924240">-2</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">-2</td><td height="21" class="xl6924240">231</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">231</td><td height="21" class="xl6924240">35</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">35</td></tr><tr height="21"><td height="21" class="xl9124240">28</td><td height="21" class="xl7024240">Textiles, Apparels &amp; Accessories</td><td height="21" class="xl7124240">29,705</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">29,705</td><td height="21" class="xl7124240">4,431</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">4,431</td><td height="21" class="xl7124240">37</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">37</td><td height="21" class="xl7124240">5</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">5</td><td height="21" class="xl7124240">12</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">12</td><td height="21" class="xl7124240">2</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">2</td><td height="21" class="xl7124240">30,357</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">30,357</td><td height="21" class="xl7124240">4,577</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">4,577</td></tr><tr height="21"><td height="21" class="xl9024240">29</td><td height="21" class="xl6724240">Transportation</td><td height="21" class="xl6924240">34,729</td><td height="21" class="xl6924240">720</td><td height="21" class="xl6924240">35,449</td><td height="21" class="xl6924240">5,180</td><td height="21" class="xl6924240">107</td><td height="21" class="xl6924240">5,287</td><td height="21" class="xl6924240">-164</td><td height="21" class="xl6924240">-6</td><td height="21" class="xl6924240">-170</td><td height="21" class="xl6924240">-24</td><td height="21" class="xl6924240">-1</td><td height="21" class="xl6924240">-25</td><td height="21" class="xl6924240">-48</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">-48</td><td height="21" class="xl6924240">-7</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">-7</td><td height="21" class="xl6924240">34,941</td><td height="21" class="xl6924240">720</td><td height="21" class="xl6924240">35,661</td><td height="21" class="xl6924240">5,268</td><td height="21" class="xl6924240">109</td><td height="21" class="xl6924240">5,377</td></tr><tr height="21"><td height="21" class="xl9124240">29 a</td><td height="21" class="xl7024240">Airlines</td><td height="21" class="xl7124240">329</td><td height="21" class="xl7124240">699</td><td height="21" class="xl7124240">1,028</td><td height="21" class="xl7124240">49</td><td height="21" class="xl7124240">104</td><td height="21" class="xl7124240">153</td><td height="21" class="xl7124240">-19</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">-19</td><td height="21" class="xl7124240">-3</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">-3</td><td height="21" class="xl7124240">26</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">26</td><td height="21" class="xl7124240">4</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">4</td><td height="21" class="xl7124240">387</td><td height="21" class="xl7124240">699</td><td height="21" class="xl7124240">1,086</td><td height="21" class="xl7124240">58</td><td height="21" class="xl7124240">105</td><td height="21" class="xl7124240">164</td></tr><tr height="21"><td height="21" class="xl9024240">29 b</td><td height="21" class="xl6724240">Logistics</td><td height="21" class="xl6924240">3,346</td><td height="21" class="xl6924240">1</td><td height="21" class="xl6924240">3,347</td><td height="21" class="xl6924240">499</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">499</td><td height="21" class="xl6924240">16</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">16</td><td height="21" class="xl6924240">2</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">2</td><td height="21" class="xl6924240">25</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">25</td><td height="21" class="xl6924240">4</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">4</td><td height="21" class="xl6924240">3,093</td><td height="21" class="xl6924240">1</td><td height="21" class="xl6924240">3,094</td><td height="21" class="xl6924240">466</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">466</td></tr><tr height="21"><td height="21" class="xl9124240">29 c</td><td height="21" class="xl7024240">Marine Port &amp; Services</td><td height="21" class="xl7124240">19,469</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">19,469</td><td height="21" class="xl7124240">2,904</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">2,904</td><td height="21" class="xl7124240">-197</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">-197</td><td height="21" class="xl7124240">-29</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">-29</td><td height="21" class="xl7124240">-85</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">-85</td><td height="21" class="xl7124240">-13</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">-13</td><td height="21" class="xl7124240">19,846</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">19,846</td><td height="21" class="xl7124240">2,992</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">2,992</td></tr><tr height="21"><td height="21" class="xl9024240">29 d</td><td height="21" class="xl6724240">Roads &amp; Highways</td><td height="21" class="xl6924240">2,747</td><td height="21" class="xl6924240">20</td><td height="21" class="xl6924240">2,767</td><td height="21" class="xl6924240">410</td><td height="21" class="xl6924240">3</td><td height="21" class="xl6924240">413</td><td height="21" class="xl6924240">-8</td><td height="21" class="xl6924240">-6</td><td height="21" class="xl6924240">-14</td><td height="21" class="xl6924240">-1</td><td height="21" class="xl6924240">-1</td><td height="21" class="xl6924240">-2</td><td height="21" class="xl6924240">16</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">16</td><td height="21" class="xl6924240">2</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">2</td><td height="21" class="xl6924240">2,856</td><td height="21" class="xl6924240">20</td><td height="21" class="xl6924240">2,876</td><td height="21" class="xl6924240">431</td><td height="21" class="xl6924240">3</td><td height="21" class="xl6924240">434</td></tr><tr height="21"><td height="21" class="xl9124240">29 e</td><td height="21" class="xl7024240">Shipping</td><td height="21" class="xl7124240">1,470</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">1,470</td><td height="21" class="xl7124240">219</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">219</td><td height="21" class="xl7124240">25</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">25</td><td height="21" class="xl7124240">4</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">4</td><td height="21" class="xl7124240">12</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">12</td><td height="21" class="xl7124240">2</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">2</td><td height="21" class="xl7124240">1,466</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">1,466</td><td height="21" class="xl7124240">221</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">221</td></tr><tr height="21"><td height="21" class="xl9024240">29 f</td><td height="21" class="xl6724240">Surface Transportation</td><td height="21" class="xl6924240">57</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">57</td><td height="21" class="xl6924240">9</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">9</td><td height="21" class="xl6924240">-2</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">-2</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">-1</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">-1</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">55</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">55</td><td height="21" class="xl6924240">8</td><td height="21" class="xl6924240">0</td><td height="21" class="xl6924240">8</td></tr><tr height="21"><td height="21" class="xl9124240">29 g</td><td height="21" class="xl7024240">Transport Related Services</td><td height="21" class="xl7124240">7,310</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">7,310</td><td height="21" class="xl7124240">1,090</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">1,090</td><td height="21" class="xl7124240">21</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">21</td><td height="21" class="xl7124240">3</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">3</td><td height="21" class="xl7124240">-40</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">-40</td><td height="21" class="xl7124240">-6</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">-6</td><td height="21" class="xl7124240">7,239</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">7,239</td><td height="21" class="xl7124240">1,091</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">1,091</td></tr><tr height="21"><td height="21" class="xl9024240">30</td><td height="21" class="xl6724240">Utilities<font class="font711087"><sup>3</sup></font></td><td height="21" class="xl6924240">56,761</td><td height="21" class="xl6924240">6,976</td><td height="21" class="xl6924240">63,736</td><td height="21" class="xl6924240">8,466</td><td height="21" class="xl6924240">1,040</td><td height="21" class="xl6924240">9,507</td><td height="21" class="xl6924240">-127</td><td height="21" class="xl6924240">-37</td><td height="21" class="xl6924240">-164</td><td height="21" class="xl6924240">-19</td><td height="21" class="xl6924240">-6</td><td height="21" class="xl6924240">-25</td><td height="21" class="xl6924240">361</td><td height="21" class="xl6924240">14</td><td height="21" class="xl6924240">375</td><td height="21" class="xl6924240">54</td><td height="21" class="xl6924240">2</td><td height="21" class="xl6924240">57</td><td height="21" class="xl6924240">62,724</td><td height="21" class="xl6924240">6,975</td><td height="21" class="xl6924240">69,699</td><td height="21" class="xl6924240">9,457</td><td height="21" class="xl6924240">1,052</td><td height="21" class="xl6924240">10,509</td></tr><tr height="21"><td height="21" class="xl9124240">31</td><td height="21" class="xl7024240">Sovereign</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">171,494</td><td height="21" class="xl7124240">171,494</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">25,580</td><td height="21" class="xl7124240">25,580</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">347</td><td height="21" class="xl7124240">347</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">52</td><td height="21" class="xl7124240">52</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">-1,539</td><td height="21" class="xl7124240">-1,539</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">-232</td><td height="21" class="xl7124240">-232</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">169,657</td><td height="21" class="xl7124240">169,657</td><td height="21" class="xl7124240">0</td><td height="21" class="xl7124240">25,579</td><td height="21" class="xl7124240">25,579</td></tr><tr height="21"><td height="21" class="xl9024240">32</td><td height="21" class="xl6724240">Others<font class="font711087"><sup>4</sup></font></td><td height="21" class="xl6924240">274,203</td><td height="21" class="xl6924240">109,017</td><td height="21" class="xl6924240">383,219</td><td height="21" class="xl6924240">40,899</td><td height="21" class="xl6924240">16,261</td><td height="21" class="xl6924240">57,160</td><td height="21" class="xl6924240">-111</td><td height="21" class="xl6924240">-903</td><td height="21" class="xl6924240">-1,014</td><td height="21" class="xl6924240">-17</td><td height="21" class="xl6924240">-135</td><td height="21" class="xl6924240">-151</td><td height="21" class="xl6924240">515</td><td height="21" class="xl6924240">-2,191</td><td height="21" class="xl6924240">-1,675</td><td height="21" class="xl6924240">78</td><td height="21" class="xl6924240">-330</td><td height="21" class="xl6924240">-253</td><td height="21" class="xl6924240">285,608</td><td height="21" class="xl6924240">106,914</td><td height="21" class="xl6924240">392,522</td><td height="21" class="xl6924240">43,061</td><td height="21" class="xl6924240">16,119</td><td height="21" class="xl6924240">59,181</td></tr><tr height="21"><td height="21" class="xl7524240"></td><td height="21" class="xl7624240">Grand Total</td><td height="21" class="xl7724240">1,904,206</td><td height="21" class="xl7724240">349,841</td><td height="21" class="xl7724240">2,254,048</td><td height="21" class="xl7724240">284,025</td><td height="21" class="xl7724240">52,181</td><td height="21" class="xl7724240">336,207</td><td height="21" class="xl7724240">-5,246</td><td height="21" class="xl7724240">-923</td><td height="21" class="xl7724240">-6,169</td><td height="21" class="xl7724240">-782</td><td height="21" class="xl7724240">-138</td><td height="21" class="xl7724240">-920</td><td height="21" class="xl7724240">2,429</td><td height="21" class="xl7724240">-4,565</td><td height="21" class="xl7724240">-2,136</td><td height="21" class="xl7724240">366</td><td height="21" class="xl7724240">-688</td><td height="21" class="xl7724240">-322</td><td height="21" class="xl7724240">1,975,329</td><td height="21" class="xl7724240">345,210</td><td height="21" class="xl7724240">2,320,539</td><td height="21" class="xl7724240">297,821</td><td height="21" class="xl7724240">52,047</td><td height="21" class="xl7724240">349,869</td></tr></tbody></table><br><table style="background: rgb(253, 233, 217); padding: 5px; border: 1px solid black; border-image: none; font-size: 10pt;"><tbody><tr><td colspan="5"><sup>1</sup> '<b>Other Financial Services</b>' includes Financial Sector other than </td></tr><tr><td colspan="5">'Bank'. Sub-category under  'Other Financial Services' are as <br></td></tr><tr><td colspan="5">follows:<br></td></tr><tr><td style="text-align: left;" colspan="5"> - Financial Institutions<br></td></tr><tr><td style="text-align: left;" colspan="5"> - Holding Companies<br></td></tr><tr><td style="text-align: left;" colspan="5"> - Housing Finance Companies<br></td></tr><tr><td style="text-align: left;" colspan="5"> - Investment Companies<br></td></tr><tr><td style="text-align: left;" colspan="5"> - Other Finance companies (including NBFCs)<br></td></tr></tbody></table><br><table style="background: rgb(253, 233, 217); padding: 5px; border: 1px solid black; border-image: none; font-size: 10pt;"><tbody><tr><td colspan="5"><sup>2</sup> AS per BSE Classification Companies under  '<b>Diversified</b>' are as <br></td></tr><tr><td colspan="5">follows:<br></td></tr><tr><td style="text-align: left;" colspan="5">- Mercator Limited<br></td></tr><tr><td style="text-align: left;" colspan="5">- Kutch Salt &amp; Allied Industries Ltd.<br></td></tr><tr><td style="text-align: left;" colspan="5">- SVARTCORP<br></td></tr><tr><td style="text-align: left;" colspan="5">- Advanced Micronic Devices Ltd.<br></td></tr><tr><td style="text-align: left;" colspan="5">- VBC Industries Ltd<br></td></tr><tr><td style="text-align: left;" colspan="5">- Cosco (India) ltd.<br></td></tr><tr><td style="text-align: left;" colspan="5">- DCM Shriram Consolidated Ltd.<br></td></tr><tr><td style="text-align: left;" colspan="5">- Cimmco Ltd<br></td></tr><tr><td style="text-align: left;" colspan="5">- Gillanders Arbuthnot &amp; Co. Ltd.<br></td></tr><tr><td style="text-align: left;" colspan="5">- ADITYA BIRLA NUVO LTD.<br></td></tr><tr><td style="text-align: left;" colspan="5">- KESORAM IND<br></td></tr><tr><td style="text-align: left;" colspan="5">- Empire Industries Ltd.,<br></td></tr><tr><td style="text-align: left;" colspan="5">- BALMER LAWRI<br></td></tr><tr><td style="text-align: left;" colspan="5">- 3M INDIA LTD<br></td></tr></tbody></table><br><table style="background: rgb(253, 233, 217); padding: 5px; border: 1px solid black; border-image: none; font-size: 10pt;"><tbody><tr><td style="text-align: left;" colspan="5"><sup>3</sup> Sub-category under  '<b>Utilities</b>' are as follows:<br></td></tr><tr><td style="text-align: left;" colspan="5"> - Electric Utilities<br></td></tr><tr><td style="text-align: left;" colspan="5">- Other Utilities (Including Pipelines)<br></td></tr></tbody></table><br><font class="font924240"><sup>4</sup> AUC of Top 10 companies under Others Category in Debt is as below</font><table style="border-collapse: collapse; table-layout: fixed;"><tbody><tr height="32"><td class="xl8724240" style="padding: 5px;">Sr. No.</td><td class="xl6324240" style="padding: 5px;">Companies</td><td class="xl9824240" style="padding: 5px;">As on December 31, 2015 in INR Cr.</td><td class="xl6324240" style="padding: 5px;">Companies</td><td class="xl6324240" style="padding: 5px;">As on December 15, 2015 in INR Cr.</td></tr><tr height="21"><td height="21" class="xl9424240">1</td><td height="21" class="xl8324240">The India Debt Opportunities Fund</td><td height="21" class="xl10724240">6,330</td><td height="21" class="xl8324240">The India Debt Opportunities Fund</td><td height="21" class="xl10724240">6,330</td></tr><tr height="21"><td height="21" class="xl9524240">2</td><td height="21" class="xl8424240">Empower Research Knowledge Services Private Limited</td><td height="21" class="xl10824240">4,600</td><td height="21" class="xl8424240">Empower Research Knowledge Services Private Limited</td><td height="21" class="xl10824240">4,600</td></tr><tr height="21"><td height="21" class="xl9424240">3</td><td height="21" class="xl8324240">FOOD CORPORATION OF INDIA</td><td height="21" class="xl10724240">4,502</td><td height="21" class="xl8324240">FOOD CORPORATION OF INDIA</td><td height="21" class="xl10724240">4,527</td></tr><tr height="21"><td height="21" class="xl9524240">4</td><td height="21" class="xl8424240">BIRLA SUN LIFE MUTUAL FUND</td><td height="21" class="xl10824240">3,876</td><td height="21" class="xl8424240">NABARD</td><td height="21" class="xl10824240">4,353</td></tr><tr height="21"><td height="21" class="xl9424240">5</td><td height="21" class="xl8324240">NABARD</td><td height="21" class="xl10724240">3,847</td><td height="21" class="xl8324240">BIRLA SUN LIFE MUTUAL FUND</td><td height="21" class="xl10724240">3,785</td></tr><tr height="21"><td height="21" class="xl9524240">6</td><td height="21" class="xl8424240">EXIM Bank</td><td height="21" class="xl10824240">3,588</td><td height="21" class="xl8424240">EXIM Bank</td><td height="21" class="xl10824240">3,630</td></tr><tr height="21"><td height="21" class="xl9424240">7</td><td height="21" class="xl8324240">VODAFONE SPACETEL LIMITED</td><td height="21" class="xl10724240">3,500</td><td height="21" class="xl8324240">IDFC BANK LIMITED</td><td height="21" class="xl10724240">3,567</td></tr><tr height="21"><td height="21" class="xl9524240">8</td><td height="21" class="xl8424240">IDFC BANK LIMITED</td><td height="21" class="xl10824240">3,325</td><td height="21" class="xl8424240">VODAFONE SPACETEL LIMITED</td><td height="21" class="xl10824240">3,500</td></tr><tr height="21"><td height="21" class="xl9424240">9</td><td height="21" class="xl8324240">EMGFL Ltd</td><td height="21" class="xl10724240">3,024</td><td height="21" class="xl8324240">EMGFL Ltd</td><td height="21" class="xl10724240">3,031</td></tr><tr height="21"><td height="21" class="xl9524240">10</td><td height="21" class="xl8424240">INDIAN RAILWAY FINANCE CORPORATION LIMITED</td><td height="21" class="xl10824240">2,621</td><td height="21" class="xl8424240">SISTEMA SHYAM TELESERVICES LIMITED</td><td height="21" class="xl10824240">2,694</td></tr><tr height="21"><td height="21" class="xl9424240"></td><td height="21" class="xl8524240">Total</td><td height="21" class="xl11224240">39,213</td><td height="21" class="xl8524240">Total</td><td height="21" class="xl11124240">40,019</td></tr></tbody></table><br><table style="border-collapse: collapse; table-layout: fixed;"><tbody><tr height="21"><td height="21" class="xl13424240" style="border-right-color: black; border-right-width: 1pt; border-right-style: solid;" colspan="2">Note: RBI reference rate is used for conversion from INR to USD</td></tr><tr height="21"><td height="21" class="xl9924240" style="text-align: left;">AUC as on December 15, 2015</td><td height="21" class="xl9924240" style="border-right-color: black; border-right-width: 1pt; border-right-style: solid;">67.0435</td></tr><tr height="21"><td height="21" class="xl9924240" style="text-align: left;">Net Investment December 01-15, 2015</td><td height="21" class="xl9924240" style="border-right-color: black; border-right-width: 1pt; border-right-style: solid;">67.0435</td></tr><tr height="21"><td height="21" class="xl9924240" style="text-align: left;">AUC as on December 31, 2015</td><td height="21" class="xl9924240" style="border-right-color: black; border-right-width: 1pt; border-right-style: solid;">66.326</td></tr><tr height="21"><td height="21" class="xl9924240" style="text-align: left;">Net Investment December 16-31, 2015</td><td height="21" class="xl9924240" style="border-right-color: black; border-right-width: 1pt; border-right-style: solid;">66.326</td></tr><tr><td height="46" class="xl13724240" style="text-align: left; border-right-color: black; border-right-width: 1pt; border-right-style: solid;" colspan="2">INR to USD conversion of FPI/FII net Investment details on NSDL website is <br>done on the basis of daily RBI reference rate. However here RBI reference <br>rate of end of period is used for conversion from INR to USD.</td></tr></tbody></table><br><table width="27.2%" style="background: rgb(253, 233, 217); padding: 5px; border: 1px solid black; border-image: none; font-size: 10pt;"><tbody><tr><td style="text-align: left;">Note: BSE had classified more than 3400 number of issuers into 31 sectors. SEBI has decided to rely on the BSE classification. Any FII investment outside those 3400 issueres, is classified under 'Others'.</td></tr></tbody></table></div>
+        <input name="HdnValexceldata" id="HdnValexceldata" type="hidden">
+        <!--<br>
+        <input name="btnExport" class="blu_center01 blu_Text01" id="btnExport" style="background: rgb(102, 102, 102); height: 30px; padding-top: 0px; padding-right: 10px; padding-left: 10px; margin-left: 5px;" onclick="ExportDIVtoExcel();" type="submit" value="Export To Excel">-->
+    </form>
+
+
+</body></html>

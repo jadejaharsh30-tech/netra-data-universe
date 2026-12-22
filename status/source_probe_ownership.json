@@ -1,361 +1,122 @@
 {
- "probed": "2026-12-22T04:33:37+00:00",
+ "probed": "2026-12-22T04:37:05+00:00",
  "rates": {
-  "amfi_monthly_page": {
-   "status": 200,
-   "bytes": 606199,
-   "ct": "text/html; charset=utf-8",
-   "secs": 2.0,
-   "final": "https://www.amfiindia.com/research-information/amfi-monthly",
-   "hits": [
-    "https://portal.amfiindia.com/spages/amapr2009repo.pdf",
-    "https://portal.amfiindia.com/spages/amapr2010repo.pdf",
-    "https://portal.amfiindia.com/spages/amapr2011repo.pdf",
-    "https://portal.amfiindia.com/spages/amapr2012repo.pdf",
-    "https://portal.amfiindia.com/spages/amapr2013repo.pdf",
-    "https://portal.amfiindia.com/spages/amapr2014repo.pdf",
-    "https://portal.amfiindia.com/spages/amapr2015repo.pdf",
-    "https://portal.amfiindia.com/spages/amapr2016repo.pdf",
-    "https://portal.amfiindia.com/spages/amapr2017repo.pdf",
-    "https://portal.amfiindia.com/spages/amapr2018repo.pdf",
-    "https://portal.amfiindia.com/spages/amapr2018repo.xls",
-    "https://portal.amfiindia.com/spages/amapr2019repo.pdf",
-    "https://portal.amfiindia.com/spages/amapr2019repo.xls",
-    "https://portal.amfiindia.com/spages/amapr2020repo.pdf",
-    "https://portal.amfiindia.com/spages/amapr2020repo.xls",
-    "https://portal.amfiindia.com/spages/amapr2021repo.pdf",
-    "https://portal.amfiindia.com/spages/amapr2021repo.xls",
-    "https://portal.amfiindia.com/spages/amapr2022repo.pdf",
-    "https://portal.amfiindia.com/spages/amapr2022repo.xls",
-    "https://portal.amfiindia.com/spages/amapr2023repo.pdf",
-    "https://portal.amfiindia.com/spages/amapr2023repo.xls",
-    "https://portal.amfiindia.com/spages/amapr2024repo.pdf",
-    "https://portal.amfiindia.com/spages/amapr2024repo.xls",
-    "https://portal.amfiindia.com/spages/amapr2025repo.pdf",
-    "https://portal.amfiindia.com/spages/amapr2025repo.xls",
-    "https://portal.amfiindia.com/spages/amapr2026repo.pdf",
-    "https://portal.amfiindia.com/spages/amapr2026repo.xls",
-    "https://portal.amfiindia.com/spages/amaug2009repo.pdf",
-    "https://portal.amfiindia.com/spages/amaug2010repo.pdf",
-    "https://portal.amfiindia.com/spages/amaug2011repo.pdf",
-    "https://portal.amfiindia.com/spages/amaug2012repo.pdf",
-    "https://portal.amfiindia.com/spages/amaug2013repo.pdf",
-    "https://portal.amfiindia.com/spages/amaug2014repo.pdf",
-    "https://portal.amfiindia.com/spages/amaug2015repo.pdf",
-    "https://portal.amfiindia.com/spages/amaug2016repo.pdf",
-    "https://portal.amfiindia.com/spages/amaug2017repo.pdf",
-    "https://portal.amfiindia.com/spages/amaug2018repo.pdf",
-    "https://portal.amfiindia.com/spages/amaug2018repo.xls",
-    "https://portal.amfiindia.com/spages/amaug2019repo.pdf",
-    "https://portal.amfiindia.com/spages/amaug2019repo.xls"
+  "amfi_links_n": 314,
+  "amfi_xls_years": [
+   "2018",
+   "2019",
+   "2020",
+   "2021",
+   "2022",
+   "2023",
+   "2024",
+   "2025",
+   "2026"
+  ],
+  "amfi_pdf_years": [
+   "2009",
+   "2010",
+   "2011",
+   "2012",
+   "2013",
+   "2014",
+   "2015",
+   "2016",
+   "2017",
+   "2018",
+   "2019",
+   "2020",
+   "2021",
+   "2022",
+   "2023",
+   "2024",
+   "2025",
+   "2026"
+  ],
+  "amnov2026repo.xls": [
+   200,
+   111616,
+   "application/vnd.ms-excel"
+  ],
+  "amapr2023repo.xls": [
+   200,
+   43971,
+   "application/vnd.ms-excel"
+  ],
+  "amjun2019repo.xls": [
+   200,
+   37756,
+   "application/vnd.ms-excel"
+  ],
+  "amjan2016repo.xls": [
+   404,
+   1245,
+   "text/html"
+  ],
+  "ammar2014repo.xls": [
+   404,
+   1245,
+   "text/html"
+  ],
+  "nsdl_sector_n": 348,
+  "nsdl_sector_first_last": [
+   [
+    "~/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Dec152026.html",
+    "~/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Nov302026.html",
+    "~/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Nov152026.html"
+   ],
+   [
+    "~/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Feb292012.html",
+    "~/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Feb152012.html",
+    "~/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSecor_Jan312012.html"
    ]
-  },
-  "amfi_portal_repo_nov": {
-   "status": 200,
-   "bytes": 111616,
-   "ct": "application/vnd.ms-excel",
-   "secs": 1.6,
-   "final": "https://portal.amfiindia.com/spages/amnov2026repo.xls"
-  },
-  "amfi_portal_repo_oct": {
-   "status": 200,
-   "bytes": 113152,
-   "ct": "application/vnd.ms-excel",
-   "secs": 0.6,
-   "final": "https://portal.amfiindia.com/spages/amoct2026repo.xls"
-  },
-  "amfi_portal_repo_2019": {
-   "status": 200,
-   "bytes": 37756,
-   "ct": "application/vnd.ms-excel",
-   "secs": 0.2,
-   "final": "https://portal.amfiindia.com/spages/amjun2019repo.xls"
-  },
-  "amfi_navall": {
-   "status": 200,
-   "bytes": 1540736,
-   "ct": "text/plain",
-   "secs": 0.8,
-   "final": "https://portal.amfiindia.com/spages/NAVAll.txt",
-   "snip": "Scheme Code;ISIN Div Payout/ ISIN Growth;ISIN Div Reinvestment;Scheme Name;Plan;Option;Net Asset Value;Date Open Ended Schemes(Children\u00e2\u0080\u0099s Fund - Childrens' Fund) Axis Mutual Fund 135762;INF846K01WO1;-;Axis Children's Fund;Direct Plan;Growth Option;31.6749;21-Dec-2026 135765;INF846K01W"
-  },
-  "amfi_navhist": {
-   "status": 200,
-   "bytes": 2823636,
-   "ct": "text/plain",
-   "secs": 3.9,
-   "final": "https://portal.amfiindia.com/DownloadNAVHistoryReport_Po.aspx?frmdt=01-Dec-2026&todt=03-Dec-2026",
-   "snip": "Scheme Code;Scheme Name;Plan;Option;ISIN Div Payout/ISIN Growth;ISIN Div Reinvestment;Net Asset Value;Date Open Ended Schemes ( Equity Scheme - Multi Cap Fund ) Aditya Birla Sun Life Mutual Fund 148921;Aditya Birla Sun Life Multi-Cap Fund;Direct Plan;GROWTH;INF209KB1Y49;;23.60;01-Dec-2026 "
-  },
-  "amfi_home": {
-   "status": 200,
-   "bytes": 249034,
-   "ct": "text/html; charset=utf-8",
-   "secs": 1.5,
-   "final": "https://www.amfiindia.com/",
-   "hits": [
-    "/average-aum-img.svg",
-    "https://www.amfiindia.com/uploads/AAUM_Nov2026_3dde328781.jpg",
-    "https://www.amfiindia.com/uploads/SIP_Contribution_Nov2026_831b80200b.jpg"
-   ]
-  },
-  "amfi_aum_page": {
-   "status": 404,
-   "bytes": 160996,
-   "ct": "text/html; charset=utf-8",
-   "secs": 0.5,
-   "final": "https://www.amfiindia.com/research-information/aum-data",
-   "hits": [
-    "/",
-    "/_next/image?url=%2Famfisymbol.png&amp;w=256&amp;q=75",
-    "/_next/static/chunks/1255-f5767ca0d1da046a.js",
-    "/_next/static/chunks/1983-0163c7ec931a45d5.js",
-    "/_next/static/chunks/2025-77dc3b3bc573c32a.js",
-    "/_next/static/chunks/2619-04bc32f026a0d946.js",
-    "/_next/static/chunks/3077-565833c67440a7fa.js",
-    "/_next/static/chunks/3798-3a07d19c8a1e753f.js",
-    "/_next/static/chunks/4381-cd36e979a7f193fb.js",
-    "/_next/static/chunks/4bd1b696-100b9d70ed4e49c1.js",
-    "/_next/static/chunks/5070-5a46b96697b3b520.js",
-    "/_next/static/chunks/5239-0a1ac76c84eea57d.js",
-    "/_next/static/chunks/6195-151d22d92524f877.js",
-    "/_next/static/chunks/690-54db0ee7477fa557.js",
-    "/_next/static/chunks/7270-3809192ab749d1d3.js",
-    "/_next/static/chunks/7337-0bff3c7cf8bb9a8d.js",
-    "/_next/static/chunks/7448-3eb7f2ee636f2565.js",
-    "/_next/static/chunks/8971-59d3663686feb287.js",
-    "/_next/static/chunks/953-3944548dac93da1b.js",
-    "/_next/static/chunks/9835-1c9404656b54cb15.js",
-    "/_next/static/chunks/app/layout-a4def44b04630bf7.js",
-    "/_next/static/chunks/app/not-found-70be47676a6d22e1.js",
-    "/_next/static/chunks/main-app-f3336e172256d2ab.js",
-    "/_next/static/chunks/polyfills-42372ed130431b0a.js",
-    "/_next/static/chunks/webpack-1b6b64eff7ee63b1.js",
-    "/_next/static/css/43d2a2653bb0d972.css",
-    "/_next/static/css/d0eedd213fd3a92d.css",
-    "/aboutamfi",
-    "/amfi-main-logo.svg",
-    "/average-aum-img.svg",
-    "/contact",
-    "/contact-md.svg",
-    "/dropdownIcon.svg",
-    "/favicon4.png",
-    "/footer-dropdown.svg",
-    "/logo.svg",
-    "/menuIcon.svg",
-    "/mf.svg",
-    "/privacy-notice",
-    "/search-md.svg"
-   ]
-  },
-  "nsdl_fortnight_sel": {
-   "status": 200,
-   "bytes": 95554,
-   "ct": "text/html; charset=utf-8",
-   "secs": 3.0,
-   "final": "https://www.fpi.nsdl.co.in/web/Reports/FPI_Fortnightly_Selection.aspx",
-   "hits": [
-    "~/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInestSector_April152014.html",
-    "~/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInestSector_April152015.html",
-    "~/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInestSector_April302014.html",
-    "~/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInestSector_April302015.html",
-    "~/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInestSector_August152014.htm",
-    "~/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInestSector_August152015.html",
-    "~/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInestSector_August312014.htm",
-    "~/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInestSector_August312015.html",
-    "~/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInestSector_July152014.htm",
-    "~/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInestSector_July152015.html",
-    "~/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInestSector_July312014.html",
-    "~/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInestSector_July312015.html",
-    "~/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInestSector_June152014.html",
-    "~/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInestSector_June152015.html",
-    "~/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInestSector_June302014.html",
-    "~/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInestSector_June302015.html",
-    "~/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInestSector_May152014.html",
-    "~/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInestSector_May152015.html",
-    "~/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInestSector_May302014.html",
-    "~/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInestSector_May312015.html",
-    "~/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInestSector_Oct15302014.htm",
-    "~/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInestSector_Sep152014.htm",
-    "~/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInestSector_Sep152015.html",
-    "~/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInestSector_Sep302014.htm",
-    "~/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSecor_Jan312012.html",
-    "~/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSectorApril302020.html",
-    "~/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSectorMay152020.html",
-    "~/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Apr152012.html",
-    "~/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Apr152013.html",
-    "~/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Apr152016.html",
-    "~/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Apr152017.html",
-    "~/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Apr152018.html",
-    "~/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Apr152021.html",
-    "~/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Apr152022.html",
-    "~/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Apr152023.html",
-    "~/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Apr152024.html",
-    "~/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Apr152025.html",
-    "~/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Apr152026.html",
-    "~/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Apr302012.html",
-    "~/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Apr302013.html"
-   ]
-  },
-  "nsdl_sector_Nov302026": {
-   "status": 200,
-   "bytes": 328849,
-   "ct": "text/html",
-   "secs": 0.2,
-   "final": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Nov302026.html",
-   "snip": "<!DOCTYPE html> <!-- saved from url=(0078)http://localhost:56051/Reports/FPI_Fortnightly.aspx?Date=November%2030,%202026 --> <html xmlns=\"http://www.w3.org/1999/xhtml\"><head id=\"Head1\"><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><title> NSDL : Fortnightly Sector-wise FII I"
-  },
-  "nsdl_sector_Nov152026": {
-   "status": 200,
-   "bytes": 328876,
-   "ct": "text/html",
-   "secs": 0.2,
-   "final": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Nov152026.html",
-   "snip": "<!DOCTYPE html> <!-- saved from url=(0078)http://localhost:56051/Reports/FPI_Fortnightly.aspx?Date=November%2015,%202026 --> <html xmlns=\"http://www.w3.org/1999/xhtml\"><head id=\"Head1\"><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><title> NSDL : Fortnightly Sector-wise FII I"
-  },
-  "nsdl_sector_Dec152026": {
-   "status": 200,
-   "bytes": 328904,
-   "ct": "text/html",
-   "secs": 0.2,
-   "final": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Dec152026.html",
-   "snip": "<!DOCTYPE html> <!-- saved from url=(0078)http://localhost:56051/Reports/FPI_Fortnightly.aspx?Date=December%2015,%202026 --> <html xmlns=\"http://www.w3.org/1999/xhtml\"><head id=\"Head1\"><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><title> NSDL : Fortnightly Sector-wise FII I"
-  },
-  "nsdl_sector_Mar312019": {
-   "status": 200,
-   "bytes": 246,
-   "ct": "text/html; charset=utf-8",
-   "secs": 0.2,
-   "final": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Mar312019.html",
-   "snip": "<html><head><title>Request Rejected</title></head><body>The requested URL was rejected. Please consult with your administrator.<br><br>Your support ID is: 7871194763064616218<br><br><a href='javascript:history.back();'>[Go Back]</a></body></html>"
-  },
-  "nsdl_monthly": {
-   "status": 200,
-   "bytes": 249792,
-   "ct": "text/html; charset=utf-8",
-   "secs": 1.8,
-   "final": "https://www.fpi.nsdl.co.in/web/Reports/Monthly.aspx",
-   "hits": [
-    "Debt schemes",
-    "Debt-FAR",
-    "Debt-General Limit",
-    "Debt-VRR",
-    "Debt/Debt-VRR/Equity/Hybrid",
-    "Equity",
-    "Equity schemes"
-   ]
-  },
-  "nsdl_yearwise_debt": {
-   "status": 200,
-   "bytes": 90424,
-   "ct": "text/html; charset=utf-8",
-   "secs": 0.4,
-   "final": "https://www.fpi.nsdl.co.in/web/Reports/Yearwise.aspx?RptType=5",
-   "hits": [
-    "Debt",
-    "Debt-FAR",
-    "Debt-General Limit",
-    "Debt-VRR"
-   ]
-  },
-  "nsdl_stats": "SSLError: HTTPSConnectionPool(host='nsdl.co.in', port=443): Max retries exceeded with url: /about/statistics.php (Caused by SSLError(SSLCertVerificationError(1,",
-  "cdsl_home": {
-   "status": 403,
-   "bytes": 5213,
-   "ct": "text/html; charset=UTF-8",
-   "secs": 0.8,
-   "final": "https://www.cdslindia.com/",
-   "hits": []
-  },
-  "sebi_mf": {
-   "status": 404,
-   "bytes": 5200,
-   "ct": "text/html; charset=UTF-8",
-   "secs": 1.9,
-   "final": "https://www.sebi.gov.in/statistics/mutual-fund/mutualfunddata.html",
-   "hits": [
-    "https://www.sebi.gov.in/css/ie.css",
-    "https://www.sebi.gov.in/css/ie7.css",
-    "https://www.sebi.gov.in/css/modal.css",
-    "https://www.sebi.gov.in/css/reset.css",
-    "https://www.sebi.gov.in/css/responsive.css",
-    "https://www.sebi.gov.in/css/style.css",
-    "https://www.sebi.gov.in/css/webslidemenu.css",
-    "https://www.sebi.gov.in/fonts/fonts.css",
-    "https://www.sebi.gov.in/index.html",
-    "images/icons/sebi-icon.png"
-   ]
-  },
-  "sebi_mf_action": {
-   "status": 200,
-   "bytes": 78161,
-   "ct": "text/html;charset=UTF-8",
-   "secs": 0.5,
-   "final": "https://www.sebi.gov.in/sebiweb/other/OtherAction.do?doMfd=yes&type=2",
-   "snip": " <!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\" /> <meta name=\"lang\" content=\"en\" /> <title>SEBI | Mutual Funds as on 18 Dec, 2026</title> <meta name=\"title\" content = \"SEBI | Mutual Funds as on 18 Dec, 2026\" /> <meta name=\"description"
-  },
-  "nse_fiidii": {
-   "status": 200,
-   "snip": "[{\"buyValue\":\"21493.93\",\"category\":\"DII\",\"date\":\"21-Dec-2026\",\"netValue\":\"7654.64\",\"sellValue\":\"13839.29\"},{\"buyValue\":\"13769.35\",\"category\":\"FII/FPI\",\"date\":\"21-Dec-2026\",\"netValue\":\"-9429.67\",\"sellValue\":\"23199.02\"}]"
-  },
-  "nse_fiidii_nse": {
-   "status": 200,
-   "snip": "[{\"buyValue\":\"20026.01\",\"category\":\"DII\",\"date\":\"21-Dec-2026\",\"netValue\":\"7794.25\",\"sellValue\":\"12231.76\"},{\"buyValue\":\"12938.32\",\"category\":\"FII/FPI\",\"date\":\"21-Dec-2026\",\"netValue\":\"-9274.33\",\"sellValue\":\"22212.65\"}]"
-  },
-  "nse_business_growth_cm": {
-   "status": 200,
-   "snip": "\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta content=\"noindex, nofollow\" name=\"robots\"/>\n    <meta charset=\"UTF-8\">\n    <title>NSE India</title>\n    <style>\n        body {\n            font-family: Arial, sans-serif;\n            background-color: #ffffff;\n            margin: 0;\n            padding: 0;\n            color: #000000;\n        }\n        .header {\n            display: flex;\n            a"
-  },
-  "nse_business_growth_fo": {
-   "status": 200,
-   "snip": "\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta content=\"noindex, nofollow\" name=\"robots\"/>\n    <meta charset=\"UTF-8\">\n    <title>NSE India</title>\n    <style>\n        body {\n            font-family: Arial, sans-serif;\n            background-color: #ffffff;\n            margin: 0;\n            padding: 0;\n            color: #000000;\n        }\n        .header {\n            display: flex;\n            a"
-  },
-  "mtf_equities_mrg_trading_181226.zip": {
-   "status": 200,
-   "bytes": 45509,
-   "ct": "application/zip",
-   "secs": 0.5,
-   "final": "https://nsearchives.nseindia.com/content/equities/mrg_trading_181226.zip"
-  },
-  "mtf_mrg_trading_mrg_trading_181226.zip": {
-   "status": 404,
-   "bytes": 3815,
-   "ct": "text/html;charset=UTF-8",
-   "secs": 0.8,
-   "final": "https://nsearchives.nseindia.com/archives/equities/mrg_trading/mrg_trading_181226.zip",
-   "snip": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"UTF-8\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"> <meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\" /> <meta http-equiv=\"Content-Type\" content=\"text/html; charset=ISO-8859-1\">"
-  },
-  "mtf_equities_mrg_trading_18122026.zip": {
-   "status": 404,
-   "bytes": 3815,
-   "ct": "text/html;charset=UTF-8",
-   "secs": 0.4,
-   "final": "https://nsearchives.nseindia.com/content/equities/mrg_trading_18122026.zip",
-   "snip": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"UTF-8\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"> <meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\" /> <meta http-equiv=\"Content-Type\" content=\"text/html; charset=ISO-8859-1\">"
-  },
-  "mtf_mtf_mrg_trading_181226.zip": {
-   "status": 404,
-   "bytes": 3815,
-   "ct": "text/html;charset=UTF-8",
-   "secs": 0.3,
-   "final": "https://nsearchives.nseindia.com/archives/equities/mtf/mrg_trading_181226.zip",
-   "snip": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"UTF-8\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"> <meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\" /> <meta http-equiv=\"Content-Type\" content=\"text/html; charset=ISO-8859-1\">"
-  },
-  "msci_em": {
-   "status": 200,
-   "bytes": 1999,
-   "ct": "application/json",
-   "secs": 0.3,
-   "final": "https://app2.msci.com/products/service/index/indexmaster/getLevelDataForGraph?currency_symbol=USD&index_variant=STRD&sta",
-   "snip": "{\"msci_index_code\":\"891800\",\"index_variant_type\":\"STRD\",\"ISO_currency_symbol\":\"USD\",\"indexes\":{\"INDEX_LEVELS\":[{\"level_eod\":1575.351535487081,\"calc_date\":20261102},{\"level_eod\":1548.4250244752989,\"calc_date\":20261103},{\"level_eod\":1557.2612513221927,\"calc_date\":20261104},{\"level_eod\":1543.7623188990"
-  },
-  "msci_india": {
-   "status": 200,
-   "bytes": 1983,
-   "ct": "application/json",
-   "secs": 0.2,
-   "final": "https://app2.msci.com/products/service/index/indexmaster/getLevelDataForGraph?currency_symbol=USD&index_variant=STRD&sta",
-   "snip": "{\"msci_index_code\":\"935600\",\"index_variant_type\":\"STRD\",\"ISO_currency_symbol\":\"USD\",\"indexes\":{\"INDEX_LEVELS\":[{\"level_eod\":915.7000718482094,\"calc_date\":20261102},{\"level_eod\":929.5506385995805,\"calc_date\":20261103},{\"level_eod\":939.2458208261143,\"calc_date\":20261104},{\"level_eod\":960.7812652727056"
-  }
+  ],
+  "nsdl_FIIInvestSector_Nov302026.html": [
+   200,
+   328849,
+   "text/html"
+  ],
+  "nsdl_FIIInvestSector_Dec312015.html": [
+   200,
+   199292,
+   "text/html"
+  ],
+  "nsdl_FIIInvestSector_Dec312020.html": [
+   200,
+   269927,
+   "text/html"
+  ],
+  "nsdl_monthly.html": [
+   200,
+   249792,
+   "text/html; charset=utf-8"
+  ],
+  "nsdl_yearwise5.html": [
+   200,
+   90424,
+   "text/html; charset=utf-8"
+  ],
+  "mtf_181226.zip": [
+   200,
+   45509,
+   "application/zip"
+  ],
+  "mtf_010419": [
+   404,
+   3814
+  ],
+  "mtf_011017": [
+   404,
+   3814
+  ],
+  "mtf_010120": [
+   404,
+   3814
+  ],
+  "sebi_mf.html": [
+   200,
+   78161,
+   "text/html;charset=UTF-8"
+  ]
  }
 }
