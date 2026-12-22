@@ -1,19 +1,16 @@
 {
- "probed": "2026-12-22T05:24:09+00:00",
+ "probed": "2026-12-22T05:37:23+00:00",
  "rates": {
-  "hidden": [
-   "__EVENTTARGET",
-   "__EVENTARGUMENT",
-   "__LASTFOCUS",
-   "__VIEWSTATE",
-   "__VIEWSTATEGENERATOR",
-   "__EVENTVALIDATION"
+  "amfi": [
+   200,
+   116736
   ],
-  "selects": [
-   "ddl"
+  "sebi4_try0": [
+   "ok",
+   18136704,
+   85.3
   ],
-  "rpt6_2024_USD": 63798,
-  "rpt6_2014_USD": 51249,
-  "rpt6_2026_USD": 64069
+  "sebi4&fromDate=01-01-2015&toDate=31-01-2015": "('Connection broken: IncompleteRead(3375104 bytes read, 14761556 more expected)', IncompleteRead(337",
+  "sebi4&year=2015&month=1": "('Connection broken: IncompleteRead(3997696 bytes read, 14138964 more expected)', IncompleteRead(399"
  }
 }
