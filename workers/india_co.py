@@ -832,11 +832,11 @@ def publish(o):
           "Contribution = the sector's change in TTM profit ÷ last year's total profit.")
     if "bs" in o:
         W("india_inc_balance_halfyearly", per(o["bs"], "half_end"), "India Inc. ex-financials — debt, interest cover, cash flow, capex (half-yearly)", "H",
-          "March and September ends (Q1 = March). NSE filings carry balance sheets from about FY23 and cash flows from Sep-2020. Net debt = borrowings − cash and bank balances; lease liabilities aren't included. "
+          "March and September ends (Q1 = March). NSE filings carry balance sheets from about FY23 and cash flows from Sep-2020. Net debt = borrowings − cash and bank balances; lease liabilities aren't included. Groups that own lenders (Grasim, L&T, M&M, Bajaj Auto) carry those borrowings too, which lifts debt and debt ratios. "
           "Capex = purchase of fixed and intangible assets. Interest cover = (profit before exceptionals and tax + finance cost) ÷ finance cost, companies paying over ₹1 cr of interest a year.")
     if "bs_sector" in o:
         W("india_inc_sector_balance_halfyearly", o["bs_sector"], "Net debt and capex by sector, ex-financials (half-yearly)", "H",
-          "NSE's sectors, Nifty Total Market companies. Trailing 12M EBITDA and capex; March and September ends.")
+          "NSE's sectors, Nifty Total Market companies. Trailing 12M EBITDA and capex; March and September ends. Groups that own lenders carry those borrowings: Grasim lifts Construction Materials, L&T Construction, M&M and Bajaj Auto the auto sector.")
     if "bands" in o:
         W("india_pe_bands_monthly", o["bands"], "How stocks are spread across P/E and P/B bands (monthly)", "M",
           "Top 500 by market cap that month (NSE market-cap file, from mid-2024). TTM profit (ex one-offs) is taken as known two months after the quarter ends. Median P/E leaves out loss-makers.")
