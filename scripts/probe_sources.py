@@ -53,61 +53,42 @@ json.dump({"probed": datetime.now(timezone.utc).replace(microsecond=0).isoformat
 
 # ---- Rates & Credit: which RBI / FBIL / CCIL / BIS / FRED feeds give data (shape only) ----
 def rates_probe():
-    """India Co. round 3: tag names by filing family and year; which years carry balance sheets; 3-thread download speed; industry lists."""
-    import csv, io as _io, collections
-    from concurrent.futures import ThreadPoolExecutor
-    res = {}
-    os.makedirs("tmp_samples", exist_ok=True)
-    A = "https://www.nseindia.com/api/"
-    H = {"Referer": "https://www.nseindia.com/companies-listing/corporate-filings-financial-results", "Accept": "application/json, text/plain, */*"}
-    def api(path):
-        for attempt in range(3):
-            try:
-                return s.get(A + path, timeout=90, headers=H).json()
-            except Exception:
-                time.sleep(4)
-        return []
-    def get(u):
+    """One-off: how MOSPI labels CPI food rows, and how RBI's 2008-09 external debt tables are laid out."""
+    import sys, html, re as _re
+    sys.path.insert(0, ".")
+    from workers.mospi import Mospi
+    out = {}
+    s = requests.Session(); s.headers["User-Agent"] = "Mozilla/5.0"
+    try:
+        m = Mospi(s)
+        r = []
+        for ser in ("Back", "Current"):
+            r += m.rows("CPI", {"base_year": "2012", "series": ser, "state_code": "99", "sector_code": "3", "group_code": "1"})
+        out["n"] = len(r)
+        out["rows_oct19"] = [x for x in r if str(x.get("year")) == "2019" and str(x.get("month")) == "October"]
+        out["rows_2012"] = [x for x in r if str(x.get("year")) == "2012" and str(x.get("month")) == "February"]
+        g = m.rows("CPI", {"base_year": "2012", "series": "Current", "state_code": "99", "sector_code": "3", "group_code": "0"})
+        out["general_oct19"] = [x for x in g if str(x.get("year")) == "2019" and str(x.get("month")) == "October"]
+        out["general_apr20"] = [x for x in g if str(x.get("year")) == "2020" and str(x.get("month")) in ("April", "May")]
+        out["meta24"] = str(m.metadata("CPI", base_year="2024", level="Group"))[:3000]
+        for div in ("0", "1"):
+            f = m.rows("CPI", {"base_year": "2024", "series": "Current", "state_code": "1", "sector_code": "3", "division_code": div})
+            last = [x for x in f if str(x.get("year")) == "2026" and str(x.get("month")) == "October"]
+            out[f"div{div}_2026"] = [len(f), last[:12]]
+    except Exception as e:
+        out["mospi_error"] = f"{type(e).__name__}: {e}"[:400]
+    for pid in (18585, 19179, 20940):
         try:
-            r = s.get(u, timeout=60, headers={"Referer": "https://www.nseindia.com/"})
-            return r.status_code, r.text
+            t = s.get(f"https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid={pid}", timeout=60).text
+            rs = []
+            for tr in _re.findall(r"<tr.*?</tr>", t, _re.S | _re.I):
+                c = [_re.sub(r"\s+", " ", html.unescape(_re.sub(r"<[^>]+>", " ", x))).strip() for x in _re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", tr, _re.S | _re.I)]
+                if c and _re.search(r"total|short|memo|item|end", " ".join(c), _re.I) and sum(map(len, c)) < 500:
+                    rs.append(c)
+            out[f"debt_{pid}"] = rs[:30]
         except Exception as e:
-            return 0, str(e)[:80]
-    for nm in ("ind_niftytotalmarket_list.csv", "ind_nifty50list.csv"):
-        for host in ("https://nsearchives.nseindia.com/content/indices/", "https://www.niftyindices.com/IndexConstituent/"):
-            c, t = get(host + nm)
-            res[nm + "@" + host.split("/")[2]] = [c, len(t), t[:120]]
-    pools = {}
-    for k, f, t in (("2018Q2", "01-07-2018", "31-08-2018"), ("2019Q1", "01-05-2019", "31-05-2019"), ("2019Q3", "01-11-2019", "15-11-2019"), ("2020Q1", "01-06-2020", "31-07-2020"),
-                    ("2020Q3", "01-11-2020", "15-11-2020"), ("2021Q3", "01-11-2021", "15-11-2021"), ("2022Q1", "01-05-2022", "31-05-2022"), ("2023Q1", "01-05-2023", "31-05-2023"), ("2024Q1", "01-05-2024", "31-05-2024")):
-        j = api(f"corporates-financial-results?index=equities&period=Quarterly&from_date={f}&to_date={t}")
-        pools[k] = [r for r in (j if isinstance(j, list) else []) if str(r.get("xbrl", "")).endswith(".xml")]
-        time.sleep(0.7)
-    for k, pe in (("2026Q1", "31-Mar-2026"), ("2026Q3", "30-Sep-2026")):
-        j = api(f"integrated-filing-results?index=equities&type=Integrated%20Filing-%20Financials&period_ended={pe}&page=1&size=6000")
-        pools[k] = [r for r in (j.get("data") or []) if str(r.get("xbrl", "")).endswith(".xml")]
-    TAGS = ["Assets", "Equity", "EquityAttributableToOwnersOfParent", "BorrowingsNoncurrent", "BorrowingsCurrent", "Borrowings", "CashAndCashEquivalents", "CashFlowsFromUsedInOperatingActivities",
-            "PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities", "EmployeeBenefitExpense", "FinanceCosts", "ProfitBeforeExceptionalItemsAndTax", "ProfitLossForPeriod", "ProfitLossForThePeriod",
-            "ProfitOrLossAttributableToOwnersOfParent", "DateOfStartOfReportingPeriod", "RevenueFromOperations"]
-    import random
-    random.seed(7)
-    t0 = time.time(); n = 0
-    for k, rows in pools.items():
-        fam = collections.defaultdict(list)
-        for r in rows:
-            f = re.sub(r"_?\d.*", "", r["xbrl"].split("/")[-1]).replace("INTEGRATED_FILING_", "")
-            fam[f].append(r)
-        for f, rr in fam.items():
-            pick = random.sample(rr, min(len(rr), 24 if f == "INDAS" else 5))
-            with ThreadPoolExecutor(3) as ex:
-                got = list(ex.map(lambda r: get(r["xbrl"]), pick))
-            n += len(got)
-            ok = [t for c, t in got if c == 200]
-            res[f"{k}|{f}"] = {"filings": len(rr), "ok": f"{len(ok)}/{len(got)}", "tags": {g: sum(1 for t in ok if f":{g} " in t) for g in TAGS if any(f":{g} " in t for t in ok)}}
-            if f not in ("INDAS", "BANKING") and ok:
-                open(f"tmp_samples/F_{k}_{f}.xml", "w").write(ok[0])
-    res["speed"] = [n, round(time.time() - t0, 1)]
-    return res
+            out[f"debt_{pid}"] = str(e)[:200]
+    return out
 
 
 json.dump({"probed": datetime.now(timezone.utc).replace(microsecond=0).isoformat(), "rates": rates_probe()},
