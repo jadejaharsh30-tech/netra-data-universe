@@ -73,13 +73,14 @@ export class Series {
 /* ---------- datasets ---------- */
 export const DB = new Map();
 const wait = new Map();
-export const G = { cat: null, sum: null, agents: {}, stamp: '' };
+export const G = { cat: null, sum: null, agents: {}, owner: {}, stamp: '' };
 const getJSON = (p, fresh) => fetch(p + (fresh ? '?t=' + Math.floor(Date.now() / 6e4) : G.stamp ? '?v=' + G.stamp : '')).then(r => { if (!r.ok) throw new Error(`${p} answered ${r.status}`); return r.json() });
 
 // Readings held back because the source data is wrong there. Each has a reason, shown in "Source and data".
 // Delete a line once the agent that owns the series has been fixed.
-const between = (t, a, b) => t >= a && t <= b;
-export const HOLD = [];
+export const HOLD = [
+  { ds: 'market_structure_signals_monthly', c: /pe_premium_to_nifty50/, drop: t => t < '2021-03', why: 'NSE moved P/E to consolidated earnings in March 2021. That changed the midcap P/E far more than the Nifty’s, so earlier premiums (up to 285%) can’t be compared with today’s.' }
+];
 export class Dataset {
   constructor(j) { Object.assign(this, j);
     // "2001-02" is a fiscal year here but February everywhere else, so relabel it
@@ -121,6 +122,8 @@ export const allDatasets = () => [...new Set(['nifty_like_for_like', ...G.sum.ag
 export async function loadShell(fresh) {
   const s = await getJSON('status/summary.json', true); G.sum = s; G.agents = Object.fromEntries(s.agents.map(a => [a.id, a])); G.stamp = Date.parse(s.updated) || '';
   if (!G.cat || fresh) G.cat = await getJSON('data/catalog.json');
+  // who keeps which dataset, known before any dataset is downloaded
+  G.owner = { nifty_like_for_like: 'valuation' }; for (const m of G.cat.metrics) if (m.dataset) G.owner[m.dataset] ??= m.owner; for (const a of s.agents) for (const d of a.datasets || []) G.owner[d] = a.id;
 }
 
 /* ---------- agent state ---------- */
@@ -145,3 +148,19 @@ const TAIL = /_(pct|pp|usd_bn_saar|usd_bn|lakh_cr|cr|x)$/;
 export const colName = c => { const t = c.replace(TAIL, '').split('_').map(w => WORD[w] || w).join(' '); return t[0].toUpperCase() + t.slice(1) };
 export const nice = s => String(s).toLowerCase().replace(/\b[a-z]/g, c => c.toUpperCase()).replace(/\b(It|Fmcg|Cpse|Psu|Smid)\b/g, w => w.toUpperCase()).replace('Equal Weight', 'EW').replace(' And ', ' and ');
 export const sector = s => String(s).replace('Automobile and Auto Components', 'Autos').replace('Fast Moving Consumer Goods', 'FMCG').replace('Information Technology', 'IT').replace(/Oil,? Gas (&|and) Consumable Fuels/, 'Oil & gas').replace('Media Entertainment & Publication', 'Media').replace('Media, Entertainment and Publication', 'Media').replace('Construction Materials', 'Cement & materials').replace('Metals & Mining', 'Metals').replace('Metals and Mining', 'Metals').replace('Financial Services', 'Financials').replace('Telecommunication', 'Telecom').replace('Consumer Durables', 'Consumer durables').replace('Consumer Services', 'Consumer services').replace('Capital Goods', 'Capital goods').replace('All ex-financials', 'All except financials');
+
+/* ---------- in-place refresh: ask for the summary, then fetch again only what the agents that ran have touched ---------- */
+const FROM = { nifty_like_for_like: ['india_co_valuations_monthly', 'india_co_eps_yearly'] };
+async function reload(id) {
+  const old = DB.get(id); wait.delete(id);
+  try { const d = await load(id); return JSON.stringify(d.rows) !== JSON.stringify(old.rows) } catch { DB.set(id, old); wait.set(id, Promise.resolve(old)); return false }
+}
+export async function pull() {
+  const was = G.sum.updated, ran = Object.fromEntries(G.sum.agents.map(a => [a.id, a.status?.finished + '|' + a.status?.state])), states = Object.fromEntries(G.sum.agents.map(a => [a.id, state(a)]));
+  await loadShell(); const restated = G.sum.agents.filter(a => state(a) !== states[a.id]).map(a => a.id);
+  if (G.sum.updated === was) return { data: [], restated, any: false };
+  await loadShell(true);
+  const ids = G.sum.agents.filter(a => ran[a.id] !== a.status?.finished + '|' + a.status?.state).flatMap(a => a.datasets || []).filter(d => DB.has(d)), hit = await Promise.all(ids.map(reload)), data = ids.filter((_, i) => hit[i]);
+  for (const [v, src] of Object.entries(FROM)) if (DB.has(v) && src.some(d => data.includes(d)) && await reload(v)) data.push(v);
+  return { data, restated, any: true };
+}

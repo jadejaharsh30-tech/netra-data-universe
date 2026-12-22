@@ -7,14 +7,17 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23ffb81c'/%3E%3Cpath d='M6 8v16M10 8v16M14 8v16M26 8v16' stroke='%2315171c' stroke-width='1.8'/%3E%3Crect x='18' y='5' width='4.5' height='22' rx='1' fill='%2315171c'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/app.css">
+<link rel="stylesheet" href="assets/motion.css">
 </head><body>
 <a class="sr" href="#main">Skip to content</a>
 <header class="mast"><div class="wrap">
 <a class="brand" href="#today">Netra Data Universe</a>
 <nav class="nav" id="nav" aria-label="Pages"></nav>
-<div class="side"><button class="btn" id="theme" type="button">Dark</button></div>
+<div class="side">
+<div class="find" id="find"><button type="button" id="findB" aria-label="Search charts and metrics" aria-expanded="false" title="Search ( / )"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button><input id="findI" type="search" role="combobox" aria-label="Search charts and metrics" aria-controls="findL" aria-expanded="false" autocomplete="off" placeholder="Search charts and metrics"><ul id="findL" role="listbox" aria-label="Results" hidden></ul></div>
+<button class="sw" id="theme" type="button" role="switch" aria-checked="false" aria-label="Dark mode" title="Dark mode"><span class="knob"></span></button></div>
 </div></header>
-<main id="main" tabindex="-1"><div class="wrap"><p class="load">Loading the chartbook…</p></div></main>
+<main id="main" tabindex="-1"><div class="cover title"><div class="wrap"><h1 class="wait"><span class="sr">Loading the chartbook</span></h1></div></div><div class="wrap"><div class="skb" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div></div></main>
 <footer><div class="wrap">
 <p>Derived figures for research, not investment advice. Built on public data from NSE, NSDL, SEBI, AMFI, RBI, MOSPI, FRED, BIS, MSCI, OECD and the World Bank, following the metrics in DSP Mutual Fund's monthly Netra. Not affiliated with DSP.</p>
 <p><span id="stamp"></span><br>This is the new version, still being built. <a href="index.html">Open the current site</a>.</p></div></footer>
