@@ -1,274 +1,629 @@
 {
- "probed": "2026-12-22T12:29:25+00:00",
+ "probed": "2026-12-22T12:39:01+00:00",
  "rates": {
-  "n500": [
-   500,
-   [
-    "Automobile and Auto Components",
-    "Capital Goods",
-    "Chemicals",
-    "Construction",
-    "Construction Materials",
-    "Consumer Durables",
-    "Consumer Services",
-    "Diversified",
-    "Fast Moving Consumer Goods",
-    "Financial Services",
-    "Healthcare",
-    "Information Technology",
-    "Media Entertainment & Publication",
-    "Metals & Mining",
-    "Oil Gas & Consumable Fuels",
-    "Power",
-    "Realty",
-    "Services",
-    "Telecommunication",
-    "Textiles"
-   ]
+  "ind_niftytotalmarket_list.csv@nsearchives.nseindia.com": [
+   200,
+   49134,
+   "Company Name,Industry,Symbol,Series,ISIN Code\n360 ONE WAM Ltd.,Financial Services,360ONE,EQ,INE466L01038\nABB India Ltd.,"
   ],
-  "old_FY18Q4": {
-   "rows": 3279,
-   "with_xbrl": 2311,
-   "n500_syms_xbrl": 262,
-   "n500_consol": 131,
-   "prefixes": [
-    "BANKING",
-    "INDAS",
-    "NONINDAS"
-   ],
-   "bank_flags": [
-    "B",
-    "N"
-   ]
-  },
-  "old_FY19Q4": {
-   "rows": 2617,
-   "with_xbrl": 2174,
-   "n500_syms_xbrl": 295,
-   "n500_consol": 177,
-   "prefixes": [
-    "BANKING",
-    "INDAS",
-    "NONINDAS"
-   ],
-   "bank_flags": [
-    "B",
-    "N"
-   ]
-  },
-  "old_FY20Q4": {
-   "rows": 4067,
-   "with_xbrl": 4066,
-   "n500_syms_xbrl": 358,
-   "n500_consol": 322,
-   "prefixes": [
-    "BANKING",
-    "INDAS",
-    "NBFC_INDAS",
-    "NONINDAS"
-   ],
-   "bank_flags": [
-    "B",
-    "F",
-    "N"
-   ]
-  },
-  "old_FY22Q4": {
-   "rows": 3088,
-   "with_xbrl": 3084,
-   "n500_syms_xbrl": 399,
-   "n500_consol": 364,
-   "prefixes": [
-    "BANKING",
-    "INDAS",
-    "NBFC_INDAS",
-    "NONINDAS"
-   ],
-   "bank_flags": [
-    "B",
-    "F",
-    "N"
-   ]
-  },
-  "old_FY24Q4": {
-   "rows": 3459,
-   "with_xbrl": 3454,
-   "n500_syms_xbrl": 433,
-   "n500_consol": 398,
-   "prefixes": [
-    "BANKING",
-    "INDAS",
-    "NBFC_INDAS",
-    "NONINDAS"
-   ],
-   "bank_flags": [
-    "B",
-    "F",
-    "N"
-   ]
-  },
-  "old_FY25Q3": {
-   "rows": 3865,
-   "with_xbrl": 3865,
-   "n500_syms_xbrl": 454,
-   "n500_consol": 421,
-   "prefixes": [
-    "BANKING",
-    "INDAS",
-    "NBFC_INDAS",
-    "NONINDAS"
-   ],
-   "bank_flags": [
-    "B",
-    "F",
-    "N"
-   ]
-  },
-  "old_FY17Q4": {
-   "rows": 2161,
-   "with_xbrl": 0,
-   "n500_syms_xbrl": 0,
-   "n500_consol": 0,
-   "prefixes": [],
-   "bank_flags": []
-  },
-  "old_annual_FY19": [
-   2390,
-   283
+  "ind_niftytotalmarket_list.csv@www.niftyindices.com": [
+   200,
+   49134,
+   "Company Name,Industry,Symbol,Series,ISIN Code\n360 ONE WAM Ltd.,Financial Services,360ONE,EQ,INE466L01038\nABB India Ltd.,"
   ],
-  "int_size_100": [
-   100,
-   4647,
-   null
+  "ind_nifty50list.csv@nsearchives.nseindia.com": [
+   200,
+   3344,
+   "Company Name,Industry,Symbol,Series,ISIN Code\nAdani Enterprises Ltd.,Metals & Mining,ADANIENT,EQ,INE423A01024\nAdani Port"
   ],
-  "int_size_1000": [
-   1000,
-   4647,
-   null
+  "ind_nifty50list.csv@www.niftyindices.com": [
+   200,
+   3344,
+   "Company Name,Industry,Symbol,Series,ISIN Code\nAdani Enterprises Ltd.,Metals & Mining,ADANIENT,EQ,INE423A01024\nAdani Port"
   ],
-  "int_size_5000": [
-   4647,
-   4647,
-   null
-  ],
-  "int_31-Mar-2025": {
-   "rows": 4440,
-   "xbrl": 4440,
-   "syms": 2177,
-   "n500": 467,
-   "n500_consol": 429,
-   "prefixes": [
-    "INTEGRATED_FILING_BANKING",
-    "INTEGRATED_FILING_GI",
-    "INTEGRATED_FILING_INDAS",
-    "INTEGRATED_FILING_LI",
-    "INTEGRATED_FILING_NBFC_INDAS",
-    "INTEGRATED_FILING_NONINDAS"
-   ]
+  "2018Q2|INDAS": {
+   "filings": 1470,
+   "ok": "24/24",
+   "tags": {
+    "EmployeeBenefitExpense": 24,
+    "FinanceCosts": 24,
+    "ProfitBeforeExceptionalItemsAndTax": 24,
+    "ProfitLossForPeriod": 24,
+    "ProfitOrLossAttributableToOwnersOfParent": 17,
+    "DateOfStartOfReportingPeriod": 24,
+    "RevenueFromOperations": 24
+   }
   },
-  "int_30-Jun-2025": {
-   "rows": 4122,
-   "xbrl": 4122,
-   "syms": 2213,
-   "n500": 472,
-   "n500_consol": 433,
-   "prefixes": [
-    "INTEGRATED_FILING_BANKING",
-    "INTEGRATED_FILING_GI",
-    "INTEGRATED_FILING_INDAS",
-    "INTEGRATED_FILING_LI",
-    "INTEGRATED_FILING_NBFC_INDAS",
-    "INTEGRATED_FILING_NONINDAS"
-   ]
+  "2018Q2|NONINDAS": {
+   "filings": 46,
+   "ok": "3/5",
+   "tags": {
+    "EmployeeBenefitExpense": 3,
+    "FinanceCosts": 3,
+    "ProfitLossForThePeriod": 3,
+    "RevenueFromOperations": 3
+   }
   },
-  "int_30-Sep-2025": {
-   "rows": 4656,
-   "xbrl": 4656,
-   "syms": 2260,
-   "n500": 484,
-   "n500_consol": 444,
-   "prefixes": [
-    "INTEGRATED_FILING_BANKING",
-    "INTEGRATED_FILING_GI",
-    "INTEGRATED_FILING_INDAS",
-    "INTEGRATED_FILING_LI",
-    "INTEGRATED_FILING_NBFC_INDAS",
-    "INTEGRATED_FILING_NONINDAS"
-   ]
+  "2018Q2|BANKING": {
+   "filings": 40,
+   "ok": "3/5",
+   "tags": {
+    "ProfitLossForThePeriod": 3
+   }
   },
-  "int_31-Dec-2025": {
-   "rows": 4444,
-   "xbrl": 4444,
-   "syms": 2288,
-   "n500": 490,
-   "n500_consol": 449,
-   "prefixes": [
-    "INTEGRATED_FILING_BANKING",
-    "INTEGRATED_FILING_GI",
-    "INTEGRATED_FILING_INDAS",
-    "INTEGRATED_FILING_LI",
-    "INTEGRATED_FILING_NBFC_INDAS",
-    "INTEGRATED_FILING_NONINDAS"
-   ]
+  "2019Q1|INDAS": {
+   "filings": 1373,
+   "ok": "21/24",
+   "tags": {
+    "EmployeeBenefitExpense": 21,
+    "FinanceCosts": 21,
+    "ProfitBeforeExceptionalItemsAndTax": 21,
+    "ProfitLossForPeriod": 21,
+    "ProfitOrLossAttributableToOwnersOfParent": 7,
+    "DateOfStartOfReportingPeriod": 21,
+    "RevenueFromOperations": 21
+   }
   },
-  "int_31-Mar-2026": {
-   "rows": 5018,
-   "xbrl": 5018,
-   "syms": 2316,
-   "n500": 495,
-   "n500_consol": 448,
-   "prefixes": [
-    "INTEGRATED_FILING_BANKING",
-    "INTEGRATED_FILING_GI",
-    "INTEGRATED_FILING_INDAS",
-    "INTEGRATED_FILING_LI",
-    "INTEGRATED_FILING_NBFC_INDAS",
-    "INTEGRATED_FILING_NONINDAS"
-   ]
+  "2019Q1|NONINDAS": {
+   "filings": 37,
+   "ok": "5/5",
+   "tags": {
+    "EmployeeBenefitExpense": 5,
+    "FinanceCosts": 5,
+    "ProfitLossForThePeriod": 5,
+    "RevenueFromOperations": 5
+   }
   },
-  "int_30-Jun-2026": {
-   "rows": 4458,
-   "xbrl": 4458,
-   "syms": 2371,
-   "n500": 495,
-   "n500_consol": 452,
-   "prefixes": [
-    "IF_INS_COM_IND_AS",
-    "INTEGRATED_FILING_BANKING",
-    "INTEGRATED_FILING_GI",
-    "INTEGRATED_FILING_INDAS",
-    "INTEGRATED_FILING_LI",
-    "INTEGRATED_FILING_NBFC_INDAS",
-    "INTEGRATED_FILING_NONINDAS"
-   ]
+  "2019Q1|BANKING": {
+   "filings": 30,
+   "ok": "1/5",
+   "tags": {
+    "ProfitLossForThePeriod": 1
+   }
   },
-  "int_30-Sep-2026": {
-   "rows": 4647,
-   "xbrl": 4647,
-   "syms": 2404,
-   "n500": 495,
-   "n500_consol": 452,
-   "prefixes": [
-    "IF_INS_COM_IND_AS",
-    "INTEGRATED_FILING_BANKING",
-    "INTEGRATED_FILING_GI",
-    "INTEGRATED_FILING_INDAS",
-    "INTEGRATED_FILING_LI",
-    "INTEGRATED_FILING_NBFC_INDAS",
-    "INTEGRATED_FILING_NONINDAS"
-   ]
+  "2019Q3|INDAS": {
+   "filings": 1761,
+   "ok": "24/24",
+   "tags": {
+    "EmployeeBenefitExpense": 24,
+    "FinanceCosts": 24,
+    "ProfitBeforeExceptionalItemsAndTax": 24,
+    "ProfitLossForPeriod": 24,
+    "ProfitOrLossAttributableToOwnersOfParent": 7,
+    "DateOfStartOfReportingPeriod": 24,
+    "RevenueFromOperations": 24
+   }
   },
-  "int_31-Dec-2024": {
-   "rows": 0,
-   "xbrl": 0,
-   "syms": 0,
-   "n500": 0,
-   "n500_consol": 0,
-   "prefixes": []
+  "2019Q3|NONINDAS": {
+   "filings": 3,
+   "ok": "3/3",
+   "tags": {
+    "EmployeeBenefitExpense": 3,
+    "FinanceCosts": 3,
+    "ProfitLossForThePeriod": 3,
+    "RevenueFromOperations": 3
+   }
   },
-  "dl": [
-   28,
-   7.7
+  "2019Q3|BANKING": {
+   "filings": 2,
+   "ok": "2/2",
+   "tags": {
+    "ProfitLossForThePeriod": 2
+   }
+  },
+  "2020Q1|INDAS": {
+   "filings": 2434,
+   "ok": "24/24",
+   "tags": {
+    "EmployeeBenefitExpense": 24,
+    "FinanceCosts": 24,
+    "ProfitBeforeExceptionalItemsAndTax": 24,
+    "ProfitLossForPeriod": 24,
+    "ProfitOrLossAttributableToOwnersOfParent": 12,
+    "DateOfStartOfReportingPeriod": 24,
+    "RevenueFromOperations": 24
+   }
+  },
+  "2020Q1|NBFC_INDAS": {
+   "filings": 125,
+   "ok": "5/5",
+   "tags": {
+    "Borrowings": 4,
+    "EmployeeBenefitExpense": 5,
+    "FinanceCosts": 5,
+    "ProfitBeforeExceptionalItemsAndTax": 5,
+    "ProfitLossForPeriod": 4,
+    "ProfitOrLossAttributableToOwnersOfParent": 4,
+    "DateOfStartOfReportingPeriod": 5,
+    "RevenueFromOperations": 5
+   }
+  },
+  "2020Q1|BANKING": {
+   "filings": 37,
+   "ok": "5/5",
+   "tags": {
+    "ProfitLossForThePeriod": 5
+   }
+  },
+  "2020Q1|NONINDAS": {
+   "filings": 7,
+   "ok": "5/5",
+   "tags": {
+    "EmployeeBenefitExpense": 5,
+    "FinanceCosts": 5,
+    "ProfitLossForThePeriod": 5,
+    "RevenueFromOperations": 5
+   }
+  },
+  "2020Q3|INDAS": {
+   "filings": 1945,
+   "ok": "24/24",
+   "tags": {
+    "CashFlowsFromUsedInOperatingActivities": 24,
+    "PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities": 24,
+    "EmployeeBenefitExpense": 24,
+    "FinanceCosts": 24,
+    "ProfitBeforeExceptionalItemsAndTax": 24,
+    "ProfitLossForPeriod": 24,
+    "ProfitOrLossAttributableToOwnersOfParent": 10,
+    "DateOfStartOfReportingPeriod": 24,
+    "RevenueFromOperations": 24
+   }
+  },
+  "2020Q3|NONINDAS": {
+   "filings": 4,
+   "ok": "4/4",
+   "tags": {
+    "EmployeeBenefitExpense": 4,
+    "FinanceCosts": 4,
+    "ProfitLossForThePeriod": 4,
+    "RevenueFromOperations": 4
+   }
+  },
+  "2020Q3|NBFC_INDAS": {
+   "filings": 98,
+   "ok": "5/5",
+   "tags": {
+    "Borrowings": 4,
+    "CashFlowsFromUsedInOperatingActivities": 4,
+    "PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities": 4,
+    "EmployeeBenefitExpense": 5,
+    "FinanceCosts": 5,
+    "ProfitBeforeExceptionalItemsAndTax": 5,
+    "ProfitLossForPeriod": 5,
+    "ProfitOrLossAttributableToOwnersOfParent": 3,
+    "DateOfStartOfReportingPeriod": 5,
+    "RevenueFromOperations": 5
+   }
+  },
+  "2020Q3|BANKING": {
+   "filings": 43,
+   "ok": "5/5",
+   "tags": {
+    "CashFlowsFromUsedInOperatingActivities": 2,
+    "ProfitLossForThePeriod": 5
+   }
+  },
+  "2021Q3|INDAS": {
+   "filings": 1749,
+   "ok": "24/24",
+   "tags": {
+    "CashFlowsFromUsedInOperatingActivities": 24,
+    "PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities": 24,
+    "EmployeeBenefitExpense": 24,
+    "FinanceCosts": 24,
+    "ProfitBeforeExceptionalItemsAndTax": 24,
+    "ProfitLossForPeriod": 24,
+    "ProfitOrLossAttributableToOwnersOfParent": 12,
+    "DateOfStartOfReportingPeriod": 24,
+    "RevenueFromOperations": 24
+   }
+  },
+  "2021Q3|NBFC_INDAS": {
+   "filings": 120,
+   "ok": "5/5",
+   "tags": {
+    "Borrowings": 5,
+    "CashFlowsFromUsedInOperatingActivities": 5,
+    "PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities": 5,
+    "EmployeeBenefitExpense": 5,
+    "FinanceCosts": 5,
+    "ProfitBeforeExceptionalItemsAndTax": 5,
+    "ProfitLossForPeriod": 5,
+    "ProfitOrLossAttributableToOwnersOfParent": 2,
+    "DateOfStartOfReportingPeriod": 5,
+    "RevenueFromOperations": 5
+   }
+  },
+  "2021Q3|NONINDAS": {
+   "filings": 2,
+   "ok": "2/2",
+   "tags": {
+    "CashFlowsFromUsedInOperatingActivities": 2,
+    "EmployeeBenefitExpense": 2,
+    "FinanceCosts": 2,
+    "ProfitLossForThePeriod": 2,
+    "RevenueFromOperations": 2
+   }
+  },
+  "2021Q3|BANKING": {
+   "filings": 19,
+   "ok": "2/5",
+   "tags": {
+    "CashFlowsFromUsedInOperatingActivities": 2,
+    "ProfitLossForThePeriod": 2
+   }
+  },
+  "2022Q1|INDAS": {
+   "filings": 2495,
+   "ok": "24/24",
+   "tags": {
+    "CashFlowsFromUsedInOperatingActivities": 23,
+    "PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities": 23,
+    "EmployeeBenefitExpense": 24,
+    "FinanceCosts": 24,
+    "ProfitBeforeExceptionalItemsAndTax": 24,
+    "ProfitLossForPeriod": 24,
+    "ProfitOrLossAttributableToOwnersOfParent": 8,
+    "DateOfStartOfReportingPeriod": 24,
+    "RevenueFromOperations": 24
+   }
+  },
+  "2022Q1|NBFC_INDAS": {
+   "filings": 143,
+   "ok": "5/5",
+   "tags": {
+    "Borrowings": 5,
+    "CashFlowsFromUsedInOperatingActivities": 5,
+    "PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities": 5,
+    "EmployeeBenefitExpense": 5,
+    "FinanceCosts": 5,
+    "ProfitBeforeExceptionalItemsAndTax": 5,
+    "ProfitLossForPeriod": 5,
+    "ProfitOrLossAttributableToOwnersOfParent": 2,
+    "DateOfStartOfReportingPeriod": 5,
+    "RevenueFromOperations": 5
+   }
+  },
+  "2022Q1|NONINDAS": {
+   "filings": 3,
+   "ok": "3/3",
+   "tags": {
+    "CashFlowsFromUsedInOperatingActivities": 3,
+    "EmployeeBenefitExpense": 3,
+    "FinanceCosts": 3,
+    "ProfitLossForThePeriod": 3,
+    "RevenueFromOperations": 3
+   }
+  },
+  "2022Q1|BANKING": {
+   "filings": 40,
+   "ok": "5/5",
+   "tags": {
+    "CashFlowsFromUsedInOperatingActivities": 5,
+    "ProfitLossForThePeriod": 5
+   }
+  },
+  "2023Q1|INDAS": {
+   "filings": 2644,
+   "ok": "24/24",
+   "tags": {
+    "Assets": 24,
+    "Equity": 24,
+    "EquityAttributableToOwnersOfParent": 24,
+    "BorrowingsNoncurrent": 24,
+    "BorrowingsCurrent": 24,
+    "CashAndCashEquivalents": 24,
+    "CashFlowsFromUsedInOperatingActivities": 24,
+    "PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities": 24,
+    "EmployeeBenefitExpense": 24,
+    "FinanceCosts": 24,
+    "ProfitBeforeExceptionalItemsAndTax": 24,
+    "ProfitLossForPeriod": 24,
+    "ProfitOrLossAttributableToOwnersOfParent": 6,
+    "DateOfStartOfReportingPeriod": 24,
+    "RevenueFromOperations": 24
+   }
+  },
+  "2023Q1|NBFC_INDAS": {
+   "filings": 158,
+   "ok": "5/5",
+   "tags": {
+    "Assets": 5,
+    "Equity": 5,
+    "Borrowings": 4,
+    "CashAndCashEquivalents": 5,
+    "CashFlowsFromUsedInOperatingActivities": 5,
+    "PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities": 5,
+    "EmployeeBenefitExpense": 5,
+    "FinanceCosts": 5,
+    "ProfitBeforeExceptionalItemsAndTax": 5,
+    "ProfitLossForPeriod": 5,
+    "ProfitOrLossAttributableToOwnersOfParent": 3,
+    "DateOfStartOfReportingPeriod": 5,
+    "RevenueFromOperations": 5
+   }
+  },
+  "2023Q1|NONINDAS": {
+   "filings": 1,
+   "ok": "1/1",
+   "tags": {
+    "Assets": 1,
+    "CashAndCashEquivalents": 1,
+    "CashFlowsFromUsedInOperatingActivities": 1,
+    "EmployeeBenefitExpense": 1,
+    "FinanceCosts": 1,
+    "ProfitLossForThePeriod": 1,
+    "DateOfStartOfReportingPeriod": 1,
+    "RevenueFromOperations": 1
+   }
+  },
+  "2023Q1|BANKING": {
+   "filings": 37,
+   "ok": "1/5",
+   "tags": {
+    "CashFlowsFromUsedInOperatingActivities": 1,
+    "ProfitLossForThePeriod": 1
+   }
+  },
+  "2024Q1|INDAS": {
+   "filings": 2863,
+   "ok": "24/24",
+   "tags": {
+    "Assets": 24,
+    "Equity": 24,
+    "EquityAttributableToOwnersOfParent": 24,
+    "BorrowingsNoncurrent": 24,
+    "BorrowingsCurrent": 24,
+    "CashAndCashEquivalents": 24,
+    "CashFlowsFromUsedInOperatingActivities": 24,
+    "PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities": 24,
+    "EmployeeBenefitExpense": 24,
+    "FinanceCosts": 24,
+    "ProfitBeforeExceptionalItemsAndTax": 24,
+    "ProfitLossForPeriod": 24,
+    "ProfitOrLossAttributableToOwnersOfParent": 11,
+    "DateOfStartOfReportingPeriod": 24,
+    "RevenueFromOperations": 24
+   }
+  },
+  "2024Q1|NBFC_INDAS": {
+   "filings": 151,
+   "ok": "5/5",
+   "tags": {
+    "Assets": 5,
+    "Equity": 5,
+    "Borrowings": 5,
+    "CashAndCashEquivalents": 5,
+    "CashFlowsFromUsedInOperatingActivities": 5,
+    "PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities": 5,
+    "EmployeeBenefitExpense": 5,
+    "FinanceCosts": 5,
+    "ProfitBeforeExceptionalItemsAndTax": 5,
+    "ProfitLossForPeriod": 5,
+    "DateOfStartOfReportingPeriod": 5,
+    "RevenueFromOperations": 5
+   }
+  },
+  "2024Q1|BANKING": {
+   "filings": 35,
+   "ok": "5/5",
+   "tags": {
+    "Assets": 5,
+    "Borrowings": 5,
+    "CashFlowsFromUsedInOperatingActivities": 5,
+    "ProfitLossForThePeriod": 5,
+    "DateOfStartOfReportingPeriod": 5
+   }
+  },
+  "2024Q1|NONINDAS": {
+   "filings": 2,
+   "ok": "2/2",
+   "tags": {
+    "Assets": 2,
+    "CashAndCashEquivalents": 2,
+    "CashFlowsFromUsedInOperatingActivities": 2,
+    "EmployeeBenefitExpense": 2,
+    "FinanceCosts": 2,
+    "ProfitLossForThePeriod": 2,
+    "DateOfStartOfReportingPeriod": 2,
+    "RevenueFromOperations": 2
+   }
+  },
+  "2026Q1|INDAS": {
+   "filings": 4566,
+   "ok": "24/24",
+   "tags": {
+    "Assets": 24,
+    "Equity": 24,
+    "EquityAttributableToOwnersOfParent": 24,
+    "BorrowingsNoncurrent": 24,
+    "BorrowingsCurrent": 24,
+    "CashAndCashEquivalents": 24,
+    "CashFlowsFromUsedInOperatingActivities": 24,
+    "PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities": 24,
+    "EmployeeBenefitExpense": 24,
+    "FinanceCosts": 24,
+    "ProfitBeforeExceptionalItemsAndTax": 24,
+    "ProfitLossForPeriod": 24,
+    "ProfitOrLossAttributableToOwnersOfParent": 12,
+    "DateOfStartOfReportingPeriod": 24,
+    "RevenueFromOperations": 24
+   }
+  },
+  "2026Q1|NBFC_INDAS": {
+   "filings": 332,
+   "ok": "5/5",
+   "tags": {
+    "Assets": 5,
+    "Equity": 5,
+    "EquityAttributableToOwnersOfParent": 5,
+    "Borrowings": 5,
+    "CashAndCashEquivalents": 5,
+    "CashFlowsFromUsedInOperatingActivities": 5,
+    "PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities": 5,
+    "EmployeeBenefitExpense": 5,
+    "FinanceCosts": 5,
+    "ProfitBeforeExceptionalItemsAndTax": 5,
+    "ProfitLossForPeriod": 5,
+    "ProfitOrLossAttributableToOwnersOfParent": 2,
+    "DateOfStartOfReportingPeriod": 5,
+    "RevenueFromOperations": 5
+   }
+  },
+  "2026Q1|BANKING": {
+   "filings": 76,
+   "ok": "5/5",
+   "tags": {
+    "Assets": 5,
+    "Borrowings": 5,
+    "CashFlowsFromUsedInOperatingActivities": 5,
+    "ProfitLossForThePeriod": 5,
+    "DateOfStartOfReportingPeriod": 5
+   }
+  },
+  "2026Q1|LI": {
+   "filings": 12,
+   "ok": "5/5",
+   "tags": {
+    "Assets": 5,
+    "Borrowings": 5,
+    "CashFlowsFromUsedInOperatingActivities": 5,
+    "PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities": 5,
+    "DateOfStartOfReportingPeriod": 5
+   }
+  },
+  "2026Q1|NONINDAS": {
+   "filings": 23,
+   "ok": "5/5",
+   "tags": {
+    "Assets": 5,
+    "CashAndCashEquivalents": 5,
+    "CashFlowsFromUsedInOperatingActivities": 5,
+    "PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities": 5,
+    "EmployeeBenefitExpense": 5,
+    "FinanceCosts": 5,
+    "ProfitLossForThePeriod": 5,
+    "DateOfStartOfReportingPeriod": 5,
+    "RevenueFromOperations": 5
+   }
+  },
+  "2026Q1|GI": {
+   "filings": 9,
+   "ok": "5/5",
+   "tags": {
+    "Assets": 5,
+    "Borrowings": 5,
+    "CashFlowsFromUsedInOperatingActivities": 5,
+    "PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities": 5,
+    "DateOfStartOfReportingPeriod": 5
+   }
+  },
+  "2026Q3|INDAS": {
+   "filings": 4251,
+   "ok": "24/24",
+   "tags": {
+    "Assets": 24,
+    "Equity": 24,
+    "EquityAttributableToOwnersOfParent": 24,
+    "BorrowingsNoncurrent": 24,
+    "BorrowingsCurrent": 24,
+    "CashAndCashEquivalents": 24,
+    "CashFlowsFromUsedInOperatingActivities": 24,
+    "PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities": 24,
+    "EmployeeBenefitExpense": 24,
+    "FinanceCosts": 24,
+    "ProfitBeforeExceptionalItemsAndTax": 24,
+    "ProfitLossForPeriod": 24,
+    "ProfitOrLossAttributableToOwnersOfParent": 11,
+    "DateOfStartOfReportingPeriod": 24,
+    "RevenueFromOperations": 24
+   }
+  },
+  "2026Q3|NONINDAS": {
+   "filings": 12,
+   "ok": "5/5",
+   "tags": {
+    "Assets": 4,
+    "CashAndCashEquivalents": 4,
+    "CashFlowsFromUsedInOperatingActivities": 4,
+    "PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities": 4,
+    "EmployeeBenefitExpense": 5,
+    "FinanceCosts": 5,
+    "ProfitLossForThePeriod": 5,
+    "DateOfStartOfReportingPeriod": 5,
+    "RevenueFromOperations": 5
+   }
+  },
+  "2026Q3|NBFC_INDAS": {
+   "filings": 293,
+   "ok": "5/5",
+   "tags": {
+    "Assets": 5,
+    "Equity": 5,
+    "EquityAttributableToOwnersOfParent": 5,
+    "Borrowings": 5,
+    "CashAndCashEquivalents": 5,
+    "CashFlowsFromUsedInOperatingActivities": 5,
+    "PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities": 5,
+    "EmployeeBenefitExpense": 5,
+    "FinanceCosts": 5,
+    "ProfitBeforeExceptionalItemsAndTax": 5,
+    "ProfitLossForPeriod": 5,
+    "ProfitOrLossAttributableToOwnersOfParent": 1,
+    "DateOfStartOfReportingPeriod": 5,
+    "RevenueFromOperations": 5
+   }
+  },
+  "2026Q3|IF_INS_COM_IND_AS": {
+   "filings": 8,
+   "ok": "5/5",
+   "tags": {
+    "Assets": 5,
+    "Equity": 5,
+    "Borrowings": 5,
+    "CashAndCashEquivalents": 5,
+    "CashFlowsFromUsedInOperatingActivities": 5,
+    "ProfitLossForPeriod": 5,
+    "DateOfStartOfReportingPeriod": 5
+   }
+  },
+  "2026Q3|LI": {
+   "filings": 7,
+   "ok": "5/5",
+   "tags": {
+    "Assets": 5,
+    "Borrowings": 5,
+    "CashFlowsFromUsedInOperatingActivities": 5,
+    "PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities": 5,
+    "DateOfStartOfReportingPeriod": 5
+   }
+  },
+  "2026Q3|BANKING": {
+   "filings": 70,
+   "ok": "5/5",
+   "tags": {
+    "Assets": 5,
+    "Borrowings": 5,
+    "CashFlowsFromUsedInOperatingActivities": 5,
+    "ProfitLossForThePeriod": 5,
+    "DateOfStartOfReportingPeriod": 5
+   }
+  },
+  "2026Q3|GI": {
+   "filings": 6,
+   "ok": "5/5",
+   "tags": {
+    "Assets": 5,
+    "Borrowings": 5,
+    "CashFlowsFromUsedInOperatingActivities": 5,
+    "PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities": 5,
+    "DateOfStartOfReportingPeriod": 5
+   }
+  },
+  "speed": [
+   421,
+   50.8
   ]
  }
 }
