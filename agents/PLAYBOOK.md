@@ -87,6 +87,11 @@ Goal: keep every agent healthy and the numbers sane.
    - FPI sector weights not adding to 95–105%, or a fortnight missing for more than 25 days.
    - MTF book outside ₹0.3–5 lakh cr, or a day-on-day move above 15%.
    - NSE FII/DII: a weekday with no new row (NSE gives only the latest day, so missed days are lost; note them as events).
+   From the Global & EM Equities datasets (`msci_relative_monthly.json`, `msci_code_checks.json`, `us_equity_valuation_monthly.json`, `global_liquidity_cycle_monthly.json`):
+   - Any MSCI country whose status in `msci_code_checks.json` changed from ok to rejected (a code MSCI reassigned, or a currency redenomination).
+   - A month-on-month move above 35% in any MSCI USD index, or CAPE outside 5–60.
+   - G3 balance sheets YoY outside ±40%, or GSCPI outside ±5.
+   - MSCI data more than 40 days old, or Shiller EPS more than 5 months behind price.
 5. Monthly releases (only between the 2nd and 10th of a month, and only for a month not yet in `store/macro_manual.csv`). Use WebSearch/WebFetch on official pages only (pib.gov.in, gst.gov.in, cga.nic.in, ppac.gov.in):
    - GST: the month's gross GST collections in ₹ crore and the YoY % stated in the release.
    - CGA "Monthly Accounts" for the latest month: fiscal deficit year-to-date as % of Budget Estimates; gross tax revenue YTD YoY %; central capital expenditure YTD YoY % (compute YoY from the two YTD figures CGA gives, and say so in `note`).

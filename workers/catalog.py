@@ -116,6 +116,20 @@ OVERRIDE = {
     "Equity bought on leverage": ("mtf_book_lakh_cr", None, "mtf_daily"),
     "SIP gross inflows, SIP accounts": ("sip_gross_inflow_cr", None, "sip_demat_monthly"),
     "Retail participation: demat accounts": ("demat_accounts_mn", None, "sip_demat_monthly"),
+    # Global & EM Equities agent
+    "India USD relative performance vs MSCI EM": ("india_minus_em_36m_pa_pp", None, "msci_relative_monthly"),
+    "Winner's curse": ("rank_corr_next_year", None, "winners_curse_annual"),
+    "Gold returns vs local equity in EMs": ("equity_minus_gold_pp", "India", "gold_vs_equity_local"),
+    "Global midcap vs largecap; EM vs ACWI": ("em_minus_acwi_12m_pp", None, "msci_relative_monthly"),
+    "Growth vs value correlation; quality factor": ("us_value_12m_pct", None, "factor_returns_monthly"),
+    "S&P 500 valuation journal": ("cape", None, "us_equity_valuation_monthly"),
+    "US equity ERP": ("ey_minus_10y_pp", None, "us_equity_valuation_monthly"),
+    "US stock price vs earnings 10Y differential": ("price_minus_eps_10y_cagr_pp", None, "us_equity_valuation_monthly"),
+    "G3/G4 central bank balance sheets": ("g3_bs_yoy_pct", None, "global_liquidity_cycle_monthly"),
+    "US consumer credit & durable PCE": ("consumer_credit_yoy_pct", None, "global_liquidity_cycle_monthly"),
+    "NY Fed Global Supply Chain Pressure Index": ("gscpi", None, "global_liquidity_cycle_monthly"),
+    "Global growth barometer / OECD CLI": ("oecd_cli_g20", None, "global_liquidity_cycle_monthly"),
+    "US Treasury net marketable borrowing; TGA": ("tga_usd_bn", None, "global_liquidity_cycle_monthly"),
 }
 
 

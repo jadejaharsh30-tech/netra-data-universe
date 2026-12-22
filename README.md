@@ -12,6 +12,7 @@ A live, public map of the macro, earnings and flow numbers behind DSP's **Netra*
 | Flows | GitHub Actions | Mon–Sat 09:11 | FPI monthly flows (NSDL), rolling sums, percentiles |
 | External & Rupee | GitHub Actions | Weekdays 07:23 | USD/INR, BIS REER/NEER, India–US rates, real rates, EM FX (needs the FRED_API_KEY secret) |
 | Global & US | GitHub Actions | Tue & Fri 07:37 | US debt stack, interest burden, Treasury holders, profits, AI capex; real yields, spreads, curve, Fed, dollar, M2, housing, jobs |
+| Global & EM Equities | GitHub Actions | Weekdays 22:23 | MSCI World/ACWI/EM/countries (India vs EM, winner's curse, gold vs local equity); S&P 500 P/E, CAPE, ERP (Shiller); factors (Ken French); G3 balance sheets, US consumer, GSCPI, OECD CLI, TGA |
 | Commodities | GitHub Actions | Weekdays 09:23 | Gold & silver fair value (money-supply model), gold/silver and gold/copper ratios, Brent, real and rupee gold |
 | Ownership & Supply | GitHub Actions | Weekdays 20:37 | Promoter selling, estimated promoter supply, SMID promoter sales, insider buy/sell ratio, promoter share of market cap, concentration |
 | Market Regime | GitHub Actions | Weekdays 19:47 | Size/style/sector relatives, 200-DMA and red-streak base rates, drawdowns, India VIX, breadth, FII futures, forward-return and sector base-rate tables, factor odds, SIP outcomes |
