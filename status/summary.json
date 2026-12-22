@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T18:32:24+00:00",
+ "updated": "2026-12-22T18:35:46+00:00",
  "repo": "jadejaharsh30-tech/netra-data-universe",
  "agents": [
   {
@@ -1217,24 +1217,33 @@
    "task_default": "Reading RBI releases",
    "status": {
     "id": "bop",
-    "state": "running",
-    "task": "Starting (push: schedule)",
-    "started": "2026-12-22T18:31:56+00:00",
+    "state": "ok",
+    "task": "Idle — waiting for next schedule",
+    "started": "2026-12-22T18:31:58+00:00",
     "error": null,
-    "updated": "2026-12-22T18:31:56+00:00",
-    "finished": "2026-12-22T18:28:29+00:00",
-    "last_success": "2026-12-22T18:28:29+00:00",
-    "duration_s": 358.7,
-    "rows_updated": 2,
-    "message": "2 RBI releases read, 17 queued; 36 Comtrade calls",
+    "updated": "2026-12-22T18:35:41+00:00",
+    "finished": "2026-12-22T18:35:41+00:00",
+    "last_success": "2026-12-22T18:35:41+00:00",
+    "duration_s": 222.5,
+    "rows_updated": 1,
+    "message": "1 RBI releases read; 24 Comtrade calls",
     "data_through": "2026-12-11",
     "warnings": [
-     "28 RBI release(s) could not be parsed this run; retried up to 3 times",
-     "Backfill in progress: 17 RBI releases queued for the next runs"
+     "17 RBI release(s) could not be parsed this run; retried up to 3 times"
     ],
     "next_run": "2026-12-23T15:37:00+00:00"
    },
    "runs": [
+    {
+     "started": "2026-12-22T18:31:58+00:00",
+     "trigger": "code change",
+     "url": "https://github.com/jadejaharsh30-tech/netra-data-universe/actions/runs/51136971465",
+     "outcome": "ok",
+     "finished": "2026-12-22T18:35:41+00:00",
+     "duration_s": 222.5,
+     "rows": 1,
+     "message": "1 RBI releases read; 24 Comtrade calls"
+    },
     {
      "started": "2026-12-22T18:22:30+00:00",
      "trigger": "code change",
@@ -2413,6 +2422,18 @@
  ],
  "events": [
   {
+   "t": "2026-12-22T18:35:41+00:00",
+   "agent": "bop",
+   "kind": "data",
+   "text": "FX reserves $702.0 bn (+13.1 bn over 52 weeks) on 11-Dec-2026."
+  },
+  {
+   "t": "2026-12-22T18:35:41+00:00",
+   "agent": "bop",
+   "kind": "data",
+   "text": "Current account -19.2 US$ bn (-2.0% of GDP) in 2026Q3."
+  },
+  {
    "t": "2026-12-22T18:32:24+00:00",
    "agent": "valuation",
    "kind": "failure",
@@ -2759,18 +2780,6 @@
    "agent": "valuation",
    "kind": "data",
    "text": "1 new trading day(s) to 18-Dec. Nifty 50 P/E 20.96x (pctile 52), EPS 1228, ROE 15.1%"
-  },
-  {
-   "t": "2026-12-18T14:30:41+00:00",
-   "agent": "supervisor",
-   "kind": "anomaly",
-   "text": "REER (91.28) and USD/INR (95.52) last point Oct-26, refreshed 25-Nov 23:17 IST (~549h ago): older than external max_age 80h + 3 days. Other checks pass: P/E 20.90, EPS 1228 (0.0% m/m), FPI 12M -$17.2bn (Nov)."
-  },
-  {
-   "t": "2026-12-18T14:30:41+00:00",
-   "agent": "supervisor",
-   "kind": "blocked",
-   "text": "external: FRED (fred.stlouisfed.org) still not answering GitHub runners (last run 18-Dec 12:55 IST failed, connection error/read timeout on the first 3 series). Web fetch returns the CSV with the expected header, but only from a cached 8-Dec copy. Worker and external.yml already support the official API; the run still reports no FRED_API_KEY. Day 24; data last updated 25-Nov. No code change."
   }
  ],
  "totals": {
