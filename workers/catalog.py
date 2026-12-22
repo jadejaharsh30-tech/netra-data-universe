@@ -134,7 +134,7 @@ OVERRIDE = {
     "India Co. EPS — long-run": ("eps_cagr_pct", "Last 15 years", "india_co_eps_quality"),
     "Broad India Inc. aggregate revenue": ("pat_ex_oneoffs_yoy_pct", None, "india_inc_quarterly"),
     "Revenue CAGR vs PAT CAGR by cycle": ("pat_minus_revenue_cagr_pp", None, "india_inc_annual"),
-    "Corporate profit-to-GDP": ("profit_to_gdp_pct", None, "india_inc_quarterly"),
+    "Corporate profit-to-GDP": ("profit_to_gdp_ex_oneoffs_pct", None, "india_inc_quarterly"),
     "PAT growth vs nominal GDP growth": ("pat_minus_gdp_growth_pp", None, "india_inc_quarterly"),
     "Sector contribution to aggregate profit growth": ("pat_growth_contrib_pp", "Financial Services", "india_inc_sectors_quarterly"),
     "Profit concentration (top 20": ("top20_profit_share_pct", None, "india_inc_quarterly"),

@@ -444,12 +444,12 @@ def pick(df, syms):
     return df[df.index.get_level_values(0).isin(syms)] if syms is not None else df
 
 
-def growth(M, a, b, syms=None):
+def growth(M, a, b, syms=None, n_min=5):
     """Common-sample growth of the total from column b to column a, %. Returns (growth, companies)."""
     if a not in M or b not in M:
         return np.nan, 0
     x = one_each(pick(M[[b, a]].dropna(), syms))
-    if len(x) < 5 or x[b].sum() <= 0:
+    if len(x) < n_min or x[b].sum() <= 0:
         return np.nan, len(x)
     return (x[a].sum() / x[b].sum() - 1) * 100, len(x)
 
@@ -522,35 +522,35 @@ def build(fin, idx, uni):
     rows = []
     for q in quarters:
         y, r = back(q, 4), {"quarter": q}
-        r["revenue_yoy_pct"], r["companies_growth"] = growth(pf.m("rev"), q, y)
-        r["pat_yoy_pct"], _ = growth(pn.m("pat"), q, y)
-        r["pat_ex_oneoffs_yoy_pct"], _ = growth(pn.m("patx"), q, y)
-        r["pat_nonfin_yoy_pct"], _ = growth(pf.m("pat"), q, y)
-        r["pat_nonfin_ex_oneoffs_yoy_pct"], _ = growth(pf.m("patx"), q, y)
-        r["bank_operating_profit_yoy_pct"], _ = growth(pn.m("pbe"), q, y, banks)
-        r["ebitda_nonfin_yoy_pct"], _ = growth(pf.m("ebitda"), q, y)
-        r["wage_bill_yoy_pct"], _ = growth(pn.m("emp"), q, y)
-        r["n500_revenue_yoy_pct"], _ = growth(pf.m("rev"), q, y, n500)
-        r["n500_pat_yoy_pct"], _ = growth(pn.m("pat"), q, y, n500)
-        r["n500_wage_bill_yoy_pct"], _ = growth(pn.m("emp"), q, y, n500)
+        r["revenue_yoy_pct"], r["companies_growth"] = growth(pf.m("rev"), q, y, n_min=300)
+        r["pat_yoy_pct"], _ = growth(pn.m("pat"), q, y, n_min=300)
+        r["pat_ex_oneoffs_yoy_pct"], _ = growth(pn.m("patx"), q, y, n_min=300)
+        r["pat_nonfin_yoy_pct"], _ = growth(pf.m("pat"), q, y, n_min=300)
+        r["pat_nonfin_ex_oneoffs_yoy_pct"], _ = growth(pf.m("patx"), q, y, n_min=300)
+        r["bank_operating_profit_yoy_pct"], _ = growth(pn.m("pbe"), q, y, banks, n_min=15)
+        r["ebitda_nonfin_yoy_pct"], _ = growth(pf.m("ebitda"), q, y, n_min=300)
+        r["wage_bill_yoy_pct"], _ = growth(pn.m("emp"), q, y, n_min=300)
+        r["n500_revenue_yoy_pct"], _ = growth(pf.m("rev"), q, y, n500, n_min=150)
+        r["n500_pat_yoy_pct"], _ = growth(pn.m("pat"), q, y, n500, n_min=150)
+        r["n500_wage_bill_yoy_pct"], _ = growth(pn.m("emp"), q, y, n500, n_min=150)
         r["pat_margin_nonfin_pct"] = ratio(pf.m("pat"), pf.m("rev"), q)
         r["ebitda_margin_nonfin_pct"] = ratio(pf.m("ebitda"), pf.m("rev"), q)
         r["n500_pat_margin_nonfin_pct"] = ratio(pf.m("pat"), pf.m("rev"), q, n500)
         x = one_each(pd.concat([pf.m("ebitda")[q], pf.m("rev")[q]], axis=1, keys=["e", "r"]).dropna())
         x = x[x["r"] > 25]
         r["median_operating_margin_pct"] = (x["e"] / x["r"]).median() * 100 if len(x) > 100 else np.nan
-        r["ttm_revenue_growth_pct"], _ = growth(pf.ttm("rev"), q, y)
-        r["ttm_pat_growth_pct"], r["companies_ttm"] = growth(pn.ttm("pat"), q, y)
-        r["ttm_pat_ex_oneoffs_growth_pct"], _ = growth(pn.ttm("patx"), q, y)
+        r["ttm_revenue_growth_pct"], _ = growth(pf.ttm("rev"), q, y, n_min=300)
+        r["ttm_pat_growth_pct"], r["companies_ttm"] = growth(pn.ttm("pat"), q, y, n_min=300)
+        r["ttm_pat_ex_oneoffs_growth_pct"], _ = growth(pn.ttm("patx"), q, y, n_min=300)
         r["ttm_pat_margin_nonfin_pct"] = ratio(pf.ttm("pat"), pf.ttm("rev"), q)
         lv = one_each(pn.ttm("pat", loose=True)[[q]].dropna())[q]
-        if len(lv) > 800:
+        if len(lv) > 800 and q >= "2020Q1":                      # quarterly consolidated results became standard only from Apr-2019
             r["ttm_pat_lakh_cr"] = lv.sum() / 1e5
             r["profit_to_gdp_pct"] = lv.sum() / gdp[q] * 100 if q in gdp.index and not np.isnan(gdp[q]) else np.nan
             lx = one_each(pn.ttm("patx", loose=True)[[q]].dropna())[q]
             r["ttm_oneoffs_lakh_cr"] = (lv.sum() - lx.sum()) / 1e5
             r["profit_to_gdp_ex_oneoffs_pct"] = lx.sum() / gdp[q] * 100 if q in gdp.index and not np.isnan(gdp[q]) else np.nan
-            r["top20_profit_share_pct"] = lv.nlargest(20).sum() / lv.sum() * 100
+            r["top20_profit_share_pct"] = lx.nlargest(20).sum() / lx.sum() * 100
             r["pct_loss_making_firms"] = (lv < 0).mean() * 100
             r["loss_making_firms"] = int((lv < 0).sum())
             z = lv[lv.index.get_level_values(0).isin(n500)]
@@ -703,8 +703,8 @@ def build(fin, idx, uni):
             r["cfo_to_ebitda_pct"] = c["cfo"].sum() / c["ebitda"].sum() * 100
             r["capex_lakh_cr"] = c["capex"].sum() / 1e5
             r["capex_to_sales_pct"] = c["capex"].sum() / c["rev"].sum() * 100
-            r["capex_yoy_pct"], _ = growth(cf["capex"], q, back(q, 4))
-            r["n500_capex_yoy_pct"], _ = growth(cf["capex"], q, back(q, 4), n500)
+            r["capex_yoy_pct"], _ = growth(cf["capex"], q, back(q, 4), None, 400)
+            r["n500_capex_yoy_pct"], _ = growth(cf["capex"], q, back(q, 4), n500, 150)
             v = one_each(pd.concat([cf["capex"][q], pf.ttm("dep")[q]], axis=1, keys=["c", "d"]).dropna())
             r["capex_to_depreciation_x"] = v["c"].sum() / v["d"].sum()
             g5, n = growth(cf["capex"], q, back(q, 20))
@@ -819,7 +819,7 @@ def publish(o):
         W("india_inc_quarterly", per(o["inc"], "quarter"), "India Inc. — revenue, profit, margins, wages, breadth (quarterly)", "Q",
           "Ex one-offs leaves out exceptional items (as filed, no tax adjustment) and profit from discontinued operations, where demerger gains sit: "
           "Tata Motors' demerger put about ₹80,000 cr into Jul–Sep 2025, and Vodafone Idea's AGR relief about ₹57,500 cr into Jan–Mar 2026. Bank operating profit = before provisions. TTM = trailing four quarters. Profit = net profit attributable to owners. Operating margin leaves out other income. Profit-to-GDP uses MOSPI nominal GDP; "
-          "for totals, a company missing one quarter is filled with the average of its other three. n500 = today's Nifty 500, so its history favours past winners. Calendar quarters (2026Q3 = Jul–Sep 2026).")
+          "for totals, a company missing one quarter is filled with the average of its other three; totals start in Mar-2020, the first year with quarterly consolidated results. Top-20 share is on profit ex one-offs. n500 = today's Nifty 500, so its history favours past winners. Calendar quarters (2026Q3 = Jul–Sep 2026).")
     if "fy" in o:
         W("india_inc_annual", per(o["fy"], "fy"), "India Inc. — revenue vs profit growth by financial year", "A",
           "Profit growth, index and CAGR leave out one-offs; reported growth is alongside. Growth indices chain each year's common-sample growth; the CAGR starts from the first year shown. Filings start in 2018, so earlier cycles aren't covered.")
