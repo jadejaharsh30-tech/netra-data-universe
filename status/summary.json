@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T10:51:57+00:00",
+ "updated": "2026-12-22T11:46:16+00:00",
  "repo": "jadejaharsh30-tech/netra-data-universe",
  "agents": [
   {
@@ -1547,7 +1547,59 @@
    "metrics": {
     "live": 17,
     "snapshot": 0,
-    "recipe": 45
+    "recipe": 35
+   }
+  },
+  {
+   "id": "global_eq",
+   "name": "Global & EM Equities",
+   "runner": "github-actions",
+   "phase": "live",
+   "sections": [
+    "17",
+    "09",
+    "19"
+   ],
+   "schedule": "Weekdays 22:23 IST",
+   "sources": [
+    "MSCI public index levels (World, ACWI, EM, country indices; checked against FRED FX)",
+    "Shiller S&P 500 data (shillerdata.com)",
+    "Ken French data library (factors)",
+    "NY Fed GSCPI",
+    "OECD composite leading indicators",
+    "FRED (G3 balance sheets, US consumer, Cass freight, TGA, FX)"
+   ],
+   "role": "India vs MSCI EM, EM vs ACWI, winner's curse, gold vs local equity; S&P 500 P/E, CAPE, ERP, price vs earnings; value/quality/momentum factors; G3 central-bank balance sheets vs world equity; US consumer credit and savings; GSCPI, Cass freight, OECD CLI; Treasury cash balance.",
+   "workflow": "global_eq.yml",
+   "cron": [
+    "53 16 * * 1-5"
+   ],
+   "max_age_hours": 80,
+   "datasets": [
+    "msci_country_monthly",
+    "msci_relative_monthly",
+    "winners_curse_annual",
+    "country_ranks_annual",
+    "gold_vs_equity_local",
+    "us_equity_valuation_monthly",
+    "factor_returns_monthly",
+    "global_liquidity_cycle_monthly",
+    "msci_code_checks"
+   ],
+   "task_default": "Pulling MSCI, Shiller, French, FRED",
+   "status": {
+    "id": "global_eq",
+    "state": "running",
+    "task": "Starting (push: schedule)",
+    "started": "2026-12-22T11:46:16+00:00",
+    "error": null,
+    "updated": "2026-12-22T11:46:16+00:00"
+   },
+   "runs": [],
+   "metrics": {
+    "live": 0,
+    "snapshot": 0,
+    "recipe": 12
    }
   },
   {
@@ -1883,7 +1935,7 @@
    "metrics": {
     "live": 32,
     "snapshot": 0,
-    "recipe": 9
+    "recipe": 7
    }
   },
   {
