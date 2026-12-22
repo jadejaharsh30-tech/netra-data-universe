@@ -1,0 +1,8 @@
+[
+ {
+  "t": "2026-12-22T11:50:57+00:00",
+  "agent": "global_eq",
+  "kind": "failure",
+  "text": "KeyError: ['india_minus_em_12m_pp']"
+ }
+]

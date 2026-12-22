@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T11:46:16+00:00",
+ "updated": "2026-12-22T11:51:02+00:00",
  "repo": "jadejaharsh30-tech/netra-data-universe",
  "agents": [
   {
@@ -1589,17 +1589,32 @@
    "task_default": "Pulling MSCI, Shiller, French, FRED",
    "status": {
     "id": "global_eq",
-    "state": "running",
-    "task": "Starting (push: schedule)",
-    "started": "2026-12-22T11:46:16+00:00",
-    "error": null,
-    "updated": "2026-12-22T11:46:16+00:00"
+    "state": "failed",
+    "task": "Failed — waiting for Duty Analyst or a manual re-run",
+    "started": "2026-12-22T11:46:18+00:00",
+    "error": "KeyError: ['india_minus_em_12m_pp']",
+    "updated": "2026-12-22T11:50:57+00:00",
+    "finished": "2026-12-22T11:50:57+00:00",
+    "duration_s": 278.5,
+    "trace": "Traceback (most recent call last):\n  File \"/home/runner/work/netra-data-universe/netra-data-universe/workers/common.py\", line 119, in run_agent\n    res = fn() or {}\n          ^^^^\n  File \"/home/runner/work/netra-data-universe/netra-data-universe/workers/global_eq.py\", line 435, in main\n    r = o[\"relative\"].dropna(subset=[\"india_minus_em_12m_pp\"]).iloc[-1]\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pandas/core/frame.py\", line 8727, in dropna\n    raise KeyError(np.array(subset)[check].tolist())\nKeyError: ['india_minus_em_12m_pp']\n",
+    "next_run": "2026-12-22T16:53:00+00:00"
    },
-   "runs": [],
+   "runs": [
+    {
+     "started": "2026-12-22T11:46:18+00:00",
+     "trigger": "code change",
+     "url": "https://github.com/jadejaharsh30-tech/netra-data-universe/actions/runs/51049242151",
+     "outcome": "failed",
+     "finished": "2026-12-22T11:50:57+00:00",
+     "duration_s": 278.5,
+     "rows": 0,
+     "message": "KeyError: ['india_minus_em_12m_pp']"
+    }
+   ],
    "metrics": {
     "live": 0,
-    "snapshot": 0,
-    "recipe": 12
+    "snapshot": 6,
+    "recipe": 6
    }
   },
   {
@@ -2163,6 +2178,12 @@
  ],
  "events": [
   {
+   "t": "2026-12-22T11:50:57+00:00",
+   "agent": "global_eq",
+   "kind": "failure",
+   "text": "KeyError: ['india_minus_em_12m_pp']"
+  },
+  {
    "t": "2026-12-22T10:44:52+00:00",
    "agent": "flows",
    "kind": "data",
@@ -2515,17 +2536,11 @@
    "agent": "valuation",
    "kind": "data",
    "text": "1 new trading day(s) to 16-Dec. Nifty 50 P/E 20.91x (pctile 50), EPS 1227, ROE 15.1%"
-  },
-  {
-   "t": "2026-12-16T12:57:20+00:00",
-   "agent": "external",
-   "kind": "failure",
-   "text": "RuntimeError: FRED not answering from this runner (first 3 series failed). Add a free FRED_API_KEY repo secret to use the official API. DEXINUS: ConnectionError: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Max retries exceeded with url: /graph/fredgraph.csv?id=DEXINU"
   }
  ],
  "totals": {
   "live": 132,
-  "snapshot": 0,
-  "recipe": 177
+  "snapshot": 6,
+  "recipe": 171
  }
 }
