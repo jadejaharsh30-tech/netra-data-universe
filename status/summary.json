@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T05:41:20+00:00",
+ "updated": "2026-12-22T05:47:02+00:00",
  "repo": "jadejaharsh30-tech/netra-data-universe",
  "agents": [
   {
@@ -699,35 +699,31 @@
    "task_default": "Reading AMFI, SEBI, NSDL, NSE",
    "status": {
     "id": "funds",
-    "state": "running",
-    "task": "Starting (push: schedule)",
-    "started": "2026-12-22T05:41:20+00:00",
+    "state": "ok",
+    "task": "Idle — waiting for next schedule",
+    "started": "2026-12-22T05:41:22+00:00",
     "error": null,
-    "updated": "2026-12-22T05:41:20+00:00",
-    "finished": "2026-12-22T05:35:14+00:00",
-    "last_success": "2026-12-22T05:35:14+00:00",
-    "duration_s": 666.9,
-    "rows_updated": 4915,
-    "message": "AMFI 4188 rows, SEBI 0 rows, MTF 423 days, NSDL sector 304 fortnights",
+    "updated": "2026-12-22T05:46:57+00:00",
+    "finished": "2026-12-22T05:46:57+00:00",
+    "last_success": "2026-12-22T05:46:57+00:00",
+    "duration_s": 334.9,
+    "rows_updated": 14396,
+    "message": "AMFI 0 rows, SEBI 13998 rows, MTF 398 days, NSDL sector 0 fortnights",
     "data_through": "2026-12-18",
-    "warnings": [
-     "AMFI 2019-03: report layout not recognised",
-     "AMFI 2019-02: report layout not recognised",
-     "AMFI 2019-01: report layout not recognised",
-     "AMFI 2018-12: report layout not recognised",
-     "AMFI 2018-11: report layout not recognised",
-     "AMFI 2018-10: report layout not recognised",
-     "AMFI 2018-09: report layout not recognised",
-     "AMFI 2018-08: report layout not recognised",
-     "AMFI 2018-07: report layout not recognised",
-     "AMFI 2018-06: report layout not recognised",
-     "AMFI 2018-05: report layout not recognised",
-     "AMFI 2018-04: report layout not recognised",
-     "SEBI MF data: ChunkedEncodingError: ('Connection broken: IncompleteRead(1736704 bytes read, 16400000 more expected)', IncompleteRead(1736704 bytes read, 16400000 more expected))"
-    ],
+    "warnings": [],
     "next_run": "2026-12-22T16:11:00+00:00"
    },
    "runs": [
+    {
+     "started": "2026-12-22T05:41:22+00:00",
+     "trigger": "code change",
+     "url": "https://github.com/jadejaharsh30-tech/netra-data-universe/actions/runs/50983152717",
+     "outcome": "ok",
+     "finished": "2026-12-22T05:46:57+00:00",
+     "duration_s": 334.9,
+     "rows": 14396,
+     "message": "AMFI 0 rows, SEBI 13998 rows, MTF 398 days, NSDL sector 0 fortnights"
+    },
     {
      "started": "2026-12-22T05:24:07+00:00",
      "trigger": "code change",
@@ -740,9 +736,9 @@
     }
    ],
    "metrics": {
-    "live": 8,
+    "live": 9,
     "snapshot": 0,
-    "recipe": 6
+    "recipe": 5
    }
   },
   {
@@ -2436,8 +2432,8 @@
   }
  ],
  "totals": {
-  "live": 131,
+  "live": 132,
   "snapshot": 0,
-  "recipe": 178
+  "recipe": 177
  }
 }
