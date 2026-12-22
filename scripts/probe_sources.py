@@ -53,34 +53,24 @@ json.dump({"probed": datetime.now(timezone.utc).replace(microsecond=0).isoformat
 
 # ---- Rates & Credit: which RBI / FBIL / CCIL / BIS / FRED feeds give data (shape only) ----
 def rates_probe():
-    """Global agent samples: Shiller xls, French factor zips, GSCPI xlsx, OECD CLI csv; FRED FX ids. Samples to tmp_samples/."""
+    """Find the current Shiller data file on shillerdata.com; OECD CLI latest periods."""
     res = {}
     os.makedirs("tmp_samples", exist_ok=True)
-    F = "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/"
-    for nm, url in (("shiller.xls", "http://www.econ.yale.edu/~shiller/data/ie_data.xls"),
-                    ("ff5.zip", F + "F-F_Research_Data_5_Factors_2x3_CSV.zip"), ("mom.zip", F + "F-F_Momentum_Factor_CSV.zip"),
-                    ("dev5.zip", F + "Developed_5_Factors_CSV.zip"), ("devmom.zip", F + "Developed_Mom_Factor_CSV.zip"),
-                    ("em5.zip", F + "Emerging_5_Factors_CSV.zip"), ("emmom.zip", F + "Emerging_MOM_Factor_CSV.zip"),
-                    ("gscpi.xlsx", "https://www.newyorkfed.org/medialibrary/research/interactives/gscpi/downloads/gscpi_data.xlsx"),
-                    ("cli.csv", "https://sdmx.oecd.org/public/rest/data/OECD.SDD.STES,DSD_STES@DF_CLI,4.1/USA+CHN+IND+G20+OECD.M.LI...AA...H?startPeriod=2024-01&format=csvfilewithlabels")):
+    h = s.get("https://shillerdata.com/", timeout=40).text
+    links = sorted(set(re.findall(r'href="([^"]+\.(?:xls|xlsx|csv)[^"]*)"', h)))
+    res["links"] = links[:20]
+    for u in links[:3]:
         try:
-            r = s.get(url, timeout=60)
-            if r.status_code == 200:
-                open("tmp_samples/" + nm, "wb").write(r.content)
-            res[nm] = [r.status_code, len(r.content)]
+            r = s.get(u if u.startswith("http") else "https://shillerdata.com" + u, timeout=60)
+            fn = "tmp_samples/shiller_new." + ("xlsx" if r.content[:2] == b"PK" else "xls")
+            open(fn, "wb").write(r.content); res["got_" + u[-40:]] = [r.status_code, len(r.content), fn]
+            break
         except Exception as e:
-            res[nm] = str(e)[:100]
-        time.sleep(0.5)
-    if KEY:
-        for sid in ("ECBASSETSW", "JPNASSETS", "TOTALSL", "PCEDG", "PSAVERT", "FRGSHPUSM649NCIS", "WTREGEN", "DEXTAUS", "DEXKOUS", "DEXBZUS",
-                    "DEXSFUS", "DEXJPUS", "DEXUSUK", "DEXINUS", "DEXCHUS", "DEXUSEU", "CCUSMA02PLM618N", "CCUSMA02TRM618N", "CCUSMA02IDM618N",
-                    "CCUSMA02MXM618N", "DEXHKUS", "DEXMAUS", "DEXTHUS", "DEXCAUS", "DEXUSAL", "DEXSZUS", "DEXSDUS", "CCUSMA02CLM618N"):
-            try:
-                j = s.get(f"https://api.stlouisfed.org/fred/series/observations?series_id={sid}&api_key={KEY}&file_type=json&sort_order=desc&limit=1", timeout=30).json()
-                o = (j.get("observations") or [{}])[0]
-                res["fred_" + sid] = [j.get("count"), o.get("date"), o.get("value"), j.get("error_message")]
-            except Exception as e:
-                res["fred_" + sid] = str(e)[:80]
+            res["err_" + u[-30:]] = str(e)[:100]
+    r = s.get("https://sdmx.oecd.org/public/rest/data/OECD.SDD.STES,DSD_STES@DF_CLI,4.1/.M.LI...AA...H?startPeriod=2026-01&format=csvfilewithlabels", timeout=60)
+    res["cli_all"] = [r.status_code, len(r.content)]
+    if r.status_code == 200:
+        open("tmp_samples/cli_all.csv", "wb").write(r.content)
     return res
 
 
