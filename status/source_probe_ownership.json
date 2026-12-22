@@ -1,122 +1,95 @@
 {
- "probed": "2026-12-22T04:37:05+00:00",
+ "probed": "2026-12-22T04:41:10+00:00",
  "rates": {
-  "amfi_links_n": 314,
-  "amfi_xls_years": [
-   "2018",
-   "2019",
-   "2020",
-   "2021",
-   "2022",
-   "2023",
-   "2024",
-   "2025",
-   "2026"
-  ],
-  "amfi_pdf_years": [
-   "2009",
-   "2010",
-   "2011",
-   "2012",
-   "2013",
-   "2014",
-   "2015",
-   "2016",
-   "2017",
-   "2018",
-   "2019",
-   "2020",
-   "2021",
-   "2022",
-   "2023",
-   "2024",
-   "2025",
-   "2026"
-  ],
-  "amnov2026repo.xls": [
+  "sebi_type1": [
    200,
-   111616,
-   "application/vnd.ms-excel"
-  ],
-  "amapr2023repo.xls": [
-   200,
-   43971,
-   "application/vnd.ms-excel"
-  ],
-  "amjun2019repo.xls": [
-   200,
-   37756,
-   "application/vnd.ms-excel"
-  ],
-  "amjan2016repo.xls": [
-   404,
-   1245,
-   "text/html"
-  ],
-  "ammar2014repo.xls": [
-   404,
-   1245,
-   "text/html"
-  ],
-  "nsdl_sector_n": 348,
-  "nsdl_sector_first_last": [
+   26363,
    [
-    "~/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Dec152026.html",
-    "~/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Nov302026.html",
-    "~/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Nov152026.html"
-   ],
-   [
-    "~/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Feb292012.html",
-    "~/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Feb152012.html",
-    "~/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSecor_Jan312012.html"
+    "SEBI | Mutual Funds as on 18 Dec, 2026"
    ]
   ],
-  "nsdl_FIIInvestSector_Nov302026.html": [
+  "sebi_type3": [
    200,
-   328849,
-   "text/html"
+   18588,
+   [
+    "SEBI | "
+   ]
   ],
-  "nsdl_FIIInvestSector_Dec312015.html": [
+  "sebi_type4": [
    200,
-   199292,
-   "text/html"
+   18136660,
+   [
+    "SEBI | "
+   ]
   ],
-  "nsdl_FIIInvestSector_Dec312020.html": [
+  "mtf_171226": [
    200,
-   269927,
-   "text/html"
+   45481
   ],
-  "nsdl_monthly.html": [
+  "mtf_011226": [
    200,
-   249792,
-   "text/html; charset=utf-8"
+   45430
   ],
-  "nsdl_yearwise5.html": [
+  "mtf_031126": [
    200,
-   90424,
-   "text/html; charset=utf-8"
+   44960
   ],
-  "mtf_181226.zip": [
+  "mtf_010726": [
    200,
-   45509,
-   "application/zip"
+   43418
   ],
-  "mtf_010419": [
+  "mtf_020126": [
+   200,
+   42651
+  ],
+  "mtf_010725": [
+   200,
+   38378
+  ],
+  "mtf_020125": [
+   200,
+   37841
+  ],
+  "mtf_010724": [
+   200,
+   34870
+  ],
+  "mtf_020124": [
+   200,
+   34176
+  ],
+  "mtf_010623": [
+   200,
+   30922
+  ],
+  "mtf_020123": [
+   200,
+   30649
+  ],
+  "mtf_010722": [
+   200,
+   64799
+  ],
+  "mtf_030122": [
+   200,
+   27676
+  ],
+  "mtf_010621": [
    404,
    3814
   ],
-  "mtf_011017": [
+  "mtf_010121": [
    404,
    3814
   ],
-  "mtf_010120": [
+  "mtf_011020": [
    404,
    3814
   ],
-  "sebi_mf.html": [
-   200,
-   78161,
-   "text/html;charset=UTF-8"
-  ]
+  "mtf_010720": [
+   404,
+   3814
+  ],
+  "nsdl_rpt6": "No module named 'bs4'"
  }
 }
