@@ -205,20 +205,29 @@ def build(ms, sh, ff, gs, cli, warnings):
         m["month"] = pd.PeriodIndex(m["month"], freq="M")
         m = m.sort_values(["index", "month"])
         g = m.groupby("index")
-        tr = m["usd_gross"].where(m["usd_gross"].notna(), m["usd_price"])
-        m["tr_usd"] = tr
-        m["return_12m_usd_pct"] = (g["tr_usd"].transform(lambda x: x / x.shift(12)) - 1) * 100
+        # The gross (total-return) series starts in Dec-2000. A window uses gross only if both of its ends have it, else the price index at both ends.
+        gross12 = g["usd_gross"].transform(lambda x: x / x.shift(12))
+        m["return_12m_usd_pct"] = (gross12.fillna(g["usd_price"].transform(lambda x: x / x.shift(12))) - 1) * 100
         m["return_12m_local_pct"] = (g["local_gross"].transform(lambda x: x / x.shift(12)) - 1) * 100
         o["country"] = m[["month", "index", "usd_price", "usd_gross", "local_gross", "return_12m_usd_pct", "return_12m_local_pct"]]
-        w = m.pivot_table(index="month", columns="index", values="tr_usd", aggfunc="last").sort_index()
+        wg = m.pivot_table(index="month", columns="index", values="usd_gross", aggfunc="last").sort_index()
+        wp = m.pivot_table(index="month", columns="index", values="usd_price", aggfunc="last").sort_index()
+        wg = wg.reindex(index=wp.index.union(wg.index), columns=wp.columns.union(wg.columns)); wp = wp.reindex_like(wg)
+        w = wg.where(wg.notna(), wp)                       # which months and countries exist
         rel = pd.DataFrame(index=w.index)
 
+        def grow(a, b, n):  # growth multiples of a and b over n months, both on the same index type
+            ga, gb, pa_, pb_ = (x[c] / x[c].shift(n) for x, c in ((wg, a), (wg, b), (wp, a), (wp, b)))
+            both = ga.notna() & gb.notna()
+            return ga.where(both, pa_), gb.where(both, pb_)
+
         def pa(a, b, n):  # annualised return difference over n months, pp
-            ra = (w[a] / w[a].shift(n)) ** (12 / n) - 1
-            rb = (w[b] / w[b].shift(n)) ** (12 / n) - 1
-            return (ra - rb) * 100
+            ga, gb = grow(a, b, n)
+            return (ga ** (12 / n) - gb ** (12 / n)) * 100
         if "India" in w and "EM" in w:
-            rel["india_vs_em_index"] = w["India"] / w["EM"] / (w["India"] / w["EM"]).dropna().iloc[0] * 100
+            ga, gb = grow("India", "EM", 1)                 # chained month by month, so the switch to gross leaves no jump
+            step = ga / gb
+            rel["india_vs_em_index"] = step.fillna(1).cumprod().where(step.notna() | (w["India"].notna() & w["EM"].notna())) * 100
             for n, lab in ((12, "12m"), (36, "36m_pa"), (60, "60m_pa"), (120, "120m_pa")):
                 rel[f"india_minus_em_{lab}_pp"] = pa("India", "EM", n)
         if "EM" in w and "ACWI" in w:
@@ -230,9 +239,9 @@ def build(ms, sh, ff, gs, cli, warnings):
             rel["india_minus_world_12m_pp"] = pa("India", "World", 12)
         o["relative"] = rel.dropna(how="all")
         # ---- winner's curse: calendar-year USD total-return ranks and next year's rank
-        ann = w.groupby(w.index.year).last()
-        ann = ann[[c for c in ann.columns if c in COUNTRIES]]
-        yr = (ann / ann.shift(1) - 1) * 100
+        cs = [c for c in w.columns if c in COUNTRIES]
+        ag, ap = wg[cs].groupby(wg.index.year).last(), wp[cs].groupby(wp.index.year).last()
+        yr = ((ag / ag.shift(1)).fillna(ap / ap.shift(1)) - 1) * 100     # gross where both year-ends have it, else price
         this_year = pd.Timestamp.today().year
         yr = yr[yr.index < this_year].dropna(how="all")
         ranks = yr.rank(axis=1, ascending=False)
@@ -403,18 +412,19 @@ def main():
     if "country" in o:
         write_series("msci_country_monthly", o["country"].assign(month=o["country"]["month"].astype(str)), AGENT,
                      "MSCI World, ACWI, EM and country indices — month-end (MSCI)", "M",
-                     "USD price, USD gross (total return) and local-currency gross levels; 12M returns use gross where available. "
+                     "USD price, USD gross (total return) and local-currency gross levels; 12M returns use gross where both ends have it (from Dec-2001), else price. "
                      "Each country code is checked against that country's OECD share-price index (FRED) before publishing — see msci_code_checks. "
                      "Taiwan and Hong Kong have no OECD index to check against, so they are not included.")
     if "relative" in o:
         write_series("msci_relative_monthly", per(o["relative"], "month"), AGENT, "India vs EM, EM vs ACWI — relative performance (MSCI, USD)", "M",
-                     "Differences of annualised USD total returns, percentage points. india_vs_em_index = India ÷ EM, rebased to 100 at the start.")
+                     "Differences of annualised USD total returns, percentage points. Windows that start before Dec-2000 use price returns, because MSCI's "
+                     "total-return levels start then. india_vs_em_index = India ÷ EM, chained monthly, 100 at the start.")
     if "curse" in o and len(o["curse"]):
         write_series("winners_curse_annual", per(o["curse"], "year"), AGENT, "Winner's curse — do last year's top markets stay on top? (MSCI, USD)", "A",
                      "Calendar-year USD total returns of the MSCI country indices that pass the currency check. rank_corr_next_year = Spearman correlation "
                      "of this year's ranks with next year's (near 0: no persistence). top3 = this year's three best markets.")
     if "ranks" in o and len(o["ranks"]):
-        write_series("country_ranks_annual", o["ranks"], AGENT, "Country USD return ranks by year (MSCI)", "A", "Rank 1 = best calendar-year USD total return.")
+        write_series("country_ranks_annual", o["ranks"], AGENT, "Country USD return ranks by year (MSCI)", "A", "Rank 1 = best calendar-year USD return (price return to 2000, total return from 2001).")
     if "gold_eq" in o:
         write_series("gold_vs_equity_local", o["gold_eq"], AGENT, "Gold vs local equity since 1999 — in local currency", "A",
                      "Gold (World Bank, US$/oz) converted at the MSCI-implied exchange rate vs the MSCI country gross index in local currency; CAGR %.")

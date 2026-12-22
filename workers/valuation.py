@@ -52,6 +52,43 @@ def fetch_new(store):
     return pd.DataFrame(rows), got, probe_warn
 
 
+BREAK = pd.Period("2021-03", "M")          # NSE moved P/E from standalone to consolidated earnings on 31-Mar-2021
+
+
+def eps_jump(g):
+    """EPS on 31-Mar-2021 (consolidated) over EPS the trading day before (standalone)."""
+    g = g.dropna(subset=["pe"]).sort_values("date")
+    a, b = g[g["date"] < "2021-03-31"].tail(1), g[g["date"] == "2021-03-31"]
+    return (b["close"].iloc[0] / b["pe"].iloc[0]) / (a["close"].iloc[0] / a["pe"].iloc[0]) if len(a) and len(b) else np.nan
+
+
+def like_for_like(o, jump):
+    """Growth, percentiles and averages on one earnings basis. Where the jump is modest (0.8x to 1.35x) older EPS is scaled by it.
+    Where it isn't (Auto 0.27x, Midcap 100 2.2x: loss-makers entered or left the P/E), one factor can't stand for the whole history,
+    so each side of the break is measured only against itself."""
+    old = o.index < BREAK
+    if not old.any() or 0.8 <= jump <= 1.35:
+        eps, parts = o["eps"].where(~old, o["eps"] * (jump if old.any() else 1)), [slice(None)]
+    else:
+        eps, parts = o["eps"], [old, ~old]
+    out = []
+    for p in parts:
+        e, c = eps[p], o["close"][p]
+        pe = c / e
+        r = pd.DataFrame(index=pe.index)
+        r["pe_consolidated_basis"] = pe if len(parts) == 1 or (pe.index >= BREAK).all() else np.nan
+        r["eps_yoy_pct"] = (e / e.shift(12) - 1) * 100
+        r["eps_5y_cagr_pct"] = ((e / e.shift(60)) ** 0.2 - 1) * 100
+        r["pe_pctile_full_hist"] = pe.expanding(24).apply(lambda x: np.nan if np.isnan(x[-1]) else (x[:-1][~np.isnan(x[:-1])] < x[-1]).mean() * 100, raw=True)
+        mu, sd = pe.expanding(24).mean(), pe.expanding(24).std()
+        r["pe_zscore_expanding"] = (pe - mu) / sd
+        r["pe_10y_rolling_avg"] = pe.rolling(120, min_periods=60).mean()
+        r["pe_10y_median"] = pe.rolling(120, min_periods=60).median()  # robust to loss-year P/E spikes
+        r["pctile_history_from"] = str(pe.first_valid_index())
+        out.append(r)
+    return pd.concat(out)
+
+
 def compute(store, gsec):
     nv = store.copy(); nv["date"] = pd.to_datetime(nv["date"])
     nv["ym"] = nv["date"].dt.to_period("M")
@@ -63,13 +100,7 @@ def compute(store, gsec):
         o["index"] = idx; o["close"] = g["close"]; o["pe"] = g["pe"]; o["pb"] = g["pb"]; o["div_yield_pct"] = g["dy"]
         o["eps"] = g["close"] / g["pe"]; o["bvps"] = g["close"] / g["pb"]
         o["implied_roe_pct"] = g["pb"] / g["pe"] * 100; o["earnings_yield_pct"] = 100 / g["pe"]
-        o["eps_yoy_pct"] = (o["eps"] / o["eps"].shift(12) - 1) * 100
-        o["eps_5y_cagr_pct"] = ((o["eps"] / o["eps"].shift(60)) ** 0.2 - 1) * 100
-        o["pe_pctile_full_hist"] = o["pe"].expanding(24).apply(lambda x: (x[:-1] < x[-1]).mean() * 100, raw=True)
-        mu, sd = o["pe"].expanding(24).mean(), o["pe"].expanding(24).std()
-        o["pe_zscore_expanding"] = (o["pe"] - mu) / sd
-        o["pe_10y_rolling_avg"] = o["pe"].rolling(120, min_periods=60).mean()
-        o["pe_10y_median"] = o["pe"].rolling(120, min_periods=60).median()  # robust to loss-year P/E spikes
+        o = o.join(like_for_like(o, eps_jump(nv[nv["index"] == idx])))
         o["india_10y_gsec_pct"] = gsec.reindex(o.index)
         o["erp_ey_minus_10y_pct"] = o["earnings_yield_pct"] - o["india_10y_gsec_pct"]
         o["beer_10y_over_ey"] = o["india_10y_gsec_pct"] / o["earnings_yield_pct"]
@@ -81,7 +112,7 @@ def compute(store, gsec):
 
     # Yearly India Co. EPS with the 31-Mar-2021 standalone -> consolidated splice
     n50 = nv[nv["index"] == "NIFTY 50"].set_index("date").sort_index()
-    splice = n50.loc[:"2021-03-30", "pe"].iloc[-1] / n50.loc["2021-03-31", "pe"]
+    splice = eps_jump(n50.reset_index())
     m = val[val["index"] == "NIFTY 50"].set_index("month")
     epsc = m["eps"].where(pd.PeriodIndex(m.index, freq="M") >= pd.Period("2021-03", "M"), m["eps"] * splice)
     yr = []
@@ -105,7 +136,7 @@ def compute(store, gsec):
     # Latest daily snapshot, 24 indices
     lastd = nv["date"].max()
     snap = nv[nv["date"] == lastd][["index", "pe", "pb", "dy"]].merge(
-        val.groupby("index").last()[["pe_pctile_full_hist", "pe_10y_median", "eps_yoy_pct", "implied_roe_pct"]].reset_index(), on="index")
+        val.groupby("index").last()[["pe_pctile_full_hist", "pe_10y_median", "eps_yoy_pct", "implied_roe_pct", "pctile_history_from"]].reset_index(), on="index")
     snap = snap.sort_values("index")
     return val, ye, snap, splice, lastd
 
@@ -126,7 +157,9 @@ def main():
     val, ye, snap, splice, lastd = compute(store, g.groupby(level=0).last())
     set_status(AGENT, task="Writing India Co. series")
     write_series("india_co_valuations_monthly", val, AGENT, "India Co. valuations — 24 Nifty indices, month-end", "M",
-                 "EPS = close / P/E. NSE moved P/E from standalone to consolidated earnings on 31-Mar-2021.")
+                 "EPS = close / P/E, as published. NSE moved P/E from standalone to consolidated earnings on 31-Mar-2021. Growth, percentiles, z-scores and "
+                 "10-year averages are on one earnings basis: older EPS is scaled by that day's jump. For Auto, Metal, Infrastructure, Realty, Midcap 100/150, "
+                 "MidSmallcap 400 and Smallcap 100 the jump is too large to scale, so they compare only with months since Mar-2021 (see pctile_history_from).")
     write_series("india_co_eps_yearly", ye, AGENT, "India Co. EPS — Nifty 50, CY and FY", "A",
                  f"Pre-Mar-2021 EPS multiplied by {splice:.4f} so growth is on a consolidated basis throughout.")
     write_series("valuation_snapshot", snap, AGENT, "Valuation snapshot — latest trading day", "D", f"As of {lastd:%d-%b-%Y}. 10Y figure is a median: NSE's P/E spikes when index earnings collapse (Smallcap 250 in 2016, Realty and Auto in 2020–21).")

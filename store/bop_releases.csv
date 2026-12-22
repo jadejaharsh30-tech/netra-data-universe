@@ -27,7 +27,7 @@ prid,kind,title,listed,status,tries
 18457,iip,International Investment Position (IIP) of India as at end-December 2007,2008-06,noparse,1
 18473,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2008-06,done,0
 18518,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2008-06,done,0
-18585,debt,India’s External Debt as at the end of March 2008,2008-06,done,0
+18585,debt,India’s External Debt as at the end of March 2008,2008-06,,0
 18608,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2008-07,done,0
 18811,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2008-07,done,0
 18837,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2008-07,done,0
@@ -42,7 +42,7 @@ prid,kind,title,listed,status,tries
 19089,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2008-09,done,0
 19120,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2008-09,done,0
 19161,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2008-09,done,0
-19179,debt,India’s External Debt as at the end of June 2008,2008-09,done,0
+19179,debt,India’s External Debt as at the end of June 2008,2008-09,,0
 19197,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2008-10,done,0
 19237,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2008-10,done,0
 19283,wss,Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract,2008-10,done,0

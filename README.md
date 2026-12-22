@@ -22,7 +22,7 @@ A live, public map of the macro, earnings and flow numbers behind DSP's **Netra*
 | External Sector | GitHub Actions | Weekdays 21:07 | FX reserves and import cover; BoP (current account, oil, services, remittances, FDI, FPI, basic BoP); services trade; external debt, net IIP; HS 84+85 trade (Comtrade) |
 | Rates & Credit | GitHub Actions | Weekdays 20:13 | Repo, call rate, system liquidity, VRR; bank credit/deposits (ex-merger), C/D; credit by sector; M3; 10Y–repo, real rates; BIS credit impulse, gap, DSR |
 | Netra Scout | Claude (needs PC + Chrome) | 5th–9th monthly 11:47 | New Netra editions → archive, catalog, cross-checks |
-| Supervisor | Claude | Daily 19:59 + on call | Health checks, failure fixes, anomaly checks |
+| Supervisor | Claude | Daily 08:41 + on call | Health checks, failure fixes, anomaly checks |
 
 Metrics without a live agent show their starter data as *snapshot*.
 

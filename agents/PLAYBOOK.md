@@ -37,6 +37,7 @@ Goal: find a new DSP Netra, file it, and fold it into the universe.
 
 ## Agent: `supervisor` (Duty Analyst; cloud only)
 Goal: keep every agent healthy and the numbers sane.
+Runs at 08:41 IST, because GitHub starts the evening agents hours late and most finish by about 04:30 IST. So you are checking last evening's runs.
 1. Read `status/summary.json` and `agents/registry.json`. For each live agent work out its state:
    failed; stuck (running for more than 45 min); stale (`last_success` older than `max_age_hours`); healthy.
 2. If everything is healthy and was checked within 36 h, run the sanity checks (step 4), then finish `ok "All agents healthy"` and stop. Keep this path short.
@@ -49,6 +50,7 @@ Goal: keep every agent healthy and the numbers sane.
 4. Sanity checks on `data/headline.json`. Flag any of these as an event of kind `anomaly`:
    - Nifty 50 P/E outside 10–45.
    - EPS moved more than 8% in a month, other than at the 31-Mar-2021 break.
+   - P/E percentiles, growth and 10-year averages are on one earnings basis (`like_for_like` in `workers/valuation.py`). If NSE changes how it computes P/E again, every index's EPS jumps on one day: record it, because the scaling needs a second break date.
    - FPI 12M flows outside ±$60bn.
    - REER outside 70–120.
    - Any KPI's last point older than its agent's `max_age_hours` plus 3 days.
@@ -68,7 +70,7 @@ Goal: keep every agent healthy and the numbers sane.
    - India VIX outside 8–90, or the total-return store missing any of the 34 indices for more than 5 trading days.
    - A backlog of price or open-interest days still pending after 3 runs (check the agent's warnings).
    - The 200-DMA streak flipping sign without the Nifty crossing its 200-DMA in `nifty_regime_daily.json`.
-   From the India Macro datasets: CPI YoY outside −3–15%, IIP YoY outside −25–30% (outside 2020), real GDP growth outside −10–15% (outside 2020–21),
+   From the India Macro datasets: CPI YoY outside −3–15%, CPI food YoY more than 8 pp away from headline or moving more than 6 pp in a month (a sub-group read in place of the total), IIP YoY outside −25–30% (outside 2020), real GDP growth outside −10–15% (outside 2020–21),
    or CPI more than 45 days behind (MOSPI releases on the 12th). A sudden jump at a base-year switch (Jan-2026 CPI, Apr-2024 IIP) means the join needs checking.
    From the Rates & Credit datasets (`rates_liquidity_daily.json`, `bank_credit_fortnightly.json`, `credit_by_sector_monthly.json`, `money_supply_fortnightly.json`):
    - Call rate more than 1.5 pp away from repo on a normal day, or repo not one of RBI's announced rates.
@@ -79,13 +81,13 @@ Goal: keep every agent healthy and the numbers sane.
    From the External Sector datasets (`fx_reserves_weekly.json`, `bop_quarterly.json`, `external_trade_monthly.json`, `external_debt_quarterly.json`):
    - FX reserves outside US$250–1,000 bn, or a week-on-week move above US$25 bn (check for a ₹ crore vs US$ million column slip in an old WSS page).
    - Current account outside −6% to +4% of GDP, or goods + services + primary + secondary income not adding up to the current account within US$1.5 bn.
-   - Services exports YoY outside −25% to +45%, or external debt/GDP outside 15–30%.
+   - Services exports YoY outside −25% to +45%, or external debt/GDP outside 15–30%. Total external debt moving more than 10% in a quarter.
    - Latest reserves more than 10 days old, or the latest quarterly BoP more than 100 days past quarter-end. Comtrade months that stay empty for over 6 months after the month ends.
    From the Flows & Funds datasets (`mf_flows_monthly.json`, `domestic_flows_monthly.json`, `fpi_sector_fortnightly.json`, `fpi_debt_monthly.json`, `mtf_daily.json`):
    - Equity fund net inflow outside −₹25,000 to +₹75,000 cr in a month, or total MF AUM moving more than 12% month on month (an AMFI layout change shifting columns).
    - SEBI MF equity buying in a month more than ₹1.5 lakh cr either way, or the latest SEBI date more than 7 days old.
    - FPI sector weights not adding to 95–105%, or a fortnight missing for more than 25 days.
-   - MTF book outside ₹0.3–5 lakh cr, or a day-on-day move above 15%.
+   - MTF book outside ₹0.3–5 lakh cr, or a day-on-day move above 15%. The worker leaves out days under half or over double their neighbours; a day still missing after a week means NSE never corrected its file.
    - NSE FII/DII: a weekday with no new row (NSE gives only the latest day, so missed days are lost; note them as events).
    From the Global & EM Equities datasets (`msci_relative_monthly.json`, `msci_code_checks.json`, `us_equity_valuation_monthly.json`, `global_liquidity_cycle_monthly.json`):
    - Any MSCI country whose status in `msci_code_checks.json` changed from ok to rejected (a code MSCI reassigned, or the OECD check series stopped).

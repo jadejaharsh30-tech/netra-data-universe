@@ -228,11 +228,13 @@ def parse_debt(page, title):
     rec = {"quarter": q}
     for r in rows(page):
         lab = r[0].lower().strip()
-        v = [x for x in vals_of(r[1:]) if not np.isnan(x)]
+        v = [x for x in vals_of([re.sub(r"\s*\(\s*[\d.]+\s*\)\s*$", "", c) for c in r[1:]]) if not np.isnan(x)]     # "221,212 (100.0)" -> 221,212
+        # three levels, then their changes. Most releases run oldest to newest; the Mar-2008 one runs newest first (level 1 - level 2 = first change)
+        now = v[0] if len(v) >= 4 and abs(v[0] - v[1] - v[3]) < 2 and abs(v[1] - v[0] - v[3]) > 2 else v[2] if len(v) >= 3 else np.nan
         if re.match(r"^total (external )?debt", lab) and "total_debt" not in rec and len(v) >= 3:
-            rec["total_debt"] = v[2]
+            rec["total_debt"] = now
         elif re.match(r"^b\.\s*short[- ]term debt", lab) and "short_term_debt" not in rec and len(v) >= 3:
-            rec["short_term_debt"] = v[2]
+            rec["short_term_debt"] = now
         elif "residual maturity" in lab and "per cent of total" in lab and v:
             rec["st_residual_pct_of_total"] = v[-1]
     for k in ("total_debt", "short_term_debt"):
@@ -242,6 +244,8 @@ def parse_debt(page, title):
     g = re.search(r"to GDP ratio[^%]{0,80}?(\d+\.\d)\s*per cent", t, re.I)
     if g:
         rec["debt_to_gdp_pct"] = float(g.group(1))
+    if not 100 < rec.get("total_debt", 0) < 5000:     # US$ bn; anything else is a misread table
+        return []
     out = [{"quarter": q, "item": k, "value": v} for k, v in rec.items() if k != "quarter"]
     return out if any(o["item"] == "total_debt" for o in out) else []
 

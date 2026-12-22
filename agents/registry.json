@@ -211,9 +211,9 @@
    "runner": "claude",
    "phase": "live",
    "cron": [
-    "29 14 * * *"
+    "11 3 * * *"
    ],
-   "schedule": "Daily 19:59 IST, and on call",
+   "schedule": "Daily 08:41 IST + on call",
    "max_age_hours": 36,
    "sections": [],
    "datasets": [],

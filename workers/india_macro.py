@@ -84,12 +84,19 @@ def join_growth(new, old):
 
 
 # ---------------- CPI ----------------
+def fill_yoy(s, i):
+    """MOSPI gives no inflation rate for 2013 and Apr-May 2020, though it gives the index: work those months out from the index."""
+    i = i.dropna().sort_index()
+    return s.dropna().combine_first(yoy(i).dropna()).sort_index() if len(i) else s
+
+
 def cpi(m):
     out = {}
     def series_2012(sector, group):
         rows = []
         for ser in ("Back", "Current"):
             rows += m.rows("CPI", {"base_year": "2012", "series": ser, "state_code": "99", "sector_code": str(sector), "group_code": str(group)})
+        rows = [r for r in rows if str(r.get("subgroup") or "Overall").strip().lower().endswith("overall")]   # a group also returns its sub-groups
         s = pd.Series({month_of(r): num(pick(r, "inflation")) for r in rows if month_of(r)}).sort_index()
         i = pd.Series({month_of(r): num(pick(r, "index")) for r in rows if month_of(r)}).sort_index()
         return s, i
@@ -99,6 +106,7 @@ def cpi(m):
     food24 = find_code(divs, "division_name", "division_code", r"food") or find_code(divs, "group_name", "group_code", r"food")
     def series_2024(sector, div):
         rows = m.rows("CPI", {"base_year": "2024", "series": "Current", "state_code": str(st24), "sector_code": str(sector), "division_code": str(div)})
+        rows = [r for r in rows if not any(r.get(k) for k in ("group", "class", "sub_class", "item"))]        # the division total only
         s = pd.Series({month_of(r): num(pick(r, "inflation")) for r in rows if month_of(r)}).sort_index()
         i = pd.Series({month_of(r): num(pick(r, "index")) for r in rows if month_of(r)}).sort_index()
         return s, i
@@ -109,7 +117,7 @@ def cpi(m):
             o24, i24 = series_2024(sector, 0)
         except RuntimeError as e:
             print("CPI 2024 base:", e); o24, i24 = pd.Series(dtype=float), pd.Series(dtype=float)
-        out[f"cpi_{key}_yoy_pct"] = join_growth(o24, o12)
+        out[f"cpi_{key}_yoy_pct"] = join_growth(o24, fill_yoy(o12, i12))
         if key == "headline":   # one linked index level, 2024 base scaled onto 2012 at the first overlap month
             idx = i12.copy()
             if len(i24) and len(i12):
@@ -121,12 +129,12 @@ def cpi(m):
                     idx = i12
             out["cpi_headline_index_linked"] = idx
     set_status(AGENT, task="CPI food")
-    f12, _ = series_2012(3, 1)
+    f12, fi12 = series_2012(3, 1)
     try:
         f24, _ = series_2024(3, food24 if food24 is not None else 1)
     except RuntimeError as e:
         print("CPI 2024 food:", e); f24 = pd.Series(dtype=float)
-    out["cpi_food_bev_yoy_pct"] = join_growth(f24, f12)
+    out["cpi_food_bev_yoy_pct"] = join_growth(f24, fill_yoy(f12, fi12))
     df = pd.DataFrame(out)
     df["cpi_headline_3m_avg_pct"] = df["cpi_headline_yoy_pct"].rolling(3).mean()
     return df
@@ -402,7 +410,8 @@ def main():
     monthly = monthly[monthly.index <= pd.Period(pd.Timestamp.utcnow().strftime("%Y-%m"), "M")]   # no empty future months
     monthly = monthly[monthly.index >= pd.Period("2005-01", "M")]
     write_series("india_macro_monthly", per_df(monthly), AGENT, "India macro — CPI, IIP, unemployment, services — monthly (MOSPI)", "M",
-                 "CPI: base 2012 to Dec-2025, base 2024 from Jan-2026 (MOSPI's own YoY). IIP: base 2011-12, then 2022-23 where it has a year-ago value. "
+                 "CPI: base 2012 to Dec-2025, base 2024 from Jan-2026 (MOSPI's own YoY). MOSPI publishes no rate for 2013 and Apr–May 2020, so those months are worked out from its index "
+                 "(Apr–May 2020 index values are MOSPI's imputations). IIP: base 2011-12, then 2022-23 where it has a year-ago value. "
                  "Core CPI is not published here (needs item weights). Services index is MOSPI's experimental ISP (base 2024-25).")
     if "wpi" in parts:
         write_series("india_wpi_monthly", per_df(parts["wpi"]), AGENT, "Wholesale Price Index — index levels (MOSPI)", "M",

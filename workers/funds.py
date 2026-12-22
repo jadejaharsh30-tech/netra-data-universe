@@ -393,6 +393,13 @@ def mtf(s, warnings):
         time.sleep(0.25)
     if new:
         t = pd.concat([t, pd.DataFrame(new)], ignore_index=True).drop_duplicates("date", keep="last").sort_values("date")
+    # a day far from its neighbours is a bad file (18-Aug-2026 came as 0.004). Left out of the store, so it is asked for again on the next run
+    near = t["book_lakh"].rolling(11, center=True, min_periods=3).median()
+    bad = (t["book_lakh"] < near * 0.5) | (t["book_lakh"] > near * 2)
+    if bad.any():
+        print("MTF days left out:", t.loc[bad, ["date", "book_lakh"]].values.tolist())
+        t = t[~bad]
+    if new or bad.any():
         save_table("funds_mtf", t)
     if tr:
         tried = pd.concat([tried, pd.DataFrame(tr)], ignore_index=True).drop_duplicates("date", keep="last")
