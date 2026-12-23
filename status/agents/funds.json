@@ -1,16 +1,16 @@
 {
  "id": "funds",
- "state": "running",
- "task": "Starting (schedule: schedule)",
- "started": "2026-12-23T21:18:08+00:00",
+ "state": "ok",
+ "task": "Idle — waiting for next schedule",
+ "started": "2026-12-23T21:18:11+00:00",
  "error": null,
- "updated": "2026-12-23T21:18:08+00:00",
- "finished": "2026-12-22T21:26:59+00:00",
- "last_success": "2026-12-22T21:26:59+00:00",
- "duration_s": 81.8,
- "rows_updated": 45,
- "message": "AMFI 0 rows, SEBI 29 rows, MTF 16 days, NSDL sector 0 fortnights",
- "data_through": "2026-12-21",
+ "updated": "2026-12-23T21:19:20+00:00",
+ "finished": "2026-12-23T21:19:20+00:00",
+ "last_success": "2026-12-23T21:19:20+00:00",
+ "duration_s": 68.6,
+ "rows_updated": 32,
+ "message": "AMFI 0 rows, SEBI 29 rows, MTF 3 days, NSDL sector 0 fortnights",
+ "data_through": "2026-12-22",
  "warnings": [],
- "next_run": "2026-12-23T16:11:00+00:00"
+ "next_run": "2026-12-24T16:11:00+00:00"
 }
