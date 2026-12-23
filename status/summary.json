@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T19:41:28+00:00",
+ "updated": "2026-12-23T19:42:18+00:00",
  "repo": "jadejaharsh30-tech/netra-data-universe",
  "agents": [
   {
@@ -2376,21 +2376,31 @@
    "task_default": "Reading MOSPI datasets",
    "status": {
     "id": "india_macro",
-    "state": "running",
-    "task": "Starting (schedule: schedule)",
-    "started": "2026-12-23T19:34:18+00:00",
+    "state": "ok",
+    "task": "Idle — waiting for next schedule",
+    "started": "2026-12-23T19:34:20+00:00",
     "error": null,
-    "updated": "2026-12-23T19:34:18+00:00",
-    "finished": "2026-12-22T20:01:52+00:00",
-    "last_success": "2026-12-22T20:01:52+00:00",
-    "duration_s": 455.3,
+    "updated": "2026-12-23T19:42:12+00:00",
+    "finished": "2026-12-23T19:42:12+00:00",
+    "last_success": "2026-12-23T19:42:12+00:00",
+    "duration_s": 472.6,
     "rows_updated": 2679,
     "message": "MOSPI cpi, iip, wpi, plfs, isp, gdp, world_bank",
     "data_through": "2026-11",
     "warnings": [],
-    "next_run": "2026-12-23T13:11:00+00:00"
+    "next_run": "2026-12-24T13:11:00+00:00"
    },
    "runs": [
+    {
+     "started": "2026-12-23T19:34:20+00:00",
+     "trigger": "schedule",
+     "url": "https://github.com/jadejaharsh30-tech/netra-data-universe/actions/runs/51420142344",
+     "outcome": "ok",
+     "finished": "2026-12-23T19:42:12+00:00",
+     "duration_s": 472.6,
+     "rows": 2679,
+     "message": "MOSPI cpi, iip, wpi, plfs, isp, gdp, world_bank"
+    },
     {
      "started": "2026-12-22T19:54:17+00:00",
      "trigger": "schedule",
@@ -2607,6 +2617,12 @@
   }
  ],
  "events": [
+  {
+   "t": "2026-12-23T19:42:12+00:00",
+   "agent": "india_macro",
+   "kind": "data",
+   "text": "CPI 2026-11: 6.17% YoY; IIP 2026-10: +13.2%; real GDP 2026Q3: 7.9%"
+  },
   {
    "t": "2026-12-23T19:41:28+00:00",
    "agent": "valuation",
@@ -2960,12 +2976,6 @@
    "agent": "regime",
    "kind": "data",
    "text": "Nifty above its 200-DMA for 31 days; drawdown -1.6%; India VIX 13.4; 48% of Nifty 500 above 200-DMA"
-  },
-  {
-   "t": "2026-12-20T11:48:45+00:00",
-   "agent": "regime",
-   "kind": "failure",
-   "text": "RuntimeError: niftyindices getTotalReturnIndexString did not answer for NIFTY 50"
   }
  ],
  "totals": {
