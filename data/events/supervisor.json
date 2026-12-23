@@ -1,5 +1,11 @@
 [
  {
+  "t": "2026-12-23T03:14:24+00:00",
+  "agent": "supervisor",
+  "kind": "check",
+  "text": "All checks pass: P/E 20.74, EPS 1228 (0.0% m/m Dec), FPI 12M -$17.2bn (Nov), REER 93.76, gold +6.1% vs fair midpoint (Oct), GSR 80.6, US HY 3.68%, AAA spread 1.10pp, CPI 6.17% (Nov), food 8.64%, bank credit +20.3% (30-Nov), reserves $702bn (11-Dec; 12 days is the normal weekly lag, next print due after the Christmas holiday), BoP adds up, MTF ₹1.53 lakh cr, MSCI code checks unchanged. The Nifty P/E percentile moved from 49 to 70 (Nov 54→74 at the same P/E of 21.3) at the 18:36 UTC 22-Dec valuation run. That is the intended like-for-like percentile change in d4590e1, not a market move. NSE FII/DII has no missed weekday since capture began (21-Dec, 22-Dec)."
+ },
+ {
   "t": "2026-12-22T14:31:39+00:00",
   "agent": "supervisor",
   "kind": "check",
