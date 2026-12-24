@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T20:00:31+00:00",
+ "updated": "2026-12-24T20:01:52+00:00",
  "repo": "jadejaharsh30-tech/netra-data-universe",
  "agents": [
   {
@@ -2339,22 +2339,32 @@
    "task_default": "Reading total-return indices",
    "status": {
     "id": "regime",
-    "state": "running",
-    "task": "Starting (schedule: schedule)",
-    "started": "2026-12-24T20:00:31+00:00",
+    "state": "ok",
+    "task": "Idle — waiting for next schedule",
+    "started": "2026-12-24T20:00:33+00:00",
     "error": null,
-    "updated": "2026-12-24T20:00:31+00:00",
-    "finished": "2026-12-23T20:01:59+00:00",
-    "duration_s": 90.4,
+    "updated": "2026-12-24T20:01:52+00:00",
+    "finished": "2026-12-24T20:01:52+00:00",
+    "duration_s": 78.6,
     "trace": "Traceback (most recent call last):\n  File \"/home/runner/work/netra-data-universe/netra-data-universe/workers/common.py\", line 119, in run_agent\n    res = fn() or {}\n          ^^^^\n  File \"/home/runner/work/netra-data-universe/netra-data-universe/workers/regime.py\", line 475, in main\n    n_tri = update_tri(s)\n            ^^^^^^^^^^^^^\n  File \"/home/runner/work/netra-data-universe/netra-data-universe/workers/regime.py\", line 78, in update_tri\n    d = ni(s, \"getTotalReturnIndexString\", nm, start, today)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/netra-data-universe/netra-data-universe/workers/regime.py\", line 65, in ni\n    raise RuntimeError(f\"niftyindices {endpoint} did not answer for {name}\")\nRuntimeError: niftyindices getTotalReturnIndexString did not answer for NIFTY 50\n",
-    "next_run": "2026-12-24T14:17:00+00:00",
-    "last_success": "2026-12-23T20:01:59+00:00",
+    "next_run": "2026-12-25T14:17:00+00:00",
+    "last_success": "2026-12-24T20:01:52+00:00",
     "rows_updated": 256,
     "message": "34 TRI indices, VIX, G-sec; 2 OI days and 2 price days read",
-    "data_through": "2026-12-23",
+    "data_through": "2026-12-24",
     "warnings": []
    },
    "runs": [
+    {
+     "started": "2026-12-24T20:00:33+00:00",
+     "trigger": "schedule",
+     "url": "https://github.com/jadejaharsh30-tech/netra-data-universe/actions/runs/51657528835",
+     "outcome": "ok",
+     "finished": "2026-12-24T20:01:52+00:00",
+     "duration_s": 78.6,
+     "rows": 256,
+     "message": "34 TRI indices, VIX, G-sec; 2 OI days and 2 price days read"
+    },
     {
      "started": "2026-12-23T20:00:29+00:00",
      "trigger": "schedule",
@@ -2738,6 +2748,12 @@
  ],
  "events": [
   {
+   "t": "2026-12-24T20:01:52+00:00",
+   "agent": "regime",
+   "kind": "data",
+   "text": "Nifty above its 200-DMA for 35 days; drawdown -3.3%; India VIX 12.7; 41% of Nifty 500 above 200-DMA"
+  },
+  {
    "t": "2026-12-24T19:39:08+00:00",
    "agent": "valuation",
    "kind": "data",
@@ -3090,12 +3106,6 @@
    "agent": "rates",
    "kind": "data",
    "text": "Bank credit +20.3% YoY, deposits +16.8% (as on 30-Nov-2026); C/D 82.9%."
-  },
-  {
-   "t": "2026-12-20T14:32:35+00:00",
-   "agent": "supervisor",
-   "kind": "check",
-   "text": "All checks pass: P/E 20.96, EPS 1228 (0.0% m/m), FPI 12M -$17.2bn (Nov), REER 93.76, gold +6.1% vs fair midpoint (Oct), GSR 80.6, US HY 3.68%, CPI 6.17% (Nov), GDP 7.9% (Q3). Aug-26 promoter selling of ₹42,060 cr (5.6x the prior 12M average, 3.95x the average including it) is genuine, not a filing error: ₹31,552 cr is one LIC sale by its promoter, and LIC's shareholding filings show the promoter stake falling from 96.5% to 90.0%."
   }
  ],
  "totals": {
