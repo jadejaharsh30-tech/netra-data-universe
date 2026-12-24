@@ -1,5 +1,11 @@
 [
  {
+  "t": "2026-12-24T21:42:20+00:00",
+  "agent": "global_eq",
+  "kind": "data",
+  "text": "India vs MSCI EM (USD): -15.2 pp over 12M, -10.7 pp a year over 3Y."
+ },
+ {
   "t": "2026-12-23T21:42:38+00:00",
   "agent": "global_eq",
   "kind": "data",
