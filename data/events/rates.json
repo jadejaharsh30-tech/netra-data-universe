@@ -1,5 +1,11 @@
 [
  {
+  "t": "2026-12-24T20:36:59+00:00",
+  "agent": "rates",
+  "kind": "failure",
+  "text": "RetryError: HTTPSConnectionPool(host='stats.bis.org', port=443): Max retries exceeded with url: /api/v2/data/dataflow/BIS/WS_CBPOL/1.0/M.IN?format=csv (Caused by ResponseError('too many 503 error responses'))"
+ },
+ {
   "t": "2026-12-23T20:11:14+00:00",
   "agent": "rates",
   "kind": "failure",
