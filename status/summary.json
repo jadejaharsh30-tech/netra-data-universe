@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T20:50:19+00:00",
+ "updated": "2026-12-24T20:50:34+00:00",
  "repo": "jadejaharsh30-tech/netra-data-universe",
  "agents": [
   {
@@ -1346,21 +1346,31 @@
    "task_default": "Reading RBI releases",
    "status": {
     "id": "bop",
-    "state": "running",
-    "task": "Starting (schedule: schedule)",
-    "started": "2026-12-24T20:50:19+00:00",
+    "state": "ok",
+    "task": "Idle — waiting for next schedule",
+    "started": "2026-12-24T20:50:21+00:00",
     "error": null,
-    "updated": "2026-12-24T20:50:19+00:00",
-    "finished": "2026-12-23T20:54:58+00:00",
-    "last_success": "2026-12-23T20:54:58+00:00",
-    "duration_s": 115.2,
+    "updated": "2026-12-24T20:50:34+00:00",
+    "finished": "2026-12-24T20:50:34+00:00",
+    "last_success": "2026-12-24T20:50:34+00:00",
+    "duration_s": 12.6,
     "rows_updated": 0,
     "message": "0 RBI releases read; 2 Comtrade calls",
     "data_through": "2026-12-11",
     "warnings": [],
-    "next_run": "2026-12-24T15:37:00+00:00"
+    "next_run": "2026-12-25T15:37:00+00:00"
    },
    "runs": [
+    {
+     "started": "2026-12-24T20:50:21+00:00",
+     "trigger": "schedule",
+     "url": "https://github.com/jadejaharsh30-tech/netra-data-universe/actions/runs/51664699800",
+     "outcome": "ok",
+     "finished": "2026-12-24T20:50:34+00:00",
+     "duration_s": 12.6,
+     "rows": 0,
+     "message": "0 RBI releases read; 2 Comtrade calls"
+    },
     {
      "started": "2026-12-23T20:53:03+00:00",
      "trigger": "schedule",
