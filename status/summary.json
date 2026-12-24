@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T20:37:04+00:00",
+ "updated": "2026-12-24T20:50:19+00:00",
  "repo": "jadejaharsh30-tech/netra-data-universe",
  "agents": [
   {
@@ -1346,11 +1346,11 @@
    "task_default": "Reading RBI releases",
    "status": {
     "id": "bop",
-    "state": "ok",
-    "task": "Idle — waiting for next schedule",
-    "started": "2026-12-23T20:53:03+00:00",
+    "state": "running",
+    "task": "Starting (schedule: schedule)",
+    "started": "2026-12-24T20:50:19+00:00",
     "error": null,
-    "updated": "2026-12-23T20:54:58+00:00",
+    "updated": "2026-12-24T20:50:19+00:00",
     "finished": "2026-12-23T20:54:58+00:00",
     "last_success": "2026-12-23T20:54:58+00:00",
     "duration_s": 115.2,
