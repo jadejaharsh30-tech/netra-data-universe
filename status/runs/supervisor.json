@@ -1,5 +1,14 @@
 [
  {
+  "started": "2026-12-24T03:11:56+00:00",
+  "finished": "2026-12-24T03:15:00+00:00",
+  "outcome": "ok",
+  "rows": 0,
+  "message": "14 healthy, 1 transient failure (rates: RBI HTTP 418 once, not stale), 0 fixed, 0 anomalies",
+  "trigger": "local",
+  "url": null
+ },
+ {
   "started": "2026-12-23T03:11:38+00:00",
   "finished": "2026-12-23T03:14:24+00:00",
   "outcome": "ok",

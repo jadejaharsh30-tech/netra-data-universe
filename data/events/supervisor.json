@@ -1,5 +1,17 @@
 [
  {
+  "t": "2026-12-24T03:15:00+00:00",
+  "agent": "supervisor",
+  "kind": "check",
+  "text": "All checks pass: P/E 20.79 (pctile 70.8), EPS 1228 (0.0% m/m Dec, no index >8%), FPI 12M -$17.2bn (Nov), REER 93.76, gold +6.1% vs fair midpoint (Oct), GSR 80.6, World Bank prices through Nov, US HY 3.68%, AAA spread 1.10pp, promoter selling 12M $13.6bn with supply/selling 2.2x, top-10 share 20.7% across 3,248 cos, breadth 43.6%, VIX 13.07, CPI 6.17% (Nov), food 8.64%, GDP 7.9% (Q3), repo 6.00 / WACR 6.03, liquidity -₹3.76 lakh cr (21-Dec), bank credit +20.3% / CD 82.9% (30-Nov), BoP adds up (Q3 CA -$19.2bn, -2.0%), ext debt 20.8% of GDP, MF equity +₹6,929 cr (Nov), MTF ₹1.53 lakh cr, CAPE 38.3, MSCI code checks unchanged. Reserves $702bn (11-Dec, 13 days old) is the usual lag over the holiday week, not a gap. FPI sector weights sum to 100 excluding the Total row. NSE FII/DII 21–23 Dec all captured, and 23-Dec (FII +₹14 cr, DII +₹161 cr) matches published provisional data."
+ },
+ {
+  "t": "2026-12-24T03:15:00+00:00",
+  "agent": "supervisor",
+  "kind": "failed",
+  "text": "rates: 23-Dec 20:13 IST run (51427361876) failed after 33s. RBI returned HTTP 418 to all 3 POSTs listing the 2026-12 press-release archive. This is a one-off refusal, not a block: the External Sector agent listed the same RBI archive without error 42 min later (run 51435523752), and the previous 5 rates runs were ok. Data is not stale (last success 22-Dec 02:25 IST, max age 80h), so no code change. The next scheduled run is 24-Dec 20:13 IST. If it gets a 418 again, the ~850-release-per-run backfill may be tripping RBI's rate limit."
+ },
+ {
   "t": "2026-12-23T03:14:24+00:00",
   "agent": "supervisor",
   "kind": "check",
