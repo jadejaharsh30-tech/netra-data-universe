@@ -1,5 +1,17 @@
 [
  {
+  "t": "2026-12-25T03:13:49+00:00",
+  "agent": "supervisor",
+  "kind": "check",
+  "text": "All checks pass: Nifty 50 P/E 20.59 (Dec), EPS 1228 (0.0% m/m, no index >8%), FPI 12M -$11.4bn (Dec partial), REER 93.76 (Nov), GSR 80.6 (gold vs fair-value midpoint n/a for Nov until ECB M2 is out), World Bank through Nov, US HY 3.68%, AAA spread 1.10pp, federal debt 121.5% of GDP (+0.3pp), promoter selling 12M $12.7bn with supply/selling 2.24x, top-10 share 20.7% across 3,253 cos, breadth 41.2%, VIX 12.66, CPI 6.17% / food 8.64% (Nov), IIP 13.2% (Oct), GDP 7.9% (Q3), repo 6.00 / WACR 6.03, liquidity -₹3.76 lakh cr (21-Dec), bank credit +20.3% / CD 82.9% (30-Nov), sector credit matches fortnightly (19.5%, Oct), ext debt 20.8% of GDP, MF equity +₹6,929 cr (Nov), MTF ₹1.53 lakh cr (23-Dec), CAPE 38.3, G3 BS -6.2% YoY, India Inc revenue +23.7% (Q3), MSCI code checks unchanged. Reserves $702bn (11-Dec) is RBI's latest release; 18-Dec data due after the Christmas holiday. NSE FII/DII 24-Dec captured."
+ },
+ {
+  "t": "2026-12-25T03:13:49+00:00",
+  "agent": "supervisor",
+  "kind": "fix",
+  "text": "rates: failed 25-Dec 02:06 IST after 23 min because stats.bis.org returned repeated HTTP 503 on both the daily and monthly policy-rate (WS_CBPOL) calls; the monthly fallback had no guard. RBI progress (846 releases) was saved in store. Fix: if both BIS calls fail, keep the repo series already published (6.00%, through 21-Dec) and warn. Push re-runs the agent; last success 23-Dec 02:25 IST, so not stale yet (54h of 80h)."
+ },
+ {
   "t": "2026-12-24T03:15:00+00:00",
   "agent": "supervisor",
   "kind": "check",

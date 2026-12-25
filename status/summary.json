@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T22:05:26+00:00",
+ "updated": "2026-12-25T03:13:49+00:00",
  "repo": "jadejaharsh30-tech/netra-data-universe",
  "agents": [
   {
@@ -1555,16 +1555,25 @@
     "id": "supervisor",
     "state": "ok",
     "task": "Idle — waiting for next schedule",
-    "started": "2026-12-24T03:11:56+00:00",
+    "started": "2026-12-25T03:11:47+00:00",
     "error": null,
-    "updated": "2026-12-24T03:15:00+00:00",
-    "finished": "2026-12-24T03:15:00+00:00",
-    "message": "14 healthy, 1 transient failure (rates: RBI HTTP 418 once, not stale), 0 fixed, 0 anomalies",
-    "rows_updated": 0,
-    "next_run": "2026-12-25T03:11:00+00:00",
-    "last_success": "2026-12-24T03:15:00+00:00"
+    "updated": "2026-12-25T03:13:49+00:00",
+    "finished": "2026-12-25T03:13:49+00:00",
+    "message": "14 healthy, 1 fixed (rates: BIS 503 on policy rate, now falls back to published repo), 0 anomalies",
+    "rows_updated": 1,
+    "next_run": "2026-12-26T03:11:00+00:00",
+    "last_success": "2026-12-25T03:13:49+00:00"
    },
    "runs": [
+    {
+     "started": "2026-12-25T03:11:47+00:00",
+     "finished": "2026-12-25T03:13:49+00:00",
+     "outcome": "ok",
+     "rows": 1,
+     "message": "14 healthy, 1 fixed (rates: BIS 503 on policy rate, now falls back to published repo), 0 anomalies",
+     "trigger": "local",
+     "url": null
+    },
     {
      "started": "2026-12-24T03:11:56+00:00",
      "finished": "2026-12-24T03:15:00+00:00",
@@ -1820,15 +1829,6 @@
     {
      "started": "2026-11-27T14:30:36+00:00",
      "finished": "2026-11-27T14:30:58+00:00",
-     "outcome": "ok",
-     "rows": 0,
-     "message": "2 healthy, 1 blocked (external: FRED times out from GitHub runners, needs FRED_API_KEY), 0 anomalies",
-     "trigger": "local",
-     "url": null
-    },
-    {
-     "started": "2026-11-26T14:30:00+00:00",
-     "finished": "2026-11-26T14:36:02+00:00",
      "outcome": "ok",
      "rows": 0,
      "message": "2 healthy, 1 blocked (external: FRED times out from GitHub runners, needs FRED_API_KEY), 0 anomalies",
@@ -2808,6 +2808,18 @@
  ],
  "events": [
   {
+   "t": "2026-12-25T03:13:49+00:00",
+   "agent": "supervisor",
+   "kind": "check",
+   "text": "All checks pass: Nifty 50 P/E 20.59 (Dec), EPS 1228 (0.0% m/m, no index >8%), FPI 12M -$11.4bn (Dec partial), REER 93.76 (Nov), GSR 80.6 (gold vs fair-value midpoint n/a for Nov until ECB M2 is out), World Bank through Nov, US HY 3.68%, AAA spread 1.10pp, federal debt 121.5% of GDP (+0.3pp), promoter selling 12M $12.7bn with supply/selling 2.24x, top-10 share 20.7% across 3,253 cos, breadth 41.2%, VIX 12.66, CPI 6.17% / food 8.64% (Nov), IIP 13.2% (Oct), GDP 7.9% (Q3), repo 6.00 / WACR 6.03, liquidity -₹3.76 lakh cr (21-Dec), bank credit +20.3% / CD 82.9% (30-Nov), sector credit matches fortnightly (19.5%, Oct), ext debt 20.8% of GDP, MF equity +₹6,929 cr (Nov), MTF ₹1.53 lakh cr (23-Dec), CAPE 38.3, G3 BS -6.2% YoY, India Inc revenue +23.7% (Q3), MSCI code checks unchanged. Reserves $702bn (11-Dec) is RBI's latest release; 18-Dec data due after the Christmas holiday. NSE FII/DII 24-Dec captured."
+  },
+  {
+   "t": "2026-12-25T03:13:49+00:00",
+   "agent": "supervisor",
+   "kind": "fix",
+   "text": "rates: failed 25-Dec 02:06 IST after 23 min because stats.bis.org returned repeated HTTP 503 on both the daily and monthly policy-rate (WS_CBPOL) calls; the monthly fallback had no guard. RBI progress (846 releases) was saved in store. Fix: if both BIS calls fail, keep the repo series already published (6.00%, through 21-Dec) and warn. Push re-runs the agent; last success 23-Dec 02:25 IST, so not stale yet (54h of 80h)."
+  },
+  {
    "t": "2026-12-24T21:42:20+00:00",
    "agent": "global_eq",
    "kind": "data",
@@ -3154,18 +3166,6 @@
    "agent": "bop",
    "kind": "data",
    "text": "FX reserves $702.0 bn (+13.1 bn over 52 weeks) on 11-Dec-2026."
-  },
-  {
-   "t": "2026-12-21T07:37:09+00:00",
-   "agent": "bop",
-   "kind": "data",
-   "text": "Current account -19.2 US$ bn (-2.0% of GDP) in 2026Q3."
-  },
-  {
-   "t": "2026-12-21T07:26:53+00:00",
-   "agent": "india_macro",
-   "kind": "data",
-   "text": "CPI 2026-11: 6.17% YoY; IIP 2026-10: +13.2%; real GDP 2026Q3: 7.9%"
   }
  ],
  "totals": {
