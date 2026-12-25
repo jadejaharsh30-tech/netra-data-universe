@@ -557,8 +557,15 @@ def main():
         repo_d = pd.Series(rd.values, index=pd.to_datetime(rd.index)).sort_index()
     except Exception as e:
         warnings.append(f"BIS daily policy rate: {e}"[:200])
-        rm = bis(s, "WS_CBPOL/1.0/M.IN")
-        repo_d = pd.Series(rm.values, index=pd.to_datetime(rm.index) + pd.offsets.MonthEnd(0)).sort_index()
+        try:
+            rm = bis(s, "WS_CBPOL/1.0/M.IN")
+            repo_d = pd.Series(rm.values, index=pd.to_datetime(rm.index) + pd.offsets.MonthEnd(0)).sort_index()
+        except Exception as e2:
+            # BIS down (e.g. repeated 503s): keep the repo series already published rather than fail the whole run
+            warnings.append(f"BIS monthly policy rate: {type(e2).__name__}; kept last published repo rate"[:200])
+            prev = table("rates_liquidity_daily")
+            repo_d = (pd.Series(pd.to_numeric(prev["repo_rate"], errors="coerce").values, index=pd.to_datetime(prev["date"])).dropna().sort_index()
+                      if len(prev) and "repo_rate" in prev else pd.Series(dtype=float))
     try:
         cycle = credit_cycle(s)
     except Exception as e:
