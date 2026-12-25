@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T21:18:50+00:00",
+ "updated": "2026-12-25T21:39:32+00:00",
  "repo": "jadejaharsh30-tech/netra-data-universe",
  "agents": [
   {
@@ -2007,11 +2007,11 @@
    "task_default": "Pulling MSCI, Shiller, French, FRED",
    "status": {
     "id": "global_eq",
-    "state": "ok",
-    "task": "Idle — waiting for next schedule",
-    "started": "2026-12-24T21:37:47+00:00",
+    "state": "running",
+    "task": "Starting (schedule: schedule)",
+    "started": "2026-12-25T21:39:32+00:00",
     "error": null,
-    "updated": "2026-12-24T21:42:20+00:00",
+    "updated": "2026-12-25T21:39:32+00:00",
     "finished": "2026-12-24T21:42:19+00:00",
     "duration_s": 272.9,
     "trace": "Traceback (most recent call last):\n  File \"/home/runner/work/netra-data-universe/netra-data-universe/workers/common.py\", line 119, in run_agent\n    res = fn() or {}\n          ^^^^\n  File \"/home/runner/work/netra-data-universe/netra-data-universe/workers/global_eq.py\", line 402, in main\n    o = build(ms, sh, ff, gs, cli, warnings)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/netra-data-universe/netra-data-universe/workers/global_eq.py\", line 249, in build\n    summ.append({\"year\": int(y), \"countries\": len(j), \"rank_corr_next_year\": j.iloc[:, 0].corr(j.iloc[:, 1], method=\"spearman\"),\n                                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pandas/core/series.py\", line 3101, in corr\n    result = nanops.nancorr(\n             ^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pandas/core/nanops.py\", line 91, in _f\n    return f(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pandas/core/nanops.py\", line 2025, in nancorr\n    f = get_corr_func(method)\n        ^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pandas/core/nanops.py\", line 2040, in get_corr_func\n    from scipy.stats import spearmanr\nModuleNotFoundError: No module named 'scipy'\n",
