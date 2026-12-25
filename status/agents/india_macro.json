@@ -1,16 +1,16 @@
 {
  "id": "india_macro",
- "state": "running",
- "task": "Starting (schedule: schedule)",
- "started": "2026-12-25T19:17:41+00:00",
+ "state": "ok",
+ "task": "Idle — waiting for next schedule",
+ "started": "2026-12-25T19:17:44+00:00",
  "error": null,
- "updated": "2026-12-25T19:17:41+00:00",
- "finished": "2026-12-24T19:37:45+00:00",
- "last_success": "2026-12-24T19:37:45+00:00",
- "duration_s": 468.8,
+ "updated": "2026-12-25T19:24:38+00:00",
+ "finished": "2026-12-25T19:24:38+00:00",
+ "last_success": "2026-12-25T19:24:38+00:00",
+ "duration_s": 414.1,
  "rows_updated": 2679,
  "message": "MOSPI cpi, iip, wpi, plfs, isp, gdp, world_bank",
  "data_through": "2026-11",
  "warnings": [],
- "next_run": "2026-12-25T13:11:00+00:00"
+ "next_run": "2026-12-28T13:11:00+00:00"
 }

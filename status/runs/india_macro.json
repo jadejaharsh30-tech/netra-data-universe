@@ -1,5 +1,15 @@
 [
  {
+  "started": "2026-12-25T19:17:44+00:00",
+  "trigger": "schedule",
+  "url": "https://github.com/jadejaharsh30-tech/netra-data-universe/actions/runs/51835187685",
+  "outcome": "ok",
+  "finished": "2026-12-25T19:24:38+00:00",
+  "duration_s": 414.1,
+  "rows": 2679,
+  "message": "MOSPI cpi, iip, wpi, plfs, isp, gdp, world_bank"
+ },
+ {
   "started": "2026-12-24T19:29:56+00:00",
   "trigger": "schedule",
   "url": "https://github.com/jadejaharsh30-tech/netra-data-universe/actions/runs/51653095065",
