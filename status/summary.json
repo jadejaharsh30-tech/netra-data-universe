@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T22:01:16+00:00",
+ "updated": "2026-12-26T03:18:39+00:00",
  "repo": "jadejaharsh30-tech/netra-data-universe",
  "agents": [
   {
@@ -1605,16 +1605,25 @@
     "id": "supervisor",
     "state": "ok",
     "task": "Idle — waiting for next schedule",
-    "started": "2026-12-25T03:11:47+00:00",
+    "started": "2026-12-26T03:11:49+00:00",
     "error": null,
-    "updated": "2026-12-25T03:13:49+00:00",
-    "finished": "2026-12-25T03:13:49+00:00",
-    "message": "14 healthy, 1 fixed (rates: BIS 503 on policy rate, now falls back to published repo), 0 anomalies",
-    "rows_updated": 1,
-    "next_run": "2026-12-26T03:11:00+00:00",
-    "last_success": "2026-12-25T03:13:49+00:00"
+    "updated": "2026-12-26T03:18:39+00:00",
+    "finished": "2026-12-26T03:18:39+00:00",
+    "message": "15 healthy, 0 fixed, 0 anomalies (bank statement 1 day past limit on holiday lag)",
+    "rows_updated": 0,
+    "next_run": "2026-12-27T03:11:00+00:00",
+    "last_success": "2026-12-26T03:18:39+00:00"
    },
    "runs": [
+    {
+     "started": "2026-12-26T03:11:49+00:00",
+     "finished": "2026-12-26T03:18:39+00:00",
+     "outcome": "ok",
+     "rows": 0,
+     "message": "15 healthy, 0 fixed, 0 anomalies (bank statement 1 day past limit on holiday lag)",
+     "trigger": "local",
+     "url": null
+    },
     {
      "started": "2026-12-25T03:11:47+00:00",
      "finished": "2026-12-25T03:13:49+00:00",
@@ -1870,15 +1879,6 @@
     {
      "started": "2026-11-28T14:30:30+00:00",
      "finished": "2026-11-28T14:31:00+00:00",
-     "outcome": "ok",
-     "rows": 0,
-     "message": "2 healthy, 1 blocked (external: FRED times out from GitHub runners, needs FRED_API_KEY), 0 anomalies",
-     "trigger": "local",
-     "url": null
-    },
-    {
-     "started": "2026-11-27T14:30:36+00:00",
-     "finished": "2026-11-27T14:30:58+00:00",
      "outcome": "ok",
      "rows": 0,
      "message": "2 healthy, 1 blocked (external: FRED times out from GitHub runners, needs FRED_API_KEY), 0 anomalies",
@@ -2941,6 +2941,18 @@
  ],
  "events": [
   {
+   "t": "2026-12-26T03:18:39+00:00",
+   "agent": "supervisor",
+   "kind": "stale",
+   "text": "rates: latest bank statement (30-Nov) is 26 days old, one day past the 25-day limit. This is the usual release lag over the Christmas holiday: the 01:35 IST 26-Dec run listed RBI's December archive and found no 15-Dec statement yet, and no SCB release is in the unparsed list. No code change; next rates run 28-Dec 20:13 IST. Could not confirm on rbi.org.in from here (page fetch not permitted)."
+  },
+  {
+   "t": "2026-12-26T03:18:39+00:00",
+   "agent": "supervisor",
+   "kind": "check",
+   "text": "All checks pass: Nifty 50 P/E 20.59 (Dec), EPS 1228 (0.0% m/m, no index >8% in the latest month), FPI 12M -$11.3bn (Dec partial), REER 93.76 (Nov), gold +6.1% vs fair midpoint (Oct), GSR 80.6, World Bank through Nov, US HY 3.66%, AAA spread 1.09pp, federal debt +0.3pp of GDP (Q3), promoter selling 12M $13.6bn with supply/selling 2.23x, top-10 share 20.7% across 3,253 cos, breadth 41.2%, VIX 12.66, CPI 6.17% / food 8.64% (Nov), IIP 13.2% (Oct), GDP 7.9% (Q3), repo 6.00 / WACR 6.15, liquidity -₹3.84 lakh cr (23-Dec), bank credit +20.3% / CD 82.9% (30-Nov), sector credit matches fortnightly (19.5%, Oct), reserves $700.9bn (18-Dec, -$1.1bn w/w), CA -2.0% of GDP and adds up, ext debt 20.8% of GDP, MF equity +₹6,929 cr (Nov), MTF ₹1.53 lakh cr (23-Dec), CAPE 38.3, G3 BS -6.2% YoY, India Inc revenue +23.7% (Q3). NSE FII/DII: no missed weekday (21–24 Dec)."
+  },
+  {
    "t": "2026-12-25T21:44:12+00:00",
    "agent": "global_eq",
    "kind": "data",
@@ -3287,18 +3299,6 @@
    "agent": "rates",
    "kind": "data",
    "text": "Bank credit +20.3% YoY, deposits +16.8% (as on 30-Nov-2026); C/D 82.9%."
-  },
-  {
-   "t": "2026-12-21T22:33:54+00:00",
-   "agent": "ownership",
-   "kind": "data",
-   "text": "Promoter selling 2026-11: ₹8,362 cr; 12M $13.6bn. Estimated supply 4Q to 2026Q3: $30.5bn gross."
-  },
-  {
-   "t": "2026-12-21T22:08:55+00:00",
-   "agent": "regime",
-   "kind": "data",
-   "text": "Nifty above its 200-DMA for 32 days; drawdown -2.2%; India VIX 13.6; 47% of Nifty 500 above 200-DMA"
   }
  ],
  "totals": {

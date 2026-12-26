@@ -1,5 +1,17 @@
 [
  {
+  "t": "2026-12-26T03:18:39+00:00",
+  "agent": "supervisor",
+  "kind": "stale",
+  "text": "rates: latest bank statement (30-Nov) is 26 days old, one day past the 25-day limit. This is the usual release lag over the Christmas holiday: the 01:35 IST 26-Dec run listed RBI's December archive and found no 15-Dec statement yet, and no SCB release is in the unparsed list. No code change; next rates run 28-Dec 20:13 IST. Could not confirm on rbi.org.in from here (page fetch not permitted)."
+ },
+ {
+  "t": "2026-12-26T03:18:39+00:00",
+  "agent": "supervisor",
+  "kind": "check",
+  "text": "All checks pass: Nifty 50 P/E 20.59 (Dec), EPS 1228 (0.0% m/m, no index >8% in the latest month), FPI 12M -$11.3bn (Dec partial), REER 93.76 (Nov), gold +6.1% vs fair midpoint (Oct), GSR 80.6, World Bank through Nov, US HY 3.66%, AAA spread 1.09pp, federal debt +0.3pp of GDP (Q3), promoter selling 12M $13.6bn with supply/selling 2.23x, top-10 share 20.7% across 3,253 cos, breadth 41.2%, VIX 12.66, CPI 6.17% / food 8.64% (Nov), IIP 13.2% (Oct), GDP 7.9% (Q3), repo 6.00 / WACR 6.15, liquidity -₹3.84 lakh cr (23-Dec), bank credit +20.3% / CD 82.9% (30-Nov), sector credit matches fortnightly (19.5%, Oct), reserves $700.9bn (18-Dec, -$1.1bn w/w), CA -2.0% of GDP and adds up, ext debt 20.8% of GDP, MF equity +₹6,929 cr (Nov), MTF ₹1.53 lakh cr (23-Dec), CAPE 38.3, G3 BS -6.2% YoY, India Inc revenue +23.7% (Q3). NSE FII/DII: no missed weekday (21–24 Dec)."
+ },
+ {
   "t": "2026-12-25T03:13:49+00:00",
   "agent": "supervisor",
   "kind": "check",

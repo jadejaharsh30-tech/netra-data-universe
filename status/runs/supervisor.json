@@ -1,5 +1,14 @@
 [
  {
+  "started": "2026-12-26T03:11:49+00:00",
+  "finished": "2026-12-26T03:18:39+00:00",
+  "outcome": "ok",
+  "rows": 0,
+  "message": "15 healthy, 0 fixed, 0 anomalies (bank statement 1 day past limit on holiday lag)",
+  "trigger": "local",
+  "url": null
+ },
+ {
   "started": "2026-12-25T03:11:47+00:00",
   "finished": "2026-12-25T03:13:49+00:00",
   "outcome": "ok",
