@@ -1,5 +1,11 @@
 [
  {
+  "t": "2026-12-28T03:14:55+00:00",
+  "agent": "supervisor",
+  "kind": "check",
+  "text": "All checks pass (no agent runs since 27-Dec check; weekend): P/E 20.59 (pctile 69), EPS 1228 (0.0% m/m Dec), FPI 12M -$17.2bn (Nov), REER 93.76, reserves $700.9bn (18-Dec), liquidity to 23-Dec, MSCI code checks unchanged. Valuation 42h since last success vs 40h limit: weekend gap in its schedule, data complete to 24-Dec (25-Dec holiday). Bank statement as on 30-Nov is 28 days old (limit 25): RBI's 15-Dec statement not yet released (15-Dec money supply came out ~24-Dec; statement usually follows ~a week later)."
+ },
+ {
   "t": "2026-12-27T03:13:29+00:00",
   "agent": "supervisor",
   "kind": "check",

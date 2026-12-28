@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T03:13:30+00:00",
+ "updated": "2026-12-28T03:14:55+00:00",
  "repo": "jadejaharsh30-tech/netra-data-universe",
  "agents": [
   {
@@ -1615,16 +1615,25 @@
     "id": "supervisor",
     "state": "ok",
     "task": "Idle — waiting for next schedule",
-    "started": "2026-12-27T03:11:50+00:00",
+    "started": "2026-12-28T03:12:07+00:00",
     "error": null,
-    "updated": "2026-12-27T03:13:30+00:00",
-    "finished": "2026-12-27T03:13:29+00:00",
-    "message": "15 healthy, 0 fixed, 0 anomalies (bank statement 2 days past limit on holiday lag)",
+    "updated": "2026-12-28T03:14:55+00:00",
+    "finished": "2026-12-28T03:14:55+00:00",
+    "message": "15 healthy, 0 fixed, 0 anomalies (valuation 2h past limit on weekend gap; bank statement 3 days past limit on holiday lag)",
     "rows_updated": 0,
-    "next_run": "2026-12-28T03:11:00+00:00",
-    "last_success": "2026-12-27T03:13:30+00:00"
+    "next_run": "2026-12-29T03:11:00+00:00",
+    "last_success": "2026-12-28T03:14:55+00:00"
    },
    "runs": [
+    {
+     "started": "2026-12-28T03:12:07+00:00",
+     "finished": "2026-12-28T03:14:55+00:00",
+     "outcome": "ok",
+     "rows": 0,
+     "message": "15 healthy, 0 fixed, 0 anomalies (valuation 2h past limit on weekend gap; bank statement 3 days past limit on holiday lag)",
+     "trigger": "local",
+     "url": null
+    },
     {
      "started": "2026-12-27T03:11:50+00:00",
      "finished": "2026-12-27T03:13:30+00:00",
@@ -1883,15 +1892,6 @@
      "outcome": "ok",
      "rows": 0,
      "message": "1 healthy, 1 stale (valuation: weekend + cron delay), 1 blocked (external: FRED needs FRED_API_KEY), 0 anomalies",
-     "trigger": "local",
-     "url": null
-    },
-    {
-     "started": "2026-11-29T14:30:00+00:00",
-     "finished": "2026-11-29T14:30:39+00:00",
-     "outcome": "ok",
-     "rows": 0,
-     "message": "2 healthy, 1 blocked (external: FRED needs FRED_API_KEY), 0 anomalies",
      "trigger": "local",
      "url": null
     }
@@ -2951,6 +2951,12 @@
  ],
  "events": [
   {
+   "t": "2026-12-28T03:14:55+00:00",
+   "agent": "supervisor",
+   "kind": "check",
+   "text": "All checks pass (no agent runs since 27-Dec check; weekend): P/E 20.59 (pctile 69), EPS 1228 (0.0% m/m Dec), FPI 12M -$17.2bn (Nov), REER 93.76, reserves $700.9bn (18-Dec), liquidity to 23-Dec, MSCI code checks unchanged. Valuation 42h since last success vs 40h limit: weekend gap in its schedule, data complete to 24-Dec (25-Dec holiday). Bank statement as on 30-Nov is 28 days old (limit 25): RBI's 15-Dec statement not yet released (15-Dec money supply came out ~24-Dec; statement usually follows ~a week later)."
+  },
+  {
    "t": "2026-12-27T03:13:29+00:00",
    "agent": "supervisor",
    "kind": "check",
@@ -3303,12 +3309,6 @@
    "agent": "funds",
    "kind": "data",
    "text": "AMFI 2026-11: equity funds ₹6,929 cr net inflow; small-cap AUM ₹4.77 lakh cr."
-  },
-  {
-   "t": "2026-12-21T22:56:05+00:00",
-   "agent": "bop",
-   "kind": "data",
-   "text": "FX reserves $702.0 bn (+13.1 bn over 52 weeks) on 11-Dec-2026."
   }
  ],
  "totals": {
