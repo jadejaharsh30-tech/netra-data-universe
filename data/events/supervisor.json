@@ -1,5 +1,17 @@
 [
  {
+  "t": "2026-12-29T03:13:46+00:00",
+  "agent": "supervisor",
+  "kind": "stale",
+  "text": "rates: latest bank statement (30-Nov) is 29 days old, 4 days past the 25-day limit. RBI's December listing in the agent's index has the 15-Dec money supply and MMO releases to 27-Dec but no 15-Dec Scheduled Banks' Statement, so RBI has not published it yet (holiday lag). No code change; next rates run 29-Dec 20:13 IST."
+ },
+ {
+  "t": "2026-12-29T03:13:46+00:00",
+  "agent": "supervisor",
+  "kind": "check",
+  "text": "All checks pass: Nifty 50 P/E 20.68 (pctile 69.6, 28-Dec close), EPS 1228 (0.0% m/m; no index >8%), FPI 12M -$17.2bn (Nov), REER 93.76 (Nov), gold +6.1% vs fair mid (Oct), GSR 80.6, WB through Nov, US HY 3.66%, AAA spread 1.09pp, federal debt +0.3pp (Q3), promoter selling 12M $13.6bn, supply/selling 2.24x, top-10 20.8% of 3,266 cos, breadth 42.0%, VIX 12.95, 200-DMA streak 36d with Nifty +5.7% above it, CPI 6.17%/food 8.64% (Nov), IIP 2.8% (Nov, from 14.2%), GDP 7.9% (Q3), repo 6.00/WACR 6.06 (24-Dec), liquidity -Rs3.53 lakh cr (27-Dec), bank credit +20.3%/CD 82.9% (30-Nov), reserves $700.9bn (18-Dec, -$1.1bn w/w; 11 days old, normal weekly lag over the Christmas holiday, next print 2-Jan), CA -2.0% of GDP (Q3, adds up), ext debt 20.8% of GDP, MF equity +Rs6,929 cr (Nov, AUM +6.6%), FPI sector weights 100%, MTF Rs1.53 lakh cr (24-Dec), CAPE 38.3, G3 BS -6.2%, GSCPI 1.08, MSCI code checks unchanged, India Inc revenue +23.7%, PAT margin 7.86% (+0.85pp), loss-makers 14.9%, companies 1,936 vs 1,801 (Q3). NSE FII/DII: no weekday missed. Q3 BoP NRI deposits $122.8bn checked: matches monthly BoP (Jul 33.5 + Aug 83.0 + Sep 3.7) and the ~$80bn reserve rise Jun-Sep, so not a unit slip."
+ },
+ {
   "t": "2026-12-28T03:14:55+00:00",
   "agent": "supervisor",
   "kind": "check",
