@@ -38,7 +38,7 @@ prid,kind,title,listed,status,tries
 17900,mmo,"Money Market Operations as on February 9, 2008",2008-02,done,0
 17904,mmo,"Money Market Operations as on February 11, 2008",2008-02,done,0
 17908,mmo,"Money Market Operations as on February 12, 2008",2008-02,done,0
-17911,scb,"Scheduled Banks' Statement of Position in India as on Friday, February 1, 2008",2008-02,noparse,1
+17911,scb,"Scheduled Banks' Statement of Position in India as on Friday, February 1, 2008",2008-02,noparse,2
 17914,mmo,"Money Market Operations as on February 13, 2008",2008-02,done,0
 17918,mmo,"Money Market Operations as on February 14, 2008",2008-02,done,0
 17930,mmo,"Money Market Operations as on February 15, 2008",2008-02,done,0
@@ -51,7 +51,7 @@ prid,kind,title,listed,status,tries
 17963,mmo,"Money Market Operations as on February 23, 2008",2008-02,done,0
 17965,mmo,"Money Market Operations as on February 25, 2008",2008-02,done,0
 17969,mmo,"Money Market Operations as on February 26, 2008",2008-02,done,0
-17972,scb,"Scheduled Banks' Statement of Position in India as on Friday, February 15, 2008",2008-02,noparse,1
+17972,scb,"Scheduled Banks' Statement of Position in India as on Friday, February 15, 2008",2008-02,noparse,2
 17975,mmo,"Money Market Operations as on February 27, 2008",2008-02,done,0
 17978,mmo,"Money Market Operations as on February 28, 2008",2008-02,done,0
 17986,mmo,"Money Market Operations as on February 29, 2008",2008-03,done,0
@@ -412,8 +412,8 @@ prid,kind,title,listed,status,tries
 22774,mmo,"Money Market Operations as on July 05, 2010",2010-07,done,0
 22780,mmo,"Money Market Operations as on July 06, 2010",2010-07,done,0
 22788,mmo,"Money Market Operations as on July 07, 2010",2010-07,done,0
-22794,mmo,"Money Market Operations as on July 08 , 2010",2010-07,noparse,2
-22805,mmo,"Money Market Operations as on July 09 , 2010",2010-07,noparse,2
+22794,mmo,"Money Market Operations as on July 08 , 2010",2010-07,noparse,3
+22805,mmo,"Money Market Operations as on July 09 , 2010",2010-07,noparse,3
 22807,mmo,"Money Market Operations as on July 10, 2010",2010-07,done,0
 22811,mmo,"Money Market Operations as on July 12, 2010",2010-07,done,0
 22816,mmo,"Money Market Operations as on July 13, 2010",2010-07,done,0
@@ -442,11 +442,11 @@ prid,kind,title,listed,status,tries
 22949,mmo,"Money Market Operations as on August 06, 2010",2010-08,done,0
 22953,mmo,"Money Market Operations as on August 7, 2010",2010-08,done,0
 22956,mmo,"Money Market Operations as on August 09, 2010",2010-08,done,0
-22960,mmo,"Money Market Operations as on August 10 , 2010",2010-08,noparse,2
+22960,mmo,"Money Market Operations as on August 10 , 2010",2010-08,noparse,3
 22968,scb,"Scheduled Banks' Statement of Position in India as on Friday, July 30, 2010",2010-08,done,0
-22971,mmo,"Money Market Operations as on August 11 , 2010",2010-08,noparse,2
-22978,mmo,"Money Market Operations as on August 12 , 2010",2010-08,noparse,2
-22990,mmo,"Money Market Operations as on August 13 , 2010",2010-08,noparse,2
+22971,mmo,"Money Market Operations as on August 11 , 2010",2010-08,noparse,3
+22978,mmo,"Money Market Operations as on August 12 , 2010",2010-08,noparse,3
+22990,mmo,"Money Market Operations as on August 13 , 2010",2010-08,noparse,3
 22995,mmo,"Money Market Operations as on August 14, 2010",2010-08,done,0
 22998,mmo,"Money Market Operations as on August 16, 2010",2010-08,done,0
 23004,mmo,"Money Market Operations as on August 17, 2010",2010-08,done,0
@@ -462,27 +462,27 @@ prid,kind,title,listed,status,tries
 23059,mmo,"Money Market Operations as on August 28, 2010",2010-08,done,0
 23063,mmo,"Money Market Operations as on August 30, 2010",2010-08,done,0
 23066,mmo,"Money Market Operations as on August 31, 2010",2010-09,done,0
-23073,mmo,"Money Market Operations as on Sep 01, 2010",2010-09,noparse,2
-23078,mmo,"Money Market Operations as on Sep 02, 2010",2010-09,noparse,2
-23087,mmo,"Money Market Operations as on Sep 03, 2010",2010-09,noparse,2
+23073,mmo,"Money Market Operations as on Sep 01, 2010",2010-09,noparse,3
+23078,mmo,"Money Market Operations as on Sep 02, 2010",2010-09,noparse,3
+23087,mmo,"Money Market Operations as on Sep 03, 2010",2010-09,noparse,3
 23090,mmo,"Money Market Operations as on September 4, 2010",2010-09,done,0
-23094,mmo,"Money Market Operations as on Sep 06, 2010",2010-09,noparse,2
-23100,mmo,"Money Market Operations as on Sep 07, 2010",2010-09,noparse,2
+23094,mmo,"Money Market Operations as on Sep 06, 2010",2010-09,noparse,3
+23100,mmo,"Money Market Operations as on Sep 07, 2010",2010-09,noparse,3
 23106,scb,"Scheduled Banks' Statement of Position in India as on Friday, August 27, 2010",2010-09,done,0
-23107,mmo,"Money Market Operations as on Sep 08, 2010",2010-09,noparse,2
-23117,mmo,"Money Market Operations as on Sep 09, 2010",2010-09,noparse,2
-23122,mmo,"Money Market Operations as on Sep 13, 2010",2010-09,noparse,2
-23126,mmo,"Money Market Operations as on Sep 14, 2010",2010-09,noparse,2
-23132,mmo,"Money Market Operations as on Sep 15, 2010",2010-09,noparse,2
-23137,mmo,"Money Market Operations as on Sep 16, 2010",2010-09,noparse,2
-23144,mmo,"Money Market Operations as on Sep 17, 2010",2010-09,noparse,2
+23107,mmo,"Money Market Operations as on Sep 08, 2010",2010-09,noparse,3
+23117,mmo,"Money Market Operations as on Sep 09, 2010",2010-09,noparse,3
+23122,mmo,"Money Market Operations as on Sep 13, 2010",2010-09,noparse,3
+23126,mmo,"Money Market Operations as on Sep 14, 2010",2010-09,noparse,3
+23132,mmo,"Money Market Operations as on Sep 15, 2010",2010-09,noparse,3
+23137,mmo,"Money Market Operations as on Sep 16, 2010",2010-09,noparse,3
+23144,mmo,"Money Market Operations as on Sep 17, 2010",2010-09,noparse,3
 23147,mmo,"Money Market Operations as on September 18, 2010",2010-09,done,0
-23149,mmo,"Money Market Operations as on Sep 20, 2010",2010-09,noparse,2
-23154,mmo,"Money Market Operations as on Sep 21, 2010",2010-09,noparse,2
+23149,mmo,"Money Market Operations as on Sep 20, 2010",2010-09,noparse,3
+23154,mmo,"Money Market Operations as on Sep 21, 2010",2010-09,noparse,3
 23158,scb,"Scheduled Banks' Statement of Position in India as on Friday, September 10, 2010",2010-09,done,0
-23161,mmo,"Money Market Operations as on Sep 22, 2010",2010-09,noparse,2
-23168,mmo,"Money Market Operations as on Sep 23, 2010",2010-09,noparse,2
-23177,mmo,"Money Market Operations as on Sep 24, 2010",2010-09,noparse,2
+23161,mmo,"Money Market Operations as on Sep 22, 2010",2010-09,noparse,3
+23168,mmo,"Money Market Operations as on Sep 23, 2010",2010-09,noparse,3
+23177,mmo,"Money Market Operations as on Sep 24, 2010",2010-09,noparse,3
 23181,mmo,"Money Market Operations as on September 25, 2010",2010-09,done,0
 23183,mmo,"Money Market Operations as on September 27, 2010",2010-09,done,0
 23188,mmo,"Money Market Operations as on September 28, 2010",2010-09,done,0
@@ -529,7 +529,7 @@ prid,kind,title,listed,status,tries
 23426,mmo,"Money Market Operations as on November 13, 2010",2010-11,done,0
 23429,mmo,"Money Market Operations as on November 15, 2010",2010-11,done,0
 23439,mmo,"Money Market Operations as on November 16, 2010",2010-11,done,0
-23444,scb,"Scheduled Banks' Statement of Position in India as on Friday, November 5, 2010",2010-11,noparse,2
+23444,scb,"Scheduled Banks' Statement of Position in India as on Friday, November 5, 2010",2010-11,noparse,3
 23446,mmo,"Money Market Operations as on November 18, 2010",2010-11,done,0
 23456,mmo,"Money Market Operations as on November 19, 2010",2010-11,done,0
 23460,mmo,"Money Market Operations as on November 20, 2010",2010-11,done,0
@@ -654,7 +654,7 @@ prid,kind,title,listed,status,tries
 24175,mmo,"Money Market Operations as on April 1, 2011",2011-04,done,0
 24178,mmo,"Money Market Operations as on April 2, 2011",2011-04,done,0
 24182,mmo,"Money Market Operations as on April 5, 2011",2011-04,done,0
-24188,scb,"Scheduled Banks' Statement of Position in India as on Friday, March 25, 2011",2011-04,noparse,2
+24188,scb,"Scheduled Banks' Statement of Position in India as on Friday, March 25, 2011",2011-04,noparse,3
 24191,mmo,"Money Market Operations as on April 6, 2011",2011-04,done,0
 24201,mmo,"Money Market Operations as on April 7, 2011",2011-04,done,0
 24213,mmo,"Money Market Operations as on April 8, 2011",2011-04,done,0
@@ -6541,3 +6541,4 @@ prid,kind,title,listed,status,tries
 64259,mmo,"Money Market Operations as on December 25, 2026",2026-12,done,0
 64260,mmo,"Money Market Operations as on December 26, 2026",2026-12,done,0
 64261,mmo,"Money Market Operations as on December 27, 2026",2026-12,done,0
+64272,mmo,"Money Market Operations as on December 28, 2026",2026-12,done,0
