@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T00:09:49+00:00",
+ "updated": "2026-12-29T00:10:27+00:00",
  "repo": "jadejaharsh30-tech/netra-data-universe",
  "agents": [
   {
@@ -2322,22 +2322,32 @@
    "task_default": "Reading NSE insider-trading filings",
    "status": {
     "id": "ownership",
-    "state": "running",
-    "task": "Starting (schedule: schedule)",
-    "started": "2026-12-29T00:09:49+00:00",
+    "state": "ok",
+    "task": "Idle — waiting for next schedule",
+    "started": "2026-12-29T00:09:51+00:00",
     "error": null,
-    "updated": "2026-12-29T00:09:49+00:00",
-    "finished": "2026-12-25T20:31:06+00:00",
-    "duration_s": 26.7,
+    "updated": "2026-12-29T00:10:26+00:00",
+    "finished": "2026-12-29T00:10:26+00:00",
+    "duration_s": 35.1,
     "trace": "on/3.11.18/x64/lib/python3.11/site-packages/requests/models.py\", line 1116, in json\n    return complexjson.loads(self.text, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/json/__init__.py\", line 346, in loads\n    return _default_decoder.decode(s)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/json/decoder.py\", line 337, in decode\n    obj, end = self.raw_decode(s, idx=_w(s, 0).end())\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/json/decoder.py\", line 355, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 2 column 1 (char 1)\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/netra-data-universe/netra-data-universe/workers/common.py\", line 119, in run_agent\n    res = fn() or {}\n          ^^^^\n  File \"/home/runner/work/netra-data-universe/netra-data-universe/workers/ownership.py\", line 366, in main\n    n_new, failed, backlog, codes = pit_new(s)\n                                    ^^^^^^^^^^\n  File \"/home/runner/work/netra-data-universe/netra-data-universe/workers/ownership.py\", line 141, in pit_new\n    filings += get_rows(s, API + f\"corporates-pit-gg?index=equities&from_date={d:%d-%m-%Y}&to_date={e:%d-%m-%Y}\")\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/netra-data-universe/netra-data-universe/workers/ownership.py\", line 69, in get_rows\n    j = r.json()\n        ^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/requests/models.py\", line 1120, in json\n    raise RequestsJSONDecodeError(e.msg, e.doc, e.pos)\nrequests.exceptions.JSONDecodeError: Expecting value: line 2 column 1 (char 1)\n",
-    "next_run": "2026-12-28T15:07:00+00:00",
-    "last_success": "2026-12-25T20:31:06+00:00",
-    "rows_updated": 2444,
-    "message": "16 new insider filings read, 2427 shareholding rows, 1 market-cap months",
+    "next_run": "2026-12-29T15:07:00+00:00",
+    "last_success": "2026-12-29T00:10:26+00:00",
+    "rows_updated": 2463,
+    "message": "40 new insider filings read, 2422 shareholding rows, 1 market-cap months",
     "data_through": "2026-12",
     "warnings": []
    },
    "runs": [
+    {
+     "started": "2026-12-29T00:09:51+00:00",
+     "trigger": "schedule",
+     "url": "https://github.com/jadejaharsh30-tech/netra-data-universe/actions/runs/52414435340",
+     "outcome": "ok",
+     "finished": "2026-12-29T00:10:26+00:00",
+     "duration_s": 35.1,
+     "rows": 2463,
+     "message": "40 new insider filings read, 2422 shareholding rows, 1 market-cap months"
+    },
     {
      "started": "2026-12-25T20:30:40+00:00",
      "trigger": "schedule",
@@ -3003,6 +3013,12 @@
  ],
  "events": [
   {
+   "t": "2026-12-29T00:10:26+00:00",
+   "agent": "ownership",
+   "kind": "data",
+   "text": "Promoter selling 2026-11: ₹8,362 cr; 12M $13.6bn. Estimated supply 4Q to 2026Q3: $30.5bn gross."
+  },
+  {
    "t": "2026-12-29T00:03:36+00:00",
    "agent": "rates",
    "kind": "data",
@@ -3355,12 +3371,6 @@
    "agent": "global_eq",
    "kind": "data",
    "text": "India vs MSCI EM (USD): -15.2 pp over 12M, -10.7 pp a year over 3Y."
-  },
-  {
-   "t": "2026-12-22T11:58:08+00:00",
-   "agent": "global_eq",
-   "kind": "failure",
-   "text": "ModuleNotFoundError: No module named 'scipy'"
   }
  ],
  "totals": {
