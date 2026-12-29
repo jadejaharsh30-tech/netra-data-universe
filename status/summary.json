@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T11:36:46+00:00",
+ "updated": "2026-12-29T11:36:54+00:00",
  "repo": "jadejaharsh30-tech/netra-data-universe",
  "agents": [
   {
@@ -625,21 +625,31 @@
    "role": "FPI net equity and total flows by month in USD and INR; 3/12/24-month rolling sums with z-scores and percentiles.",
    "status": {
     "id": "flows",
-    "state": "running",
-    "task": "Starting (schedule: schedule)",
-    "started": "2026-12-29T11:36:46+00:00",
+    "state": "ok",
+    "task": "Idle — waiting for next schedule",
+    "started": "2026-12-29T11:36:48+00:00",
     "error": null,
-    "updated": "2026-12-29T11:36:46+00:00",
-    "finished": "2026-12-28T12:23:53+00:00",
-    "last_success": "2026-12-28T12:23:53+00:00",
-    "duration_s": 2.9,
+    "updated": "2026-12-29T11:36:54+00:00",
+    "finished": "2026-12-29T11:36:54+00:00",
+    "last_success": "2026-12-29T11:36:54+00:00",
+    "duration_s": 6.0,
     "rows_updated": 1,
-    "message": "1 month(s) updated; up to 28 Dec 2026",
+    "message": "1 month(s) updated; up to 29 Dec 2026",
     "data_through": "2026-12",
     "warnings": [],
-    "next_run": "2026-12-29T03:41:00+00:00"
+    "next_run": "2026-12-30T03:41:00+00:00"
    },
    "runs": [
+    {
+     "started": "2026-12-29T11:36:48+00:00",
+     "trigger": "schedule",
+     "url": "https://github.com/jadejaharsh30-tech/netra-data-universe/actions/runs/52512194212",
+     "outcome": "ok",
+     "finished": "2026-12-29T11:36:54+00:00",
+     "duration_s": 6.0,
+     "rows": 1,
+     "message": "1 month(s) updated; up to 29 Dec 2026"
+    },
     {
      "started": "2026-12-28T12:23:51+00:00",
      "trigger": "schedule",
@@ -929,16 +939,6 @@
      "duration_s": 5.1,
      "rows": 1,
      "message": "1 month(s) updated; up to 26 Nov 2026"
-    },
-    {
-     "started": "2026-11-25T18:03:11+00:00",
-     "trigger": "code change",
-     "url": "https://github.com/jadejaharsh30-tech/netra-data-universe/actions/runs/45671068937",
-     "outcome": "ok",
-     "finished": "2026-11-25T18:03:16+00:00",
-     "duration_s": 5.2,
-     "rows": 0,
-     "message": "0 month(s) updated; up to 25 Nov 2026"
     }
    ],
    "metrics": {
@@ -3073,6 +3073,12 @@
  ],
  "events": [
   {
+   "t": "2026-12-29T11:36:54+00:00",
+   "agent": "flows",
+   "kind": "data",
+   "text": "FPI equity 2026-12 so far $+3.56bn; 12M rolling $-17.2bn (pctile 7)"
+  },
+  {
    "t": "2026-12-29T09:24:35+00:00",
    "agent": "global_us",
    "kind": "data",
@@ -3425,12 +3431,6 @@
    "agent": "bop",
    "kind": "data",
    "text": "FX reserves $702.0 bn (+13.1 bn over 52 weeks) on 11-Dec-2026."
-  },
-  {
-   "t": "2026-12-22T18:28:29+00:00",
-   "agent": "bop",
-   "kind": "data",
-   "text": "Current account -19.2 US$ bn (-2.0% of GDP) in 2026Q3."
   }
  ],
  "totals": {
