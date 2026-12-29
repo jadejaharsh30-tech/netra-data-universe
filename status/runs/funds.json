@@ -1,5 +1,15 @@
 [
  {
+  "started": "2026-12-29T00:36:55+00:00",
+  "trigger": "schedule",
+  "url": "https://github.com/jadejaharsh30-tech/netra-data-universe/actions/runs/52418267127",
+  "outcome": "ok",
+  "finished": "2026-12-29T00:38:05+00:00",
+  "duration_s": 70.6,
+  "rows": 32,
+  "message": "AMFI 0 rows, SEBI 29 rows, MTF 3 days, NSDL sector 0 fortnights"
+ },
+ {
   "started": "2026-12-25T21:17:40+00:00",
   "trigger": "schedule",
   "url": "https://github.com/jadejaharsh30-tech/netra-data-universe/actions/runs/51849298538",
