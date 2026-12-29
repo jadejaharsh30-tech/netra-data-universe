@@ -1,5 +1,15 @@
 [
  {
+  "started": "2026-12-29T21:16:21+00:00",
+  "trigger": "schedule",
+  "url": "https://github.com/jadejaharsh30-tech/netra-data-universe/actions/runs/52615486304",
+  "outcome": "ok",
+  "finished": "2026-12-29T21:18:08+00:00",
+  "duration_s": 107.8,
+  "rows": 221,
+  "message": "34 TRI indices, VIX, G-sec; 3 OI days and 2 price days read"
+ },
+ {
   "started": "2026-12-28T23:51:26+00:00",
   "trigger": "schedule",
   "url": "https://github.com/jadejaharsh30-tech/netra-data-universe/actions/runs/52411799772",
