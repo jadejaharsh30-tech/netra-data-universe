@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T09:24:28+00:00",
+ "updated": "2026-12-29T09:24:35+00:00",
  "repo": "jadejaharsh30-tech/netra-data-universe",
  "agents": [
   {
@@ -1976,21 +1976,31 @@
    "task_default": "Pulling FRED series",
    "status": {
     "id": "global_us",
-    "state": "running",
-    "task": "Starting (schedule: schedule)",
-    "started": "2026-12-29T09:24:28+00:00",
+    "state": "ok",
+    "task": "Idle — waiting for next schedule",
+    "started": "2026-12-29T09:24:30+00:00",
     "error": null,
-    "updated": "2026-12-29T09:24:28+00:00",
-    "finished": "2026-12-25T08:53:34+00:00",
-    "last_success": "2026-12-25T08:53:34+00:00",
-    "duration_s": 4.8,
-    "rows_updated": 10,
-    "message": "26/26 FRED series, 10 new observations",
-    "data_through": "2026-12-24",
+    "updated": "2026-12-29T09:24:35+00:00",
+    "finished": "2026-12-29T09:24:35+00:00",
+    "last_success": "2026-12-29T09:24:35+00:00",
+    "duration_s": 4.6,
+    "rows_updated": 6,
+    "message": "26/26 FRED series, 6 new observations",
+    "data_through": "2026-12-28",
     "warnings": [],
-    "next_run": "2026-12-29T02:07:00+00:00"
+    "next_run": "2027-01-01T02:07:00+00:00"
    },
    "runs": [
+    {
+     "started": "2026-12-29T09:24:30+00:00",
+     "trigger": "schedule",
+     "url": "https://github.com/jadejaharsh30-tech/netra-data-universe/actions/runs/52490582883",
+     "outcome": "ok",
+     "finished": "2026-12-29T09:24:35+00:00",
+     "duration_s": 4.6,
+     "rows": 6,
+     "message": "26/26 FRED series, 6 new observations"
+    },
     {
      "started": "2026-12-25T08:53:29+00:00",
      "trigger": "schedule",
@@ -3063,6 +3073,12 @@
  ],
  "events": [
   {
+   "t": "2026-12-29T09:24:35+00:00",
+   "agent": "global_us",
+   "kind": "data",
+   "text": "US federal debt 121.5% of GDP (2026Q3); interest 4.0% of GDP. HY spread 3.65%, real 10Y 2.85% (2026-12)"
+  },
+  {
    "t": "2026-12-29T08:52:53+00:00",
    "agent": "external",
    "kind": "data",
@@ -3415,12 +3431,6 @@
    "agent": "bop",
    "kind": "data",
    "text": "Current account -19.2 US$ bn (-2.0% of GDP) in 2026Q3."
-  },
-  {
-   "t": "2026-12-22T18:27:17+00:00",
-   "agent": "global_eq",
-   "kind": "data",
-   "text": "India vs MSCI EM (USD): -15.2 pp over 12M, -10.7 pp a year over 3Y."
   }
  ],
  "totals": {
