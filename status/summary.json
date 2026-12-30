@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T20:25:21+00:00",
+ "updated": "2026-12-30T20:25:25+00:00",
  "repo": "jadejaharsh30-tech/netra-data-universe",
  "agents": [
   {
@@ -33,22 +33,32 @@
    "role": "P/E, P/B, dividend yield, EPS, ROE and percentiles for 24 Nifty indices; India Co. EPS by CY/FY with the 2021 consolidation splice.",
    "status": {
     "id": "valuation",
-    "state": "running",
-    "task": "Starting (schedule: schedule)",
-    "started": "2026-12-30T20:25:20+00:00",
+    "state": "ok",
+    "task": "Idle — waiting for next schedule",
+    "started": "2026-12-30T20:25:23+00:00",
     "error": null,
-    "updated": "2026-12-30T20:25:20+00:00",
-    "finished": "2026-12-30T09:30:03+00:00",
-    "last_success": "2026-12-30T09:30:03+00:00",
-    "duration_s": 0.7,
-    "rows_updated": 0,
-    "message": "No new NSE file yet; data through 29-Dec-2026",
-    "data_through": "2026-12-29",
+    "updated": "2026-12-30T20:25:25+00:00",
+    "finished": "2026-12-30T20:25:25+00:00",
+    "last_success": "2026-12-30T20:25:25+00:00",
+    "duration_s": 2.0,
+    "rows_updated": 24,
+    "message": "1 new day(s); data through 30-Dec-2026",
+    "data_through": "2026-12-30",
     "warnings": [],
-    "next_run": "2026-12-30T13:37:00+00:00",
+    "next_run": "2026-12-31T02:23:00+00:00",
     "trace": "Traceback (most recent call last):\n  File \"/home/runner/work/netra-data-universe/netra-data-universe/workers/common.py\", line 119, in run_agent\n    res = fn() or {}\n          ^^^^\n  File \"/home/runner/work/netra-data-universe/netra-data-universe/workers/valuation.py\", line 147, in main\n    new, got, probe_warn = fetch_new(store)\n                           ^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/netra-data-universe/netra-data-universe/workers/valuation.py\", line 40, in fetch_new\n    raise RuntimeError(\"NSE archive refused the request (HTTP 403) — runner IP likely blocked\")\nRuntimeError: NSE archive refused the request (HTTP 403) — runner IP likely blocked\n"
    },
    "runs": [
+    {
+     "started": "2026-12-30T20:25:23+00:00",
+     "trigger": "schedule",
+     "url": "https://github.com/jadejaharsh30-tech/netra-data-universe/actions/runs/52833165571",
+     "outcome": "ok",
+     "finished": "2026-12-30T20:25:25+00:00",
+     "duration_s": 2.0,
+     "rows": 24,
+     "message": "1 new day(s); data through 30-Dec-2026"
+    },
     {
      "started": "2026-12-30T09:30:02+00:00",
      "trigger": "schedule",
@@ -338,16 +348,6 @@
      "duration_s": 0.8,
      "rows": 0,
      "message": "No new NSE file yet; data through 14-Dec-2026"
-    },
-    {
-     "started": "2026-12-14T14:30:26+00:00",
-     "trigger": "manual",
-     "url": "https://github.com/jadejaharsh30-tech/netra-data-universe/actions/runs/49309598975",
-     "outcome": "ok",
-     "finished": "2026-12-14T14:30:27+00:00",
-     "duration_s": 0.8,
-     "rows": 24,
-     "message": "1 new day(s); data through 14-Dec-2026"
     }
    ],
    "metrics": {
@@ -3191,6 +3191,12 @@
  ],
  "events": [
   {
+   "t": "2026-12-30T20:25:25+00:00",
+   "agent": "valuation",
+   "kind": "data",
+   "text": "1 new trading day(s) to 30-Dec. Nifty 50 P/E 20.43x (pctile 67), EPS 1228, ROE 15.1%"
+  },
+  {
    "t": "2026-12-30T20:19:52+00:00",
    "agent": "india_macro",
    "kind": "data",
@@ -3543,12 +3549,6 @@
    "agent": "supervisor",
    "kind": "check",
    "text": "All checks pass: P/E 20.74, EPS 1228 (0.0% m/m Dec), FPI 12M -$17.2bn (Nov), REER 93.76, gold +6.1% vs fair midpoint (Oct), GSR 80.6, US HY 3.68%, AAA spread 1.10pp, CPI 6.17% (Nov), food 8.64%, bank credit +20.3% (30-Nov), reserves $702bn (11-Dec; 12 days is the normal weekly lag, next print due after the Christmas holiday), BoP adds up, MTF ₹1.53 lakh cr, MSCI code checks unchanged. The Nifty P/E percentile moved from 49 to 70 (Nov 54→74 at the same P/E of 21.3) at the 18:36 UTC 22-Dec valuation run. That is the intended like-for-like percentile change in d4590e1, not a market move. NSE FII/DII has no missed weekday since capture began (21-Dec, 22-Dec)."
-  },
-  {
-   "t": "2026-12-22T21:47:22+00:00",
-   "agent": "global_eq",
-   "kind": "data",
-   "text": "India vs MSCI EM (USD): -15.2 pp over 12M, -10.7 pp a year over 3Y."
   }
  ],
  "totals": {
