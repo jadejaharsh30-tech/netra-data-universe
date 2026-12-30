@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T20:12:45+00:00",
+ "updated": "2026-12-30T20:19:53+00:00",
  "repo": "jadejaharsh30-tech/netra-data-universe",
  "agents": [
   {
@@ -2835,21 +2835,31 @@
    "task_default": "Reading MOSPI datasets",
    "status": {
     "id": "india_macro",
-    "state": "running",
-    "task": "Starting (schedule: schedule)",
-    "started": "2026-12-30T20:12:45+00:00",
+    "state": "ok",
+    "task": "Idle — waiting for next schedule",
+    "started": "2026-12-30T20:12:47+00:00",
     "error": null,
-    "updated": "2026-12-30T20:12:45+00:00",
-    "finished": "2026-12-29T20:54:20+00:00",
-    "last_success": "2026-12-29T20:54:20+00:00",
-    "duration_s": 546.2,
+    "updated": "2026-12-30T20:19:52+00:00",
+    "finished": "2026-12-30T20:19:52+00:00",
+    "last_success": "2026-12-30T20:19:52+00:00",
+    "duration_s": 425.5,
     "rows_updated": 2690,
     "message": "MOSPI cpi, iip, wpi, plfs, isp, gdp, world_bank",
     "data_through": "2026-11",
     "warnings": [],
-    "next_run": "2026-12-30T13:11:00+00:00"
+    "next_run": "2026-12-31T13:11:00+00:00"
    },
    "runs": [
+    {
+     "started": "2026-12-30T20:12:47+00:00",
+     "trigger": "schedule",
+     "url": "https://github.com/jadejaharsh30-tech/netra-data-universe/actions/runs/52831018310",
+     "outcome": "ok",
+     "finished": "2026-12-30T20:19:52+00:00",
+     "duration_s": 425.5,
+     "rows": 2690,
+     "message": "MOSPI cpi, iip, wpi, plfs, isp, gdp, world_bank"
+    },
     {
      "started": "2026-12-29T20:45:14+00:00",
      "trigger": "schedule",
@@ -3180,6 +3190,12 @@
   }
  ],
  "events": [
+  {
+   "t": "2026-12-30T20:19:52+00:00",
+   "agent": "india_macro",
+   "kind": "data",
+   "text": "CPI 2026-11: 6.17% YoY; IIP 2026-11: +2.8%; real GDP 2026Q3: 7.9%"
+  },
   {
    "t": "2026-12-30T11:14:36+00:00",
    "agent": "flows",
@@ -3533,12 +3549,6 @@
    "agent": "global_eq",
    "kind": "data",
    "text": "India vs MSCI EM (USD): -15.2 pp over 12M, -10.7 pp a year over 3Y."
-  },
-  {
-   "t": "2026-12-22T20:55:15+00:00",
-   "agent": "rates",
-   "kind": "data",
-   "text": "Bank credit +20.3% YoY, deposits +16.8% (as on 30-Nov-2026); C/D 82.9%."
   }
  ],
  "totals": {
