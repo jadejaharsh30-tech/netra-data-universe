@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T20:52:52+00:00",
+ "updated": "2026-12-30T20:53:18+00:00",
  "repo": "jadejaharsh30-tech/netra-data-universe",
  "agents": [
   {
@@ -3059,28 +3059,37 @@
    "task_default": "Reading RBI releases",
    "status": {
     "id": "rates",
-    "state": "running",
-    "task": "Starting (schedule: schedule)",
-    "started": "2026-12-30T20:52:52+00:00",
+    "state": "ok",
+    "task": "Idle — waiting for next schedule",
+    "started": "2026-12-30T20:52:54+00:00",
     "error": null,
-    "updated": "2026-12-30T20:52:52+00:00",
-    "finished": "2026-12-29T21:33:00+00:00",
-    "last_success": "2026-12-29T21:33:00+00:00",
-    "duration_s": 63.1,
+    "updated": "2026-12-30T20:53:18+00:00",
+    "finished": "2026-12-30T20:53:18+00:00",
+    "last_success": "2026-12-30T20:53:18+00:00",
+    "duration_s": 24.0,
     "rows_updated": 1,
-    "message": "1 RBI releases read, 2 queued; 0 archive months listed",
-    "data_through": "2026-12-28",
+    "message": "1 RBI releases read; 0 archive months listed",
+    "data_through": "2026-12-29",
     "warnings": [
      "BIS daily policy rate: HTTPSConnectionPool(host='stats.bis.org', port=443): Max retries exceeded with url: /api/v2/data/dataflow/BIS/WS_CBPOL/1.0/D.IN?format=csv&startPeriod=2007-01-01 (Caused by Resp",
      "BIS monthly policy rate: RetryError; kept last published repo rate",
      "BIS credit cycle: RetryError: HTTPSConnectionPool(host='stats.bis.org', port=443): Max retries exceeded with url: /api/v2/data/dataflow/BIS/WS_TC/2.0/Q.IN.P.A.M.770.A?format=csv (Caused by ResponseErr",
-     "27 RBI release(s) could not be parsed this run; retried up to 3 times",
-     "Backfill in progress: 2 RBI releases queued for the next runs"
+     "2 RBI release(s) could not be parsed this run; retried up to 3 times"
     ],
-    "next_run": "2026-12-30T14:43:00+00:00",
+    "next_run": "2026-12-31T14:43:00+00:00",
     "trace": "xRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nurllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='stats.bis.org', port=443): Max retries exceeded with url: /api/v2/data/dataflow/BIS/WS_CBPOL/1.0/M.IN?format=csv (Caused by ResponseError('too many 503 error responses'))\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/netra-data-universe/netra-data-universe/workers/common.py\", line 119, in run_agent\n    res = fn() or {}\n          ^^^^\n  File \"/home/runner/work/netra-data-universe/netra-data-universe/workers/rates.py\", line 560, in main\n    rm = bis(s, \"WS_CBPOL/1.0/M.IN\")\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/netra-data-universe/netra-data-universe/workers/rates.py\", line 391, in bis\n    r = s.get(url, timeout=60); r.raise_for_status()\n        ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/requests/sessions.py\", line 671, in get\n    return self.request(\"GET\", url, params=params, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/requests/sessions.py\", line 651, in request\n    resp = self.send(prep, **send_kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/requests/sessions.py\", line 784, in send\n    r = adapter.send(request, **kwargs)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/requests/adapters.py\", line 720, in send\n    raise RetryError(e, request=request)\nrequests.exceptions.RetryError: HTTPSConnectionPool(host='stats.bis.org', port=443): Max retries exceeded with url: /api/v2/data/dataflow/BIS/WS_CBPOL/1.0/M.IN?format=csv (Caused by ResponseError('too many 503 error responses'))\n"
    },
    "runs": [
+    {
+     "started": "2026-12-30T20:52:54+00:00",
+     "trigger": "schedule",
+     "url": "https://github.com/jadejaharsh30-tech/netra-data-universe/actions/runs/52837694622",
+     "outcome": "ok",
+     "finished": "2026-12-30T20:53:18+00:00",
+     "duration_s": 24.0,
+     "rows": 1,
+     "message": "1 RBI releases read; 0 archive months listed"
+    },
     {
      "started": "2026-12-29T21:31:57+00:00",
      "trigger": "schedule",
@@ -3200,6 +3209,12 @@
   }
  ],
  "events": [
+  {
+   "t": "2026-12-30T20:53:18+00:00",
+   "agent": "rates",
+   "kind": "data",
+   "text": "Bank credit +20.3% YoY, deposits +16.8% (as on 30-Nov-2026); C/D 82.9%."
+  },
   {
    "t": "2026-12-30T20:49:52+00:00",
    "agent": "regime",
@@ -3553,12 +3568,6 @@
    "agent": "flows",
    "kind": "data",
    "text": "FPI equity 2026-12 so far $+3.33bn; 12M rolling $-17.2bn (pctile 7)"
-  },
-  {
-   "t": "2026-12-23T07:56:43+00:00",
-   "agent": "external",
-   "kind": "data",
-   "text": "REER 93.8 (2026-11, pctile 51); USD/INR 92.31 on 18-Dec"
   }
  ],
  "totals": {

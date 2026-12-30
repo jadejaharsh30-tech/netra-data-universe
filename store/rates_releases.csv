@@ -38,7 +38,7 @@ prid,kind,title,listed,status,tries
 17900,mmo,"Money Market Operations as on February 9, 2008",2008-02,done,0
 17904,mmo,"Money Market Operations as on February 11, 2008",2008-02,done,0
 17908,mmo,"Money Market Operations as on February 12, 2008",2008-02,done,0
-17911,scb,"Scheduled Banks' Statement of Position in India as on Friday, February 1, 2008",2008-02,noparse,2
+17911,scb,"Scheduled Banks' Statement of Position in India as on Friday, February 1, 2008",2008-02,noparse,3
 17914,mmo,"Money Market Operations as on February 13, 2008",2008-02,done,0
 17918,mmo,"Money Market Operations as on February 14, 2008",2008-02,done,0
 17930,mmo,"Money Market Operations as on February 15, 2008",2008-02,done,0
@@ -51,7 +51,7 @@ prid,kind,title,listed,status,tries
 17963,mmo,"Money Market Operations as on February 23, 2008",2008-02,done,0
 17965,mmo,"Money Market Operations as on February 25, 2008",2008-02,done,0
 17969,mmo,"Money Market Operations as on February 26, 2008",2008-02,done,0
-17972,scb,"Scheduled Banks' Statement of Position in India as on Friday, February 15, 2008",2008-02,noparse,2
+17972,scb,"Scheduled Banks' Statement of Position in India as on Friday, February 15, 2008",2008-02,noparse,3
 17975,mmo,"Money Market Operations as on February 27, 2008",2008-02,done,0
 17978,mmo,"Money Market Operations as on February 28, 2008",2008-02,done,0
 17986,mmo,"Money Market Operations as on February 29, 2008",2008-03,done,0
@@ -6542,3 +6542,4 @@ prid,kind,title,listed,status,tries
 64260,mmo,"Money Market Operations as on December 26, 2026",2026-12,done,0
 64261,mmo,"Money Market Operations as on December 27, 2026",2026-12,done,0
 64272,mmo,"Money Market Operations as on December 28, 2026",2026-12,done,0
+64284,mmo,"Money Market Operations as on December 29, 2026",2026-12,done,0
