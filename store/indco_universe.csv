@@ -187,6 +187,7 @@ DEEPAKFERT,Chemicals,1,0
 DEEPAKNTR,Chemicals,1,0
 DELHIVERY,Services,1,0
 DEVYANI,Consumer Services,1,0
+DHOOTTRANS,Automobile and Auto Components,1,0
 DIACABS,Capital Goods,0,0
 DBL,Construction,0,0
 DIVISLAB,Healthcare,1,0
@@ -279,7 +280,6 @@ HDBFS,Financial Services,1,0
 HDFCAMC,Financial Services,1,0
 HDFCBANK,Financial Services,1,1
 HDFCLIFE,Financial Services,1,1
-HEGAM,Capital Goods,1,0
 HFCL,Telecommunication,1,0
 HAPPSTMNDS,Information Technology,0,0
 HAPPYFORGE,Capital Goods,0,0
@@ -320,7 +320,6 @@ ITC,Fast Moving Consumer Goods,1,1
 ITI,Telecommunication,1,0
 INDGN,Healthcare,0,0
 INDIACEM,Construction Materials,1,0
-INDIAGLYCO,Fast Moving Consumer Goods,0,0
 INDIAMART,Consumer Services,1,0
 INDIANB,Financial Services,1,0
 IEX,Financial Services,1,0
@@ -445,6 +444,7 @@ MAZDOCK,Capital Goods,1,0
 MEDPLUS,Consumer Services,0,0
 MEESHO,Consumer Services,1,0
 METROPOLIS,Healthcare,0,0
+MILKYMIST,Fast Moving Consumer Goods,0,0
 MINDACORP,Automobile and Auto Components,1,0
 MIDHANI,Capital Goods,0,0
 MSUMI,Automobile and Auto Components,1,0
