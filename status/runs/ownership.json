@@ -1,5 +1,15 @@
 [
  {
+  "started": "2026-12-31T21:21:09+00:00",
+  "trigger": "schedule",
+  "url": "https://github.com/jadejaharsh30-tech/netra-data-universe/actions/runs/53040217417",
+  "outcome": "ok",
+  "finished": "2026-12-31T21:21:40+00:00",
+  "duration_s": 30.7,
+  "rows": 2476,
+  "message": "53 new insider filings read, 2422 shareholding rows, 1 market-cap months"
+ },
+ {
   "started": "2026-12-30T21:16:31+00:00",
   "trigger": "schedule",
   "url": "https://github.com/jadejaharsh30-tech/netra-data-universe/actions/runs/52841593433",
