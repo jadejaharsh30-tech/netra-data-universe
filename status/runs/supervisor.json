@@ -1,5 +1,14 @@
 [
  {
+  "started": "2026-12-31T03:11:49+00:00",
+  "finished": "2026-12-31T03:19:55+00:00",
+  "outcome": "ok",
+  "rows": 0,
+  "message": "15 healthy, 0 fixed, 2 anomalies (SEBI MF stuck at 18-Dec; RBI bank statement 31d old)",
+  "trigger": "local",
+  "url": null
+ },
+ {
   "started": "2026-12-30T03:11:46+00:00",
   "finished": "2026-12-30T03:19:05+00:00",
   "outcome": "ok",

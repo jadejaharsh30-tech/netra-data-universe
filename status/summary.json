@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T22:51:43+00:00",
+ "updated": "2026-12-31T03:19:55+00:00",
  "repo": "jadejaharsh30-tech/netra-data-universe",
  "agents": [
   {
@@ -1735,16 +1735,25 @@
     "id": "supervisor",
     "state": "ok",
     "task": "Idle — waiting for next schedule",
-    "started": "2026-12-30T03:11:46+00:00",
+    "started": "2026-12-31T03:11:49+00:00",
     "error": null,
-    "updated": "2026-12-30T03:19:05+00:00",
-    "finished": "2026-12-30T03:19:05+00:00",
-    "message": "15 healthy, 0 fixed, 1 anomaly (SEBI MF data stuck at 18-Dec, unverified)",
+    "updated": "2026-12-31T03:19:55+00:00",
+    "finished": "2026-12-31T03:19:55+00:00",
+    "message": "15 healthy, 0 fixed, 2 anomalies (SEBI MF stuck at 18-Dec; RBI bank statement 31d old)",
     "rows_updated": 0,
-    "next_run": "2026-12-31T03:11:00+00:00",
-    "last_success": "2026-12-30T03:19:05+00:00"
+    "next_run": "2027-01-01T03:11:00+00:00",
+    "last_success": "2026-12-31T03:19:55+00:00"
    },
    "runs": [
+    {
+     "started": "2026-12-31T03:11:49+00:00",
+     "finished": "2026-12-31T03:19:55+00:00",
+     "outcome": "ok",
+     "rows": 0,
+     "message": "15 healthy, 0 fixed, 2 anomalies (SEBI MF stuck at 18-Dec; RBI bank statement 31d old)",
+     "trigger": "local",
+     "url": null
+    },
     {
      "started": "2026-12-30T03:11:46+00:00",
      "finished": "2026-12-30T03:19:05+00:00",
@@ -2003,15 +2012,6 @@
      "outcome": "ok",
      "rows": 0,
      "message": "2 healthy, 1 blocked (external: FRED needs FRED_API_KEY, day 9), 1 anomaly (REER/USD-INR stale)",
-     "trigger": "local",
-     "url": null
-    },
-    {
-     "started": "2026-12-02T14:30:16+00:00",
-     "finished": "2026-12-02T14:31:39+00:00",
-     "outcome": "ok",
-     "rows": 0,
-     "message": "2 healthy, 1 blocked (external: FRED needs FRED_API_KEY, day 8), 1 anomaly (REER/USD-INR stale)",
      "trigger": "local",
      "url": null
     }
@@ -3260,6 +3260,24 @@
  ],
  "events": [
   {
+   "t": "2026-12-31T03:19:55+00:00",
+   "agent": "supervisor",
+   "kind": "check",
+   "text": "Sanity OK otherwise: Nifty 50 P/E 20.43 (Dec, 30-Dec close), EPS 1228 (no m/m move >8% in 12M, no cross-index EPS jump), FPI 12M $-17.2bn (Nov), REER 93.8 (Nov), USD/INR 92.84. Gold -1.2% vs fair value, gold/silver 80.6, WB prices through Nov. HY 3.65%, AAA-10Y 1.09pp. Promoter selling 12M $12.7bn, supply/selling 2.4x, top-10 MCAP share 20.8% (3,260 cos). VIX 13.4, breadth 39.3%. CPI 6.17% (Nov), IIP 2.8%, GDP 7.9% (Q3). Call-repo -0.01pp, liquidity -2.9 lakh cr. FX reserves $700.9bn as of 18-Dec (13d, normal weekly cadence after the Christmas-Friday WSS; next ~1-Jan). NSE FII/DII rows complete since 21-Dec. BIS (stats.bis.org) returning 503 to rates agent; kept last repo rate."
+  },
+  {
+   "t": "2026-12-31T03:19:55+00:00",
+   "agent": "supervisor",
+   "kind": "anomaly",
+   "text": "rates: latest Scheduled Banks' Statement is 30-Nov-2026 (31 days; limit 25). The 15-Dec statement was not in RBI's press-release listing as of the 30-Dec run (listing read through the 29-Dec MMO); recent lag is ~15 days, so it is about 1 day late. M3 for 15-Dec is already in. No parse failures on recent releases (the 2 noparse are 2008 releases, now retired). No code change; tonight's run should pick it up."
+  },
+  {
+   "t": "2026-12-31T03:19:55+00:00",
+   "agent": "supervisor",
+   "kind": "anomaly",
+   "text": "funds: SEBI MF daily trade data still ends 18-Dec-2026 (13 days; limit 7). The 30-Dec run read SEBI's current-month page fine (29 rows) but it has nothing newer, and 18-Dec equity reads 0.00 (likely incomplete). Looks SEBI-side; no code change. Could not check the SEBI page from here (web fetch not permitted this run). Domestic MF equity flows for late Dec will lag until SEBI updates."
+  },
+  {
    "t": "2026-12-30T22:37:10+00:00",
    "agent": "global_eq",
    "kind": "data",
@@ -3600,24 +3618,6 @@
    "agent": "ownership",
    "kind": "data",
    "text": "Promoter selling 2026-11: ₹8,362 cr; 12M $13.6bn. Estimated supply 4Q to 2026Q3: $30.5bn gross."
-  },
-  {
-   "t": "2026-12-23T20:11:14+00:00",
-   "agent": "rates",
-   "kind": "failure",
-   "text": "RuntimeError: RBI press-release archive unreachable for 2026-12"
-  },
-  {
-   "t": "2026-12-23T20:01:59+00:00",
-   "agent": "regime",
-   "kind": "data",
-   "text": "Nifty above its 200-DMA for 34 days; drawdown -2.4%; India VIX 13.1; 44% of Nifty 500 above 200-DMA"
-  },
-  {
-   "t": "2026-12-23T19:42:12+00:00",
-   "agent": "india_macro",
-   "kind": "data",
-   "text": "CPI 2026-11: 6.17% YoY; IIP 2026-10: +13.2%; real GDP 2026Q3: 7.9%"
   }
  ],
  "totals": {
