@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T11:32:12+00:00",
+ "updated": "2026-12-31T11:32:17+00:00",
  "repo": "jadejaharsh30-tech/netra-data-universe",
  "agents": [
   {
@@ -645,21 +645,31 @@
    "role": "FPI net equity and total flows by month in USD and INR; 3/12/24-month rolling sums with z-scores and percentiles.",
    "status": {
     "id": "flows",
-    "state": "running",
-    "task": "Starting (schedule: schedule)",
-    "started": "2026-12-31T11:32:12+00:00",
+    "state": "ok",
+    "task": "Idle — waiting for next schedule",
+    "started": "2026-12-31T11:32:14+00:00",
     "error": null,
-    "updated": "2026-12-31T11:32:12+00:00",
-    "finished": "2026-12-30T11:14:36+00:00",
-    "last_success": "2026-12-30T11:14:36+00:00",
-    "duration_s": 4.2,
+    "updated": "2026-12-31T11:32:17+00:00",
+    "finished": "2026-12-31T11:32:17+00:00",
+    "last_success": "2026-12-31T11:32:17+00:00",
+    "duration_s": 3.5,
     "rows_updated": 1,
-    "message": "1 month(s) updated; up to 30 Dec 2026",
+    "message": "1 month(s) updated; up to 31 Dec 2026",
     "data_through": "2026-12",
     "warnings": [],
-    "next_run": "2026-12-31T03:41:00+00:00"
+    "next_run": "2027-01-01T03:41:00+00:00"
    },
    "runs": [
+    {
+     "started": "2026-12-31T11:32:14+00:00",
+     "trigger": "schedule",
+     "url": "https://github.com/jadejaharsh30-tech/netra-data-universe/actions/runs/52956857971",
+     "outcome": "ok",
+     "finished": "2026-12-31T11:32:17+00:00",
+     "duration_s": 3.5,
+     "rows": 1,
+     "message": "1 month(s) updated; up to 31 Dec 2026"
+    },
     {
      "started": "2026-12-30T11:14:31+00:00",
      "trigger": "schedule",
@@ -949,16 +959,6 @@
      "duration_s": 4.6,
      "rows": 0,
      "message": "0 month(s) updated; up to 27 Nov 2026"
-    },
-    {
-     "started": "2026-11-27T13:04:45+00:00",
-     "trigger": "schedule",
-     "url": "https://github.com/jadejaharsh30-tech/netra-data-universe/actions/runs/46003951442",
-     "outcome": "ok",
-     "finished": "2026-11-27T13:04:50+00:00",
-     "duration_s": 4.9,
-     "rows": 1,
-     "message": "1 month(s) updated; up to 27 Nov 2026"
     }
    ],
    "metrics": {
@@ -3260,6 +3260,12 @@
  ],
  "events": [
   {
+   "t": "2026-12-31T11:32:17+00:00",
+   "agent": "flows",
+   "kind": "data",
+   "text": "FPI equity 2026-12 so far $+4.21bn; 12M rolling $-17.2bn (pctile 7)"
+  },
+  {
    "t": "2026-12-31T08:40:24+00:00",
    "agent": "external",
    "kind": "data",
@@ -3612,12 +3618,6 @@
    "agent": "supervisor",
    "kind": "failed",
    "text": "rates: 23-Dec 20:13 IST run (51427361876) failed after 33s. RBI returned HTTP 418 to all 3 POSTs listing the 2026-12 press-release archive. This is a one-off refusal, not a block: the External Sector agent listed the same RBI archive without error 42 min later (run 51435523752), and the previous 5 rates runs were ok. Data is not stale (last success 22-Dec 02:25 IST, max age 80h), so no code change. The next scheduled run is 24-Dec 20:13 IST. If it gets a 418 again, the ~850-release-per-run backfill may be tripping RBI's rate limit."
-  },
-  {
-   "t": "2026-12-23T21:42:38+00:00",
-   "agent": "global_eq",
-   "kind": "data",
-   "text": "India vs MSCI EM (USD): -15.2 pp over 12M, -10.7 pp a year over 3Y."
   }
  ],
  "totals": {
