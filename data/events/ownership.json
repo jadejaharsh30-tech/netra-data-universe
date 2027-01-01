@@ -1,5 +1,11 @@
 [
  {
+  "t": "2027-01-01T21:41:51+00:00",
+  "agent": "ownership",
+  "kind": "failure",
+  "text": "RuntimeError: NSE gave no data for corporate-share-holdings-master?index=equities&from_date=05- (non-JSON reply (NSE refused))"
+ },
+ {
   "t": "2026-12-31T21:21:40+00:00",
   "agent": "ownership",
   "kind": "data",
