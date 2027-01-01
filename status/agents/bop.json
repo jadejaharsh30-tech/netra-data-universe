@@ -1,16 +1,16 @@
 {
  "id": "bop",
- "state": "running",
- "task": "Starting (schedule: schedule)",
- "started": "2027-01-01T21:49:06+00:00",
+ "state": "ok",
+ "task": "Idle — waiting for next schedule",
+ "started": "2027-01-01T21:49:07+00:00",
  "error": null,
- "updated": "2027-01-01T21:49:06+00:00",
- "finished": "2026-12-31T21:31:22+00:00",
- "last_success": "2026-12-31T21:31:22+00:00",
- "duration_s": 37.8,
+ "updated": "2027-01-01T21:52:05+00:00",
+ "finished": "2027-01-01T21:52:05+00:00",
+ "last_success": "2027-01-01T21:52:05+00:00",
+ "duration_s": 177.5,
  "rows_updated": 0,
- "message": "0 RBI releases read; 2 Comtrade calls",
+ "message": "0 RBI releases read; 4 Comtrade calls",
  "data_through": "2026-12-18",
  "warnings": [],
- "next_run": "2027-01-01T15:37:00+00:00"
+ "next_run": "2027-01-04T15:37:00+00:00"
 }
