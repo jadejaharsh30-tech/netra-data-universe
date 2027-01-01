@@ -1,0 +1,8 @@
+[
+ {
+  "t": "2027-01-01T22:50:51+00:00",
+  "agent": "india_co",
+  "kind": "failure",
+  "text": "RuntimeError: NSE integrated-filing-results: JSONDecodeError: Expecting value: line 2 column 1 (char 1)"
+ }
+]
