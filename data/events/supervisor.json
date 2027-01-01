@@ -1,5 +1,29 @@
 [
  {
+  "t": "2027-01-01T03:14:52+00:00",
+  "agent": "supervisor",
+  "kind": "check",
+  "text": "Sanity OK otherwise: Nifty 50 P/E 20.65 (31-Dec), EPS 1226 (-0.2% m/m), FPI 12M $-17.2bn (Nov), REER 93.8, USD/INR 92.84. Gold -1.2% vs fair value, GSR 80.6, WB prices through Nov (Jan Pink Sheet link changes next week). HY 3.65%, AAA-10Y 1.09pp, fed debt 121.5% GDP. Promoter selling 12M $12.7bn, supply/selling 2.4x, top-10 MCAP 20.8% (3,260 cos). VIX 13.4, breadth 40.3%, 200-DMA streak 39d consistent. CPI 6.17%, food 8.64%, IIP 2.8%, GDP 7.9%. Call-repo -0.01pp, liquidity -2.9 lakh cr; credit 20.3% YoY, C/D 82.9%, sector vs fortnightly gap 0. Reserves $700.9bn, CA Q3 -2.0% GDP (components add up), svc exports +11% YoY, ext debt 20.8% GDP. MF equity Nov ₹6,929 cr, AUM +6.6% m/m, FPI sector weights 100%, MTF ₹1.52 lakh cr. NSE FII/DII rows complete to 31-Dec. MSCI code statuses unchanged, CAPE 38.3, G3 BS -6.0% YoY. India Inc Q3 revenue +23.7%, profit/GDP 5.8%, loss-makers 14.9%. BIS still 503 to rates (repo kept)."
+ },
+ {
+  "t": "2027-01-01T03:14:52+00:00",
+  "agent": "supervisor",
+  "kind": "anomaly",
+  "text": "bop: FX reserves latest 18-Dec-2026 (14 days; limit 10). Expected: the week ended 25-Dec (Christmas) WSS is due from RBI today, 1-Jan; tonight's run should pick it up."
+ },
+ {
+  "t": "2027-01-01T03:14:52+00:00",
+  "agent": "supervisor",
+  "kind": "anomaly",
+  "text": "rates: latest Scheduled Banks' Statement is still 30-Nov-2026 (32 days; limit 25), liquidity through 29-Dec. RBI did publish the 15-Dec statement (prid 64291), Sectoral Deployment Nov-2026 (64297) and MMO 30-Dec (64289) on 31-Dec with unchanged titles, but the 02:32 IST run's December archive listing did not show them yet. Dec stays in the listed months, so tonight's run should read them; no code change."
+ },
+ {
+  "t": "2027-01-01T03:14:52+00:00",
+  "agent": "supervisor",
+  "kind": "anomaly",
+  "text": "funds: SEBI MF daily trade data still ends 18-Dec-2026 (14 days; limit 7). Last night's run got 'no rows parsed' because SEBI's current-month page is empty on 1-Jan; late-Dec days would only have been re-read from the full history after 25 days stale. Fixed: empty current-month page now falls back to the full history (fix(funds) pushed, re-runs the agent)."
+ },
+ {
   "t": "2026-12-31T03:19:55+00:00",
   "agent": "supervisor",
   "kind": "check",
