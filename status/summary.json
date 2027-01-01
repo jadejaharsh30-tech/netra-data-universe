@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T09:38:24+00:00",
+ "updated": "2027-01-01T09:38:33+00:00",
  "repo": "jadejaharsh30-tech/netra-data-universe",
  "agents": [
   {
@@ -2088,21 +2088,31 @@
    "task_default": "Pulling FRED series",
    "status": {
     "id": "global_us",
-    "state": "running",
-    "task": "Starting (schedule: schedule)",
-    "started": "2027-01-01T09:38:24+00:00",
+    "state": "ok",
+    "task": "Idle — waiting for next schedule",
+    "started": "2027-01-01T09:38:26+00:00",
     "error": null,
-    "updated": "2027-01-01T09:38:24+00:00",
-    "finished": "2026-12-29T09:24:35+00:00",
-    "last_success": "2026-12-29T09:24:35+00:00",
-    "duration_s": 4.6,
-    "rows_updated": 6,
-    "message": "26/26 FRED series, 6 new observations",
-    "data_through": "2026-12-28",
+    "updated": "2027-01-01T09:38:33+00:00",
+    "finished": "2027-01-01T09:38:32+00:00",
+    "last_success": "2027-01-01T09:38:32+00:00",
+    "duration_s": 6.4,
+    "rows_updated": 11,
+    "message": "26/26 FRED series, 11 new observations",
+    "data_through": "2026-12-31",
     "warnings": [],
-    "next_run": "2027-01-01T02:07:00+00:00"
+    "next_run": "2027-01-05T02:07:00+00:00"
    },
    "runs": [
+    {
+     "started": "2027-01-01T09:38:26+00:00",
+     "trigger": "schedule",
+     "url": "https://github.com/jadejaharsh30-tech/netra-data-universe/actions/runs/53120410127",
+     "outcome": "ok",
+     "finished": "2027-01-01T09:38:32+00:00",
+     "duration_s": 6.4,
+     "rows": 11,
+     "message": "26/26 FRED series, 11 new observations"
+    },
     {
      "started": "2026-12-29T09:24:30+00:00",
      "trigger": "schedule",
@@ -3363,6 +3373,12 @@
  ],
  "events": [
   {
+   "t": "2027-01-01T09:38:33+00:00",
+   "agent": "global_us",
+   "kind": "data",
+   "text": "US federal debt 121.5% of GDP (2026Q3); interest 4.0% of GDP. HY spread 3.63%, real 10Y 2.86% (2026-12)"
+  },
+  {
    "t": "2027-01-01T08:56:53+00:00",
    "agent": "external",
    "kind": "data",
@@ -3715,12 +3731,6 @@
    "agent": "rates",
    "kind": "data",
    "text": "Bank credit +20.3% YoY, deposits +16.8% (as on 30-Nov-2026); C/D 82.9%."
-  },
-  {
-   "t": "2026-12-25T03:13:49+00:00",
-   "agent": "supervisor",
-   "kind": "check",
-   "text": "All checks pass: Nifty 50 P/E 20.59 (Dec), EPS 1228 (0.0% m/m, no index >8%), FPI 12M -$11.4bn (Dec partial), REER 93.76 (Nov), GSR 80.6 (gold vs fair-value midpoint n/a for Nov until ECB M2 is out), World Bank through Nov, US HY 3.68%, AAA spread 1.10pp, federal debt 121.5% of GDP (+0.3pp), promoter selling 12M $12.7bn with supply/selling 2.24x, top-10 share 20.7% across 3,253 cos, breadth 41.2%, VIX 12.66, CPI 6.17% / food 8.64% (Nov), IIP 13.2% (Oct), GDP 7.9% (Q3), repo 6.00 / WACR 6.03, liquidity -₹3.76 lakh cr (21-Dec), bank credit +20.3% / CD 82.9% (30-Nov), sector credit matches fortnightly (19.5%, Oct), ext debt 20.8% of GDP, MF equity +₹6,929 cr (Nov), MTF ₹1.53 lakh cr (23-Dec), CAPE 38.3, G3 BS -6.2% YoY, India Inc revenue +23.7% (Q3), MSCI code checks unchanged. Reserves $702bn (11-Dec) is RBI's latest release; 18-Dec data due after the Christmas holiday. NSE FII/DII 24-Dec captured."
   }
  ],
  "totals": {
