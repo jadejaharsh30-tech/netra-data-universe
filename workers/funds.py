@@ -197,6 +197,12 @@ def sebi(s, warnings):
             page = s.get(url, timeout=60).text
             warnings.append("SEBI full MF history didn't download; took the current month only (history retried next run)")
         rows = parse_sebi(page or "")
+        if not rows and url.endswith("type=2"):
+            # early in a month the current-month page is empty; late days of last month are only on the full history page
+            print("SEBI current-month page empty; trying the full history")
+            with s.get(url[:-1] + "4", timeout=(30, 300), stream=True) as r:
+                page = b"".join(r.iter_content(1 << 16)).decode("utf-8", "ignore")
+            rows = parse_sebi(page)
         if not rows:
             raise RuntimeError("no rows parsed")
         nd = pd.DataFrame(rows)
