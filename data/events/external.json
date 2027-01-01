@@ -1,5 +1,11 @@
 [
  {
+  "t": "2027-01-01T08:56:53+00:00",
+  "agent": "external",
+  "kind": "data",
+  "text": "REER 93.8 (2026-11, pctile 51); USD/INR 92.84 on 24-Dec"
+ },
+ {
   "t": "2026-12-31T08:40:24+00:00",
   "agent": "external",
   "kind": "data",
