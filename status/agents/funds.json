@@ -1,18 +1,18 @@
 {
  "id": "funds",
- "state": "running",
- "task": "Starting (schedule: schedule)",
- "started": "2027-01-01T22:12:48+00:00",
+ "state": "ok",
+ "task": "Idle — waiting for next schedule",
+ "started": "2027-01-01T22:12:50+00:00",
  "error": null,
- "updated": "2027-01-01T22:12:48+00:00",
- "finished": "2027-01-01T03:17:10+00:00",
- "last_success": "2027-01-01T03:17:10+00:00",
- "duration_s": 90.9,
- "rows_updated": 2,
- "message": "AMFI 0 rows, SEBI 0 rows, MTF 2 days, NSDL sector 0 fortnights",
- "data_through": "2026-12-30",
+ "updated": "2027-01-01T22:14:47+00:00",
+ "finished": "2027-01-01T22:14:47+00:00",
+ "last_success": "2027-01-01T22:14:47+00:00",
+ "duration_s": 116.8,
+ "rows_updated": 4,
+ "message": "AMFI 0 rows, SEBI 0 rows, MTF 4 days, NSDL sector 0 fortnights",
+ "data_through": "2026-12-31",
  "warnings": [
-  "SEBI MF data: ChunkedEncodingError: ('Connection broken: IncompleteRead(5341184 bytes read, 12800515 more expected)', IncompleteRead(5341184 bytes read, 12800515 more expected))"
+  "SEBI MF data: ChunkedEncodingError: ('Connection broken: IncompleteRead(14565376 bytes read, 3576067 more expected)', IncompleteRead(14565376 bytes read, 3576067 more expected))"
  ],
- "next_run": "2027-01-01T16:11:00+00:00"
+ "next_run": "2027-01-04T16:11:00+00:00"
 }
