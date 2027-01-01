@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T21:52:05+00:00",
+ "updated": "2027-01-01T22:12:48+00:00",
  "repo": "jadejaharsh30-tech/netra-data-universe",
  "agents": [
   {
@@ -1013,11 +1013,11 @@
    "task_default": "Reading AMFI, SEBI, NSDL, NSE",
    "status": {
     "id": "funds",
-    "state": "ok",
-    "task": "Idle — waiting for next schedule",
-    "started": "2027-01-01T03:15:39+00:00",
+    "state": "running",
+    "task": "Starting (schedule: schedule)",
+    "started": "2027-01-01T22:12:48+00:00",
     "error": null,
-    "updated": "2027-01-01T03:17:11+00:00",
+    "updated": "2027-01-01T22:12:48+00:00",
     "finished": "2027-01-01T03:17:10+00:00",
     "last_success": "2027-01-01T03:17:10+00:00",
     "duration_s": 90.9,
