@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T09:18:35+00:00",
+ "updated": "2027-01-02T09:18:38+00:00",
  "repo": "jadejaharsh30-tech/netra-data-universe",
  "agents": [
   {
@@ -33,22 +33,32 @@
    "role": "P/E, P/B, dividend yield, EPS, ROE and percentiles for 24 Nifty indices; India Co. EPS by CY/FY with the 2021 consolidation splice.",
    "status": {
     "id": "valuation",
-    "state": "running",
-    "task": "Starting (schedule: schedule)",
-    "started": "2027-01-02T09:18:35+00:00",
+    "state": "ok",
+    "task": "Idle — waiting for next schedule",
+    "started": "2027-01-02T09:18:37+00:00",
     "error": null,
-    "updated": "2027-01-02T09:18:35+00:00",
-    "finished": "2027-01-01T20:59:10+00:00",
-    "last_success": "2027-01-01T20:59:10+00:00",
-    "duration_s": 0.9,
-    "rows_updated": 24,
-    "message": "1 new day(s); data through 01-Jan-2027",
+    "updated": "2027-01-02T09:18:38+00:00",
+    "finished": "2027-01-02T09:18:37+00:00",
+    "last_success": "2027-01-02T09:18:37+00:00",
+    "duration_s": 0.8,
+    "rows_updated": 0,
+    "message": "No new NSE file yet; data through 01-Jan-2027",
     "data_through": "2027-01-01",
     "warnings": [],
-    "next_run": "2027-01-02T02:23:00+00:00",
+    "next_run": "2027-01-04T13:37:00+00:00",
     "trace": "Traceback (most recent call last):\n  File \"/home/runner/work/netra-data-universe/netra-data-universe/workers/common.py\", line 119, in run_agent\n    res = fn() or {}\n          ^^^^\n  File \"/home/runner/work/netra-data-universe/netra-data-universe/workers/valuation.py\", line 147, in main\n    new, got, probe_warn = fetch_new(store)\n                           ^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/netra-data-universe/netra-data-universe/workers/valuation.py\", line 40, in fetch_new\n    raise RuntimeError(\"NSE archive refused the request (HTTP 403) — runner IP likely blocked\")\nRuntimeError: NSE archive refused the request (HTTP 403) — runner IP likely blocked\n"
    },
    "runs": [
+    {
+     "started": "2027-01-02T09:18:37+00:00",
+     "trigger": "schedule",
+     "url": "https://github.com/jadejaharsh30-tech/netra-data-universe/actions/runs/53277388190",
+     "outcome": "ok",
+     "finished": "2027-01-02T09:18:37+00:00",
+     "duration_s": 0.8,
+     "rows": 0,
+     "message": "No new NSE file yet; data through 01-Jan-2027"
+    },
     {
      "started": "2027-01-01T20:59:09+00:00",
      "trigger": "schedule",
@@ -336,16 +346,6 @@
      "outcome": "ok",
      "finished": "2026-12-17T08:34:26+00:00",
      "duration_s": 0.7,
-     "rows": 0,
-     "message": "No new NSE file yet; data through 16-Dec-2026"
-    },
-    {
-     "started": "2026-12-16T21:54:16+00:00",
-     "trigger": "schedule",
-     "url": "https://github.com/jadejaharsh30-tech/netra-data-universe/actions/runs/49914308450",
-     "outcome": "ok",
-     "finished": "2026-12-16T21:54:17+00:00",
-     "duration_s": 0.8,
      "rows": 0,
      "message": "No new NSE file yet; data through 16-Dec-2026"
     }
