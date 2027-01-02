@@ -144,7 +144,7 @@ def update_index(s):
         if len(fresh) < 40000:
             raise RuntimeError(f"NSE's old results feed listed only {len(fresh)} filings; expected over 40,000")
     now_q = P(pd.Timestamp.today(), "Q")
-    for q in pd.period_range(NEW_FROM, now_q, freq="Q"):
+    for q in pd.period_range(NEW_FROM, now_q - 1, freq="Q"):   # a quarter still running has no results yet, and NSE answers an empty body for it
         if (idx["q"] == str(q)).any() and q < now_q - 3:
             continue
         set_status(AGENT, task=f"Listing results for {q}")
