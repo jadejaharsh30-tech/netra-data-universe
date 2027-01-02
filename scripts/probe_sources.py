@@ -53,41 +53,53 @@ json.dump({"probed": datetime.now(timezone.utc).replace(microsecond=0).isoformat
 
 # ---- Rates & Credit: which RBI / FBIL / CCIL / BIS / FRED feeds give data (shape only) ----
 def rates_probe():
-    """One-off: how MOSPI labels CPI food rows, and how RBI's 2008-09 external debt tables are laid out."""
-    import sys, html, re as _re
-    sys.path.insert(0, ".")
-    from workers.mospi import Mospi
+    """One-off (supervisor 02-Jan-2027): does RBI's monthly press-release listing show releases after prid 64284, and
+    what does NSE answer for a quarter not yet ended and for the shareholding windows? Shapes only, no values."""
+    import html, re as _re
     out = {}
-    s = requests.Session(); s.headers["User-Agent"] = "Mozilla/5.0"
+    s = requests.Session(); s.headers.update({"User-Agent": UA, "Accept": "*/*", "Accept-Language": "en-US,en;q=0.9"})
+    L = "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx"
     try:
-        m = Mospi(s)
-        r = []
-        for ser in ("Back", "Current"):
-            r += m.rows("CPI", {"base_year": "2012", "series": ser, "state_code": "99", "sector_code": "3", "group_code": "1"})
-        out["n"] = len(r)
-        out["rows_oct19"] = [x for x in r if str(x.get("year")) == "2019" and str(x.get("month")) == "October"]
-        out["rows_2012"] = [x for x in r if str(x.get("year")) == "2012" and str(x.get("month")) == "February"]
-        g = m.rows("CPI", {"base_year": "2012", "series": "Current", "state_code": "99", "sector_code": "3", "group_code": "0"})
-        out["general_oct19"] = [x for x in g if str(x.get("year")) == "2019" and str(x.get("month")) == "October"]
-        out["general_apr20"] = [x for x in g if str(x.get("year")) == "2020" and str(x.get("month")) in ("April", "May")]
-        out["meta24"] = str(m.metadata("CPI", base_year="2024", level="Group"))[:3000]
-        for div in ("0", "1"):
-            f = m.rows("CPI", {"base_year": "2024", "series": "Current", "state_code": "1", "sector_code": "3", "division_code": div})
-            last = [x for x in f if str(x.get("year")) == "2026" and str(x.get("month")) == "October"]
-            out[f"div{div}_2026"] = [len(f), last[:12]]
+        page = s.get(L, timeout=45).text
+        hidden = dict(_re.findall(r'<input type="hidden" name="([^"]+)" id="[^"]*" value="([^"]*)"', page))
+        g = [int(x) for x in _re.findall(r"prid=(\d+)", page)]
+        out["rbi_get"] = {"bytes": len(page), "hidden": sorted(hidden), "n_prid": len(g), "max_prid": max(g) if g else None}
+        for y, m in ((2026, 12), (2027, 1)):
+            r = s.post(L, data={**hidden, "hdnYear": str(y), "hdnMonth": str(m), "UsrFontCntr$txtSearch": "", "UsrFontCntr$btn": ""}, timeout=45)
+            pr = _re.findall(r"prid=(\d+)['\"]?>([^<]+)</a>", r.text)
+            ids = sorted(int(x) for x, _ in pr)
+            out[f"rbi_post_{y}_{m:02d}"] = {"status": r.status_code, "bytes": len(r.text), "n": len(pr), "max_prid": ids[-1] if ids else None,
+                                            "after_64284": [[int(x), html.unescape(_re.sub(r"\s+", " ", t_)).strip()[:90]] for x, t_ in pr if int(x) > 64284][:25]}
+            time.sleep(1)
     except Exception as e:
-        out["mospi_error"] = f"{type(e).__name__}: {e}"[:400]
-    for pid in (18585, 19179, 20940):
+        out["rbi_error"] = f"{type(e).__name__}: {e}"[:300]
+    n = requests.Session(); n.headers.update({"User-Agent": UA, "Accept-Language": "en-US,en;q=0.9"})
+    try:
+        n.get("https://www.nseindia.com/", timeout=30)
+    except Exception as e:
+        out["nse_home"] = str(e)[:200]
+    A = "https://www.nseindia.com/api/"
+    for name, path, ref in [
+        ("ifr_31-Mar-2027", "integrated-filing-results?index=equities&type=Integrated%20Filing-%20Financials&period_ended=31-Mar-2027&page=1&size=5000", "corporate-filings-financial-results"),
+        ("ifr_31-Dec-2026", "integrated-filing-results?index=equities&type=Integrated%20Filing-%20Financials&period_ended=31-Dec-2026&page=1&size=5000", "corporate-filings-financial-results"),
+        ("ifr_30-Sep-2026", "integrated-filing-results?index=equities&type=Integrated%20Filing-%20Financials&period_ended=30-Sep-2026&page=1&size=5000", "corporate-filings-financial-results"),
+        ("shp_05-08_04-10", "corporate-share-holdings-master?index=equities&from_date=05-08-2026&to_date=04-10-2026", "corporate-filings-insider-trading"),
+        ("shp_05-10_04-12", "corporate-share-holdings-master?index=equities&from_date=05-10-2026&to_date=04-12-2026", "corporate-filings-insider-trading"),
+        ("shp_05-12_02-01", "corporate-share-holdings-master?index=equities&from_date=05-12-2026&to_date=02-01-2027", "corporate-filings-insider-trading"),
+    ]:
+        time.sleep(2)
         try:
-            t = s.get(f"https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid={pid}", timeout=60).text
-            rs = []
-            for tr in _re.findall(r"<tr.*?</tr>", t, _re.S | _re.I):
-                c = [_re.sub(r"\s+", " ", html.unescape(_re.sub(r"<[^>]+>", " ", x))).strip() for x in _re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", tr, _re.S | _re.I)]
-                if c and _re.search(r"total|short|memo|item|end", " ".join(c), _re.I) and sum(map(len, c)) < 500:
-                    rs.append(c)
-            out[f"debt_{pid}"] = rs[:30]
+            r = n.get(A + path, timeout=60, headers={"Referer": "https://www.nseindia.com/companies-listing/" + ref, "Accept": "application/json, text/plain, */*"})
+            rec = {"status": r.status_code, "bytes": len(r.content), "ctype": r.headers.get("content-type", ""), "head": repr(r.text[:40])}
+            try:
+                j = r.json()
+                d = j if isinstance(j, list) else (j.get("data") or [])
+                rec["json"] = True; rec["keys"] = sorted(j)[:10] if isinstance(j, dict) else "list"; rec["n"] = len(d)
+            except ValueError:
+                rec["json"] = False
+            out[name] = rec
         except Exception as e:
-            out[f"debt_{pid}"] = str(e)[:200]
+            out[name] = f"{type(e).__name__}: {e}"[:200]
     return out
 
 
