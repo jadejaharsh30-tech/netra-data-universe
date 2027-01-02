@@ -1,5 +1,41 @@
 [
  {
+  "t": "2027-01-02T03:24:14+00:00",
+  "agent": "supervisor",
+  "kind": "data",
+  "text": "Monthly releases: added AMFI Nov-2026 SIP gross Rs31,965 cr, 99.9 mn contributing accounts, SIP AUM Rs19.47 lakh cr to store/macro_manual.csv (new file). Not yet recorded: GST Dec-2026 (gst.gov.in PDF refused the fetch), CGA Nov-2026, PPAC Nov-2026 (flash PDF came back empty), AMFI new/discontinued SIPs (not in the note), demat accounts. Retry on later runs up to 10-Jan."
+ },
+ {
+  "t": "2027-01-02T03:24:14+00:00",
+  "agent": "supervisor",
+  "kind": "check",
+  "text": "Sanity OK otherwise: Nifty 50 P/E 20.63 (1-Jan), EPS 1225 (-0.1% m/m; no index >8% in the latest month), FPI 12M -$10.5bn (Dec), REER 93.8 (Nov), USD/INR 92.84. Gold -1.2% vs fair value, GSR 80.6, WB through Nov. HY 3.63%, AAA-10Y 1.09pp, fed debt 121.5% GDP (+0.3pp). Promoter selling 12M $12.7bn, supply/selling 2.4x, top-10 MCAP 20.8% (3,260 cos). VIX 13.3, breadth 39.5%, 200-DMA streak 40d with Nifty +5.1% above. CPI 6.17%, food 8.64%, IIP 2.8%, GDP 7.9%. Repo 6.00, call 5.99, liquidity -2.9 lakh cr (29-Dec); credit 20.3% YoY, C/D 82.9%, sector vs fortnightly 19.5% both (Oct). CA Q3 -2.0% GDP (adds up), ext debt 20.8% GDP. MF equity Nov Rs6,929 cr, AUM +6.6% m/m, FPI sector weights 100%, MTF Rs1.50 lakh cr (31-Dec, -1.1%). NSE FII/DII rows through 1-Jan, no weekday missed. MSCI code statuses unchanged, CAPE 38.3, G3 BS -6.0%. India Inc Q3 revenue +23.7%, profit/GDP 5.8%, loss-makers 14.9%, companies 1,936 vs 1,801. BIS still refusing rates (repo kept)."
+ },
+ {
+  "t": "2027-01-02T03:24:14+00:00",
+  "agent": "supervisor",
+  "kind": "anomaly",
+  "text": "funds: SEBI MF daily trade data still ends 18-Dec-2026 (15 days; limit 7). Last night's download broke mid-transfer (IncompleteRead) so the full-history fallback got 0 rows; tonight's run retries."
+ },
+ {
+  "t": "2027-01-02T03:24:14+00:00",
+  "agent": "supervisor",
+  "kind": "blocked",
+  "text": "rbi.org.in is rejecting GitHub's runners: the probe got a 246-byte F5 'Request Rejected' page (HTTP 200) for the press-release listing (GET and POST for Dec-2026 and Jan-2027) and the WSS page. Rates and External Sector therefore read 0 RBI releases since 31-Dec without failing. Stale now: bank statement 30-Nov (33 days, limit 25), FX reserves 18-Dec (15 days, limit 10). Missed: MMO 30-Dec on, 15-Dec SCB statement (prid 64291), Nov sectoral deployment (64297), WSS of 1-Jan. No code change; needs a PC/browser fallback or the block to lift. Suggest the listing raise when RBI sends 'Request Rejected' so the agents fail loudly."
+ },
+ {
+  "t": "2027-01-02T03:24:14+00:00",
+  "agent": "supervisor",
+  "kind": "failure",
+  "text": "ownership: failed on NSE corporate-share-holdings-master (non-JSON reply after 3 tries). A GitHub probe at 08:51 IST got all three windows fine (172, 2,510 and 67 rows), so it was a transient NSE refusal; no code change. Next scheduled run is Mon 4-Jan 20:37 IST, so it will show stale (80h) for a few hours before that."
+ },
+ {
+  "t": "2027-01-02T03:24:14+00:00",
+  "agent": "supervisor",
+  "kind": "fix",
+  "text": "india_co: last night's failure was NSE answering an empty body to integrated-filing-results. Pushed a small change (skip the quarter still running, which never has filings); a GitHub probe afterwards got valid empty JSON for 31-Mar-2027, so the refusal was transient. Re-run at 08:51 IST succeeded: 2 filings read, data through 2026Q3."
+ },
+ {
   "t": "2027-01-01T03:14:52+00:00",
   "agent": "supervisor",
   "kind": "check",

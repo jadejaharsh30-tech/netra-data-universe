@@ -2,12 +2,12 @@
  "id": "supervisor",
  "state": "ok",
  "task": "Idle — waiting for next schedule",
- "started": "2027-01-01T03:11:41+00:00",
+ "started": "2027-01-02T03:11:45+00:00",
  "error": null,
- "updated": "2027-01-01T03:14:52+00:00",
- "finished": "2027-01-01T03:14:52+00:00",
- "message": "15 healthy, 1 fixed (funds: SEBI month-rollover fallback), 3 freshness anomalies (SEBI MF 18-Dec, RBI bank stmt 30-Nov, FX reserves 18-Dec)",
- "rows_updated": 0,
- "next_run": "2027-01-02T03:11:00+00:00",
- "last_success": "2027-01-01T03:14:52+00:00"
+ "updated": "2027-01-02T03:24:14+00:00",
+ "finished": "2027-01-02T03:24:14+00:00",
+ "message": "13 healthy, 1 fixed (india_co: NSE transient), 1 transient (ownership), RBI blocking GitHub (rates, bop stale), 1 freshness (SEBI)",
+ "rows_updated": 3,
+ "next_run": "2027-01-03T03:11:00+00:00",
+ "last_success": "2027-01-02T03:24:14+00:00"
 }

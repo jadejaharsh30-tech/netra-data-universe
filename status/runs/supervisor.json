@@ -1,5 +1,14 @@
 [
  {
+  "started": "2027-01-02T03:11:45+00:00",
+  "finished": "2027-01-02T03:24:14+00:00",
+  "outcome": "ok",
+  "rows": 3,
+  "message": "13 healthy, 1 fixed (india_co: NSE transient), 1 transient (ownership), RBI blocking GitHub (rates, bop stale), 1 freshness (SEBI)",
+  "trigger": "local",
+  "url": null
+ },
+ {
   "started": "2027-01-01T03:11:41+00:00",
   "finished": "2027-01-01T03:14:52+00:00",
   "outcome": "ok",

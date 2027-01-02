@@ -1,0 +1,4 @@
+series,month,value,unit,source,recorded,note
+sip_gross_inflow_cr,2026-11,31965,Rs crore,https://www.amfiindia.com/uploads/AMFI_Monthly_Note_Nov2026_de9a67eb76.pdf,2027-01-02,"AMFI Monthly Note Nov-2026, 'SIP monthly contribution (crore)'"
+sip_contributing_accounts_mn,2026-11,99.9,million,https://www.amfiindia.com/uploads/AMFI_Monthly_Note_Nov2026_de9a67eb76.pdf,2027-01-02,"published as 9.99 crore contributing SIP accounts"
+sip_aum_lakh_cr,2026-11,19.47,Rs lakh crore,https://www.amfiindia.com/uploads/AMFI_Monthly_Note_Nov2026_de9a67eb76.pdf,2027-01-02,"AMFI Monthly Note Nov-2026, 'SIP assets (Rs lakh crore)'"
