@@ -1,18 +1,18 @@
 {
  "id": "india_co",
- "state": "running",
- "task": "Starting (push: schedule)",
- "started": "2027-01-02T03:21:28+00:00",
+ "state": "ok",
+ "task": "Idle — waiting for next schedule",
+ "started": "2027-01-02T03:21:30+00:00",
  "error": null,
- "updated": "2027-01-02T03:21:28+00:00",
- "finished": "2027-01-01T22:50:51+00:00",
- "last_success": "2026-12-31T22:45:07+00:00",
- "duration_s": 42.8,
+ "updated": "2027-01-02T03:21:46+00:00",
+ "finished": "2027-01-02T03:21:46+00:00",
+ "last_success": "2027-01-02T03:21:46+00:00",
+ "duration_s": 16.3,
  "rows_updated": 2,
  "message": "2 filings read; 2 new listed; 230 screened out",
  "data_through": "2026Q3",
  "warnings": [
-  "300 of 70,078 listed filings are missing from NSE's archive or unreadable"
+  "300 of 70,079 listed filings are missing from NSE's archive or unreadable"
  ],
  "next_run": "2027-01-02T17:23:00+00:00",
  "trace": "Traceback (most recent call last):\n  File \"/home/runner/work/netra-data-universe/netra-data-universe/workers/common.py\", line 119, in run_agent\n    res = fn() or {}\n          ^^^^\n  File \"/home/runner/work/netra-data-universe/netra-data-universe/workers/india_co.py\", line 859, in main\n    idx, n_new = update_index(s)\n                 ^^^^^^^^^^^^^^^\n  File \"/home/runner/work/netra-data-universe/netra-data-universe/workers/india_co.py\", line 153, in update_index\n    j = api(s, f\"integrated-filing-results?index=equities&type=Integrated%20Filing-%20Financials&period_ended={q.end_time:%d-%b-%Y}&page={pg}&size=5000\")\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/netra-data-universe/netra-data-universe/workers/india_co.py\", line 70, in api\n    raise RuntimeError(f\"NSE {path.split('?')[0]}: {type(err).__name__}: {str(err)[:120]}\")\nRuntimeError: NSE integrated-filing-results: JSONDecodeError: Expecting value: line 2 column 1 (char 1)\n"
