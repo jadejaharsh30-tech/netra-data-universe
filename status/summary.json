@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T10:47:15+00:00",
+ "updated": "2027-01-02T10:47:24+00:00",
  "repo": "jadejaharsh30-tech/netra-data-universe",
  "agents": [
   {
@@ -676,21 +676,31 @@
    "role": "FPI net equity and total flows by month in USD and INR; 3/12/24-month rolling sums with z-scores and percentiles.",
    "status": {
     "id": "flows",
-    "state": "running",
-    "task": "Starting (schedule: schedule)",
-    "started": "2027-01-02T10:47:15+00:00",
+    "state": "ok",
+    "task": "Idle — waiting for next schedule",
+    "started": "2027-01-02T10:47:17+00:00",
     "error": null,
-    "updated": "2027-01-02T10:47:15+00:00",
-    "finished": "2027-01-01T11:49:09+00:00",
-    "last_success": "2027-01-01T11:49:09+00:00",
-    "duration_s": 5.4,
-    "rows_updated": 1,
-    "message": "1 month(s) updated; up to 01 Jan 2027",
+    "updated": "2027-01-02T10:47:24+00:00",
+    "finished": "2027-01-02T10:47:24+00:00",
+    "last_success": "2027-01-02T10:47:24+00:00",
+    "duration_s": 6.5,
+    "rows_updated": 0,
+    "message": "0 month(s) updated; up to 01 Jan 2027",
     "data_through": "2027-01",
     "warnings": [],
-    "next_run": "2027-01-02T03:41:00+00:00"
+    "next_run": "2027-01-04T03:41:00+00:00"
    },
    "runs": [
+    {
+     "started": "2027-01-02T10:47:17+00:00",
+     "trigger": "schedule",
+     "url": "https://github.com/jadejaharsh30-tech/netra-data-universe/actions/runs/53286621981",
+     "outcome": "ok",
+     "finished": "2027-01-02T10:47:24+00:00",
+     "duration_s": 6.5,
+     "rows": 0,
+     "message": "0 month(s) updated; up to 01 Jan 2027"
+    },
     {
      "started": "2027-01-01T11:49:03+00:00",
      "trigger": "schedule",
@@ -980,16 +990,6 @@
      "duration_s": 2.9,
      "rows": 1,
      "message": "1 month(s) updated; up to 01 Dec 2026"
-    },
-    {
-     "started": "2026-11-30T14:24:03+00:00",
-     "trigger": "schedule",
-     "url": "https://github.com/jadejaharsh30-tech/netra-data-universe/actions/runs/46438432081",
-     "outcome": "ok",
-     "finished": "2026-11-30T14:24:06+00:00",
-     "duration_s": 3.2,
-     "rows": 1,
-     "message": "1 month(s) updated; up to 30 Nov 2026"
     }
    ],
    "metrics": {

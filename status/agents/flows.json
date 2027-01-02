@@ -1,16 +1,16 @@
 {
  "id": "flows",
- "state": "running",
- "task": "Starting (schedule: schedule)",
- "started": "2027-01-02T10:47:15+00:00",
+ "state": "ok",
+ "task": "Idle — waiting for next schedule",
+ "started": "2027-01-02T10:47:17+00:00",
  "error": null,
- "updated": "2027-01-02T10:47:15+00:00",
- "finished": "2027-01-01T11:49:09+00:00",
- "last_success": "2027-01-01T11:49:09+00:00",
- "duration_s": 5.4,
- "rows_updated": 1,
- "message": "1 month(s) updated; up to 01 Jan 2027",
+ "updated": "2027-01-02T10:47:24+00:00",
+ "finished": "2027-01-02T10:47:24+00:00",
+ "last_success": "2027-01-02T10:47:24+00:00",
+ "duration_s": 6.5,
+ "rows_updated": 0,
+ "message": "0 month(s) updated; up to 01 Jan 2027",
  "data_through": "2027-01",
  "warnings": [],
- "next_run": "2027-01-02T03:41:00+00:00"
+ "next_run": "2027-01-04T03:41:00+00:00"
 }
